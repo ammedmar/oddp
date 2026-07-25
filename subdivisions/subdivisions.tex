@@ -1,0 +1,53 @@
+\documentclass{amsart}
+\input{../auxy/style}
+\input{../auxy/usualcmds}
+\input{../auxy/commands}
+\input{../auxy/packages}
+
+\date{\today}
+
+\begin{document}
+
+\section{Self-dual cellular models}
+
+\begin{itemize}
+	\item Subdivision and assemblage.
+	\item Straightening as a self-dual equivariant cellular approximation.
+	\item Construction of \(\xi\) and \(\psi\).
+	\item Examples for \(p=3,5\).
+\end{itemize}
+
+A cyclic straightening is equivalent to a \(C_p\)-equivariant assemblage
+\[
+g\colon \operatorname{sd}S(\bar\rho_p)\longrightarrow S(\bar\rho_p),
+\]
+a simplicial approximation that retracts subdivision on chains.
+
+Complementation of faces is the cellular form of Poincar\'e duality on the representation sphere. The extra predecessor condition says that \(g\) is compatible with this dual cell structure, up to the prescribed cyclic twist. Thus a "cyclic straightening with duality" is better described conceptually as a
+
+\begin{quote}
+\(C_p\)-equivariant, twisted self-dual cellular approximation on \(S(\bar\rho_p)\).
+\end{quote}
+
+The induced map \(\xi\) extends the join across complementary dimensions and allows adjacent representation-sphere factors to be contracted. It is a unital cellular contraction, but it is not associative: the draft explicitly records the failure of the remaining codegeneracy identity. This matters.
+
+Consequences:
+
+\begin{itemize}
+\item the construction gives the fixed arity needed for \(p\)-power operations;
+\item it does not by itself give an operad or an \(E_\infty\)-structure;
+\item Cartan and Adem relations cannot be claimed merely from the existence of \(\xi\);
+\item different straightenings should first be regarded as different strict cellular representatives, not different derived power operations.
+\end{itemize}
+
+The invariant existence statement is largely forced by comparison of resolutions. The nontrivial contribution of the straightening is a strict, self-dual and support-controlled representative suitable for computation.
+
+A useful theorem to seek is:
+
+\begin{quote}
+Any two self-dual cyclic straightenings induce naturally chain-homotopic connective Tate \(p\)-coalgebra structures after forgetting the strict cellular representative.
+\end{quote}
+
+This is plausible because every assemblage retracts subdivision and the relevant sphere stages are partial free resolutions, but it is not established by the current manuscript. Proving it would cleanly explain why \texttt{fastop} may choose one deterministic straightening.
+
+\end{document}

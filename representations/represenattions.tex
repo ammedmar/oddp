@@ -1,0 +1,109 @@
+\documentclass{amsart}
+\input{../auxy/style}
+\input{../auxy/usualcmds}
+\input{../auxy/commands}
+\input{../auxy/packages}
+
+\date{\today}
+
+\begin{document}
+
+\section{The reduced regular representation}
+
+\begin{itemize}
+	\item \(\partial\Delta^{p-1}=S(\bar\rho_p)\).
+	\item Joins \(=S(n\bar\rho_p)\).
+	\item Partial free resolutions and the \(EC_p\) filtration.
+	\item Connectivity and suspension.
+	\item Euler-class calculation.
+\end{itemize}
+
+Let \(\rho_p\) be the real regular representation of \(C_p\), and let \(\bar\rho_p=\rho_p-\mathbf 1\) be its reduced representation.
+
+The boundary of the standard simplex, with \(C_p\) cyclically permuting its vertices, is equivariantly PL-homeomorphic to the unit sphere
+\[
+\partial\Delta^{p-1}\cong S(\bar\rho_p).
+\]
+The \(n\)-fold join is therefore
+\[
+(\partial\Delta^{p-1})^{*n}
+\cong
+S(n\bar\rho_p).
+\]
+For \(p\) prime this action is free, and
+\[
+\operatorname*{colim}_{n}S(n\bar\rho_p)\simeq EC_p.
+\]
+
+The "Milnor resolution" is consequently not an auxiliary resolution chosen for combinatorial convenience. It is
+\[
+N_*\big(S(n\bar\rho_p)\big),
+\]
+the cellular chains of the \(n\)-th stage in the regular-representation filtration of \(EC_p\).
+
+This gives the paper its conceptual diagram:
+\[
+\begin{array}{c}
+\text{jointly covering \(p\)-tuples of faces of }\Delta^n\\[2mm]
+\Big\downarrow\text{ vertexwise Koszul transposition}\\[2mm]
+N_*\big(S(n\bar\rho_p)\big)\\[2mm]
+\Big\downarrow\text{ self-dual cellular collapse}\\[2mm]
+\text{representation-periodic complete resolution}\\[2mm]
+\Big\downarrow\text{ Euler-normalized comparison}\\[2mm]
+\text{minimal complete resolution of }C_p.
+\end{array}
+\]
+
+Now the degree bound is inevitable: \(n\bar\rho_p\) has dimension \((p-1)n\), so its unit sphere has top cellular degree \((p-1)n-1\). The connected quotient is the algebraic image of using only the \(n\)-th representation stage for an \(n\)-simplex. Negative operations vanish because there is no cell beyond that stage.
+
+Suspension is equally transparent. Increasing the simplicial degree by one adds one copy of \(\bar\rho_p\), so the Tate resolution shifts by \(\dim\bar\rho_p=p-1\).
+
+The present directed-system formalism should therefore be replaced, or at least motivated, by the representation filtration
+\[
+S(\bar\rho_p)\longrightarrow S(2\bar\rho_p)
+\longrightarrow S(3\bar\rho_p)\longrightarrow\cdots.
+\]
+
+\section{The factorial is the Euler class}
+
+Write \(m=(p-1)/2\). As an oriented real \(C_p\)-representation,
+\[
+\bar\rho_p\cong
+\lambda_1\oplus\cdots\oplus\lambda_m,
+\]
+where \(\lambda_j\) is the oriented real \(2\)-plane underlying the complex character \(\chi^j\).
+
+If \(u\in H^2(BC_p;\mathbb Z)\cong\mathbb Z/p\) is the first Chern class of \(\chi\), then
+\[
+e(\lambda_j)=j\,u,
+\]
+and hence
+\[
+e(\bar\rho_p)
+=\prod_{j=1}^{m}j\,u
+=m!\,u^m.
+\]
+
+This is exactly the scalar discrepancy in the periodic-to-minimal comparison:
+
+\begin{itemize}
+\item geometric periodicity adds the representation \(\bar\rho_p\), hence multiplies by \(e(\bar\rho_p)\);
+\item the minimal \(2\)-periodic resolution records multiplication by \(u^m\);
+\item their ratio is \(m!=\widetilde p!\).
+\end{itemize}
+
+Therefore the coefficient ring
+\[
+\mathbb Z[1/\widetilde p!]
+\]
+and the factor \((\widetilde p!)^{-n}\) are not normalization accidents. They are the chain-level expression of the Euler class of the reduced regular representation.
+
+This should be promoted to a proposition before the explicit formula for \(\phi\). Once it is stated, the purpose of \(\phi\) becomes:
+
+\begin{quote}
+construct an explicit Euler-normalized comparison between the representation-periodic resolution and the minimal periodic resolution.
+\end{quote}
+
+The comparison theorem for projective resolutions gives existence and homotopy uniqueness abstractly. The formula for \(\phi\) is valuable because it is integral after the optimal localization and computable.
+
+\end{document}

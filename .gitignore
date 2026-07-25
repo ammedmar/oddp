@@ -12,3 +12,13 @@
 *.xml
 
 .DS_Store
+
+axiomatic/
+
+tate_old/
+
+improvement_analysis.md
+
+latexdiff/
+
+reframing/reframing.tex
