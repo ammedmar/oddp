@@ -1,0 +1,47 @@
+% Development notes. This file is not part of the manuscript.
+\documentclass{amsart}
+\input{../auxy/style}
+\input{../auxy/usualcmds}
+\input{../auxy/commands}
+\input{../auxy/packages}
+
+\date{\today}
+
+\begin{document}
+
+\section{The hidden Koszul factorization}
+
+Let \(K=N_*(\Delta_a^1)\), with basis \(1\) in degree \(0\) and \(x\) in degree \(1\), and \(d(x)=1\). Then there is a natural factorization
+\[
+N_*(\Delta_a^n)
+\cong
+K^{\otimes n}
+\cong
+\Lambda(x_0,\ldots,x_{n-1}),
+\]
+where the join product is exterior multiplication. The trace selecting the top monomial makes this a Frobenius complex, and Alexander duality is the associated complement, or Hodge-star, isomorphism.
+
+This is the correct opening of the construction section. It turns several pages of signs into standard symmetric-monoidal bookkeeping.
+
+Taking \(p\) tensor powers and transposing a rectangular tensor grid gives
+\[
+\big(K^{\otimes n}\big)^{\otimes p}
+\cong
+\big(K^{\otimes p}\big)^{\otimes n}.
+\]
+This is the map currently called \(\alpha\). It is not a mysterious Milnor isomorphism; it is the symmetry isomorphism that transposes an \(n\times p\) grid of two-term Koszul factors.
+
+Now
+\[
+K^{\otimes p}\cong N_*(\Delta_a^p).
+\]
+Removing the tensor in which all \(p\) factors use the same vertex replaces the simplex by its boundary. Consequently the "interior" complex has the canonical description
+\[
+I_p(n)
+\cong
+N_*(\partial\Delta^{p-1}_a)^{\otimes n}.
+\]
+
+This should be a named proposition, proved first for one vertex and then tensorized over the \(n\) vertices. It proves the present interior-to-Milnor comparison formally and makes its compatibility with cofaces transparent.
+
+\end{document}

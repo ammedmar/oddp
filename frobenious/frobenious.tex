@@ -1,46 +1,140 @@
-\documentclass{amsart}
-\input{../auxy/style}
-\input{../auxy/usualcmds}
-\input{../auxy/commands}
-\input{../auxy/packages}
+% !TEX root = ../core.tex
 
-\date{\today}
+\section{The Frobenius simplex}\label{s:frobenius-simplex}
 
-\begin{document}
-
-\section{The hidden Koszul factorization}
-
-Let \(K=N_*(\Delta_a^1)\), with basis \(1\) in degree \(0\) and \(x\) in degree \(1\), and \(d(x)=1\). Then there is a natural factorization
+We use a chain convention adapted to joins.
+If \(X\) is a nonempty simplicial complex, set
 \[
-N_*(\Delta_a^n)
-\cong
-K^{\otimes n}
-\cong
-\Lambda(x_0,\ldots,x_{n-1}),
+	\mathsf J(X)=\Sigma\widetilde C_*(X;R).
 \]
-where the join product is exterior multiplication. The trace selecting the top monomial makes this a Frobenius complex, and Alexander duality is the associated complement, or Hodge-star, isomorphism.
+Thus the empty face lies in degree \(0\), an ordinary vertex lies in degree
+\(1\), and the differential of a vertex is the empty face.
+The usual reduced-chain formula for a join becomes an unshifted natural
+isomorphism
+\begin{equation}\label{eq:join-chains}
+	\mathsf J(X*Y)\cong\mathsf J(X)\ot\mathsf J(Y).
+\end{equation}
 
-This is the correct opening of the construction section. It turns several pages of signs into standard symmetric-monoidal bookkeeping.
+\subsection{The simplex as a Koszul complex}
 
-Taking \(p\) tensor powers and transposing a rectangular tensor grid gives
+Let \(K\) be the two-term complex
 \[
-\big(K^{\otimes n}\big)^{\otimes p}
-\cong
-\big(K^{\otimes p}\big)^{\otimes n}.
+	K=R\langle 1,x\rangle,
+	\qquad
+	|1|=0,\quad |x|=1,\quad\partial x=1.
 \]
-This is the map currently called \(\alpha\). It is not a mysterious Milnor isomorphism; it is the symmetry isomorphism that transposes an \(n\times p\) grid of two-term Koszul factors.
+Give \(K\) the graded-commutative product determined by \(1\) and \(x^2=0\).
 
-Now
+\begin{proposition}[Koszul factorization]\label{p:frobenius-koszul}
+	For the simplex on the ordered vertex set
+	\([n]=\{0,\dots,n-1\}\), there are natural isomorphisms of differential
+	graded \(R\)-algebras
+	\[
+		\mathsf J(\Delta^{n-1})
+		\cong
+		K^{\ot n}
+		\cong
+		\Lambda_R(x_0,\dots,x_{n-1}).
+	\]
+	A face \(A\subseteq[n]\) corresponds to the monomial
+	\(x_A=\prod_{i\in A}x_i\), with the factors in increasing order.
+\end{proposition}
+
+\begin{proof}
+	The simplex \(\Delta^{n-1}\) is the \(n\)-fold join of the one-vertex
+	simplex.
+	Iterating \eqref{eq:join-chains} gives the first isomorphism.
+	The boundary formula for an oriented face agrees with the Koszul
+	differential on the corresponding exterior monomial, which proves the
+	second.
+\end{proof}
+
+Let
 \[
-K^{\otimes p}\cong N_*(\Delta_a^p).
+	\operatorname{tr}_n\colon
+	\Lambda_R(x_0,\dots,x_{n-1})\longrightarrow\Sigma^nR
 \]
-Removing the tensor in which all \(p\) factors use the same vertex replaces the simplex by its boundary. Consequently the "interior" complex has the canonical description
+select the top monomial \(x_0\cdots x_{n-1}\).
+The pairing
 \[
-I_p(n)
-\cong
-N_*(\partial\Delta^{p-1}_a)^{\otimes n}.
+	(a,b)\longmapsto\operatorname{tr}_n(ab)
 \]
+is perfect.
+On the face basis it pairs a face with its complement, with the sign of the
+permutation that orders their union.
+In particular, the Alexander duality used in the construction is the
+duality map of this Frobenius complex.
 
-This should be a named proposition, proved first for one vertex and then tensorized over the \(n\) vertices. It proves the present interior-to-Milnor comparison formally and makes its compatibility with cofaces transparent.
+\begin{remark}\label{r:frobenius-signs}
+	Once the vertices are ordered, every sign in the complement map and in
+	the tensor rearrangements below is a Koszul sign.
+	No additional simplex-specific sign convention is required.
+\end{remark}
 
-\end{document}
+\subsection{Transposing the vertex-factor grid}
+
+Fix \(r,n\geq1\).
+Applying \cref{p:frobenius-koszul} and the symmetry of chain complexes gives
+an isomorphism
+\begin{equation}\label{eq:grid-transposition}
+	\begin{split}
+		\mathsf J(\Delta^{n-1})^{\ot r}
+		&\cong
+		(K^{\ot n})^{\ot r}\\
+		&\xrightarrow{\ \operatorname{tr}_{n,r}\ }
+		(K^{\ot r})^{\ot n}
+		\cong
+		\mathsf J(\Delta^{r-1})^{\ot n}.
+	\end{split}
+\end{equation}
+The middle map transposes an \(r\)-by-\(n\) grid of copies of \(K\).
+The notation \(\operatorname{tr}_{n,r}\) refers to transposition, not to the
+Frobenius trace.
+
+Define \(\mathcal I_r(n)\) to be the subcomplex of
+\(\mathsf J(\Delta^{n-1})^{\ot r}\) spanned by tensors
+\[
+	A_0\ot\dots\ot A_{r-1}
+\]
+such that no vertex of \(\Delta^{n-1}\) belongs to every \(A_j\).
+Equivalently,
+\[
+	\bigcap_{j=0}^{r-1}A_j=\varnothing.
+\]
+The condition is preserved by the differential.
+
+\begin{proposition}[The representation-sphere input]\label{p:frobenius-boundary}
+	Grid transposition restricts to a natural \(C_r\)-equivariant
+	isomorphism
+	\[
+		\mathcal I_r(n)
+		\xrightarrow{\ \cong\ }
+		\mathsf J(\partial\Delta^{r-1})^{\ot n}.
+	\]
+\end{proposition}
+
+\begin{proof}
+	Represent \(A_0\ot\dots\ot A_{r-1}\) by its incidence matrix
+	\((a_{ji})\), where \(a_{ji}=1\) when \(i\in A_j\).
+	After transposition, the \(i\)-th column represents the face
+	\[
+		\{j\in[r]\mid i\in A_j\}
+	\]
+	of \(\Delta^{r-1}\).
+	The intersection condition says precisely that every column is a proper
+	face, so every factor lies in
+	\(\mathsf J(\partial\Delta^{r-1})\).
+	The construction is reversible.
+	It commutes with the differential because it is the symmetric-monoidal
+	rearrangement in \eqref{eq:grid-transposition}, and it is equivariant
+	because cyclic permutation of the rows becomes the diagonal cyclic
+	action on the columns.
+\end{proof}
+
+\begin{remark}\label{r:frobenius-purpose}
+	The right-hand side of \cref{p:frobenius-boundary} will be identified in
+	\cref{p:representation-stage} with the cellular chains of
+	\(S(n\bar\rho_r)\).
+	This is the only role of the Frobenius discussion needed for the
+	regular-representation core.
+\end{remark}
