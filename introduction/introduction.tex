@@ -1,0 +1,105 @@
+% !TEX root = ../core.tex
+
+\section{Introduction}\label{s:introduction}
+
+Let \(p\) be an odd prime.
+Stable power operations on a cochain complex are naturally organized by the
+cyclic Tate extended power
+\[
+	\widehat T_p(A)=(A^{\ot p})^{t\Cyc_p}.
+\]
+The universal Tate diagonal maps \(A\) into this object.
+To obtain operations valued again in \(A\), one needs a multiplication
+\[
+	\widehat T_p(A)\longrightarrow A.
+\]
+For cochains of simplicial objects such a multiplication exists abstractly,
+but that assertion does not provide the finite face formulas needed for
+computation.
+The problem of this paper is to construct a connective and effective
+representative.
+
+The construction starts with the elementary equivariant identification
+\[
+	\partial\Delta^{p-1}\cong S(\bar\rho_p),
+\]
+where \(\bar\rho_p\) is the reduced real regular representation of
+\(\Cyc_p\).
+Its iterated joins give
+\[
+	(\partial\Delta^{p-1})^{*n}
+	\cong
+	S(n\bar\rho_p),
+\]
+the regular-representation filtration of \(E\Cyc_p\).
+This is the source of both numerical features of the answer:
+\[
+	\dim(n\bar\rho_p)=n(p-1)
+	\qquad\text{and}\qquad
+	e(\bar\rho_p)
+	=
+	\left(\frac{p-1}{2}\right)!
+	u^{(p-1)/2}.
+\]
+The first equality gives the connective cutoff.
+The second gives the normalization relating representation suspension to the
+minimal cyclic resolution.
+
+The only genuinely cellular choice is a self-dual equivariant assemblage of
+the representation sphere.
+It extends the join product across the top dimension and produces a strict,
+right-associated contraction of representation-sphere chains.
+No associativity or operadic coherence is imposed.
+
+\begin{theorem}[Main theorem]\label{t:main}
+	Let \(p\) be an odd prime, let
+	\(R\) be a
+	\(\Z[1/((p-1)/2)!]\)-algebra, and choose a self-dual cyclic assemblage of
+	\(S(\bar\rho_p)\).
+	Then every augmented simplicial \(p\)-coalgebra \(X\) has a natural
+	connective cyclic diagonal
+	\[
+		\operatorname{Conn}_p(X)
+		\longrightarrow
+		N_*(X)^{\ot p}.
+	\]
+	On a standard simplex it is supported on \(p\)-tuples of faces that
+	jointly cover the simplex, its degree-zero component is the given
+	\(p\)-fold diagonal, and every component is a finite universal sum of
+	face operators.
+
+	After reduction modulo \(p\) and dualization, it is a connective Tate
+	\(p\)-multiplication.
+	Its even and odd components give the usual operations \(P^s\) and
+	\(\beta P^s\) on the cohomology of augmented simplicial sets.
+\end{theorem}
+
+The construction and proof are given in
+\cref{t:connective-tate-construction,c:cohomology-operations,c:simplicial-set-identification}.
+
+The proof is organized from invariant structure to strict representative.
+The Frobenius--Koszul model of a simplex turns the old tensor rearrangement
+into transposition of a grid of two-term complexes.
+The interior condition then becomes the cellular chain complex of
+\(S(n\bar\rho_p)\).
+A self-dual pair subdivision contracts these finite representation stages
+into a representation-periodic resolution.
+Finally, an Euler-normalized comparison maps that resolution to the minimal
+cyclic resolution and turns all simplicial cofaces into the same period
+operator.
+
+This division also records what is and is not canonical.
+The representation filtration, cutoff, suspension degree and Euler factor are
+forced.
+The assemblage and the resulting sparse chain maps are choices of strict
+cellular representatives.
+Different choices are not asserted to give identical chain maps, although on
+simplicial sets the induced cohomology operations agree by equivariant acyclic
+carriers.
+
+The paper treats one fixed odd prime at a time.
+Composite arities, an \(E_\infty\)-refinement, Cartan and Adem coherences, and
+classification of strict assemblages are outside the present construction.
+Likewise, an explicit closed face formula for the final resolution comparison
+is not needed for the invariant theorem; it is additional algorithmic data
+that can be chosen to optimize an implementation.

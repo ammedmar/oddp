@@ -1,0 +1,465 @@
+% !TEX root = ../core.tex
+
+\section{Self-dual cellular models}\label{s:self-dual-cellular}
+
+Let \(p\) be an odd prime, set \(G=\Cyc_p\) and write
+\[
+	K=\partial\Delta(G),
+	\qquad
+	B=\mathsf J(K),
+	\qquad
+	d=p-1.
+\]
+By \cref{p:boundary-representation-sphere}, \(K\) is a simplicial model of
+\(S(\bar\rho_p)\).
+The purpose of this section is to construct a strict cellular contraction
+\[
+	B\ot B\longrightarrow\operatorname{Per}_{\bar\rho_p,+}
+\]
+compatible with the representation period.
+The construction is canonical until its final cellular approximation.
+
+\subsection{Barycentric and pair subdivision}
+
+The vertices of the barycentric subdivision \(\sd K\) are the nonempty faces
+of \(K\).
+Its simplices are strict flags
+\[
+	A_0\subsetneq A_1\subsetneq\dots\subsetneq A_q
+\]
+of nonempty proper subsets of \(G\).
+Complementation defines a \(G\)-equivariant simplicial involution
+\begin{equation}\label{eq:subdivision-duality}
+	D_{\sd}(A_0\subsetneq\dots\subsetneq A_q)
+	=
+	(A_q^c\subsetneq\dots\subsetneq A_0^c).
+\end{equation}
+On oriented chains it includes the sign of the permutation reversing the
+flag.
+
+\begin{definition}\label{d:pair-subdivision}
+	The \emph{pair subdivision} \(\operatorname{P}K\) is the regular cubical
+	cell complex whose cells are pairs
+	\[
+		[A:B],
+		\qquad
+		\varnothing\neq B\subseteq A\subsetneq G.
+	\]
+	The cell \([A:B]\) has dimension \(|A|-|B|\) and is the union of the
+	barycentric simplices corresponding to flags from \(B\) to \(A\).
+\end{definition}
+
+Order the elements of \(A\setminus B\) to orient \([A:B]\).
+The cellular subdivision map is
+\begin{equation}\label{eq:pair-to-barycentric}
+	s_{\operatorname P}[A:B]
+	=
+	\sum_{\pi\in\Sigma_{A\setminus B}}
+	(-1)^{\operatorname{sign}(\pi)}
+	[B\subsetneq B\cup\{\pi_1\}\subsetneq\dots\subsetneq A].
+\end{equation}
+Changing the reference order changes both sides by the same sign.
+
+The ordinary subdivision map
+\[
+	s\colon C_*(K)\longrightarrow C_*(\sd K)
+\]
+factors through \(C_*(\operatorname P K)\).
+On an oriented face \(A\), its first factor is
+\begin{equation}\label{eq:simplex-to-pair}
+	s_\Delta(A)
+	=
+	\sum_{b\in A}\epsilon(A,b)[A:\{b\}],
+\end{equation}
+where the signs are fixed by the orientation of \(A\).
+Thus
+\[
+	s=s_{\operatorname P}s_\Delta.
+\]
+
+Complementation also defines a cellular involution
+\[
+	D_{\operatorname P}[A:B]=[B^c:A^c].
+\]
+
+\begin{lemma}\label{l:pair-duality}
+	With the orientation signs induced by cellular duality, the square
+	\[
+		\begin{tikzcd}
+			C_*(\operatorname P K)
+			\arrow[r,"s_{\operatorname P}"]
+			\arrow[d,"D_{\operatorname P}"']
+			&
+			C_*(\sd K)
+			\arrow[d,"D_{\sd}"]
+			\\
+			C_*(\operatorname P K)
+			\arrow[r,"s_{\operatorname P}"']
+			&
+			C_*(\sd K)
+		\end{tikzcd}
+	\]
+	commutes.
+\end{lemma}
+
+\begin{proof}
+	A flag from \(B\) to \(A\) is sent by complementation and reversal to a
+	flag from \(A^c\) to \(B^c\).
+	This bijects the summands of
+	\eqref{eq:pair-to-barycentric}.
+	The orientation sign is precisely the sign introduced by reversing the
+	order in which the elements of \(A\setminus B\) are inserted.
+\end{proof}
+
+\subsection{Assemblages and straightenings}
+
+\begin{definition}\label{d:assemblage}
+	An \emph{assemblage} of \(K\) is a simplicial map
+	\[
+		g\colon\sd K\longrightarrow K
+	\]
+	such that \(g_*s=\id\) on \(C_*(K)\).
+	It is \emph{cyclic} if it is \(G\)-equivariant.
+\end{definition}
+
+A map \(g\colon\sd K\to K\) is determined on vertices by choosing
+\[
+	x_A=g(A)\in A
+\]
+for every nonempty proper face \(A\).
+It is simplicial because the chosen vertices along a flag all belong to its
+largest face.
+
+\begin{proposition}\label{p:straightening-assemblage}
+	The assignments
+	\[
+		A\longmapsto x_A\in A
+\]
+	are in bijection with assemblages.
+	Under this bijection, cyclic assemblages correspond to choices satisfying
+	\[
+		x_{\rho A}=\rho x_A.
+	\]
+\end{proposition}
+
+\begin{proof}
+	Given the choices \(x_A\), define \(g(A)=x_A\).
+	In the barycentric subdivision of an oriented face \(A\), all summands
+	become degenerate under \(g\) except for the unique flag obtained by
+	successively removing the selected vertex.
+	The surviving summand maps to \(A\) with its given orientation.
+	Hence \(g_*s=\id\).
+	Conversely, the image of the barycentric vertex \(A\) must be a vertex
+	of \(A\), and these images determine \(g\).
+	The final assertion is immediate.
+\end{proof}
+
+\begin{definition}\label{d:self-dual-assemblage}
+	A cyclic assemblage \(g\) is \emph{self-dual} if
+	\[
+		g^\dagger
+		=
+		\rho^{-1}gD_{\sd}\colon\sd K\longrightarrow K
+	\]
+	is also an assemblage.
+\end{definition}
+
+\begin{proposition}\label{p:self-dual-straightening}
+	A cyclic assemblage is self-dual if and only if its vertex choices
+	satisfy
+	\begin{equation}\label{eq:straightening-duality}
+		\rho^{-1}x_A\notin A
+	\end{equation}
+	for every nonempty proper \(A\subset G\).
+	Self-dual cyclic assemblages exist for every prime \(p\).
+\end{proposition}
+
+\begin{proof}
+	On the barycentric vertex \(B\), the dual assemblage has value
+	\[
+		g^\dagger(B)=\rho^{-1}x_{B^c}.
+	\]
+	It is carried by \(B\) precisely when this vertex belongs to \(B\).
+	After writing \(A=B^c\), this is condition
+	\eqref{eq:straightening-duality}.
+	By \cref{p:straightening-assemblage}, being carried by every face is
+	equivalent to being an assemblage.
+
+	For existence, observe that every nonempty proper \(A\) contains a vertex
+	whose cyclic predecessor is not in \(A\): take the first vertex in any
+	cyclic interval of \(A\).
+	Because \(p\) is prime, \(G\) acts freely on the nonempty proper subsets
+	of \(G\).
+	Choose such a vertex for one representative of each orbit and extend
+	the choice equivariantly.
+\end{proof}
+
+\subsection{Cellular duality and the overflow map}
+
+Let \(B^+\subset B\) be spanned by the nonempty faces.
+Complementation gives the Alexander duality isomorphism
+\begin{equation}\label{eq:boundary-alexander}
+	D\colon B^+\longrightarrow\Sigma^p(B^+)^\vee,
+	\qquad
+	D(A)=\epsilon(A,A^c)(A^c)^\vee,
+\end{equation}
+where \(\epsilon(A,A^c)\) is the sign that orders the concatenation of
+\(A\) and \(A^c\).
+
+There is a cellular projection
+\[
+	q\colon B^+\ot(B^+)^\vee
+	\longrightarrow C_*(\operatorname P K)
+\]
+defined on the face basis by
+\[
+	q\big(A\ot C^\vee\big)
+	=
+	\begin{cases}
+		[A:C] & C\subseteq A,\\
+		0 & C\nsubseteq A.
+	\end{cases}
+\]
+The grading on the left is \(|A|-|C|\), the dimension of the corresponding
+pair cell.
+
+\begin{lemma}\label{l:pair-cellular-model}
+	The map \(q\) is a chain map and identifies
+	\(C_*(\operatorname P K)\) with the quotient of
+	\(B^+\ot(B^+)^\vee\) obtained by killing the generators
+	\(A\ot C^\vee\) for which \(C\nsubseteq A\).
+\end{lemma}
+
+\begin{proof}
+	The tensor differential removes one vertex from \(A\), or adds one
+	vertex to \(C\).
+	After projection, these are the two types of codimension-one faces of
+	the cube \([A:C]\).
+	Terms for which the incidence relation fails vanish in the quotient.
+	With the product orientation on the cube, the tensor signs are its
+	cellular boundary signs.
+\end{proof}
+
+Fix a self-dual cyclic assemblage \(g\).
+Define its \emph{overflow map} to be the composite
+\begin{equation}\label{eq:overflow-map}
+	\begin{tikzcd}[column sep=small]
+		B^+\ot B^+
+		\arrow[r,"\id\ot D"]
+		&
+		\Sigma^p\big(B^+\ot(B^+)^\vee\big)
+		\arrow[r,"\Sigma^p q"]
+		&
+		\Sigma^p C_*(\operatorname P K)
+		\arrow[r,"\Sigma^p s_{\operatorname P}"]
+		&
+		\Sigma^p C_*(\sd K)
+		\arrow[r,"\Sigma^p g_*"]
+		&
+		\Sigma^{p-1}B^+.
+	\end{tikzcd}
+\end{equation}
+In the last identification we use \(C_*(K)=\Sigma^{-1}B^+\).
+Write this map as
+\[
+	\kappa_g\colon B^+\ot B^+\longrightarrow\Sigma^dB^+.
+\]
+
+\begin{proposition}\label{p:overflow-support-duality}
+	The overflow map is \(G\)-equivariant and satisfies
+	\[
+		\kappa_g(A\ot B)=0
+		\qquad\text{unless}\qquad
+		A\cup B=G.
+	\]
+	Interchanging its two inputs replaces \(g\) by the dual assemblage
+	\(g^\dagger\), with the Koszul sign and the cyclic translation prescribed
+	by \cref{d:self-dual-assemblage}.
+\end{proposition}
+
+\begin{proof}
+	After applying \(D\) to the second factor, the pair-cell projection is
+	nonzero exactly when \(B^c\subseteq A\), which is equivalent to
+	\(A\cup B=G\).
+	All maps in \eqref{eq:overflow-map} are equivariant.
+	The assertion about interchanging inputs follows from
+	\cref{l:pair-duality}: on pair cells the interchange is
+	\([A:B^c]\mapsto[B:A^c]\), which is
+	\(D_{\operatorname P}\), and the resulting assemblage is
+	\(\rho^{-1}gD_{\sd}=g^\dagger\).
+\end{proof}
+
+\subsection{The weak periodic contraction}
+
+The join product on faces defines a chain map in degrees at most \(d\),
+\[
+	A*B=
+	\begin{cases}
+		\epsilon(A,B)(A\cup B) & A\cap B=\varnothing,\\
+		0 & A\cap B\neq\varnothing.
+	\end{cases}
+\]
+If \(|A|+|B|\leq d\), a nonzero union is still a proper face of
+\(\Delta(G)\), so it belongs to \(B\).
+
+\begin{definition}\label{d:weak-periodic-contraction}
+	The \emph{weak periodic contraction} associated to \(g\) is the map
+	\[
+		\xi_g\colon
+		B\ot B\longrightarrow\operatorname{Per}_{\bar\rho_p,+}
+	\]
+	defined in total degree \(q\) by
+	\[
+		\xi_g\big|_{(B\ot B)_q}
+		=
+		\begin{cases}
+			* & q\leq d,\\
+			\kappa_g & q>d,
+		\end{cases}
+	\]
+	where the first map lands in the initial block \(B\), and the second in
+	the next block \(\Sigma^dB^+\).
+\end{definition}
+
+Let \(1\in B_0\) denote the empty face and let
+\(z=\partial\Delta(G)\in B_d\) be the fundamental cycle.
+
+\begin{theorem}\label{t:weak-periodic-contraction}
+	The map \(\xi_g\) is a \(G\)-equivariant chain map.
+	It is unital,
+	\[
+		\xi_g(1\ot a)=a=\xi_g(a\ot1),
+	\]
+	and it satisfies the two period identities
+	\begin{equation}\label{eq:two-period-identities}
+		\xi_g(a\ot z)=\overline s_{\mathrm{per}}(a),
+		\qquad
+		\xi_g(z\ot\rho^{-1}a)=\overline s_{\mathrm{per}}(a).
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	The join product is a chain map away from the seam between the first two
+	periods.
+	The overflow map is a chain map away from the same seam because it is a
+	composite of cellular chain maps.
+
+	In total degree \(d+1\), a term crosses the seam only when two faces are
+	complementary.
+	Alexander duality sends such a pair to a diagonal pair cell.
+	The bottom differential in the second block of
+	\(\operatorname{Per}_{\bar\rho_p,+}\) sends its resulting vertex to
+	the fundamental cycle \(z\), exactly matching the missing boundary of
+	the join.
+	The orientation in \eqref{eq:boundary-alexander} fixes the sign.
+	This proves the chain identity at the seam.
+
+	The unit identities lie entirely in the join range.
+	For the first period identity, the composite
+	\eqref{eq:overflow-map} on \(a\ot z\) is the factorization
+	\(g_*s_{\operatorname P}s_\Delta(a)=g_*s(a)=a\), placed in the next
+	period.
+	For the second, \cref{l:pair-duality} converts the calculation into the
+	same one with \(g^\dagger\).
+	Since \(g\) is self-dual, \(g^\dagger_*s=\id\), giving the second
+	identity.
+\end{proof}
+
+\begin{remark}\label{r:strict-versus-invariant}
+	The join part of \(\xi_g\), its support and the two period identities are
+	forced by representation duality.
+	The assemblage chooses a strict cellular representative of the overflow
+	map.
+\end{remark}
+
+\subsection{Iteration}
+
+The contraction extends periodically to
+\[
+	\xi_g\colon
+	\operatorname{Per}_{\bar\rho_p,+}\ot
+	\operatorname{Per}_{\bar\rho_p,+}
+	\longrightarrow
+	\operatorname{Per}_{\bar\rho_p,+}
+\]
+by requiring it to commute with the block translation in both variables.
+More explicitly, translating its inputs by \(a\) and \(b\) blocks translates
+its output by \(a+b\) blocks.
+The two period identities ensure that this extension is a chain map across
+the boundaries between blocks.
+Choose right-associated iteration and define
+\[
+	\psi_1=\iota\colon B\longrightarrow
+	\operatorname{Per}_{\bar\rho_p,+},
+\]
+and
+\[
+	\psi_n(a_1\ot\dots\ot a_n)
+	=
+	\xi_g\big(
+		a_1\ot
+		\psi_{n-1}(a_2\ot\dots\ot a_n)
+	\big).
+\]
+
+For \(0\leq i\leq n\), define the representation coface
+\[
+	\delta^i\colon
+	B^{\ot n}\longrightarrow\Sigma^{-d}B^{\ot(n+1)}
+\]
+by
+\begin{equation}\label{eq:representation-cofaces}
+	\delta^i(a_1\ot\dots\ot a_n)
+	=
+	a_1\ot\dots\ot a_i\ot z\ot
+	\rho^{-1}a_{i+1}\ot\dots\ot\rho^{-1}a_n.
+\end{equation}
+The two formulas in \eqref{eq:two-period-identities} give the following.
+
+\begin{proposition}\label{p:iteration-period}
+	The maps \(\psi_n\) are equivariant chain maps and commute with every
+	representation coface:
+	\[
+		\psi_{n+1}\delta^i
+		=
+		s_{\mathrm{per}}\psi_n
+		\colon
+		B^{\ot n}
+		\longrightarrow
+		\Sigma^{-d}\operatorname{Per}_{\bar\rho_p,+}.
+	\]
+\end{proposition}
+
+\begin{proof}
+	Induct on \(n\).
+	After right-associated contraction reaches the inserted fundamental
+	cycle, the appropriate identity in
+	\eqref{eq:two-period-identities} removes it and advances the result by
+	one period.
+	The factors that it crosses account for the prescribed
+	\(\rho^{-1}\)-translations.
+\end{proof}
+
+\begin{remark}\label{r:nonassociativity}
+	In general,
+	\[
+		\xi_g(\xi_g\ot\id)
+		\neq
+		\xi_g(\id\ot\xi_g).
+	\]
+	Thus \(\xi_g\) is not asserted to be a multiplication, and the associated
+	contractions are not the codegeneracies of a simplicial object.
+	The construction supplies the particular right-associated contraction
+	needed for fixed-arity power operations; it does not by itself supply an
+	operad or an \(E_\infty\)-structure.
+\end{remark}
+
+\enlargethispage{4\baselineskip}
+\begin{remark}\label{r:choice-level}
+	Different self-dual assemblages can produce different strict maps
+	\(\xi_g\).
+	Their relationship should be considered at three distinct levels:
+	cellular representatives, equivariant chain homotopy classes and the
+	induced cohomology operations.
+	Only the first level is part of the construction in this section.
+\end{remark}

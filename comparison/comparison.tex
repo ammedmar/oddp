@@ -1,0 +1,184 @@
+% !TEX root = ../core.tex
+
+\section{The Euler-normalized comparison}\label{s:euler-comparison}
+
+Let \(p\) be an odd prime, put
+\[
+	G=\Cyc_p,
+	\qquad
+	d=p-1,
+	\qquad
+	m=\frac{p-1}{2},
+\]
+and let \(R\) be a \(\Z[1/m!]\)-algebra.
+Write
+\[
+	P=\operatorname{Per}_{\bar\rho_p,+}
+	\qquad\text{and}\qquad
+	W=W_+(p).
+\]
+The first complex records periodicity by the representation
+\(\bar\rho_p\), whereas the second records the ordinary two-periodicity of
+the cyclic group.
+The purpose of this section is to compare them without hiding the discrepancy
+between these two notions of period.
+
+\subsection{The first representation block}
+
+Recall that \(B=\mathsf J(\partial\Delta(G))\), that
+\(z=\partial\Delta(G)\in B_d\) is its fundamental cycle, and that
+\[
+	\theta(1)=N e_d
+\]
+in the augmented minimal resolution.
+
+\begin{proposition}\label{p:first-block-comparison}
+	There is an augmentation-preserving \(G\)-equivariant chain map
+	\[
+		\Phi_0\colon B\longrightarrow W
+	\]
+	satisfying
+	\begin{equation}\label{eq:first-block-top-class}
+		\Phi_0(z)=\frac{1}{m!}N e_d.
+	\end{equation}
+	It is unique up to \(G\)-equivariant chain homotopy through
+	augmentation-preserving maps with this normalization.
+\end{proposition}
+
+\begin{proof}
+	The positive-dimensional cells of \(B\) are free \(G\)-cells.
+	Starting with the identity on the augmentation, the usual comparison
+	argument extends a map inductively through dimensions \(1,\dots,d-1\),
+	because \(W\) is exact in positive degrees.
+	The final obstruction is the image of the fundamental class \(z\).
+	It lies in
+	\[
+		\ker\big(
+			T\colon R[G]\langle e_d\rangle
+			\longrightarrow R[G]\langle e_{d-1}\rangle
+		\big)
+		=
+		R\langle N e_d\rangle.
+	\]
+
+	The coefficient is determined by transgression.
+	For the sphere bundle of \(\bar\rho_p\), the transgression of \(z\) is
+	the Euler class
+	\[
+		e(\bar\rho_p)=m!\,u^m
+	\]
+	by \cref{p:regular-euler-class}.
+	In \(W\), the class represented by \(N e_d=\theta(1)\) transgresses to
+	\(u^m\).
+	Naturality of transgression therefore forces
+	\eqref{eq:first-block-top-class}.
+	The scalar is available over \(R\), and the same inductive comparison
+	argument gives existence with this prescribed final value.
+
+	For uniqueness, subtract two such maps.
+	The difference vanishes on the augmentation and on the top obstruction.
+	Exactness of \(W\) and freeness of the positive cells of \(B\) construct
+	an equivariant chain homotopy inductively.
+\end{proof}
+
+\begin{remark}\label{r:comparison-variance}
+	Equation \eqref{eq:first-block-top-class} contains the inverse factorial
+	because \(\Phi_0\) maps geometric chains to the minimal resolution.
+	After dualizing, the comparison pulls the minimal class \(u^m\) back to
+	the representation Euler class \(m!u^m\).
+\end{remark}
+
+\subsection{Strict periodic extension}
+
+The block description of \(P\) makes it possible to extend \(\Phi_0\)
+without introducing a further choice.
+For a nonempty face \(a\in B^+\) in block \(k\), define
+\begin{equation}\label{eq:periodic-comparison-formula}
+	\Phi\big(\Sigma^{kd}a\big)
+	=
+	\frac{1}{(m!)^k}\theta^k\Phi_0(a),
+	\qquad
+	\Phi(1)=1.
+\end{equation}
+
+\begin{theorem}[Periodic comparison]
+	\label{t:euler-normalized-comparison}
+	The formula \eqref{eq:periodic-comparison-formula} defines an
+	augmentation-preserving \(G\)-equivariant chain map
+	\[
+		\Phi\colon
+		\operatorname{Per}_{\bar\rho_p,+}
+		\longrightarrow W_+(p).
+	\]
+	It is a comparison of free resolutions and satisfies the strict period
+	identity
+	\begin{equation}\label{eq:comparison-period}
+		\Phi s_{\mathrm{per}}
+		=
+		\frac{1}{m!}\theta\Phi.
+	\end{equation}
+	Up to periodic equivariant chain homotopy, it is the unique comparison
+	with these two normalizations.
+\end{theorem}
+
+\begin{proof}
+	Inside each block the chain identity follows from the fact that
+	\(\Phi_0\) and \(\theta\) are chain maps.
+	Since \(d\) is even, translating by one block introduces no suspension
+	sign.
+
+	It remains to check the bottom of every block.
+	A vertex in block \(k>0\) has boundary the shifted fundamental cycle in
+	block \(k-1\).
+	Applying \(\Phi\) to this boundary gives
+	\[
+		\frac{1}{(m!)^{k-1}}\theta^{k-1}\Phi_0(z)
+		=
+		\frac{1}{(m!)^k}\theta^{k-1}(N e_d).
+	\]
+	This is also the differential of
+	\((m!)^{-k}\theta^k\Phi_0\) on that vertex, because
+	\(\theta(1)=N e_d\).
+	Thus \(\Phi\) is a chain map across the seams.
+
+	The identity \eqref{eq:comparison-period} is immediate on positive
+	faces from the block formula.
+	On the degree-zero generator it is precisely
+	\[
+		\Phi(z)=\frac{1}{m!}N e_d
+		=
+		\frac{1}{m!}\theta(1).
+	\]
+	A comparison between free resolutions lifting the identity of \(R\) is
+	a chain homotopy equivalence.
+	The uniqueness statement follows by extending the homotopy from
+	\cref{p:first-block-comparison} periodically.
+\end{proof}
+
+For \(n\geq0\), set
+\[
+	\Phi_n=(m!)^n\Phi.
+\]
+The point of this stage-dependent normalization is the following exact
+identity.
+
+\begin{corollary}\label{c:stage-normalized-comparison}
+	For every \(n\geq0\),
+	\[
+		\Phi_{n+1}s_{\mathrm{per}}
+		=
+		\theta\Phi_n.
+	\]
+\end{corollary}
+
+\begin{proof}
+	Multiply \eqref{eq:comparison-period} by \((m!)^{n+1}\).
+\end{proof}
+
+\begin{remark}\label{r:formula-versus-class}
+	The comparison theorem is the invariant content needed below.
+	An explicit face formula for \(\Phi_0\) is additional algorithmic data:
+	it chooses a sparse representative of the homotopy class established
+	here, but does not change the Euler normalization or the resulting
+	derived operation.
+\end{remark}

@@ -1,20 +1,43 @@
-% Development driver for the new conceptual core.
+% Minimal viable manuscript assembled from the conceptual core.
 \documentclass{amsart}
 \input{auxy/style}
 \input{auxy/usualcmds}
 \input{auxy/commands}
 \input{auxy/packages}
 
-\title{The regular-representation core}
+\title[Connective Tate power operations]
+	{Connective Tate power operations\\
+	from the regular representation}
 \author{Federico Cantero-Mor\'an}
 \author{Anibal M.~Medina-Mardones}
 \date{\today}
+\hypersetup{
+	pdftitle={Connective Tate power operations from the regular representation},
+	pdfauthor={Federico Cantero-Morán and Anibal M. Medina-Mardones}
+}
 
 \begin{document}
+	\begin{abstract}
+		We construct explicit connective odd-primary power operations on the
+		normalized cochains of augmented simplicial coalgebras.
+		The construction is governed by the regular-representation filtration
+		of \(E\Cyc_p\).
+		A self-dual cellular approximation supplies a strict contraction of
+		representation-sphere chains, while the Euler class of the reduced
+		regular representation controls comparison with the minimal cyclic
+		resolution.
+		The resulting universal formulas are supported on tuples of faces that
+		jointly cover the simplex and recover the usual operations on
+		simplicial sets.
+	\end{abstract}
 	\maketitle
 	\tableofcontents
 
+	\input{introduction/introduction}
 	\input{tate/tate}
 	\input{frobenious/frobenious}
 	\input{representations/representations}
+	\input{subdivisions/subdivisions}
+	\input{comparison/comparison}
+	\input{operations/operations}
 \end{document}

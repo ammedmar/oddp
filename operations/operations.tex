@@ -1,0 +1,292 @@
+% !TEX root = ../core.tex
+
+\section{The connective Tate construction}\label{s:connective-construction}
+
+We now assemble the preceding sections.
+The output is first a compatible universal family on standard simplices and
+then a natural construction on augmented simplicial coalgebras.
+This order keeps the geometry visible and makes effectivity formal.
+
+Throughout, \(p\) is an odd prime,
+\[
+	G=\Cyc_p,
+	\qquad
+	d=p-1,
+	\qquad
+	m=\frac{p-1}{2},
+\]
+and \(R\) is a \(\Z[1/m!]\)-algebra.
+Fix a self-dual cyclic assemblage \(g\).
+
+\subsection{The universal simplexwise map}
+
+The grid transposition of \cref{p:frobenius-boundary} must be corrected only
+by a harmless cyclic change of coordinates.
+On \(B^{\ot n}\), set
+\[
+	\beta_n
+	=
+	\rho^0\ot\rho^{-1}\ot\dots\ot\rho^{1-n},
+\]
+and define
+\[
+	\alpha_n
+	=
+	\beta_n\operatorname{tr}_{n,p}
+	\colon
+	\mathcal I_p(n)\xrightarrow{\cong}B^{\ot n}.
+\]
+The map \(\beta_n\) is the coordinate change that makes insertion of a new
+vertex independent of its position.
+
+Alexander duality on the augmented standard simplices gives degree-\(d\)
+cofaces
+\[
+	\partial_{\mathcal I}^i\colon
+	\mathcal I_p(n)\longrightarrow
+	\Sigma^{-d}\mathcal I_p(n+1),
+	\qquad 0\leq i\leq n.
+\]
+
+\begin{lemma}\label{l:interior-representation-cofaces}
+	Under \(\alpha_n\), these cofaces become the representation cofaces
+	\eqref{eq:representation-cofaces}:
+	\[
+		\alpha_{n+1}\partial_{\mathcal I}^i
+		=
+		\delta^i\alpha_n.
+	\]
+\end{lemma}
+
+\begin{proof}
+	Use the Koszul factorization and check one vertex.
+	Inserting the vertex contributes the boundary of the top
+	\(p\)-fold monomial, which is the fundamental cycle \(z\).
+	The factors after the insertion acquire one additional cyclic change of
+	coordinates.
+	Conjugating by
+	\(\beta_n=\rho^0\ot\dots\ot\rho^{1-n}\) therefore gives
+	\[
+		a_1\ot\dots\ot a_i\ot z\ot
+		\rho^{-1}a_{i+1}\ot\dots\ot\rho^{-1}a_n.
+	\]
+	Tensoring this one-vertex calculation over all vertices proves the
+	identity, including its Koszul sign.
+\end{proof}
+
+Let
+\[
+	\psi_n\colon B^{\ot n}\longrightarrow
+	\operatorname{Per}_{\bar\rho_p,+}
+\]
+be the right-associated cellular contraction of
+\cref{p:iteration-period}, and let
+\(\Phi_n=(m!)^n\Phi\) be the stage-normalized comparison of
+\cref{c:stage-normalized-comparison}.
+Define
+\begin{equation}\label{eq:universal-simplex-map}
+	\Psi_{g,n}
+	=
+	\Phi_n\psi_n\alpha_n
+	\colon
+	\mathcal I_p(n)\longrightarrow W_+(p).
+\end{equation}
+
+\begin{theorem}[Universal comparison family]
+	\label{t:universal-comparison-family}
+	The maps \(\Psi_{g,n}\) are equivariant chain maps and satisfy
+	\begin{equation}\label{eq:universal-coface-identity}
+		\Psi_{g,n+1}\partial_{\mathcal I}^i
+		=
+		\theta\Psi_{g,n}
+		\qquad(0\leq i\leq n).
+	\end{equation}
+	They vanish away from the interior condition; after Frobenius duality,
+	their support consists of \(p\)-tuples of faces that jointly cover the
+	standard simplex.
+\end{theorem}
+
+\begin{proof}
+	Equivariance and the chain identity follow from the three factors in
+	\eqref{eq:universal-simplex-map}.
+	For the cofaces, use successively
+	\cref{l:interior-representation-cofaces,p:iteration-period} and
+	\cref{c:stage-normalized-comparison}:
+	\[
+	\begin{aligned}
+		\Psi_{g,n+1}\partial_{\mathcal I}^i
+		&=
+		\Phi_{n+1}\psi_{n+1}\delta^i\alpha_n\\
+		&=
+		\Phi_{n+1}s_{\mathrm{per}}\psi_n\alpha_n\\
+		&=
+		\theta\Phi_n\psi_n\alpha_n
+		=
+		\theta\Psi_{g,n}.
+	\end{aligned}
+	\]
+	The support statement is
+	\cref{r:irreducibility-complements}.
+\end{proof}
+
+\subsection{Augmented simplicial coalgebras}
+
+\begin{definition}\label{d:simplicial-p-coalgebra}
+	An \emph{augmented simplicial \(p\)-coalgebra} is an augmented simplicial
+	\(R\)-module \(X\) together with a natural homomorphism
+	\[
+		\Delta_p\colon X\longrightarrow X^{\ot p}
+	\]
+	that is invariant under the cyclic permutation of the \(p\) factors.
+	Morphisms commute with \(\Delta_p\).
+\end{definition}
+
+Free modules on augmented simplicial sets carry the diagonal
+\(x\mapsto x^{\ot p}\), so they are the basic examples.
+Write \(C=N_*(X)\) for normalized chains and
+\(\overline X_n\) for \(X_n\) modulo degenerate simplices.
+
+The connective coefficient complex of \(X\) is
+\[
+	\operatorname{Conn}_p(X)
+	=
+	N_*\big(
+		[n]\longmapsto
+		\Sigma^{nd}W_+(p)^\vee\ot\overline X_n
+	\big).
+\]
+Here the coefficient face maps are induced by \(\theta^\vee\), and the
+display denotes normalized totalization, including the internal differential
+of \(W_+(p)^\vee\).
+Equivalently, it is the quotient of the stable cyclic coefficient complex in
+which resolution degrees above \(nd\) are removed in simplicial degree \(n\).
+
+\begin{theorem}[Connective irreducible Tate construction]
+	\label{t:connective-tate-construction}
+	Every self-dual cyclic assemblage \(g\) determines, naturally in an
+	augmented simplicial \(p\)-coalgebra \(X\), a \(G\)-equivariant chain map
+	\[
+		\mu_{g,X}\colon
+		\operatorname{Conn}_p(X)
+		\longrightarrow
+		N_*(X)^{\ot p}.
+	\]
+	It has the following properties.
+	\begin{enumerate}
+		\item It is connective: in simplicial degree \(n\), it uses no
+			resolution generator above degree \(n(p-1)\).
+		\item It is irreducible: on a standard simplex, every nonzero output
+			is a \(p\)-tuple of faces that jointly covers the simplex.
+		\item It is normalized in degree zero: its corner component is the
+			given diagonal \(\Delta_p\).
+		\item It is effective: in every bidegree it is a finite universal
+			linear combination of face operators.
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	Dualize the finite free universal map
+	\(\Psi_{g,n}\) and tensor it with the degreewise diagonal
+	\(\Delta_p\).
+	The normalized Yoneda evaluation for the augmented standard simplex
+	turns the resulting universal face functionals into a map
+	\[
+		\Sigma^{nd}W_+(p)^\vee\ot\overline X_n
+		\longrightarrow N_*(X)^{\ot p}.
+	\]
+	Equation \eqref{eq:universal-coface-identity} says exactly that these maps
+	commute with the simplicial differential, while the fact that each
+	\(\Psi_{g,n}\) is a chain map handles the internal differential.
+	They therefore totalize to \(\mu_{g,X}\).
+
+	The representation sphere \(S(n\bar\rho_p)\) has top join degree
+	\(n(p-1)\), proving connectivity.
+	The support statement in
+	\cref{t:universal-comparison-family} proves irreducibility.
+	The unit identities for \(\xi_g\), together with the
+	augmentation-preserving normalizations of \(\Phi\), give the corner
+	component.
+	Finally, all complexes used in a fixed bidegree are cellular chain
+	complexes of finite simplicial complexes, so the universal sum is finite
+	and consists only of face operators.
+\end{proof}
+
+\begin{remark}\label{r:mvp-choice-dependence}
+	The theorem concerns a strict representative \(\mu_{g,X}\).
+	It does not claim that different assemblages give equal chain maps, nor
+	does it add associativity or operadic coherence to the contraction.
+\end{remark}
+
+\subsection{Cohomology operations}
+
+Assume now that \(R=\Fp\) and that \(C=N_*(X;\Fp)\) is degreewise finite.
+Let \(A=C^\vee\).
+Dualizing \cref{t:connective-tate-construction} gives a connective Tate
+multiplication
+\[
+	\widehat\mu_{g,X}\colon
+	\widehat T_p(A)_{\mathrm{conn}}
+	\longrightarrow A.
+\]
+Composing with the universal Tate diagonal gives the total operation
+\[
+	A
+	\xrightarrow{\ \Delta_p^t\ }
+	\widehat T_p(A)
+	\longrightarrow
+	\widehat T_p(A)_{\mathrm{conn}}
+	\xrightarrow{\ \widehat\mu_{g,X}\ }
+	A.
+\]
+
+\begin{corollary}\label{c:cohomology-operations}
+	The even and odd Tate components of this total map define natural
+	operations
+	\[
+		P_g^s\colon H^q(A)\longrightarrow
+		H^{q+2s(p-1)}(A)
+	\]
+	and
+	\[
+		\beta P_g^s\colon H^q(A)\longrightarrow
+		H^{q+2s(p-1)+1}(A).
+	\]
+	The components below the connective line vanish, and the degree-zero
+	component is the identity.
+\end{corollary}
+
+\begin{proof}
+	The two families correspond to the polynomial and exterior generators of
+	\[
+		\widehat H^*(\Cyc_p;\Fp)
+		\cong
+		\Fp[u,u^{-1}]\ot\Lambda(v),
+		\qquad |u|=2,\quad |v|=1.
+	\]
+	The degree statements follow from the Tate grading.
+	Connectivity and the identity component are dual to properties
+	\(1\) and \(3\) of \cref{t:connective-tate-construction}.
+\end{proof}
+
+\begin{corollary}\label{c:simplicial-set-identification}
+	For augmented simplicial sets, the operations of
+	\cref{c:cohomology-operations} agree with the usual odd-primary power
+	operations.
+\end{corollary}
+
+\begin{proof}
+	The present maps and the usual power-operation maps are natural carried
+	constructions on standard simplices with the same degree-zero
+	normalization.
+	The equivariant acyclic-carriers argument gives a natural chain homotopy
+	between them, and hence equality on cohomology.
+\end{proof}
+
+\begin{remark}\label{r:fastop-interface}
+	The proof exhibits the data needed by an implementation.
+	For fixed \(p\), operation index and simplex degree, one stores the finite
+	universal kernel dual to \(\Psi_{g,n}\), supported on jointly covering
+	tuples of faces, and evaluates that kernel on a cocycle.
+	The intermediate resolutions explain the kernel but need not be
+	materialized during evaluation.
+\end{remark}
