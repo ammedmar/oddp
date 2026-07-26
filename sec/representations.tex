@@ -2,383 +2,234 @@
 
 \section{The reduced regular representation}\label{s:regular-representation}
 
-This section contains the geometric core of the construction.
-The complexes that enforce connectivity are the cellular chains of finite
-stages in a regular-representation model for \(E\Cyc_p\), and their
-periodicity is suspension by the reduced regular representation.
-The explicit comparison maps used by the algorithm are strict models of this
-geometry.
+The irreducible face-tuples of the previous section are cellular chains of
+finite stages of \(E\Cyc_p\).
+This observation explains both the connective cutoff and the periodicity of
+the construction.
 
-\subsection{The cyclic simplex is a representation sphere}
-
-Let \(G=\Cyc_r=\langle\rho\rangle\).
-Write
+Write \(G=\Cyc_p=\langle\rho\rangle\).
+Let
 \[
-	\rho_r=\R[G]
-\]
-for the real regular representation with orthonormal basis
-\(\{e_g\}_{g\in G}\), and let
-\[
-	\bar\rho_r
+	\rho_p=\R[G],
+	\qquad
+	\bar\rho_p
 	=
 	\left\{
-		\sum_{g\in G}a_ge_g\in\R[G]
+		\sum_{g\in G}a_ge_g
 		\ \middle|\
 		\sum_{g\in G}a_g=0
-	\right\}
+	\right\}.
 \]
-be its reduced regular representation.
-Let \(\Delta(G)\) denote the simplex with vertex set \(G\), with \(G\)
-acting by left translation.
+The simplex \(\Delta(G)\) has vertex set \(G\), with \(G\) acting by left
+translation.
 
 \begin{proposition}\label{p:boundary-representation-sphere}
 	There is a \(G\)-equivariant homeomorphism
 	\[
-		\partial\Delta(G)\cong S(\bar\rho_r).
+		\partial\Delta(G)\cong S(\bar\rho_p).
 	\]
+	The action on this sphere is free.
 \end{proposition}
 
 \begin{proof}
-	Realize \(\Delta(G)\) as the convex hull of the vectors \(e_g\) in
-	\(\rho_r\), and let
-	\[
-		b=\frac1r\sum_{g\in G}e_g
-	\]
-	be its barycenter.
-	Translation by \(-b\) places the simplex in \(\bar\rho_r\), with the
-	origin in its interior.
-	Every ray from the origin meets its boundary in exactly one point.
-	Radial projection from that boundary to the unit sphere of
-	\(\bar\rho_r\) is therefore a homeomorphism.
-	The inner product, the barycenter and radial projection are all
-	\(G\)-invariant.
+	Realize \(\Delta(G)\) as the convex hull of the standard basis of
+	\(\R[G]\).
+	Translation by its barycenter places it in \(\bar\rho_p\), with the
+	origin in its interior; radial projection identifies its boundary with
+	the unit sphere.
+	All steps are equivariant.
+
+	A point fixed by a nonidentity element would be fixed by all of \(G\),
+	because every nonidentity element generates \(G\).
+	The only \(G\)-fixed vectors in the regular representation are constant,
+	and the only constant vector in \(\bar\rho_p\) is zero.
+	Hence the unit sphere has no nontrivial fixed points.
 \end{proof}
 
-The following fixed-point calculation contains both the prime restriction and
-the correct composite-arity generalization.
+\subsection{Finite stages of \(E\Cyc_p\)}
 
-\begin{lemma}\label{l:fixed-points-regular}
-	For every subgroup \(H\leq G\),
-	\[
-		\dim_{\R}(\bar\rho_r)^H=[G:H]-1.
-	\]
-	Consequently,
-	\[
-		S(\bar\rho_r)^H
-		=
-		\begin{cases}
-			S^{[G:H]-2} & H<G,\\
-			\varnothing & H=G.
-		\end{cases}
-	\]
-\end{lemma}
-
-\begin{proof}
-	An \(H\)-fixed vector in \(\R[G]\) is a function on \(G\) that is
-	constant on the \(H\)-orbits.
-	There are \([G:H]\) such orbits.
-	Intersecting this space with the kernel of the sum of the coordinates
-	removes one dimension.
-\end{proof}
-
-\begin{corollary}\label{c:prime-free}
-	The action of \(\Cyc_r\) on \(S(\bar\rho_r)\) is free if and only if
-	\(r\) is prime.
-\end{corollary}
-
-\begin{proof}
-	If \(r\) is prime, every nonidentity element generates \(G\), whose
-	fixed-point sphere is empty by \cref{l:fixed-points-regular}.
-	If \(r\) is composite, \(G\) has a nontrivial proper subgroup \(H\).
-	Then \((\bar\rho_r)^H\) has positive dimension, so some nonidentity
-	element has a fixed point on the sphere.
-\end{proof}
-
-\subsection{Joins and the universal proper-subgroup space}
-
-For orthogonal \(G\)-representations \(V\) and \(W\), the formula
-\[
-	[x,y,t]\longmapsto
-	\big(\sqrt{t}\,x,\sqrt{1-t}\,y\big)
-\]
-defines a \(G\)-equivariant homeomorphism
+For orthogonal representations,
 \[
 	S(V)*S(W)\cong S(V\oplus W).
 \]
-Together with \cref{p:boundary-representation-sphere}, this gives
+Consequently,
 \begin{equation}\label{eq:join-representation-sphere}
 	\partial\Delta(G)^{*n}
 	\cong
-	S(n\bar\rho_r).
+	S(n\bar\rho_p).
 \end{equation}
-
-Let \(\mathcal P\) denote the family of proper subgroups of \(G\).
-
-\begin{proposition}\label{p:proper-family}
-	The colimit of the equatorial inclusions
-	\[
-		S(\bar\rho_r)
-		\longrightarrow
-		S(2\bar\rho_r)
-		\longrightarrow
-		S(3\bar\rho_r)
-		\longrightarrow\dots
-	\]
-	is a model for \(E\mathcal P\).
-	In particular, if \(r=p\) is prime, it is a model for \(E\Cyc_p\).
-\end{proposition}
-
-\begin{proof}
-	For \(H\leq G\), the \(H\)-fixed points of the colimit are
-	\[
-		S\left(\bigoplus_{n\geq1}(\bar\rho_r)^H\right).
-	\]
-	This space is empty for \(H=G\).
-	For every proper \(H\), \cref{l:fixed-points-regular} says that
-	\((\bar\rho_r)^H\) is nonzero, so the displayed infinite-dimensional
-	sphere is contractible.
-	This is the defining fixed-point property of \(E\mathcal P\).
-	When \(r=p\) is prime, the trivial subgroup is the only proper subgroup.
-\end{proof}
-
-\begin{remark}\label{r:composite-arity}
-	Thus the composite-arity analogue of the construction is not based on a
-	free resolution.
-	It naturally belongs to equivariant or Tate theory relative to the
-	family of proper subgroups.
-\end{remark}
-
-\subsection{Finite stages and partial resolutions}
-
-Use the join-chain convention of \cref{s:frobenius-simplex} and set
+The infinite join of a nonempty free \(G\)-space is a contractible free
+\(G\)-space, so
 \[
-	B_r=\mathsf J(\partial\Delta(G))
-	\qquad\text{and}\qquad
-	M_r(n)=B_r^{\ot n}.
+	S(\bar\rho_p)\longrightarrow
+	S(2\bar\rho_p)\longrightarrow\cdots
 \]
-The generator \(\rho\) acts on \(B_r\) by cyclically permuting the vertices,
-and diagonally on \(M_r(n)\).
+is a filtration of \(E\Cyc_p\).
+
+Set
+\[
+	B=\mathsf J(\partial\Delta(G)),
+	\qquad
+	M(n)=B^{\ot n}.
+\]
 
 \begin{proposition}\label{p:representation-stage}
-	There are natural \(G\)-equivariant isomorphisms
+	There are natural equivariant isomorphisms
 	\[
-		M_r(n)
+		M(n)
 		\cong
 		\mathsf J\big(\partial\Delta(G)^{*n}\big)
 		\cong
-		\mathsf J\big(S(n\bar\rho_r)\big).
+		\mathsf J\big(S(n\bar\rho_p)\big).
 	\]
 \end{proposition}
 
 \begin{proof}
-	The first isomorphism is obtained by iterating
-	\eqref{eq:join-chains}, and the second is induced by
+	Iterate the join-chain isomorphism
+	\eqref{eq:join-chains}, then use
 	\eqref{eq:join-representation-sphere}.
 \end{proof}
 
-Let \(\omega_r\) be the orientation character of \(\bar\rho_r\).
-
-\begin{lemma}\label{l:orientation-character}
-	The orientation character is determined by
-	\[
-		\omega_r(\rho)=(-1)^{r-1}.
-	\]
-\end{lemma}
-
-\begin{proof}
-	On the regular representation, \(\rho\) is the permutation matrix of an
-	\(r\)-cycle, whose determinant is \((-1)^{r-1}\).
-	The trivial summand has determinant \(1\), so the determinant on the
-	reduced summand is unchanged.
-\end{proof}
+Put \(d=p-1\).
+The action of \(\rho\) on \(\bar\rho_p\) preserves orientation, since the
+determinant of a \(p\)-cycle is \((-1)^{p-1}=1\).
 
 \begin{proposition}\label{p:partial-resolution}
-	The complex \(M_r(n)\) is concentrated in degrees
-	\(0,\dots,n(r-1)\), and
+	The complex \(M(n)\) is concentrated in degrees \(0,\dots,nd\), has
 	\[
-		H_q(M_r(n))\cong
+		H_q(M(n))\cong
 		\begin{cases}
-			R_{\omega_r^{\,n}} & q=n(r-1),\\
-			0 & q\neq n(r-1).
+			\Fp & q=nd,\\
+			0 & q\neq nd,
 		\end{cases}
 	\]
-	If \(r=p\) is prime, every \(R[\Cyc_p]\)-module
-	\(M_p(n)_q\) with \(q>0\) is free.
-	Consequently, \(M_p(n)\) is an augmented partial free resolution that is
-	exact through degree \(n(p-1)-1\).
+	and its positive-degree modules are free \(\Fp[G]\)-modules.
+	Thus it is an augmented partial free resolution, exact below degree
+	\(n(p-1)\).
 \end{proposition}
 
 \begin{proof}
-	The sphere \(S(n\bar\rho_r)\) has dimension \(n(r-1)-1\).
-	Shifting reduced chains once gives the asserted degree range and places
-	its only homology group in degree \(n(r-1)\).
-	The action on this homology is the orientation character
-	\(\omega_r^n\).
+	The sphere \(S(n\bar\rho_p)\) has dimension \(nd-1\).
+	The join grading shifts its reduced chains once, giving the asserted
+	degree range and homology.
 
-	Suppose now that \(r=p\) is prime.
-	A positive-degree basis element of \(M_p(n)\) is represented by an
-	\(n\)-tuple of proper faces of \(\Delta(G)\), at least one of which is
-	nonempty.
-	If a nonidentity element fixed that tuple, it would fix each face.
-	Since a nonidentity element generates \(\Cyc_p\), its only invariant
-	subsets of \(G\) are the empty set and \(G\).
-	This contradicts the presence of a nonempty proper face.
-	Hence the positive-dimensional cells form free \(G\)-sets.
+	A positive-degree basis element is an \(n\)-tuple of proper faces of
+	\(\Delta(G)\), at least one of which is nonempty.
+	A nonidentity element of \(G\) fixes no nonempty proper subset of \(G\),
+	so the positive cells form free \(G\)-sets.
 \end{proof}
 
-The equatorial inclusion
-\(S(n\bar\rho_p)\subset S((n+1)\bar\rho_p)\) corresponds on join chains to
-tensoring with the empty face in the last factor.
-The colimit of the \(M_p(n)\) is therefore the cellular augmented free
-resolution associated to the model of \(E\Cyc_p\) in
-\cref{p:proper-family}.
-
-Let \(\sigma_r\) be the oriented top simplex of \(\Delta(G)\), and set
+Let \(\sigma\) be the oriented top simplex of \(\Delta(G)\), and put
 \[
-	z_r=\partial\sigma_r\in(B_r)_{r-1}.
+	z=\partial\sigma\in B_d.
 \]
-This is the fundamental cycle of \(S(\bar\rho_r)\) in join grading.
+It is the invariant fundamental cycle of \(S(\bar\rho_p)\) in join grading.
 
 \subsection{The representation-periodic resolution}
 
-Assume in this subsection that \(r\) is odd, and set \(d=r-1\).
-Let \(B_r^+\subset B_r\) be the positive-degree subcomplex spanned by the
-nonempty proper faces of \(\Delta(G)\).
-The representation-periodic resolution is the graded \(R[G]\)-module
+Let \(B^+\subset B\) be spanned by the nonempty proper faces.
+Stack the finite representation blocks into
 \[
-	\operatorname{Per}_{\bar\rho_r,+}
+	\operatorname{Per}_{\bar\rho_p,+}
 	=
-	R\oplus\bigoplus_{k\geq0}\Sigma^{kd}B_r^+.
+	\Fp\oplus
+	\bigoplus_{k\geq0}\Sigma^{kd}B^+.
 \]
-The copy indexed by \(k\) occupies degrees \(kd+1,\dots,(k+1)d\).
-Inside each copy of \(B_r^+\), the differential is the simplicial boundary.
-At the bottom of a block it is defined by
+The copy indexed by \(k\) occupies degrees
+\(kd+1,\dots,(k+1)d\).
+Inside a block the differential is the simplicial boundary.
+At the bottom,
 \[
 	\partial[g]=
 	\begin{cases}
 		1 & k=0,\\
-		\Sigma^{(k-1)d}z_r & k>0,
+		\Sigma^{(k-1)d}z & k>0.
 	\end{cases}
 \]
-for every vertex \(g\in G\).
-Here \(z_r=\partial\sigma_r\) is the fundamental cycle introduced above.
-Since \(r\) is odd, \(z_r\) is \(G\)-invariant by
-\cref{l:orientation-character}.
 
 \begin{proposition}\label{p:representation-periodic-resolution}
-	The displayed differential makes
-	\(\operatorname{Per}_{\bar\rho_r,+}\) an augmented acyclic complex.
-	If \(r=p\) is prime, it is an augmented free \(R[\Cyc_p]\)-resolution.
+	This is an augmented free \(\Fp[G]\)-resolution.
 \end{proposition}
 
 \begin{proof}
-	The first block is \(B_r\), whose only homology is generated by \(z_r\)
-	in degree \(d\).
-	The vertices in the next block have boundary \(z_r\), killing this
-	class.
-	The remainder of that block is another copy of the reduced cellular
-	complex of \(S(\bar\rho_r)\), so it creates one new class, represented by
-	the shifted copy of \(z_r\), in degree \(2d\).
-	Induction over the blocks proves acyclicity.
-	For prime \(p\), the action on every nonempty proper face is free by the
-	argument in \cref{p:partial-resolution}.
+	The first block has one homology class, represented by \(z\) in degree
+	\(d\).
+	The vertices of the next block have boundary \(z\), killing that class,
+	while the rest of the block creates its shifted successor.
+	Induction proves acyclicity.
+	Freeness follows from \cref{p:partial-resolution}.
 \end{proof}
 
-There is a chain map
+The representation-periodic resolution is therefore not extra input.
+It is the cellular resolution obtained by stacking the successive stages
+\(S(n\bar\rho_p)\).
+
+There is a strict period map
 \begin{equation}\label{eq:period-map}
 	s_{\mathrm{per}}\colon
-	B_r\longrightarrow
-	\Sigma^{-d}\operatorname{Per}_{\bar\rho_r,+}
-\end{equation}
-that sends the empty face to \(z_r\), and sends a nonempty face to the
-corresponding face in the next block.
-This is the strict cellular period associated to suspension by
-\(\bar\rho_r\).
-The same rule on every block extends it to a chain map
-\[
-	s_{\mathrm{per}}\colon
-	\operatorname{Per}_{\bar\rho_r,+}
+	\operatorname{Per}_{\bar\rho_p,+}
 	\longrightarrow
-	\Sigma^{-d}\operatorname{Per}_{\bar\rho_r,+}.
-\]
-We write
+	\Sigma^{-d}\operatorname{Per}_{\bar\rho_p,+}
+\end{equation}
+that sends the empty face in a block to its fundamental cycle and sends a
+nonempty face to the same face in the next block.
+Write
 \[
 	\overline s_{\mathrm{per}}\colon
-	B_r\longrightarrow\operatorname{Per}_{\bar\rho_r,+}
+	B\longrightarrow\operatorname{Per}_{\bar\rho_p,+}
 \]
-for the underlying map of degree \(d\).
+for the underlying degree-\(d\) map on the first block.
 
-\subsection{Representation suspension and connectivity}
-
-By \cref{l:orientation-character},
-\[
-	\rho z_r=(-1)^{r-1}z_r.
-\]
-Tensoring with \(z_r\) defines the representation-suspension map
+On finite stages, tensoring with \(z\) gives
 \begin{equation}\label{eq:representation-suspension}
-	s_{\bar\rho_r}\colon
-	M_r(n)\ot R_{\omega_r}
-	\longrightarrow
-	\Sigma^{1-r}M_r(n+1),
+	M(n)\longrightarrow\Sigma^{-d}M(n+1),
 	\qquad
-	x\ot1\longmapsto x\ot z_r.
+	x\longmapsto x\ot z.
 \end{equation}
-It is \(G\)-equivariant.
-For odd \(r\), the orientation character is trivial and no twist is visible.
-For even \(r\), the twist is essential unless \(2=0\) in \(R\).
-
-\begin{corollary}\label{c:representation-cutoff}
-	Passing from \(n\) to \(n+1\) adds one copy of
-	\(\bar\rho_r\) and shifts the chain degree by \(r-1\).
-	At the \(n\)-th stage there are no chains above degree \(n(r-1)\).
-\end{corollary}
-
-This is the geometric source of the connectivity bound in the power-operation
-construction.
-The bound is a dimension statement about \(S(n\bar\rho_p)\), rather than a
-property imposed on a complete resolution after the fact.
+This is cellular suspension by \(\bar\rho_p\).
+It immediately gives the cutoff
+\[
+	q\leq n(p-1)
+\]
+in simplicial degree \(n\).
 
 \subsection{The Frobenius bridge}
 
-The vertexwise Frobenius calculation now acquires its geometric meaning.
-
 \begin{theorem}\label{t:interior-representation-stage}
-	For every \(r,n\geq1\), grid transposition and radial projection give a
-	natural \(C_r\)-equivariant identification
+	Grid transposition and radial projection give a natural equivariant
+	identification
 	\[
-		\mathcal I_r(n)
+		\mathcal I_p(n)
 		\cong
-		M_r(n)
+		M(n)
 		\cong
-		\mathsf J\big(S(n\bar\rho_r)\big).
+		\mathsf J\big(S(n\bar\rho_p)\big).
 	\]
-	If \(r=p\) is prime, this identifies the interior complex with the
-	\(n\)-th finite stage of a cellular free resolution of \(\Cyc_p\).
+	Hence the interior complex is the \(n\)-th finite stage of the cellular
+	free resolution above.
 \end{theorem}
 
 \begin{proof}
 	The first isomorphism is
-	\cref{p:frobenius-boundary}.
-	The second is \cref{p:representation-stage}.
-	The final statement follows from \cref{p:partial-resolution}.
+	\cref{p:frobenius-boundary}; the second is
+	\cref{p:representation-stage}.
 \end{proof}
 
 \begin{remark}\label{r:irreducibility-complements}
-	Before Alexander duality, the condition defining
-	\(\mathcal I_r(n)\) is empty total intersection.
-	After taking complements in the Frobenius simplex, it says that the
-	\(r\) output faces jointly cover every vertex.
-	Thus the support or irreducibility condition and the
-	regular-representation sphere are two descriptions of the same
-	vertexwise restriction.
+	Before Alexander duality, \(\mathcal I_p(n)\) is defined by empty total
+	intersection.
+	After taking complements, this says that the \(p\) output faces jointly
+	cover every vertex.
+	Irreducible support and the regular-representation sphere are therefore
+	the same condition in dual coordinates.
 \end{remark}
 
-\subsection{The Euler class and the factorial}
+\subsection{The Euler class}
 
-We now specialize to an odd prime \(p\), and write \(m=(p-1)/2\).
-Let \(\chi\colon\Cyc_p\to U(1)\) be the complex character with
-\(\chi(\rho)=e^{2\pi i/p}\).
-For \(1\leq j\leq m\), let \(\lambda_j\) be the oriented real two-plane
+Let \(m=(p-1)/2\), and let
+\(\chi\colon G\to U(1)\) send
+\(\rho\) to \(e^{2\pi i/p}\).
+For \(1\leq j\leq m\), write \(\lambda_j\) for the oriented real plane
 underlying the complex line \(\chi^j\).
 
 \begin{proposition}\label{p:regular-euler-class}
@@ -390,120 +241,65 @@ underlying the complex line \(\chi^j\).
 	\]
 	If
 	\[
-		u=c_1(\chi)\in H^2(B\Cyc_p;\Z),
+		u=c_1(\chi)\in H^2(BG;\Z),
 	\]
-	then, with the indicated orientation,
+	then
 	\[
-		e(\bar\rho_p)
-		=
-		\prod_{j=1}^{m}e(\lambda_j)
-		=
-		m!\,u^m
-		\in H^{p-1}(B\Cyc_p;\Z).
+		e(\bar\rho_p)=m!\,u^m
+		\in H^{p-1}(BG;\Z).
 	\]
 \end{proposition}
 
 \begin{proof}
-	The complexification of the reduced regular representation is the sum of
-	the nontrivial characters.
-	Complex conjugation pairs \(\chi^j\) with \(\chi^{-j}\), producing the
-	real two-planes \(\lambda_j\) for \(1\leq j\leq m\).
-	With their complex orientations,
+	The nontrivial complex characters of \(G\) occur in conjugate pairs
+	\(\chi^j,\chi^{-j}\), producing the real planes \(\lambda_j\).
+	Their Euler classes are
 	\[
 		e(\lambda_j)=c_1(\chi^j)=j\,u.
 	\]
-	The Whitney product formula for Euler classes gives
+	The Whitney product formula gives
 	\[
-		e(\bar\rho_p)
-		=
-		\prod_{j=1}^{m}j\,u
-		=
-		m!\,u^m.
+		e(\bar\rho_p)=\prod_{j=1}^m j\,u=m!\,u^m.
 	\]
 \end{proof}
 
-\begin{remark}\label{r:lens-space-stage}
-	The quotient
-	\[
-		S(\bar\rho_p)/\Cyc_p
-	\]
-	is the weighted lens space associated to the characters
-	\(\chi,\chi^2,\dots,\chi^m\).
-	The transgression of its oriented sphere fiber is the Euler class in
-	\cref{p:regular-euler-class}.
-\end{remark}
-
-Recall from \cref{n:minimal-period} that the \((p-1)\)-shift in the minimal
-complete resolution represents \(u^m\).
-On the other hand, the transgression of the fundamental class in the sphere
-bundle
-\[
-	S(\bar\rho_p)
-	\longrightarrow
-	E\Cyc_p\times_{\Cyc_p}S(\bar\rho_p)
-	\longrightarrow
-	B\Cyc_p
-\]
-is, by definition, the Euler class of \(\bar\rho_p\).
-Thus the representation-suspension map
-\eqref{eq:representation-suspension} represents
-\(e(\bar\rho_p)=m!u^m\).
+The \((p-1)\)-shift \(\theta\) in the minimal cyclic resolution represents
+\(u^m\), whereas representation suspension represents the Euler class.
+They therefore differ by \(m!\).
+Since \(m<p\), this scalar is invertible in \(\Fp\).
 
 \begin{corollary}\label{c:euler-normalization}
-	The representation period and the \((p-1)\)-fold minimal period differ
-	in \(H^{p-1}(B\Cyc_p;\Z)\) by the scalar
+	Over \(\Fp\), representation suspension and the \((p-1)\)-fold minimal
+	period differ by the unit
 	\[
 		m!=\left(\frac{p-1}{2}\right)!.
 	\]
 \end{corollary}
 
-\begin{remark}\label{r:euler-localization}
-	This calculation predicts the factorial in a strict comparison, but does
-	not by itself choose an integral lift of the comparison map.
-	The explicit comparison theorem will show that it can be normalized over
-	\(\Z[1/m!]\).
-	Its variance determines whether the chain formula contains \(m!\) or its
-	inverse.
-\end{remark}
+\subsection{The geometric core}
 
-\subsection{The core theorem}
-
-\begin{theorem}[Regular-representation core]\label{t:regular-representation-core}
-	Let \(p\) be prime.
-	For every \(n\geq1\), the vertexwise interior complex associated to the
-	simplex with \(n\) vertices is naturally the join-chain complex of the
-	free representation sphere
-	\[
-		S(n\bar\rho_p).
-	\]
-	These spheres form the regular-representation filtration of
-	\(E\Cyc_p\).
-	The \(n\)-th chain complex is a partial free resolution, exact below
-	degree \(n(p-1)\), and its structure map is suspension by
-	\(\bar\rho_p\).
-	For odd \(p\), the representation period and the minimal period differ
-	in group cohomology by the Euler-class ratio
-	\[
-		\left(\frac{p-1}{2}\right)!.
-	\]
+\begin{theorem}[Regular-representation core]
+	\label{t:regular-representation-core}
+	For every \(n\), the universal interior complex for the simplex with
+	\(n\) vertices is the join-chain complex of
+	\(S(n\bar\rho_p)\).
+	These spheres form the regular-representation filtration of \(E\Cyc_p\).
+	The \(n\)-th stage is a partial free resolution, exact below
+	\(n(p-1)\), and its structure map is suspension by \(\bar\rho_p\).
+	Comparison with the minimal cyclic period is governed by the Euler
+	factor \(m!\).
 \end{theorem}
 
 \begin{proof}
-	The identification is
-	\cref{t:interior-representation-stage}.
-	The filtration statement is \cref{p:proper-family}, the partial
-	resolution and its range are given by
-	\cref{p:partial-resolution}, the structure map is
-	\eqref{eq:representation-suspension}, and the normalization is
+	Combine
+	\cref{t:interior-representation-stage,p:partial-resolution}
+	with the construction of
+	\(\operatorname{Per}_{\bar\rho_p,+}\) and
 	\cref{c:euler-normalization}.
 \end{proof}
 
 \begin{remark}\label{r:forced-and-chosen}
-	Everything in \cref{t:regular-representation-core} is forced by the
-	vertexwise interior condition and the regular action of \(\Cyc_p\).
-	Choices enter only when one asks for a sparse strict comparison with a
-	particular complete resolution or for a cellular contraction compatible
-	with duality.
-	Those choices belong to the subdivision and comparison sections, not to
-	the statement of the geometric core.
+	The sphere filtration, cutoff, period and Euler factor are forced.
+	Choices enter only when selecting a strict cellular contraction and a
+	sparse chain representative of the comparison with \(W_+(p)\).
 \end{remark}

@@ -1,26 +1,21 @@
 % !TEX root = ../main.tex
 
-\section{Cyclic resolutions and Tate periodicity}\label{s:tate-periodicity}
+\section{The standard cyclic resolution}\label{s:tate-periodicity}
 
-This section fixes only the part of Tate theory used by the
-regular-representation construction: a concrete complete resolution and its
-periodicity.
-No universal property of the Tate construction is needed for the geometric
-arguments below.
-
-Let \(G=\Cyc_r=\langle\rho\rangle\), let \(R\) be a commutative ring and set
+Let \(G=\Cyc_p=\langle\rho\rangle\), and set
 \[
-	T=\rho-1
-	\qquad\text{and}\qquad
-	N=1+\rho+\dots+\rho^{r-1}
+	T=\rho-1,
+	\qquad
+	N=1+\rho+\dots+\rho^{p-1}
 \]
-in \(R[G]\).
-The identities \(TN=NT=0\) define the two-periodic complex
+in \(\Fp[G]\).
+The identities \(TN=NT=0\) define the standard two-periodic complete
+resolution
 \[
-	\widehat W(r)_q=R[G]\langle e_q\rangle,
+	\widehat W(p)_q=\Fp[G]\langle e_q\rangle,
 	\qquad q\in\Z,
 \]
-whose differential is
+with
 \[
 	\partial(e_q)=
 	\begin{cases}
@@ -28,21 +23,16 @@ whose differential is
 		N e_{q-1} & q\text{ even}.
 	\end{cases}
 \]
-This is the standard complete resolution of the trivial \(R[G]\)-module.
-Its nonnegative part, together with the augmentation
-\(\varepsilon\colon R[G]\langle e_0\rangle\to R\), is the minimal resolution
-of \(R\).
 
-For comparison with the representation-periodic resolution, it is convenient
-to absorb the augmentation into the grading.  We write \(W_+(r)\) for the
-augmented minimal resolution
+It is convenient to absorb the augmentation into the grading.
+Write \(W_+(p)\) for
 \[
-	W_+(r)_0=R,
+	W_+(p)_0=\Fp,
 	\qquad
-	W_+(r)_q=R[G]\langle e_q\rangle
+	W_+(p)_q=\Fp[G]\langle e_q\rangle
 	\quad(q>0),
 \]
-with differential
+with
 \[
 	\partial(e_q)=
 	\begin{cases}
@@ -51,77 +41,26 @@ with differential
 		N e_{q-1} & q>1\text{ odd}.
 	\end{cases}
 \]
-Thus \(W_+(r)\) is the nonnegative part of \(\widehat W(r)\), shifted once
-and terminated by \(R\).
+Thus \(W_+(p)\) is the augmented minimal resolution used as the target of
+the geometric comparison.
 
-\begin{definition}\label{d:tate-complexes}
-	For a chain complex \(M\) of \(R[G]\)-modules, its Tate homology and Tate
-	cohomology complexes in this model are
-	\[
-		\widehat W(r)\ot_{R[G]}M
-		\qquad\text{and}\qquad
-		\Hom_{R[G]}(\widehat W(r),M),
-	\]
-	respectively.
-\end{definition}
-
-Let \(A\) be a cochain complex and let \(G=\Cyc_p\) act on
-\(A^{\ot p}\) by cyclic permutation with Koszul signs.  The cyclic Tate
-extended power is represented by
+Put \(m=(p-1)/2\).
+Translation by \(p-1=2m\) gives the chain map
 \[
-	\widehat T_p(A)
-	=
-	\big(\widehat W(p)\ot A^{\ot p}\big)_G.
+	\theta\colon W_+(p)\longrightarrow
+	\Sigma^{1-p}W_+(p),
 \]
-
-\begin{definition}\label{d:tate-multiplication}
-	A \emph{Tate \(p\)-multiplication} on \(A\) is a chain map
-	\[
-		\widehat\mu\colon\widehat T_p(A)\longrightarrow A.
-	\]
-	A connective Tate multiplication is a map defined on the connective
-	quotient obtained by imposing, in simplicial degree \(n\), the cutoff
-	\(n(p-1)\).
-\end{definition}
-
-Over \(\Fp\), the universal Tate diagonal supplies a natural map
+defined in positive degrees by \(e_q\mapsto e_{q+p-1}\), and in degree zero
+by
 \[
-	\Delta^t_p\colon A\longrightarrow\widehat T_p(A).
+	\theta(1)=N e_{p-1}.
 \]
-Its only role here is to turn a structure-dependent multiplication
-\(\widehat\mu\) into cohomology operations.  No integral naturality statement
-for \(\Delta^t_p\) is used.
+In group cohomology this shift represents the \(m\)-th power of the usual
+degree-two periodicity class.
 
-The translation \(e_q\mapsto e_{q+2}\) identifies the complex with its
-twofold shift.
-For \(G=\Cyc_p\) and coefficients in \(\Z\), let
-\[
-	u\in H^2(B\Cyc_p;\Z)\cong\Z/p
-\]
-be the class corresponding to this periodicity, with the choice of generator
-\(\rho\) fixed above.
-If \(p\) is odd and \(m=(p-1)/2\), translation by \(p-1=2m\) represents
-multiplication by \(u^m\).
-
-\begin{notation}\label{n:minimal-period}
-	We write
-	\[
-		\theta\colon W_+(p)\longrightarrow
-		\Sigma^{1-p}W_+(p)
-	\]
-	for this \((p-1)\)-fold shift.
-	Its degree-zero formula is
-	\[
-		\theta(1)=N e_{p-1},
-	\]
-	and in positive degrees it is the evident translation
-	\(e_q\mapsto e_{q+p-1}\).
-\end{notation}
-
-\begin{remark}\label{r:tate-role}
-	The resolution \(\widehat W(p)\) is the algebraic target of the geometric
-	comparison constructed later.
-	The point of \cref{s:regular-representation} is to explain why the
-	geometric source has period \(p-1\), and why comparison with
-	\(\theta\) must account for the scalar \(((p-1)/2)!\).
-\end{remark}
+The geometric resolution constructed below has period \(p-1\) because one
+stage is suspension by \(\bar\rho_p\).
+The purpose of the comparison with \(W_+(p)\) is to express that geometric
+period in these standard cyclic coordinates.
+The Tate interpretation is only needed after the higher diagonal has been
+constructed, and is recalled in \cref{s:cohomology-operations}.

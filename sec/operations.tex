@@ -4,7 +4,7 @@
 
 We now assemble the preceding sections.
 The output is first a compatible universal family on standard simplices and
-then a natural construction on augmented simplicial coalgebras.
+then a natural construction on augmented simplicial sets.
 This order keeps the geometry visible and makes effectivity formal.
 
 Throughout, \(p\) is an odd prime,
@@ -13,9 +13,8 @@ Throughout, \(p\) is an odd prime,
 	\qquad
 	d=p-1,
 	\qquad
-	m=\frac{p-1}{2},
+	m=\frac{p-1}{2}.
 \]
-and \(R\) is a \(\Z[1/m!]\)-algebra.
 Fix a self-dual cyclic assemblage \(g\).
 
 \subsection{The universal simplexwise map}
@@ -129,30 +128,29 @@ Define
 	\cref{r:irreducibility-complements}.
 \end{proof}
 
-\subsection{Augmented simplicial coalgebras}
+\subsection{Simplicial sets}
 
-\begin{definition}\label{d:simplicial-p-coalgebra}
-	An \emph{augmented simplicial \(p\)-coalgebra} is an augmented simplicial
-	\(R\)-module \(X\) together with a natural homomorphism
-	\[
-		\Delta_p\colon X\longrightarrow X^{\ot p}
-	\]
-	that is invariant under the cyclic permutation of the \(p\) factors.
-	Morphisms commute with \(\Delta_p\).
-\end{definition}
+Let \(X\) be an augmented simplicial set.
+Write
+\[
+	C(X)=N_*(X;\Fp)
+\]
+and let \(\overline{\Fp X}_n\) be the free \(\Fp\)-module on the
+nondegenerate \(n\)-simplices.
+The only structure used on \(X\) is its degreewise diagonal
+\[
+	x\longmapsto x^{\ot p}.
+\]
 
-Free modules on augmented simplicial sets carry the diagonal
-\(x\mapsto x^{\ot p}\), so they are the basic examples.
-Write \(C=N_*(X)\) for normalized chains and
-\(\overline X_n\) for \(X_n\) modulo degenerate simplices.
-
-The connective coefficient complex of \(X\) is
+Before packaging the source, its meaning is simple: over an \(n\)-simplex
+we permit resolution degrees only through \(n(p-1)\).
+The normalized total complex expressing this rule is
 \[
 	\operatorname{Conn}_p(X)
 	=
 	N_*\big(
 		[n]\longmapsto
-		\Sigma^{nd}W_+(p)^\vee\ot\overline X_n
+		\Sigma^{nd}W_+(p)^\vee\ot\overline{\Fp X}_n
 	\big).
 \]
 Here the coefficient face maps are induced by \(\theta^\vee\), and the
@@ -164,12 +162,12 @@ which resolution degrees above \(nd\) are removed in simplicial degree \(n\).
 \begin{theorem}[Connective irreducible Tate construction]
 	\label{t:connective-tate-construction}
 	Every self-dual cyclic assemblage \(g\) determines, naturally in an
-	augmented simplicial \(p\)-coalgebra \(X\), a \(G\)-equivariant chain map
+	augmented simplicial set \(X\), a \(G\)-equivariant chain map
 	\[
 		\mu_{g,X}\colon
 		\operatorname{Conn}_p(X)
 		\longrightarrow
-		N_*(X)^{\ot p}.
+		C(X)^{\ot p}.
 	\]
 	It has the following properties.
 	\begin{enumerate}
@@ -178,7 +176,7 @@ which resolution degrees above \(nd\) are removed in simplicial degree \(n\).
 		\item It is irreducible: on a standard simplex, every nonzero output
 			is a \(p\)-tuple of faces that jointly covers the simplex.
 		\item It is normalized in degree zero: its corner component is the
-			given diagonal \(\Delta_p\).
+			ordinary diagonal.
 		\item It is effective: in every bidegree it is a finite universal
 			linear combination of face operators.
 	\end{enumerate}
@@ -186,13 +184,13 @@ which resolution degrees above \(nd\) are removed in simplicial degree \(n\).
 
 \begin{proof}
 	Dualize the finite free universal map
-	\(\Psi_{g,n}\) and tensor it with the degreewise diagonal
-	\(\Delta_p\).
+	\(\Psi_{g,n}\), and evaluate the resulting universal face functionals
+	on the degreewise diagonal \(x\mapsto x^{\ot p}\).
 	The normalized Yoneda evaluation for the augmented standard simplex
-	turns the resulting universal face functionals into a map
+	gives a map
 	\[
-		\Sigma^{nd}W_+(p)^\vee\ot\overline X_n
-		\longrightarrow N_*(X)^{\ot p}.
+		\Sigma^{nd}W_+(p)^\vee\ot\overline{\Fp X}_n
+		\longrightarrow C(X)^{\ot p}.
 	\]
 	Equation \eqref{eq:universal-coface-identity} says exactly that these maps
 	commute with the simplicial differential, while the fact that each
@@ -217,10 +215,16 @@ which resolution degrees above \(nd\) are removed in simplicial degree \(n\).
 	does it add associativity or operadic coherence to the contraction.
 \end{remark}
 
-\subsection{Cohomology operations}
+\subsection{Cohomology operations}\label{s:cohomology-operations}
 
-Assume now that \(R=\Fp\) and that \(C=N_*(X;\Fp)\) is degreewise finite.
+Assume that \(C=C(X)\) is degreewise finite.
 Let \(A=C^\vee\).
+The complete cyclic resolution represents the Tate extended power
+\[
+	\widehat T_p(A)
+	=
+	\big(\widehat W(p)\ot A^{\ot p}\big)_G.
+\]
 Dualizing \cref{t:connective-tate-construction} gives a connective Tate
 multiplication
 \[
