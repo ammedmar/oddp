@@ -10,6 +10,8 @@
 *.txss
 *.bcf
 *.xml
+*.fdb_latexmk
+*.fls
 
 .DS_Store
 
@@ -17,8 +19,4 @@ axiomatic/
 
 tate_old/
 
-improvement_analysis.md
-
 latexdiff/
-
-reframing/reframing.tex
