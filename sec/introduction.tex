@@ -8,100 +8,107 @@ For an augmented simplicial set \(X\), put
 \[
 	C(X)=N_*(X;\Fp).
 \]
-The problem of this paper is to construct an effective, natural and
-\(G\)-equivariant higher diagonal
+We construct an effective natural equivariant higher diagonal
 \[
-	W_{\mathrm{conn}}\ot C(X)\longrightarrow C(X)^{\ot p},
+	\widehat W\ot C(X)\longrightarrow C(X)^{\ot p}
 \]
-where \(W_{\mathrm{conn}}\) means that in simplicial degree \(n\) only
-resolution degrees at most \(n(p-1)\) occur.
-After dualization, this becomes a connective multiplication out of the
-cyclic Tate extended power and hence produces odd-primary power operations.
+in the connective range: over an \(n\)-simplex, only resolution degrees
+through \(n(p-1)\) occur.
 
-The construction is determined on standard simplices.
-A basis element of
-\(C(\Delta^{n-1})^{\ot p}\) is a \(p\)-tuple of faces.
-The universal kernel is supported on the irreducible tuples: those whose
-faces jointly cover every vertex of the simplex.
-The central observation is that the complex of such tuples is, after
-Alexander duality and a vertexwise transposition,
+Natural operations are determined on standard simplices.
+The output coordinates we use are the \(p\)-tuples of faces
+\[
+	(F_0,\dots,F_{p-1})
+	\qquad\text{such that}\qquad
+	F_0\cup\dots\cup F_{p-1}=[n].
+\]
+They span the covering complex \(\operatorname{Cov}_p(n)\).
+Frobenius duality and vertexwise transposition identify its finite dual with
 \[
 	\mathsf J\big(S(n\bar\rho_p)\big),
 \]
 the join-chain complex of the \(n\)-fold reduced regular-representation
 sphere.
-The resulting sequence
+Thus the support condition is itself the regular-representation geometry.
+
+The spheres
 \[
 	S(\bar\rho_p),\quad
-	S(2\bar\rho_p),\quad
-	S(3\bar\rho_p),\quad\dots
+	S(2\bar\rho_p),\quad\dots
 \]
-is the regular-representation filtration of \(E\Cyc_p\).
-In particular, the connective cutoff is simply the dimension formula
+filter \(E\Cyc_p\).
+Stacking their cellular blocks gives one resolution
+\(\mathcal E_+\), and the dimension formula
 \[
-	\dim(n\bar\rho_p)=n(p-1).
+	\dim(n\bar\rho_p)=n(p-1)
 \]
+is exactly the connective cutoff.
 
-To turn these finite stages into strict formulas, one chooses a self-dual
-equivariant cellular approximation of
-\(\partial\Delta(G)\cong S(\bar\rho_p)\).
-It extends the join product across the top dimension and gives a
-right-associated contraction from the finite representation stages to the
-cellular resolution obtained by stacking them.
-Comparison with the standard minimal cyclic resolution is normalized by
+A self-dual cyclic selector chooses a strict cellular representative of
+sphere duality.
+It extends the join of faces across the top dimension and gives a
+right-associated contraction
+\[
+	\mathsf J\big(S(n\bar\rho_p)\big)\longrightarrow\mathcal E_+.
+\]
+The Euler-class identity
 \[
 	e(\bar\rho_p)
 	=
-	\left(\frac{p-1}{2}\right)!u^{(p-1)/2}.
+	\left(\frac{p-1}{2}\right)!u^{(p-1)/2}
 \]
-Over \(\Fp\), the factorial is a unit.
+normalizes the geometric period of \(\mathcal E_+\) so that one fixed
+comparison
+\[
+	\Phi\colon\mathcal E_+\longrightarrow W_{\mathrm{res}}
+\]
+strictly preserves periods.
+
+The resulting universal kernel
+\[
+	\Psi_n\colon
+	\mathcal I_p(n)\longrightarrow W_{\mathrm{res}}
+\]
+is dual to the map that matters:
+\[
+	D_n\colon
+	\Sigma^{n(p-1)}W\longrightarrow\operatorname{Cov}_p(n).
+\]
+Evaluating \(D_n\) on the diagonal of a simplex produces the higher
+diagonal.
 
 \begin{theorem}[Main theorem]\label{t:main}
-	Choose a self-dual cyclic assemblage of
-	\(S(\bar\rho_p)\).
+	Choose a self-dual cyclic selector.
 	Every augmented simplicial set \(X\) then has a natural connective
-	\(G\)-equivariant diagonal
+	equivariant chain map
 	\[
 		\mu_X\colon
 		\operatorname{Conn}_p(X)
 		\longrightarrow
 		C(X)^{\ot p}.
 	\]
-	On a standard simplex it is supported on \(p\)-tuples of faces that
-	jointly cover the simplex, its degree-zero component is the ordinary
-	diagonal, and every component is a finite universal sum of face
-	operators.
+	On a standard simplex it is supported on jointly covering tuples of
+	faces, its degree-zero component is the ordinary diagonal, and every
+	component is a finite universal sum of face operators.
 
-	After dualization, the even and odd Tate components induce the usual
+	After dualization, its even and odd Tate components induce the usual
 	operations \(P^s\) and \(\beta P^s\).
 \end{theorem}
 
-The proof follows the conceptual identification
+The construction can be summarized by
 \[
-	\{\text{jointly covering tuples of faces}\}
+	\operatorname{Cov}_p(n)^\vee
 	\cong
-	\mathsf J\big(S(n\bar\rho_p)\big),
-\]
-followed by the two maps
-\[
+	\Sigma^{-n(p-1)}
 	\mathsf J\big(S(n\bar\rho_p)\big)
 	\longrightarrow
-	\operatorname{Per}_{\bar\rho_p,+}
+	\mathcal E_+
 	\longrightarrow
-	W_+(p).
+	W_{\mathrm{res}},
 \]
-The first and last objects are the combinatorial input and the conventional
-coordinates for cyclic power operations.
-The two middle objects expose their geometric meaning.
+followed by dualization and evaluation.
+The sphere filtration, cutoff, support and Euler normalization are forced.
+Only the selector and the resulting sparse strict representative are chosen.
 
-This factorization also separates forced structure from choices.
-The representation filtration, cutoff, suspension degree, support condition
-and Euler factor are forced.
-The assemblage chooses a sparse strict cellular representative.
-Different choices need not give identical chain maps, although their
-operations on simplicial sets agree by equivariant acyclic carriers.
-
-The body of the paper stays in this single setting.
-Localized integral coefficients, simplicial objects carrying an abstract
-\(p\)-fold diagonal, and composite cyclic arities are recorded together in
-\cref{s:variations}.
+Localized integral coefficients, abstract simplicial \(p\)-fold diagonals
+and composite cyclic arities are isolated in \cref{s:variations}.

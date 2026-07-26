@@ -68,6 +68,21 @@ such that
 \]
 This is the interior condition before Alexander duality.
 
+The complex relevant to the output of a higher diagonal is its Frobenius
+dual
+\[
+	\operatorname{Cov}_p(n)
+	=
+	\Sigma^{n(p-1)}\mathcal I_p(n)^\vee.
+\]
+Its face basis is indexed by the complementary tuples
+\[
+	(F_0,\dots,F_{p-1}),
+	\qquad
+	F_0\cup\dots\cup F_{p-1}=[n].
+\]
+We call it the \emph{covering complex}.
+
 \begin{proposition}[Representation-sphere input]
 	\label{p:frobenius-boundary}
 	Grid transposition restricts to a natural \(G\)-equivariant isomorphism
@@ -92,7 +107,12 @@ This is the interior condition before Alexander duality.
 	action on the columns.
 \end{proof}
 
-After taking complements, the empty-intersection condition says that the
-\(p\) output faces jointly cover the input simplex.
-Thus irreducible support and the representation sphere below are two
-descriptions of the same vertexwise condition.
+Consequently,
+\[
+	\operatorname{Cov}_p(n)^\vee
+	\cong
+	\Sigma^{-n(p-1)}
+	\mathsf J(\partial\Delta^{p-1})^{\ot n}.
+\]
+Thus covering tuples are the covariant output coordinates, while the
+representation-sphere complex is their finite dual.

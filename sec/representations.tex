@@ -125,12 +125,13 @@ Let \(\sigma\) be the oriented top simplex of \(\Delta(G)\), and put
 \]
 It is the invariant fundamental cycle of \(S(\bar\rho_p)\) in join grading.
 
-\subsection{The representation-periodic resolution}
+\subsection{Stacking the finite stages}
 
 Let \(B^+\subset B\) be spanned by the nonempty proper faces.
-Stack the finite representation blocks into
+The cellular resolution obtained by stacking the finite representation
+stages is
 \[
-	\operatorname{Per}_{\bar\rho_p,+}
+	\mathcal E_+
 	=
 	\Fp\oplus
 	\bigoplus_{k\geq0}\Sigma^{kd}B^+.
@@ -160,23 +161,23 @@ At the bottom,
 	Freeness follows from \cref{p:partial-resolution}.
 \end{proof}
 
-The representation-periodic resolution is therefore not extra input.
-It is the cellular resolution obtained by stacking the successive stages
-\(S(n\bar\rho_p)\).
+Thus \(\mathcal E_+\) is not an additional resolution inserted into the
+construction: it is the cellular telescope of the stages
+\(S(n\bar\rho_p)\), written in block coordinates.
 
 There is a strict period map
 \begin{equation}\label{eq:period-map}
 	s_{\mathrm{per}}\colon
-	\operatorname{Per}_{\bar\rho_p,+}
+	\mathcal E_+
 	\longrightarrow
-	\Sigma^{-d}\operatorname{Per}_{\bar\rho_p,+}
+	\Sigma^{-d}\mathcal E_+
 \end{equation}
 that sends the empty face in a block to its fundamental cycle and sends a
 nonempty face to the same face in the next block.
 Write
 \[
 	\overline s_{\mathrm{per}}\colon
-	B\longrightarrow\operatorname{Per}_{\bar\rho_p,+}
+	B\longrightarrow\mathcal E_+
 \]
 for the underlying degree-\(d\) map on the first block.
 
@@ -263,8 +264,9 @@ underlying the complex line \(\chi^j\).
 	\]
 \end{proof}
 
-The \((p-1)\)-shift \(\theta\) in the minimal cyclic resolution represents
-\(u^m\), whereas representation suspension represents the Euler class.
+The \((p-1)\)-shift \(\theta_{\mathrm{res}}\) in the minimal cyclic
+resolution represents \(u^m\), whereas representation suspension represents
+the Euler class.
 They therefore differ by \(m!\).
 Since \(m<p\), this scalar is invertible in \(\Fp\).
 
@@ -293,13 +295,13 @@ Since \(m<p\), this scalar is invertible in \(\Fp\).
 \begin{proof}
 	Combine
 	\cref{t:interior-representation-stage,p:partial-resolution}
-	with the construction of
-	\(\operatorname{Per}_{\bar\rho_p,+}\) and
+	with the construction of \(\mathcal E_+\) and
 	\cref{c:euler-normalization}.
 \end{proof}
 
 \begin{remark}\label{r:forced-and-chosen}
 	The sphere filtration, cutoff, period and Euler factor are forced.
 	Choices enter only when selecting a strict cellular contraction and a
-	sparse chain representative of the comparison with \(W_+(p)\).
+	sparse chain representative of the comparison with
+	\(W_{\mathrm{res}}\).
 \end{remark}

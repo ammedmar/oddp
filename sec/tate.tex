@@ -1,6 +1,6 @@
 % !TEX root = ../main.tex
 
-\section{The standard cyclic resolution}\label{s:tate-periodicity}
+\section{Cyclic coordinates}\label{s:tate-periodicity}
 
 Let \(G=\Cyc_p=\langle\rho\rangle\), and set
 \[
@@ -9,27 +9,11 @@ Let \(G=\Cyc_p=\langle\rho\rangle\), and set
 	N=1+\rho+\dots+\rho^{p-1}
 \]
 in \(\Fp[G]\).
-The identities \(TN=NT=0\) define the standard two-periodic complete
-resolution
+Write \(W_{\mathrm{res}}\) for the augmented minimal resolution
 \[
-	\widehat W(p)_q=\Fp[G]\langle e_q\rangle,
-	\qquad q\in\Z,
-\]
-with
-\[
-	\partial(e_q)=
-	\begin{cases}
-		T e_{q-1} & q\text{ odd},\\
-		N e_{q-1} & q\text{ even}.
-	\end{cases}
-\]
-
-It is convenient to absorb the augmentation into the grading.
-Write \(W_+(p)\) for
-\[
-	W_+(p)_0=\Fp,
+	(W_{\mathrm{res}})_0=\Fp,
 	\qquad
-	W_+(p)_q=\Fp[G]\langle e_q\rangle
+	(W_{\mathrm{res}})_q=\Fp[G]\langle e_q\rangle
 	\quad(q>0),
 \]
 with
@@ -41,26 +25,40 @@ with
 		N e_{q-1} & q>1\text{ odd}.
 	\end{cases}
 \]
-Thus \(W_+(p)\) is the augmented minimal resolution used as the target of
-the geometric comparison.
+Its complete two-periodic extension is denoted
+\(\widehat W_{\mathrm{res}}\).
 
-Put \(m=(p-1)/2\).
-Translation by \(p-1=2m\) gives the chain map
+Put \(d=p-1\).
+Translation by \(d\) gives
 \[
-	\theta\colon W_+(p)\longrightarrow
-	\Sigma^{1-p}W_+(p),
+	\theta_{\mathrm{res}}\colon
+	W_{\mathrm{res}}\longrightarrow
+	\Sigma^{-d}W_{\mathrm{res}},
 \]
-defined in positive degrees by \(e_q\mapsto e_{q+p-1}\), and in degree zero
+defined in positive degrees by \(e_q\mapsto e_{q+d}\), and in degree zero
 by
 \[
-	\theta(1)=N e_{p-1}.
+	\theta_{\mathrm{res}}(1)=N e_d.
 \]
-In group cohomology this shift represents the \(m\)-th power of the usual
-degree-two periodicity class.
 
-The geometric resolution constructed below has period \(p-1\) because one
-stage is suspension by \(\bar\rho_p\).
-The purpose of the comparison with \(W_+(p)\) is to express that geometric
-period in these standard cyclic coordinates.
-The Tate interpretation is only needed after the higher diagonal has been
-constructed, and is recalled in \cref{s:cohomology-operations}.
+The geometric comparison naturally points into \(W_{\mathrm{res}}\), while a
+higher diagonal naturally takes cyclic coefficients as input.
+We therefore fix the variance once:
+\[
+	W=W_{\mathrm{res}}^\vee,
+	\qquad
+	\vartheta=\theta_{\mathrm{res}}^\vee.
+\]
+Thus maps into \(W_{\mathrm{res}}\) are universal kernels, and their duals
+are maps out of \(W\).
+The complete coefficient complex
+\(\widehat W=\widehat W_{\mathrm{res}}^\vee\) is the object appearing in
+\[
+	\widehat W\ot C(X)\longrightarrow C(X)^{\ot p}.
+\]
+No further reversal of notation will be made.
+
+In group cohomology, the \(d=2((p-1)/2)\) shift represents the
+\((p-1)/2\)-th power of the usual degree-two periodicity class.
+The next section compares this standard coordinate with suspension by the
+reduced regular representation.

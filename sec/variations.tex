@@ -18,8 +18,8 @@ Let
 Every chain-level construction in the paper is defined over \(\Lambda\), and
 more generally over any commutative \(\Lambda\)-algebra \(R\).
 One replaces \(\Fp\)-chains by \(R\)-chains throughout.
-The representation-periodic complex and the standard cyclic complex remain
-augmented free \(R[G]\)-resolutions.
+The stacked cellular complex \(\mathcal E_+\) and the standard cyclic
+complex \(W_{\mathrm{res}}\) remain augmented free \(R[G]\)-resolutions.
 
 The only coefficient that must be inverted occurs in their comparison.
 The integral Euler-class identity
@@ -35,25 +35,27 @@ On the \(k\)-th representation block the comparison is
 \[
 	\Phi(\Sigma^{k(p-1)}a)
 	=
-	\frac{1}{(m!)^k}\theta^k\Phi_0(a).
+	\frac{1}{(m!)^k}\theta_{\mathrm{res}}^k\Phi_0(a).
 \]
 Equivalently,
 \[
 	\Phi s_{\mathrm{per}}
 	=
-	\frac{1}{m!}\theta\Phi.
+	\frac{1}{m!}\theta_{\mathrm{res}}\Phi.
 \]
-The stage-normalized maps
+Define instead
 \[
-	\Phi_n=(m!)^n\Phi
+	s_E=m!s_{\mathrm{per}},
+	\qquad
+	\alpha_n^E=(m!)^n\alpha_n.
 \]
-then satisfy the strict coface identity
+Then one fixed comparison satisfies
 \[
-	\Phi_{n+1}s_{\mathrm{per}}=\theta\Phi_n
+	\Phi s_E=\theta_{\mathrm{res}}\Phi,
 \]
-used in the simplicial construction.
-Consequently, every augmented simplicial set has a natural localized-integral
-connective diagonal
+and the normalized stages turn simplicial cofaces into \(s_E\).
+Consequently, the same covering kernels give every augmented simplicial set
+a natural localized-integral connective diagonal
 \[
 	\operatorname{Conn}_{p,R}(X)
 	\longrightarrow
@@ -108,7 +110,7 @@ construction is restricted to odd prime arity.
 
 The regular-representation filtration and its Euler normalization are
 intrinsic.
-The self-dual assemblage is a choice of strict cellular representative.
+The self-dual selector is a choice of strict cellular representative.
 Other equivariant cellular approximations can be substituted if they provide
 the same face-carrying, duality and period identities.
 They may produce different chain maps or different sparsity profiles while
