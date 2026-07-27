@@ -68,9 +68,9 @@ is a filtration of \(E\Cyc_p\).
 
 Set
 \[
-	B=\mathsf J(\partial\Delta(G)),
+	K=\mathsf J(\partial\Delta(G)),
 	\qquad
-	M(n)=B^{\ot n}.
+	M(n)=K^{\ot n}.
 \]
 
 \begin{proposition}\label{p:representation-stage}
@@ -121,20 +121,20 @@ determinant of a \(p\)-cycle is \((-1)^{p-1}=1\).
 
 Let \(\sigma\) be the oriented top simplex of \(\Delta(G)\), and put
 \[
-	z=\partial\sigma\in B_d.
+	z=\partial\sigma\in K_d.
 \]
 It is the invariant fundamental cycle of \(S(\bar\rho_p)\) in join grading.
 
 \subsection{Stacking the finite stages}
 
-Let \(B^+\subset B\) be spanned by the nonempty proper faces.
+Let \(K^+\subset K\) be spanned by the nonempty proper faces.
 The cellular resolution obtained by stacking the finite representation
 stages is
 \[
 	\mathcal E_+
 	=
 	\Fp\oplus
-	\bigoplus_{k\geq0}\Sigma^{kd}B^+.
+	\bigoplus_{k\geq0}\Sigma^{kd}K^+.
 \]
 The copy indexed by \(k\) occupies degrees
 \(kd+1,\dots,(k+1)d\).
@@ -177,7 +177,7 @@ nonempty face to the same face in the next block.
 Write
 \[
 	\overline s_{\mathrm{per}}\colon
-	B\longrightarrow\mathcal E_+
+	K\longrightarrow\mathcal E_+
 \]
 for the underlying degree-\(d\) map on the first block.
 
@@ -196,18 +196,18 @@ in simplicial degree \(n\).
 
 \subsection{The Frobenius bridge}
 
-\begin{theorem}\label{t:interior-representation-stage}
-	Grid transposition and radial projection give a natural equivariant
-	identification
+\begin{theorem}\label{t:trace-kernel-representation-stage}
+	Grid transposition and radial projection give a natural equivariant identification.
+
 	\[
-		\mathcal I_p(n)
-		\cong
+		K^{\ot n}
+		=
 		M(n)
 		\cong
-		\mathsf J\big(S(n\bar\rho_p)\big).
+		\mathsf J\big(S(n\bar\rho_p)\big)
 	\]
-	Hence the interior complex is the \(n\)-th finite stage of the cellular
-	free resolution above.
+
+	Hence the \(n\)-fold tensor power of the local trace kernel is the \(n\)-th finite stage of the cellular free resolution above.
 \end{theorem}
 
 \begin{proof}
@@ -217,12 +217,9 @@ in simplicial degree \(n\).
 \end{proof}
 
 \begin{remark}\label{r:irreducibility-complements}
-	Before Alexander duality, \(\mathcal I_p(n)\) is defined by empty total
-	intersection.
-	After taking complements, this says that the \(p\) output faces jointly
-	cover every vertex.
-	Irreducible support and the regular-representation sphere are therefore
-	the same condition in dual coordinates.
+	Before Alexander duality, the condition defining \(K^{\ot n}\) is empty total intersection in the \(p\)-tuple of faces.
+	After taking complements, this says that the \(p\) output faces jointly cover every vertex.
+	Irreducible support and the regular-representation sphere are therefore the same condition in dual coordinates.
 \end{remark}
 
 \subsection{The Euler class}
@@ -282,21 +279,14 @@ Since \(m<p\), this scalar is invertible in \(\Fp\).
 
 \begin{theorem}[Regular-representation core]
 	\label{t:regular-representation-core}
-	For every \(n\), the universal interior complex for the simplex with
-	\(n\) vertices is the join-chain complex of
-	\(S(n\bar\rho_p)\).
+	For every \(n\), the tensor power \(K^{\ot n}\) of the local trace kernel is the join-chain complex of \(S(n\bar\rho_p)\).
 	These spheres form the regular-representation filtration of \(E\Cyc_p\).
-	The \(n\)-th stage is a partial free resolution, exact below
-	\(n(p-1)\), and its structure map is suspension by \(\bar\rho_p\).
-	Comparison with the minimal cyclic period is governed by the Euler
-	factor \(m!\).
+	The \(n\)-th stage is a partial free resolution, exact below \(n(p-1)\), and its structure map is suspension by \(\bar\rho_p\).
+	Comparison with the minimal cyclic period is governed by the Euler factor \(m!\).
 \end{theorem}
 
 \begin{proof}
-	Combine
-	\cref{t:interior-representation-stage,p:partial-resolution}
-	with the construction of \(\mathcal E_+\) and
-	\cref{c:euler-normalization}.
+	Combine \cref{t:trace-kernel-representation-stage,p:partial-resolution} with the construction of \(\mathcal E_+\) and \cref{c:euler-normalization}.
 \end{proof}
 
 \begin{remark}\label{r:forced-and-chosen}

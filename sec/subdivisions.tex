@@ -4,16 +4,16 @@
 
 Set
 \[
-	K=\partial\Delta(G)\cong S(\bar\rho_p),
+	S=\partial\Delta(G)\cong S(\bar\rho_p),
 	\qquad
-	B=\mathsf J(K),
+	K=\mathsf J(S),
 	\qquad
 	d=p-1.
 \]
 Below the top dimension, union of disjoint faces is the join product on
-\(B\).
+\(K\).
 When a union crosses the top dimension, equivariant self-duality of the
-representation sphere sends it to the next copy of \(B\) in the stacked
+representation sphere sends it to the next copy of \(K\) in the stacked
 resolution \(\mathcal E_+\).
 This section chooses a strict cellular representative of that stable
 picture.
@@ -35,7 +35,7 @@ picture.
 
 The selector induces a simplicial straightening
 \[
-	g_x\colon\sd K\longrightarrow K
+	g_x\colon\sd S\longrightarrow S
 \]
 by sending the barycentric vertex \(A\) to \(x_A\).
 Along a flag, all selected vertices lie in its largest face, so the map is
@@ -47,7 +47,7 @@ simplicial and carried by faces.
 	\[
 		(g_x)_*s=\id
 	\]
-	on \(C_*(K)\), where \(s\) is barycentric subdivision.
+	on \(C_*(S)\), where \(s\) is barycentric subdivision.
 	The dual straightening
 	\[
 		g_x^\dagger=\rho^{-1}g_xD_{\sd}
@@ -83,16 +83,16 @@ additional data.
 
 \subsection{Sphere duality and its cellular evaluation}
 
-Let \(B^+\subset B\) be spanned by nonempty faces.
+Let \(K^+\subset K\) be spanned by nonempty faces.
 Complementation gives the Alexander-duality isomorphism
 \begin{equation}\label{eq:boundary-alexander}
-	D\colon B^+\longrightarrow\Sigma^p(B^+)^\vee,
+	D\colon K^+\longrightarrow\Sigma^p(K^+)^\vee,
 	\qquad
 	D(A)=\epsilon(A,A^c)(A^c)^\vee.
 \end{equation}
 Conceptually, the overflow operation is obtained by applying \(D\) to one
 input, evaluating the resulting face-coface pair, and returning the result
-to \(K\) by the straightening \(g_x\).
+to \(S\) by the straightening \(g_x\).
 The pair subdivision is a strict cellular model of this evaluation.
 
 Its cells are intervals in the face poset:
@@ -103,10 +103,10 @@ Its cells are intervals in the face poset:
 \]
 The cell \([A:C]\) is a cube of dimension \(|A|-|C|\), subdivided into the
 barycentric flags from \(C\) to \(A\).
-Write \(\operatorname P K\) for this cubical complex and
+Write \(\operatorname P S\) for this cubical complex and
 \[
 	s_{\operatorname P}\colon
-	C_*(\operatorname P K)\longrightarrow C_*(\sd K)
+	C_*(\operatorname P S)\longrightarrow C_*(\sd S)
 \]
 for its cellular subdivision map.
 Complementation reverses intervals and defines
@@ -133,9 +133,9 @@ Complementation reverses intervals and defines
 There is a cellular evaluation map
 \[
 	q\colon
-	B^+\ot(B^+)^\vee
+	K^+\ot(K^+)^\vee
 	\longrightarrow
-	C_*(\operatorname P K)
+	C_*(\operatorname P S)
 \]
 defined by
 \[
@@ -162,24 +162,24 @@ defined by
 	The strict overflow associated to \(x\) is
 	\begin{equation}\label{eq:overflow-map}
 		\begin{tikzcd}[column sep=small]
-			B^+\ot B^+
+			K^+\ot K^+
 			\arrow[r,"\id\ot D"]
 			&
-			\Sigma^p\big(B^+\ot(B^+)^\vee\big)
+			\Sigma^p\big(K^+\ot(K^+)^\vee\big)
 			\arrow[r,"\Sigma^p q"]
 			&
-			\Sigma^p C_*(\operatorname P K)
+			\Sigma^p C_*(\operatorname P S)
 			\arrow[r,"\Sigma^p s_{\operatorname P}"]
 			&
-			\Sigma^p C_*(\sd K)
+			\Sigma^p C_*(\sd S)
 			\arrow[r,"\Sigma^p(g_x)_*"]
 			&
-			\Sigma^dB^+.
+			\Sigma^dK^+.
 		\end{tikzcd}
 	\end{equation}
 	We denote it by
 	\[
-		\kappa_x\colon B^+\ot B^+\longrightarrow\Sigma^dB^+.
+		\kappa_x\colon K^+\ot K^+\longrightarrow\Sigma^dK^+.
 	\]
 \end{definition}
 
@@ -218,18 +218,18 @@ A nonzero union in this range is still a proper face of \(\Delta(G)\).
 \begin{definition}\label{d:weak-periodic-contraction}
 	Define
 	\[
-		\xi_x\colon B\ot B\longrightarrow\mathcal E_+
+		\xi_x\colon K\ot K\longrightarrow\mathcal E_+
 	\]
 	in total degree \(q\) by
 	\[
-		\xi_x\big|_{(B\ot B)_q}
+		\xi_x\big|_{(K\ot K)_q}
 		=
 		\begin{cases}
 			* & q\leq d,\\
 			\kappa_x & q>d.
 		\end{cases}
 	\]
-	The second case lands in the next block \(\Sigma^dB^+\).
+	The second case lands in the next block \(\Sigma^dK^+\).
 \end{definition}
 
 \begin{theorem}\label{t:weak-periodic-contraction}
@@ -268,7 +268,7 @@ The two period identities make this extension a chain map across every seam.
 
 Choose right-associated iteration:
 \[
-	\psi_1\colon B\longrightarrow\mathcal E_+,
+	\psi_1\colon K\longrightarrow\mathcal E_+,
 \]
 the first-block inclusion, and
 \[

@@ -5,42 +5,47 @@
 \input{auxy/commands}
 \input{auxy/packages}
 
-\title[Connective Tate power operations]
-	{Connective Tate power operations\\
+\title[Tate multiplication]
+	{Tate multiplication\\
 	from the regular representation}
 \author{Federico Cantero-Mor\'an}
 \author{Anibal M.~Medina-Mardones}
 \date{\today}
 \hypersetup{
-	pdftitle={Connective Tate power operations from the regular representation},
+	pdftitle={Tate multiplication from the regular representation},
 	pdfauthor={Federico Cantero-Morán and Anibal M. Medina-Mardones}
 }
 
 \begin{document}
 	\begin{abstract}
 		Fix an odd prime \(p\).
-		We construct an explicit connective \(C_p\)-equivariant higher
-		diagonal on the normalized \(\Fp\)-chains of augmented simplicial
-		sets.
-		The construction is governed by the regular-representation filtration
-		of \(E\Cyc_p\).
-		A self-dual cyclic selector supplies a strict contraction of
-		representation-sphere chains, while the Euler class of the reduced
-		regular representation controls comparison with the minimal cyclic
-		resolution.
-		The resulting universal formulas are supported on tuples of faces that
-		jointly cover the simplex and, after dualization, recover the usual
-		odd-primary power operations.
+		We construct a natural Tate \(p\)-ary multiplication on
+		the normalized cochains of augmented simplicial sets.
+		On a simplex with \(n\) vertices, its universal multiplication table
+		is the cellular chain complex of the representation sphere
+		\(S(n\bar\rho_p)\).
+		The regular-representation filtration of \(E\Cyc_p\) therefore
+		explains its naturality and gives an additional connectivity property.
+		A self-dual cyclic selector chooses a strict cellular representative,
+		and Euler normalization identifies representation suspension with the
+		standard cyclic period.
+		The dual chain-level comultiplication is developed separately.
 	\end{abstract}
 	\maketitle
 	\tableofcontents
 
-	\input{sec/introduction}
-	\input{sec/frobenius}
-	\input{sec/representations}
-	\input{sec/subdivisions}
-	\input{sec/tate}
-	\input{sec/comparison}
-	\input{sec/operations}
-	\input{sec/variations}
+	\clearpage
+	\part{Tate multiplication}
+	\input{sec/multiplication}
+
+%	\clearpage
+%	\part{Tate comultiplication}
+%	\input{sec/introduction}
+%	\input{sec/frobenius}
+%	\input{sec/representations}
+%	\input{sec/subdivisions}
+%	\input{sec/tate}
+%	\input{sec/comparison}
+%	\input{sec/operations}
+%	\input{sec/variations}
 \end{document}

@@ -17,16 +17,16 @@ Reduced chains of joins then give an unshifted natural isomorphism
 
 Let
 \[
-	K=\Fp\langle1,x\rangle,
+	\Lambda_1 = \Fp\langle1,x\rangle,
 	\qquad
 	|1|=0,\quad |x|=1,\quad\partial x=1,\quad x^2=0.
 \]
 For the ordered simplex on
 \([n]=\{0,\dots,n-1\}\), join decomposition gives
 \[
-	\mathsf J(\Delta^{n-1})
+	\Lambda_n := \mathsf J(\Delta^{n-1})
 	\cong
-	K^{\ot n}
+	\Lambda_1^{\ot n}
 	\cong
 	\Lambda_{\Fp}(x_0,\dots,x_{n-1}).
 \]
@@ -35,17 +35,17 @@ A face \(A\subseteq[n]\) corresponds to
 
 For one input vertex, the \(p\) output copies form
 \[
-	K^{\ot p}\cong\mathsf J(\Delta(G)).
+	\Lambda_1^{\ot p} \cong \mathsf J(\Delta(G)).
 \]
-Let \(\operatorname{tr}_G\) be the degree-\(p\) functional that selects the
+Let \(\operatorname{Tr}\) be the degree-\(p\) functional that selects the
 top monomial and vanishes in every other degree.
 Then
 \[
-	B:=\ker(\operatorname{tr}_G)
+	K := \ker(\operatorname{Tr})
 	=
 	\mathsf J(\partial\Delta(G)).
 \]
-Thus \(B\) is the local top-cell avoidance complex.
+Thus \(K\) is the local trace kernel.
 The source contributes one degree-one generator per vertex and the
 \(p\)-fold output contributes \(p\), so their relative degree is
 \[
@@ -56,7 +56,7 @@ For \(n\) vertices this already forces the shift \(nd=n(p-1)\).
 The functional selecting the top monomial defines a perfect pairing
 \[
 	(a,b)\longmapsto
-	\operatorname{tr}_n(ab).
+	\operatorname{Tr}_n(ab).
 \]
 On faces it pairs \(A\) with \(A^c\), with the Koszul sign that orders their
 union.
@@ -66,19 +66,19 @@ Frobenius complex.
 \subsection{Vertexwise transposition}
 
 The symmetry of chain complexes transposes the \(p\)-by-\(n\) grid of copies
-of \(K\):
+of \(\Lambda_1\):
 \begin{equation}\label{eq:grid-transposition}
-	\operatorname{tr}_{n,p}\colon
+	\operatorname{transp}_{n,p} \colon
 	\mathsf J(\Delta^{n-1})^{\ot p}
 	\cong
-	(K^{\ot n})^{\ot p}
+	(\Lambda_1^{\ot n})^{\ot p}
 	\longrightarrow
-	(K^{\ot p})^{\ot n}
+	(\Lambda_1^{\ot p})^{\ot n}
 	\cong
 	\mathsf J(\Delta^{p-1})^{\ot n}.
 \end{equation}
 
-Let \(\mathcal I_p(n)\) be the subcomplex spanned by
+The subcomplex spanned by
 \[
 	A_0\ot\dots\ot A_{p-1}
 \]
@@ -86,14 +86,14 @@ such that
 \[
 	\bigcap_{j=0}^{p-1}A_j=\varnothing.
 \]
-This is the interior condition before Alexander duality.
+is, after grid transposition, precisely \(K^{\ot n}\).
 
 The complex relevant to the output of a higher diagonal is its Frobenius
 dual
 \[
 	\operatorname{Cov}_p(n)
 	=
-	\Sigma^{n(p-1)}\mathcal I_p(n)^\vee.
+	\Sigma^{n(p-1)}\big(K^{\ot n}\big)^\vee.
 \]
 Its face basis is indexed by the complementary tuples
 \[
@@ -104,13 +104,9 @@ Its face basis is indexed by the complementary tuples
 We call it the \emph{covering complex}.
 
 \begin{remark}\label{r:total-versus-pairwise-intersection}
-	For \(p>2\), empty total intersection is weaker than pairwise
-	disjointness.
-	The former says that every vertexwise column avoids only the top
-	monomial of \(K^{\ot p}\), and therefore produces the whole boundary
-	\(\partial\Delta(G)\).
-	Pairwise disjointness would retain only columns supported in at most one
-	output and is the support of the primitive \(p\)-fold coproduct.
+	For \(p>2\), empty total intersection is weaker than pairwise disjointness.
+	The former says that every vertexwise column avoids only the top monomial of \(\Lambda_1^{\ot p}\), and therefore produces the whole boundary \(\partial\Delta(G)\).
+	Pairwise disjointness would retain only columns supported in at most one output and is the support of the primitive \(p\)-fold coproduct.
 	The representation-sphere model depends on the former condition.
 \end{remark}
 
@@ -118,8 +114,14 @@ We call it the \emph{covering complex}.
 	\label{p:frobenius-boundary}
 	Grid transposition restricts to a natural \(G\)-equivariant isomorphism
 	\[
-		\mathcal I_p(n)
+		\left\langle
+			A_0\ot\dots\ot A_{p-1}
+			\ \middle|\
+			\bigcap_jA_j=\varnothing
+		\right\rangle
 		\xrightarrow{\ \cong\ }
+		K^{\ot n}
+		=
 		\mathsf J(\partial\Delta^{p-1})^{\ot n}.
 	\]
 \end{proposition}
@@ -143,7 +145,7 @@ Consequently,
 	\operatorname{Cov}_p(n)^\vee
 	\cong
 	\Sigma^{-n(p-1)}
-	\mathsf J(\partial\Delta^{p-1})^{\ot n}.
+	K^{\ot n}.
 \]
 Thus covering tuples are the covariant output coordinates, while the
 representation-sphere complex is their finite dual.

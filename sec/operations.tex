@@ -14,35 +14,25 @@ Throughout,
 
 \subsection{The universal covering kernel}
 
-The grid transposition is corrected by the cyclic coordinate change
+On \(K^{\ot n}\), grid transposition is corrected by the following cyclic coordinate change.
+
 \[
 	\beta_n
 	=
 	\rho^0\ot\rho^{-1}\ot\dots\ot\rho^{1-n}
 \]
-on \(B^{\ot n}\).
-The raw representation identification is
+We use \cref{p:frobenius-boundary} to make the grid-transposition identification once and henceforth work directly on \(K^{\ot n}\).
+Insertion of a vertex in the \(i\)-th position defines the degree-\(d\) coface.
+
 \[
-	\alpha_n
-	=
-	\beta_n\operatorname{tr}_{n,p}
-	\colon
-	\mathcal I_p(n)\xrightarrow{\cong}B^{\ot n}.
-\]
-Insertion of a vertex in the \(i\)-th position defines the degree-\(d\)
-coface
-\[
-	\partial_{\mathcal I}^i\colon
-	\mathcal I_p(n)\longrightarrow
-	\Sigma^{-d}\mathcal I_p(n+1).
+	\partial_K^i \colon K^{\ot n} \longrightarrow \Sigma^{-d}K^{\ot(n+1)}
 \]
 
-\begin{lemma}\label{l:interior-representation-cofaces}
-	The raw identification satisfies
+\begin{lemma}\label{l:trace-kernel-representation-cofaces}
+	The cyclic coordinate correction satisfies
+
 	\[
-		\alpha_{n+1}\partial_{\mathcal I}^i
-		=
-		\delta^i\alpha_n.
+		\beta_{n+1}\partial_K^i = \delta^i\beta_n
 	\]
 \end{lemma}
 
@@ -59,36 +49,38 @@ coface
 \end{proof}
 
 Normalize this identification once by the Euler factor:
+
 \begin{equation}\label{eq:euler-normalized-stage}
-	\alpha_n^E=(m!)^n\alpha_n.
-\end{equation}
-Then
-\begin{equation}\label{eq:normalized-representation-coface}
-	\alpha_{n+1}^E\partial_{\mathcal I}^i
-	=
-	m!\,\delta^i\alpha_n^E.
+	\beta_n^E = (m!)^n\beta_n
 \end{equation}
 
-Define the universal kernel
+Then
+
+\begin{equation}\label{eq:normalized-representation-coface}
+	\beta_{n+1}^E\partial_K^i = m!\,\delta^i\beta_n^E
+\end{equation}
+
+Define the universal kernel.
+
 \begin{equation}\label{eq:universal-simplex-map}
 	\Psi_n
 	=
-	\Phi\psi_n\alpha_n^E
-	\colon
-	\mathcal I_p(n)\longrightarrow W_{\mathrm{res}}.
+	\Phi\psi_n\beta_n^E
+	\colon K^{\ot n} \longrightarrow W_{\mathrm{res}}
 \end{equation}
-There is one comparison map \(\Phi\); the normalization is carried by the
-geometric stage.
+
+There is one comparison map \(\Phi\); the normalization is carried by the geometric stage.
 
 \begin{theorem}[Universal covering family]
 	\label{t:universal-comparison-family}
-	The maps \(\Psi_n\) are equivariant chain maps and
+	The maps \(\Psi_n\) are equivariant chain maps and satisfy
+
 	\begin{equation}\label{eq:universal-coface-identity}
-		\Psi_{n+1}\partial_{\mathcal I}^i
-		=
-		\theta_{\mathrm{res}}\Psi_n.
+		\Psi_{n+1}\partial_K^i = \theta_{\mathrm{res}}\Psi_n
 	\end{equation}
+
 	Equivalently, their shifted duals are natural maps
+
 	\[
 		D_n
 		=
@@ -96,7 +88,7 @@ geometric stage.
 		\colon
 		\Sigma^{nd}W
 		\longrightarrow
-		\operatorname{Cov}_p(n).
+		\operatorname{Cov}_p(n)
 	\]
 \end{theorem}
 
@@ -107,21 +99,19 @@ geometric stage.
 	\cref{eq:normalized-representation-coface,p:iteration-period} gives
 	\[
 	\begin{aligned}
-		\Psi_{n+1}\partial_{\mathcal I}^i
+		\Psi_{n+1}\partial_K^i
 		&=
-		\Phi\psi_{n+1}(m!\,\delta^i)\alpha_n^E\\
+		\Phi\psi_{n+1}(m!\,\delta^i)\beta_n^E\\
 		&=
-		\Phi(m!\,s_{\mathrm{per}})\psi_n\alpha_n^E\\
+		\Phi(m!\,s_{\mathrm{per}})\psi_n\beta_n^E\\
 		&=
-		\Phi s_E\psi_n\alpha_n^E\\
+		\Phi s_E\psi_n\beta_n^E\\
 		&=
 		\theta_{\mathrm{res}}\Psi_n
 	\end{aligned}
 	\]
 	by \eqref{eq:strict-period-comparison}.
-	Dualizing and using
-	\(\operatorname{Cov}_p(n)=\Sigma^{nd}\mathcal I_p(n)^\vee\)
-	gives \(D_n\).
+	Dualizing and using \(\operatorname{Cov}_p(n)=\Sigma^{nd}(K^{\ot n})^\vee\) gives \(D_n\).
 \end{proof}
 
 The target makes irreducibility tautological: every basis element occurring
