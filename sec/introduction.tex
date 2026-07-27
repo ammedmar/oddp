@@ -12,70 +12,140 @@ We construct an effective natural equivariant higher diagonal
 \[
 	\widehat W\ot C(X)\longrightarrow C(X)^{\ot p}
 \]
-in the connective range: over an \(n\)-simplex, only resolution degrees
-through \(n(p-1)\) occur.
+in the connective range: on a simplex with \(n\) vertices, only resolution
+degrees through \(n(p-1)\) occur.
 
-Natural operations are determined on standard simplices.
-The output coordinates we use are the \(p\)-tuples of faces
-\[
-	(F_0,\dots,F_{p-1})
-	\qquad\text{such that}\qquad
-	F_0\cup\dots\cup F_{p-1}=[n].
-\]
-They span the covering complex \(\operatorname{Cov}_p(n)\).
-Frobenius duality and vertexwise transposition identify its finite dual with
-\[
-	\mathsf J\big(S(n\bar\rho_p)\big),
-\]
-the join-chain complex of the \(n\)-fold reduced regular-representation
-sphere.
-Thus the support condition is itself the regular-representation geometry.
+\subsection{Overview of the construction}
 
-The spheres
-\[
-	S(\bar\rho_p),\quad
-	S(2\bar\rho_p),\quad\dots
-\]
-filter \(E\Cyc_p\).
-Stacking their cellular blocks gives one resolution
-\(\mathcal E_+\), and the dimension formula
-\[
-	\dim(n\bar\rho_p)=n(p-1)
-\]
-is exactly the connective cutoff.
+The construction consists of three changes of coordinates.
+The first turns tuples of faces into representation-sphere cells.
+The second compresses the resulting finite representation stages into one
+fixed geometric resolution.
+The third compares that resolution with the conventional cyclic resolution
+\(\widehat W\).
 
-A self-dual cyclic selector chooses a strict cellular representative of
-sphere duality.
-It extends the join of faces across the top dimension and gives a
-right-associated contraction
+\smallskip
+\noindent
+\emph{From natural operations to a universal kernel.}
+A natural operation is determined by its value on each standard simplex.
+On the simplex \(\Delta^{n-1}\), its output is a linear combination of
+\(p\)-tuples of faces
 \[
-	\mathsf J\big(S(n\bar\rho_p)\big)\longrightarrow\mathcal E_+.
+	(F_0,\dots,F_{p-1}).
 \]
-The Euler-class identity
+We retain the irreducible tuples, characterized by
+\[
+	F_0\cup\dots\cup F_{p-1}=[n],
+\]
+and denote their complex by \(\operatorname{Cov}_p(n)\).
+Thus the universal form of the desired operation is a map
+\[
+	D_n\colon
+	\Sigma^{n(p-1)}W\longrightarrow\operatorname{Cov}_p(n),
+\]
+where \(W\) is the cyclic coefficient complex.
+
+\smallskip
+\noindent
+\emph{Frobenius duality and the representation sphere.}
+For a simplicial complex \(Y\), the notation
+\[
+	\mathsf J(Y)=\Sigma\widetilde C_*(Y;\Fp)
+\]
+only regrades augmented chains: the empty face has degree zero, and joins
+become tensor products.
+The complement pairing identifies the face complex of a simplex with its
+shifted dual.
+It does not by itself produce a representation sphere.
+
+The sphere appears after taking \(p\) simplex factors.
+Write a \(p\)-tuple of faces as a \(p\)-by-\(n\) incidence matrix.
+After complement duality, the covering condition says that each column is a
+proper subset of \(G\), hence a face of \(\partial\Delta(G)\).
+Transposing the matrix therefore gives
+\[
+	\operatorname{Cov}_p(n)^\vee
+	\cong
+	\Sigma^{-n(p-1)}
+	\mathsf J\big(\partial\Delta(G)\big)^{\ot n}
+	\cong
+	\Sigma^{-n(p-1)}
+	\mathsf J\big(S(n\bar\rho_p)\big).
+\]
+This is the central observation: jointly covering tuples of faces are dual
+coordinates for cells of the reduced regular-representation sphere.
+
+\smallskip
+\noindent
+\emph{Why the filtration of \(E\Cyc_p\) matters.}
+The free spheres
+\[
+	S(\bar\rho_p),\quad S(2\bar\rho_p),\quad\dots
+\]
+form the regular-representation filtration of \(E\Cyc_p\).
+They are therefore finite stages of a free resolution.
+Their dimensions give the connective bound
+\[
+	\dim(n\bar\rho_p)=n(p-1).
+\]
+Moreover, inserting a vertex into the input simplex inserts the fundamental
+cycle
+\[
+	z\in\mathsf J\big(S(\bar\rho_p)\big)_{p-1}
+\]
+on the representation side.
+Simplicial compatibility is consequently the requirement that tensoring
+with \(z\), namely suspension by \(\bar\rho_p\), become one period of a
+fixed resolution.
+
+\smallskip
+\noindent
+\emph{Strict cellular compression.}
+Abstract comparison theory would now produce maps from the finite
+representation stages into a resolution.
+For effective formulas we need a strict and sparse choice.
+A self-dual cyclic selector supplies a cellular compression
+\[
+	\psi_n\colon
+	\mathsf J\big(S(n\bar\rho_p)\big)\longrightarrow\mathcal E_+
+\]
+such that insertion of \(z\) becomes the representation period
+\(s_{\mathrm{per}}\).
+The pair subdivision is a cellular model for the sphere-duality evaluation
+used when a join of faces crosses the top dimension.
+This is the only role of the selector and overflow construction.
+
+\smallskip
+\noindent
+\emph{The Euler class and standard cyclic coordinates.}
+The resolution \(\mathcal E_+\) is periodic by suspension with
+\(\bar\rho_p\).
+The conventional minimal cyclic resolution \(W_{\mathrm{res}}\) uses the
+degree-two periodicity generator \(u\).
+These coordinates differ because
 \[
 	e(\bar\rho_p)
 	=
-	\left(\frac{p-1}{2}\right)!u^{(p-1)/2}
+	\left(\frac{p-1}{2}\right)!u^{(p-1)/2}.
 \]
-normalizes the geometric period of \(\mathcal E_+\) so that one fixed
-comparison
+Thus the Euler class is used only to convert one geometric representation
+period into the usual \((p-1)\)-fold period of \(W_{\mathrm{res}}\).
+After this single normalization, one comparison
 \[
 	\Phi\colon\mathcal E_+\longrightarrow W_{\mathrm{res}}
 \]
 strictly preserves periods.
 
-The resulting universal kernel
+Combining the three steps gives the universal kernel
 \[
-	\Psi_n\colon
-	\mathcal I_p(n)\longrightarrow W_{\mathrm{res}}
+	\operatorname{Cov}_p(n)^\vee
+	\longrightarrow
+	\mathcal E_+
+	\xrightarrow{\ \Phi\ }
+	W_{\mathrm{res}}.
 \]
-is dual to the map that matters:
-\[
-	D_n\colon
-	\Sigma^{n(p-1)}W\longrightarrow\operatorname{Cov}_p(n).
-\]
-Evaluating \(D_n\) on the diagonal of a simplex produces the higher
-diagonal.
+Dualizing it gives \(D_n\), and evaluating its covering face-tuples on the
+diagonal of a simplex gives the desired higher diagonal.
 
 \begin{theorem}[Main theorem]\label{t:main}
 	Choose a self-dual cyclic selector.
@@ -95,20 +165,7 @@ diagonal.
 	operations \(P^s\) and \(\beta P^s\).
 \end{theorem}
 
-The construction can be summarized by
-\[
-	\operatorname{Cov}_p(n)^\vee
-	\cong
-	\Sigma^{-n(p-1)}
-	\mathsf J\big(S(n\bar\rho_p)\big)
-	\longrightarrow
-	\mathcal E_+
-	\longrightarrow
-	W_{\mathrm{res}},
-\]
-followed by dualization and evaluation.
 The sphere filtration, cutoff, support and Euler normalization are forced.
 Only the selector and the resulting sparse strict representative are chosen.
-
 Localized integral coefficients, abstract simplicial \(p\)-fold diagonals
 and composite cyclic arities are isolated in \cref{s:variations}.
