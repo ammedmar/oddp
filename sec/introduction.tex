@@ -54,14 +54,29 @@ For a simplicial complex \(Y\), the notation
 \]
 only regrades augmented chains: the empty face has degree zero, and joins
 become tensor products.
+The one-vertex complex
+\[
+	K=\mathsf J(\Delta^0)=\Fp\langle1,x\rangle,
+	\qquad |x|=1,\quad\partial x=1,
+\]
+has one degree-one direction, whereas \(K^{\ot p}\) has \(p\).
+Thus the relative tensor degree is already \(p-1\) per input vertex, and
+\(n(p-1)\) for a simplex with \(n\) vertices.
+The later identity
+\(\dim(n\bar\rho_p)=n(p-1)\) is the geometric realization of this same
+degree, not an unrelated dimension count.
+
 The complement pairing identifies the face complex of a simplex with its
 shifted dual.
 It does not by itself produce a representation sphere.
 
 The sphere appears after taking \(p\) simplex factors.
 Write a \(p\)-tuple of faces as a \(p\)-by-\(n\) incidence matrix.
-After complement duality, the covering condition says that each column is a
-proper subset of \(G\), hence a face of \(\partial\Delta(G)\).
+Before complement duality, empty total intersection says that each column
+avoids the full face of \(\Delta(G)\), hence belongs to
+\(\partial\Delta(G)\).
+After complement duality this local top-cell avoidance becomes the covering
+condition.
 Transposing the matrix therefore gives
 \[
 	\operatorname{Cov}_p(n)^\vee

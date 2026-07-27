@@ -33,6 +33,26 @@ For the ordered simplex on
 A face \(A\subseteq[n]\) corresponds to
 \(x_A=\prod_{i\in A}x_i\).
 
+For one input vertex, the \(p\) output copies form
+\[
+	K^{\ot p}\cong\mathsf J(\Delta(G)).
+\]
+Let \(\operatorname{tr}_G\) be the degree-\(p\) functional that selects the
+top monomial and vanishes in every other degree.
+Then
+\[
+	B:=\ker(\operatorname{tr}_G)
+	=
+	\mathsf J(\partial\Delta(G)).
+\]
+Thus \(B\) is the local top-cell avoidance complex.
+The source contributes one degree-one generator per vertex and the
+\(p\)-fold output contributes \(p\), so their relative degree is
+\[
+	d=p-1.
+\]
+For \(n\) vertices this already forces the shift \(nd=n(p-1)\).
+
 The functional selecting the top monomial defines a perfect pairing
 \[
 	(a,b)\longmapsto
@@ -83,6 +103,17 @@ Its face basis is indexed by the complementary tuples
 \]
 We call it the \emph{covering complex}.
 
+\begin{remark}\label{r:total-versus-pairwise-intersection}
+	For \(p>2\), empty total intersection is weaker than pairwise
+	disjointness.
+	The former says that every vertexwise column avoids only the top
+	monomial of \(K^{\ot p}\), and therefore produces the whole boundary
+	\(\partial\Delta(G)\).
+	Pairwise disjointness would retain only columns supported in at most one
+	output and is the support of the primitive \(p\)-fold coproduct.
+	The representation-sphere model depends on the former condition.
+\end{remark}
+
 \begin{proposition}[Representation-sphere input]
 	\label{p:frobenius-boundary}
 	Grid transposition restricts to a natural \(G\)-equivariant isomorphism
@@ -116,3 +147,5 @@ Consequently,
 \]
 Thus covering tuples are the covariant output coordinates, while the
 representation-sphere complex is their finite dual.
+Equivalently, covering is the Alexander dual of simultaneous local
+top-cell avoidance at every input vertex.
