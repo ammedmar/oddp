@@ -5,38 +5,31 @@
 \input{auxy/commands}
 \input{auxy/packages}
 
-\title[Tate multiplication]
-	{Tate multiplication\\
-	from the regular representation}
+\title[A cyclic diagonal]
+	{A cyclic diagonal from the\\
+	regular-representation model of \(E\Cyc_p\)}
 \author{Federico Cantero-Mor\'an}
 \author{Anibal M.~Medina-Mardones}
 \date{\today}
 \hypersetup{
-	pdftitle={Tate multiplication from the regular representation},
+	pdftitle={A cyclic diagonal from the regular-representation model of ECp},
 	pdfauthor={Federico Cantero-Morán and Anibal M. Medina-Mardones}
 }
 
 \begin{document}
 	\begin{abstract}
 		Fix an odd prime \(p\).
-		We construct a natural Tate \(p\)-ary multiplication on
-		the normalized cochains of augmented simplicial sets.
-		On a simplex with \(n\) vertices, its universal multiplication table
-		is the cellular chain complex of the representation sphere
-		\(S(n\bar\rho_p)\).
-		The regular-representation filtration of \(E\Cyc_p\) therefore
-		explains its naturality and gives an additional connectivity property.
-		A self-dual cyclic selector chooses a strict cellular representative,
-		and Euler normalization identifies representation suspension with the
-		standard cyclic period.
-		The dual chain-level comultiplication is developed separately.
+		We construct a natural \(\Cyc_p\)-equivariant cyclic diagonal on normalized simplicial chains.
+		The parameter space is the regular-representation model \(E_{\mathrm{reg}}\) of \(E\Cyc_p\).
+		On a simplex with \(n\) vertices, cells of the finite sphere \(S(n\bar\rho_p)\) are canonically dual to \(p\)-tuples of faces that jointly cover the simplex.
+		This correspondence gives the universal local formula.
+		A cyclic selector rectifies the canonical derived cocone to a strict family of chain maps, and dualizing this family assembles the local formulas into the cyclic diagonal.
 	\end{abstract}
 	\maketitle
 	\tableofcontents
 
 	\clearpage
-	\part{Tate multiplication}
-	\input{sec/multiplication}
+	\input{sec/cyclic-diagonal}
 
 %	\clearpage
 %	\part{Tate comultiplication}

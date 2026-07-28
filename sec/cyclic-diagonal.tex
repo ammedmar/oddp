@@ -1,0 +1,367 @@
+% !TEX root = ../main.tex
+
+\section{The cyclic diagonal as the goal}\label{s:cyclic-diagonal-goal}
+
+Fix an odd prime \(p\), write \(G=\Cyc_p=\langle\rho\rangle\), and take coefficients in \(\Fp\).
+Let \(N\) denote normalized chains on augmented semisimplicial sets.
+The group \(G\) acts on \(N(X)^{\ot p}\) by signed cyclic permutation.
+
+The object to be constructed is a natural equivariant chain map
+
+\begin{equation}\label{eq:cyclic-diagonal-goal}
+	\mu_X \colon P_{\mathrm{reg}}\ot N(X) \longrightarrow N(X)^{\ot p}.
+\end{equation}
+
+Equivalently, it is a map
+
+\begin{equation}\label{eq:cyclic-diagonal-end}
+	\mu_{\mathrm{reg}} \colon P_{\mathrm{reg}} \longrightarrow \operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
+\end{equation}
+
+The complex \(P_{\mathrm{reg}}\) will come from the regular-representation model of \(E G\).
+No completion and no comparison with a smaller resolution are needed to define \eqref{eq:cyclic-diagonal-goal}.
+
+A natural transformation out of \(N\) is determined by its value on the top generator of every standard simplex.
+Consequently, \eqref{eq:cyclic-diagonal-end} amounts to a compatible family
+
+\begin{equation}\label{eq:simplexwise-goal}
+	\mu_n \colon P_{\mathrm{reg}} \longrightarrow N(\Delta^{n-1})^{\ot p}
+\end{equation}
+
+for \(n\geq0\).
+The construction has two parts.
+First, cells in a finite representation sphere give the possible tensors of faces in \eqref{eq:simplexwise-goal}.
+Second, straightening makes these finite descriptions strictly compatible with all semisimplicial cofaces.
+
+\section{The regular-representation model}\label{s:regular-model}
+
+Let \(\bar\rho_p\) be the reduced real regular representation of \(G\).
+Realize the simplex \(\Delta(G)\) as the convex hull of the standard basis of \(\R[G]\).
+Translation by its barycenter and radial projection give an equivariant homeomorphism
+
+\begin{equation}\label{eq:boundary-as-sphere}
+	\partial\Delta(G) \cong S(\bar\rho_p).
+\end{equation}
+
+The action is free because \(p\) is prime.
+For \(n\geq0\), set
+
+\begin{equation}\label{eq:finite-representation-stage}
+	E_n = \bigl(\partial\Delta(G)\bigr)^{*n} \cong S(n\bar\rho_p).
+\end{equation}
+
+We use the augmented convention \(E_0=S(0)=S^{-1}\).
+The infinite join
+
+\begin{equation}\label{eq:ereg}
+	E_{\mathrm{reg}} = \bigl(\partial\Delta(G)\bigr)^{*\infty}
+\end{equation}
+
+is free and contractible, and hence is a model of \(E G\).
+This is the principal coefficient space in the construction.
+
+For a finite simplicial complex \(Y\), write
+
+\begin{equation}\label{eq:join-chains-notation}
+	\mathsf J(Y) = \Sigma\widetilde C_*(Y;\Fp).
+\end{equation}
+
+This convention places the empty face in degree zero and identifies joins with tensor products.
+Put
+
+\begin{equation}\label{eq:finite-stage-chains}
+	C_n = \mathsf J(E_n).
+\end{equation}
+
+The semisimplicial structure of the standard simplices gives \(n+1\) cofaces
+
+\begin{equation}\label{eq:stage-cofaces}
+	d^i \colon C_n \longrightarrow C_{n+1}
+	\qquad
+	0\leq i\leq n.
+\end{equation}
+
+All common representation shifts are absorbed into the relative grading from now on.
+Thus the maps in \eqref{eq:stage-cofaces} have degree zero.
+Geometrically, each of them models suspension by one copy of \(\bar\rho_p\).
+They are different chain representatives after a simplicial cell structure has been chosen, although they represent the same stabilization in the derived category.
+
+Let \(R_{\mathrm{reg}}\) be the augmented cellular resolution obtained from the filtration \(\{E_n\}\).
+It may be viewed as the cellular telescope of the finite representation stages.
+Write
+
+\begin{equation}\label{eq:regular-shift}
+	s \colon R_{\mathrm{reg}} \longrightarrow R_{\mathrm{reg}}
+\end{equation}
+
+for its block shift, again in relative grading.
+Since each degree is finitely generated and free, define
+
+\begin{equation}\label{eq:preg}
+	P_{\mathrm{reg}} = R_{\mathrm{reg}}^\vee
+\end{equation}
+
+with the dual grading determined by the degree-zero evaluation pairing.
+
+\subsection{What is already canonical}
+
+The homotopy colimit of the semisimplicial diagram \(C_\bullet\) is determined by the geometric model \eqref{eq:ereg}.
+It gives a cocone to \(R_{\mathrm{reg}}\) in the derived category, and the comparison theorem makes its augmentation-preserving representative unique up to chain homotopy.
+There is therefore no invariant ambiguity in passing from the finite spheres to \(E_{\mathrm{reg}}\).
+
+The chain-level problem is stricter.
+For the simplexwise formulas to assemble on the nose, we need equivariant chain maps
+
+\begin{equation}\label{eq:strict-cocone}
+	\psi_n \colon C_n \longrightarrow R_{\mathrm{reg}}
+\end{equation}
+
+satisfying
+
+\begin{equation}\label{eq:strict-cocone-identity}
+	\psi_{n+1}d^i = s\psi_n
+\end{equation}
+
+for every \(n\) and \(i\).
+The role of straightening is to choose this strict cocone.
+It does not define the derived colimit and it does not change its homotopy type.
+
+\section{Cells are covering tuples}\label{s:cells-covering-tuples}
+
+Let \([n]=\{0,\dots,n-1\}\).
+A cell of \(E_n\) is indexed by a tuple
+
+\begin{equation}\label{eq:sphere-cell}
+	(S_0,\dots,S_{n-1})
+	\qquad
+	S_i\subsetneq G.
+\end{equation}
+
+For \(g\in G\), define
+
+\begin{equation}\label{eq:covering-face}
+	F_g = \{i\in[n]\mid g\notin S_i\}.
+\end{equation}
+
+Every \(S_i\) is proper, so every \(i\) belongs to at least one \(F_g\).
+Hence
+
+\begin{equation}\label{eq:covering-condition}
+	\bigcup_{g\in G}F_g = [n].
+\end{equation}
+
+Conversely, a covering tuple \((F_g)_{g\in G}\) recovers the cell by
+
+\begin{equation}\label{eq:cell-from-cover}
+	S_i = \{g\in G\mid i\notin F_g\}.
+\end{equation}
+
+This is the basic combinatorial observation of the construction.
+It uses neither a multiplication nor an auxiliary algebra.
+
+Let \(\operatorname{Cov}_p(n)\) be the subcomplex of \(N(\Delta^{n-1})^{\ot p}\) spanned by the tuples satisfying \eqref{eq:covering-condition}.
+Choose the cellular orientations on \(E_n\) induced by the ordered set \(G\) and the ordered vertex set \([n]\).
+
+\begin{proposition}[Cell--cover correspondence]\label{p:cell-cover-correspondence}
+	In relative grading, the rules \eqref{eq:covering-face} and \eqref{eq:cell-from-cover} induce a natural equivariant chain isomorphism
+
+	\begin{equation}\label{eq:beta}
+		\beta_n \colon C_n^\vee \xrightarrow{\ \cong\ } \operatorname{Cov}_p(n).
+	\end{equation}
+\end{proposition}
+
+\begin{proof}
+	The two displayed rules are inverse bijections on cellular bases.
+	The action of \(\rho\) translates the subsets \(S_i\) and cyclically permutes the faces \(F_g\), so the bijection is equivariant.
+	A cellular boundary removes an element \(g\) from some \(S_i\).
+	After dualizing, the corresponding coboundary adds \(g\) to \(S_i\), which removes \(i\) from \(F_g\).
+	This is exactly the relevant summand of the tensor-product boundary on \(\bigotimes_{g\in G}F_g\).
+	The chosen orientations give the same permutation sign on both sides.
+\end{proof}
+
+For \(n=1\), a proper subset \(S\subsetneq G\) records which tensor factors contain the unique vertex.
+For \(n=2\), a pair \((S_0,S_1)\) records, for each \(g\), whether \(F_g\) is empty, one endpoint, or the whole interval.
+The construction at every higher stage is the vertexwise repetition of these two examples.
+
+The maps \(\beta_n\) already contain the complete local formula for the desired cyclic diagonal.
+What remains is to give them a common source in a way that respects every coface.
+
+\section{Straightening in the first two stages}\label{s:straightening-low-stages}
+
+Write \(B=\partial\Delta(G)\), so \(E_1=B\).
+The first stage of straightening is an actual simplicial map.
+
+\begin{definition}\label{d:cyclic-selector}
+	A \emph{cyclic selector compatible with complementary cells} is a choice
+
+	\[
+		x_A\in A
+		\qquad
+		\varnothing\neq A\subsetneq G
+	\]
+
+	satisfying
+
+	\[
+		x_{\rho A}=\rho x_A
+		\qquad\text{and}\qquad
+		\rho^{-1}x_A\notin A.
+	\]
+\end{definition}
+
+Such selectors exist.
+Indeed, every nonempty proper subset has an element whose cyclic predecessor is absent, and the \(G\)-action on proper nonempty subsets is free.
+
+The selector defines
+
+\begin{equation}\label{eq:selector-map}
+	g_x \colon \sd B \longrightarrow B
+\end{equation}
+
+by sending the barycentric vertex indexed by \(A\) to \(x_A\).
+Every flag is sent into its largest face, so \(g_x\) is simplicial and \(G\)-equivariant.
+It is a face-carried retraction of barycentric subdivision on cellular chains.
+The predecessor condition says that the same remains true after passing to complementary cells.
+
+\subsection{The first nontrivial compatibility}
+
+The two cofaces
+
+\begin{equation}\label{eq:first-two-cofaces}
+	d^0,d^1 \colon C_1 \longrightarrow C_2
+\end{equation}
+
+are the first place where strict compatibility is not automatic.
+The straightening constructs an equivariant chain map
+
+\begin{equation}\label{eq:binary-straightening}
+	\xi_x \colon C_2 = C_1\ot C_1 \longrightarrow R_{\mathrm{reg}}.
+\end{equation}
+
+We do not claim that \(\xi_x\) is induced by a map of spaces.
+Its input is cellular, but its output is a chain-level amalgamation.
+
+The definition is geometric and has two regions.
+When two faces have a union that remains a proper face of \(\Delta(G)\), \(\xi_x\) is the ordinary join.
+When their union fills \(G\), the missing top cell lies beyond \(B\).
+The complementary cell decomposition of the sphere moves this excess into the next block of \(R_{\mathrm{reg}}\).
+
+Concretely, the cells needed at this seam are intervals
+
+\begin{equation}\label{eq:pair-cell}
+	[A:C]
+	\qquad
+	\varnothing\neq C\subseteq A\subsetneq G.
+\end{equation}
+
+The cell \([A:C]\) is subdivided by the flags from \(C\) to \(A\).
+Complementation reverses these intervals, and \(g_x\) sends their barycentric subdivisions back to \(B\).
+This pair subdivision gives a chain map because removing an element from \(A\) and adding an element to \(C\) are precisely the two kinds of codimension-one face of \([A:C]\).
+
+\begin{theorem}[Binary straightening]\label{t:binary-straightening}
+	The join map below the seam and the complementary pair subdivision across the seam combine to an equivariant chain map \(\xi_x\) satisfying
+
+	\begin{equation}\label{eq:binary-straightening-identities}
+		\xi_xd^0 = s\psi_1 = \xi_xd^1.
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Away from the seam, the assertion is the cellular boundary formula for joins.
+	A term crosses the seam exactly when the two relevant faces are complementary.
+	At that term, the boundary of the pair cell is the boundary missing from the join calculation.
+	The map \(g_x\) retracts the resulting subdivision, so the sum is a chain map.
+
+	For either coface in \eqref{eq:first-two-cofaces}, the pair-cell contribution is the subdivision of the original face followed by \(g_x\).
+	The face-carried retraction property makes this the same face in the next block of \(R_{\mathrm{reg}}\).
+	The complementary-cell condition gives the same result for the second coface, proving \eqref{eq:binary-straightening-identities}.
+\end{proof}
+
+Thus the first visible content of straightening is not a comparison with an abstract resolution.
+It is the explicit chain-level rectification that makes the two maps \(C_1\to C_2\) agree after amalgamation into \(R_{\mathrm{reg}}\).
+
+\section{Higher stages}\label{s:straightening-higher-stages}
+
+Block translation extends \(\xi_x\) to an equivariant chain map
+
+\begin{equation}\label{eq:binary-extension}
+	\xi_x \colon R_{\mathrm{reg}}\ot R_{\mathrm{reg}} \longrightarrow R_{\mathrm{reg}}.
+\end{equation}
+
+The two identities in \eqref{eq:binary-straightening-identities} are exactly what is needed for this extension to remain a chain map across every block boundary.
+Choose the first-block map \(\psi_1\colon C_1\to R_{\mathrm{reg}}\), and define the higher maps by right-associated iteration.
+
+\begin{equation}\label{eq:right-associated-iteration}
+	\psi_n
+	=
+	\xi_x\bigl(\id\ot\psi_{n-1}\bigr)
+	\colon
+	C_1\ot C_{n-1}
+	\longrightarrow
+	R_{\mathrm{reg}}.
+\end{equation}
+
+\begin{proposition}[Strict cocone]\label{p:strict-cocone}
+	The maps \(\psi_n\) are equivariant chain maps and satisfy
+
+	\[
+		\psi_{n+1}d^i = s\psi_n
+	\]
+
+	for every \(0\leq i\leq n\).
+\end{proposition}
+
+\begin{proof}
+	Use induction on \(n\).
+	When the right-associated iteration reaches the factor detected by the coface \(d^i\), one of the two identities in \eqref{eq:binary-straightening-identities} replaces that factor by the block shift \(s\).
+	The remaining contractions are identical on the two sides.
+\end{proof}
+
+No associativity is asserted for \(\xi_x\).
+Right-associated iteration is part of the chosen strict representative.
+Another association convention would give another representative of the same derived cocone.
+
+\section{Assembly of the cyclic diagonal}\label{s:assembly-cyclic-diagonal}
+
+Dualizing \(\psi_n\) and applying the cell--cover correspondence gives
+
+\begin{equation}\label{eq:universal-simplex-map}
+	\mu_n \colon
+	P_{\mathrm{reg}}
+	\xrightarrow{\ \psi_n^\vee\ }
+	C_n^\vee
+	\xrightarrow{\ \beta_n\ }
+	N(\Delta^{n-1})^{\ot p}.
+\end{equation}
+
+\begin{theorem}[Cyclic diagonal from \(E_{\mathrm{reg}}\)]\label{t:cyclic-diagonal}
+	A cyclic selector compatible with complementary cells determines a natural equivariant chain map
+
+	\[
+		\mu_X \colon P_{\mathrm{reg}}\ot N(X) \longrightarrow N(X)^{\ot p}.
+	\]
+
+	Its value on the top generator of \(\Delta^{n-1}\) is \eqref{eq:universal-simplex-map}, and it is supported on \(p\)-tuples of faces that jointly cover \([n]\).
+\end{theorem}
+
+\begin{proof}
+	The cell--cover maps \(\beta_n\) intertwine the cofaces of the representation stages with the cofaces of the standard simplices.
+	By \cref{p:strict-cocone}, the maps \(\psi_n\) intertwine every one of those cofaces with the single block shift of \(R_{\mathrm{reg}}\).
+	After dualizing in the relative grading, the maps \(\mu_n\) therefore satisfy the semisimplicial identities required of the values of a natural transformation on standard simplices.
+	The semisimplicial Yoneda argument assembles them into \(\mu_{\mathrm{reg}}\), and evaluation gives \(\mu_X\).
+	Equivariance follows from the equivariance of \(\psi_n\) and \(\beta_n\).
+	The support statement follows from \eqref{eq:covering-condition}.
+\end{proof}
+
+\section{What the construction chooses}\label{s:what-construction-chooses}
+
+The regular-representation model \(E_{\mathrm{reg}}\), its finite stages, and the correspondence between their cells and covering tuples are canonical.
+So is the resulting cocone in the derived category.
+
+The selector chooses a sparse strict representative.
+At level one it gives the simplicial map \(g_x\).
+At level two it gives the chain map \(\xi_x\) that rectifies the first pair of cofaces.
+Right-associated iteration propagates that rectification to every finite stage.
+
+This is all that is needed for the cyclic diagonal.
+A comparison with a minimal resolution, a completion, and the algebraic structures visible in other coordinates may be studied later without changing the construction above.
