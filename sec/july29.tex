@@ -1,0 +1,403 @@
+% !TEX root = ../main.tex
+
+\section{The full coface model and the passage to cyclic diagonals}
+\label{s:july29-full-coface}
+
+Fix an odd prime \(p\), put \(G=C_p\), and work over \(\Fp\).
+All semisimplicial objects in this section are augmented.
+Accordingly, \(N(X)\) denotes normalized augmented chains, graded by the
+number of vertices: the empty simplex has degree \(0\), a vertex has degree
+\(1\), and the differential deletes one vertex at a time.
+This is the only chain convention used below.
+In particular, joins are strictly compatible with tensor products:
+\begin{equation}
+	N(X*Y)\cong N(X)\ot N(Y),
+	\label{eq:july29-join-chains}
+\end{equation}
+and the empty simplex is the tensor unit.
+
+Let
+\[
+	B=\partial\Delta(G)
+\]
+with the action induced by left translation on \(G\), and put
+\[
+	C=N(B).
+\]
+Thus \(B\cong S(\bar\rho_p)\), where \(\bar\rho_p\) is the reduced regular
+representation.  A nonidentity element of \(G\) fixes no nonempty proper
+subset of \(G\), so the action on \(B\) is free.
+
+\subsection{The all-coface colimit}
+
+For \(n\geq 0\), let
+\[
+	E_n=B^{*n},
+\]
+where \(E_0\) is the augmented join unit.
+If
+\[
+	\alpha\colon \{0,\dots,n-1\}\longrightarrow
+	\{0,\dots,m-1\}
+\]
+is an order-preserving injection, define
+\[
+	\alpha_*\colon E_n\longrightarrow E_m
+\]
+by placing the \(n\) join factors in the positions selected by \(\alpha\)
+and inserting the empty simplex in every omitted position.  These maps
+make \(E_\bullet\) a covariant diagram on the augmented injective simplex
+category.
+
+\begin{definition}
+	The \emph{full coface space} is
+	\[
+		E_\Delta
+		=
+		\operatorname*{colim}_{\boldsymbol\Delta_{\mathrm{inj},+}}
+		E_n.
+	\]
+	Its normalized augmented chains are denoted by
+	\[
+		\widetilde R_\Delta=N(E_\Delta).
+	\]
+\end{definition}
+
+The colimit has a useful normal form.  A nonempty simplex of \(E_\Delta\)
+is a finite ordered word
+\[
+	(S_1,\dots,S_k)
+\]
+of nonempty proper faces of \(\Delta(G)\).  Empty entries have been
+deleted.  A face operator deletes one vertex from one of the \(S_j\);
+when \(S_j\) is a singleton, that entry disappears from the word.
+
+This description also makes clear that \(E_\Delta\) is not the usual
+labeled infinite join.  In the usual infinite join the positions of the
+join factors remain part of the data.  In \(E_\Delta\), all empty gaps are
+forgotten.  Thus contractibility cannot be justified merely by saying that
+the connectivities of the finite joins tend to infinity.
+
+\begin{proposition}
+	\label{p:july29-full-coface-eg}
+	The augmented semisimplicial \(G\)-set \(E_\Delta\) is free away from
+	the empty simplex and its realization is contractible.  Consequently,
+	its nonempty augmented chains, with the differential to the empty
+	simplex regarded as the augmentation, form a free \(\Fp[G]\)-resolution
+	of \(\Fp\).
+\end{proposition}
+
+\begin{proof}
+	Let \(h\neq 1\) in \(G\).  If \(h\) fixes a nonempty reduced word, then
+	it fixes each of its entries.  Since \(p\) is prime, \(h\) generates
+	\(G\), and an \(h\)-invariant subset of \(G\) is either empty or all of
+	\(G\).  Neither can occur as an entry of a reduced word.  This proves
+	freeness.
+
+	Choose a vertex \(v\in B\).  Prepending the one-letter word \((v)\)
+	defines an extra degeneracy
+	\[
+		s_{-1}(S_1,\dots,S_k)=(v,S_1,\dots,S_k).
+	\]
+	The face deleting \(v\) is the identity, and every other face commutes
+	with \(s_{-1}\), with its index shifted by one.  Hence \(s_{-1}\)
+	contracts the augmented semisimplicial set.  Equivalently, on chains,
+	left concatenation by \(v\) is a contracting homotopy.  The chosen
+	contraction is not equivariant, nor should it be: a free model of
+	\(EG\) is contractible nonequivariantly.
+
+	The positive-dimensional chain modules are free \(\Fp[G]\)-modules by
+	the first paragraph, and augmented acyclicity follows from the
+	contraction.  Reindexing a simplex with \(q+1\) vertices as a
+	resolution generator of degree \(q\) gives the asserted resolution.
+\end{proof}
+
+We denote the resulting conventionally indexed free resolution by
+\[
+	R_\Delta\longrightarrow\Fp.
+\]
+Thus \(R_\Delta\) is obtained from \(\widetilde R_\Delta\) by removing the
+empty generator, shifting nonempty simplices down by one, and retaining
+the boundary of a vertex as the augmentation.
+
+\subsection{What tensor transposition gives}
+
+The finite representation stages still contain the central combinatorial
+observation.  By \eqref{eq:july29-join-chains},
+\[
+	N(E_n)\cong C^{\ot n}.
+\]
+A basis cell of \(E_n\) is an \(n\)-tuple of proper subsets of \(G\),
+with the empty subset allowed.  Record this tuple as an incidence matrix
+whose columns are indexed by the \(n\) input vertices and whose rows are
+indexed by \(G\).  Transposing that matrix produces a \(p\)-tuple of faces
+of the standard simplex with \(n\) vertices.
+
+Let
+\[
+	\mathcal I_p(n)
+	\subset
+	N(\Delta^{n-1})^{\ot p}
+\]
+be the subcomplex spanned by the \(p\)-tuples having empty total
+intersection.  Every column of a representation cell is a proper subset
+of \(G\), so its transpose lies in \(\mathcal I_p(n)\), and every element
+of the evident incidence basis of \(\mathcal I_p(n)\) arises uniquely in
+this way.
+
+\begin{proposition}
+	\label{p:july29-transposition}
+	Grid transposition gives a natural \(G\)-equivariant chain
+	isomorphism
+	\[
+		C^{\ot n}\xrightarrow{\ \cong\ }\mathcal I_p(n).
+	\]
+	It commutes with every coface: inserting an empty representation
+	column is carried to inserting a simplex vertex which occurs in none
+	of the \(p\) output faces.
+\end{proposition}
+
+\begin{proof}
+	Transposition preserves the number of incidences, hence the augmented
+	chain degree.  Deleting an incidence before or after transposition gives
+	the same signed tensor boundary; the sign is the symmetry sign in the
+	category of chain complexes.  Translation in \(G\) permutes the rows
+	with precisely the signed cyclic permutation of the output factors.
+	The final assertion is immediate from the description of an empty
+	column.
+\end{proof}
+
+This proposition is the part of the proposed construction that really is
+formal tensor regrouping.  It is useful, but it is not yet a cyclic
+diagonal.
+
+\subsection{Why the colimit does not map formally to natural operations}
+
+Write
+\[
+	\mathcal O
+	=
+	\operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
+\]
+A homogeneous element of \(\mathcal O\) of degree \(q\) is determined by
+its value on the top generator of every standard simplex.  On a simplex
+with \(n\) vertices, that value must have total degree \(n+q\).
+
+Now let a representation cell have total incidence degree \(r\).
+Its transposed tensor also has degree \(r\).  If it is used as the value
+on the top simplex with \(n\) vertices, its relative degree is therefore
+\[
+	r-n.
+\]
+Inserting an empty column does not change \(r\), but it replaces \(n\) by
+\(n+1\).  Thus two representatives of the same element of the full
+coface colimit would define values of different relative degrees.
+
+There is also a categorical mismatch.  The compatible maps of
+\cref{p:july29-transposition} form a map between two diagrams whose terms
+both depend on \(n\).  They therefore induce a map between the
+corresponding colimits.  The complex of natural operations is instead a
+total compatibility object: its differential contains both the output
+boundary and the alternating contribution from the faces of the input
+top simplex.  A colimit of the source diagram is not that total object.
+
+Consequently, ``place a finite pattern in all possible positions and
+sum'' is not, by itself, a co-Yoneda construction of a homogeneous natural
+operation.  It omits the relative grading and the part of the Hom
+differential coming from the boundary of the input simplex.
+
+\subsection{The Alexander correction, without a second chain convention}
+
+The preceding defect has a geometric interpretation.  Put \(d=p-1\).
+The stage \(E_n\) is the representation sphere
+\[
+	E_n\cong S(n\bar\rho_p),
+\]
+whose top augmented degree is \(nd\).  A cell of augmented degree \(r\)
+has a dual cell of codimension
+\[
+	nd-r.
+\]
+
+Complementing the incidence matrix changes empty total intersection into
+joint coverage of the \(n\) input vertices.  The resulting covering tensor
+has total degree \(pn-r\).  Since the top input simplex has degree \(n\),
+its relative operation degree is
+\[
+	(pn-r)-n=nd-r.
+\]
+Thus the degree of the operation is not the dimension of the original
+representation cell; it is its codimension.  This equality is the precise
+reason Alexander duality appears.  It is a geometric reversal of cells,
+not a need to introduce a second convention for normalized chains.
+
+There is an equally important compatibility statement.  On the primal
+representation sphere, inserting an empty column is an ordinary coface.
+After passage to dual cells, its counterpart is the Thom, or
+representation-suspension, map associated to the new copy of
+\(\bar\rho_p\).  In cellular chains this inserts the fundamental class of
+\(B\), rather than its empty simplex.  Hence empty-column insertion cannot
+simultaneously serve as the stabilization of the resolution and as the
+stabilization of operation degree.
+
+This can be stated without choosing formulas.  Let
+\[
+	\mathcal L_p(n)
+	\subset
+	N(\Delta^{n-1})^{\ot p}
+\]
+be spanned by the tuples which fail to cover all \(n\) vertices.  It is a
+subcomplex, and it is precisely the latching subcomplex generated by the
+images of the proper simplex cofaces.  Cellular Alexander duality gives a
+natural equivariant identification
+\[
+	\left\{
+		\begin{array}{c}
+			\text{dual cells of }S(n\bar\rho_p),\\
+			\text{graded by codimension}
+		\end{array}
+	\right\}
+	\cong
+	\frac{N(\Delta^{n-1})^{\ot p}}{\mathcal L_p(n)}.
+\]
+The quotient has covering tuples as its distinguished relative cells.
+
+The quotient is essential.  Covering tensors do not span a subcomplex of
+the full tensor power: deleting a vertex may destroy coverage.  Such a
+boundary term lands in \(\mathcal L_p(n)\), and therefore comes from a
+proper face of the input simplex.  In the complex of natural
+transformations, that term is not discarded; it is paired with the
+corresponding input-boundary term in the Hom differential.
+
+We arrive at the corrected conceptual statement.
+
+\begin{proposition}[Finite-stage representation principle]
+	\label{pr:july29-finite-stage}
+	Tensor transposition identifies representation cells with
+	empty-total-intersection tensors.  Alexander duality changes dimension
+	to codimension and changes empty total intersection to joint coverage.
+	The resulting relative cells have exactly the degrees required of the
+	values of a homogeneous natural operation.
+
+	What remains is a compatible lift from these relative simplex
+	quotients to the full tensor powers.  That lift must account for the
+	input-face part of the differential.  It is not supplied by tensor
+	associativity alone.
+\end{proposition}
+
+This is the missing step in the direct finite-stage argument.  It may be
+handled abstractly when only existence and homotopy class are required.
+A strict support-controlled formula requires an additional choice of
+chain-level lift.
+
+\subsection{Abstract existence by equivariant acyclic models}
+
+The full coface resolution gives a clean existence statement which is
+independent of an explicit lift.
+
+\begin{theorem}
+	\label{t:july29-abstract-cyclic-diagonal}
+	There exists a natural \(G\)-equivariant chain map
+	\[
+		\Theta_\Delta\colon
+		R_\Delta\ot N(X)
+		\longrightarrow
+		N(X)^{\ot p}.
+	\]
+	After fixing its value on the augmented unit, any two such maps are
+	naturally \(G\)-equivariantly chain homotopic.
+\end{theorem}
+
+\begin{proof}
+	This is the equivariant acyclic-models argument applied to the free
+	resolution \(R_\Delta\).  A natural map is determined by its values on
+	free \(G\)-orbit representatives in \(R_\Delta\) and on the top
+	generators of standard simplices.
+
+	Proceed inductively in resolution degree and simplex degree.  At each
+	step, the chain-map equation prescribes the boundary of the value still
+	to be chosen.  The already constructed lower-degree terms imply that
+	this prescribed boundary is a cycle.  The augmented chain complex of a
+	standard simplex is contractible, and so is its \(p\)-fold tensor power.
+	The cycle therefore has a filler.  Freeness of the relevant
+	\(G\)-module allows the filler to be chosen on one representative and
+	extended equivariantly.  Naturality is obtained by evaluating the
+	chosen universal value under the unique map represented by a simplex.
+
+	The same induction, one degree higher, constructs a natural equivariant
+	chain homotopy between two normalized choices.
+\end{proof}
+
+Equivalently, tensor--Hom adjunction gives a \(G\)-equivariant chain map
+\[
+	R_\Delta
+	\longrightarrow
+	\operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
+\]
+The theorem proves existence and homotopy uniqueness.  It does not say
+that tensor transposition alone is the chosen representative.  The
+representation principle instead describes the relative, finite-stage
+geometry that a representation-compatible representative should realize.
+
+\begin{remark}
+	Acyclic models permits many strict representatives.  Requiring a
+	representative to be supported on covering tuples is a stronger
+	condition because those tuples are only relative cells.  Producing
+	such a representative means solving the compatible lifting problem in
+	\cref{pr:july29-finite-stage}.  This extra strictification matters for
+	explicit formulas, but not for the existence or homotopy class of the
+	cyclic diagonal.
+\end{remark}
+
+\subsection{Comparison with the minimal periodic resolution}
+
+Let \(W\) be the standard minimal free \(\Fp[G]\)-resolution, with one
+free generator in every nonnegative degree.  Since both \(W\) and
+\(R_\Delta\) are free resolutions of \(\Fp\), the comparison theorem gives
+an augmentation-preserving \(G\)-equivariant chain map
+\[
+	\eta_\Delta\colon W\longrightarrow R_\Delta,
+\]
+unique up to \(G\)-equivariant chain homotopy.
+
+Composition gives
+\[
+	W
+	\xrightarrow{\eta_\Delta}
+	R_\Delta
+	\xrightarrow{\Theta_\Delta}
+	\operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
+\]
+Its natural equivariant chain-homotopy class is independent of both
+comparison choices.  Thus the minimal model may be introduced after the
+full coface construction, without choosing recursive representatives in
+the full model.
+
+Over coefficient rings other than \(\Fp\), the same periodic complex may
+still be used when it is a resolution, but the adjective ``minimal''
+should be reserved for the modular case.
+
+\subsection{What the new framework does and does not prove}
+
+The full coface construction separates three assertions which should not
+be conflated.
+\begin{enumerate}
+	\item The all-coface colimit is a genuine model of \(EG\).  Its proof
+	      uses the reduced-word contraction, not the connectivity of a
+	      labeled infinite join.
+	\item Tensor transposition is a canonical finite-stage chain
+	      isomorphism onto the empty-total-intersection complex.
+	\item A cyclic diagonal exists on the resulting free resolution and is
+	      unique up to natural equivariant chain homotopy, but passing from
+	      the finite-stage isomorphism to a strict representative requires
+	      the Alexander correction and a compatible lift from relative
+	      covering cells.
+\end{enumerate}
+
+Accordingly, straightening or any comparable cellular choice is not
+needed for the abstract existence theorem.  It becomes relevant only if
+one asks for a distinguished strict representative with covering support,
+finite formulas, or prescribed compatibility with a smaller cellular
+resolution.  The canonical content of the representation-sphere model is
+the finite-stage geometry and the resulting homotopy class, not a
+formula-free strict map produced solely by permuting tensor factors.

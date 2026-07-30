@@ -1,0 +1,480 @@
+% !TEX root = ../main.tex
+
+\section{The regular-representation resolution}\label{s:even-regular-resolution}
+
+Work over \(\Ftwo\), and write
+
+\[
+	G=\Cyc_2=\{1,T\}.
+\]
+
+The reduced regular representation is the sign representation \(\sigma\).
+Consequently,
+
+\begin{equation}\label{eq:even-representation-stages}
+	E_n
+	=
+	S(n\sigma)
+	=
+	(S^0)^{*n}
+	\cong
+	S^{n-1}.
+\end{equation}
+
+The coordinate inclusions \(E_n\subset E_{n+1}\) give
+
+\[
+	E_{\mathrm{reg}}
+	=
+	\colim_n E_n
+	=
+	S^\infty
+	\simeq
+	E G.
+\]
+
+Lift the usual CW structure of \(\mathbb RP^\infty\) to \(S^\infty\).
+Choose one cell \(e_q\) in each free \(G\)-orbit.
+With the augmentation placed in degree zero, its cellular chains are
+
+\begin{equation}\label{eq:even-cellular-resolution}
+	R
+	=
+	\Ftwo
+	\oplus
+	\bigoplus_{q\geq0}\Ftwo[G]e_q,
+	\qquad
+	|e_q|=q+1,
+\end{equation}
+
+with
+
+\begin{equation}\label{eq:even-cellular-boundary}
+	\partial e_0=1,
+	\qquad
+	\partial e_q=(1+T)e_{q-1}
+	\quad
+	q>0.
+\end{equation}
+
+The sphere \(E_n=S^{n-1}\) is the \(n\)-th finite stage of this resolution.
+In the block language of the odd-prime construction, the block has length one:
+
+\[
+	\partial\Delta(G)=S^0,
+	\qquad
+	C_1^+=\Ftwo[G]e_0.
+\]
+
+Thus the regular-representation block resolution is already \eqref{eq:even-cellular-resolution}.
+There is no compression from the representation-sphere model to a different resolution.
+Write
+
+\[
+	P=R^\vee
+\]
+
+and let
+
+\[
+	s\colon R\longrightarrow\Sigma^{-1}R
+\]
+
+be the shift \(e_q\mapsto e_{q+1}\).
+
+\section{Finite spheres and covering pairs}\label{s:even-covering-pairs}
+
+Give \(E_n=(S^0)^{*n}\) its join triangulation, and let \(C_n\) be its augmented face chains, with the empty face in degree zero.
+A cell is an \(n\)-tuple
+
+\[
+	(S_0,\dots,S_{n-1}),
+	\qquad
+	S_i\in\bigl\{\varnothing,\{1\},\{T\}\bigr\}.
+\]
+
+Associate to it two faces of \(\Delta^{n-1}\) by
+
+\begin{equation}\label{eq:even-covering-faces}
+	F_g
+	=
+	\{i\mid g\notin S_i\},
+	\qquad
+	g\in G.
+\end{equation}
+
+For every \(i\), at least one of \(1\) and \(T\) is absent from \(S_i\).
+Hence
+
+\[
+	F_1\cup F_T=[n-1].
+\]
+
+Conversely, a covering pair recovers the cell through
+
+\[
+	S_i
+	=
+	\{g\in G\mid i\notin F_g\}.
+\]
+
+Let
+
+\[
+	\mathcal D_2(n)
+	\subset
+	N(\Delta^{n-1})^{\ot 2}
+\]
+
+be spanned by the pairs that do not cover \([n-1]\).
+It is a subcomplex.
+In complementary grading, the cell--cover correspondence is an equivariant chain isomorphism
+
+\begin{equation}\label{eq:even-covering-quotient}
+	\overline\beta_n
+	\colon
+	C_n^\vee
+	\xrightarrow{\ \cong\ }
+	\frac{N(\Delta^{n-1})^{\ot 2}}{\mathcal D_2(n)}.
+\end{equation}
+
+Let
+
+\begin{equation}\label{eq:even-covering-lift}
+	\beta_n
+	\colon
+	C_n^\vee
+	\longrightarrow
+	N(\Delta^{n-1})^{\ot 2}
+\end{equation}
+
+be the linear lift selecting the covering representatives.
+The lift is not a chain map.
+Its defect records the terms in which a vertex occurring in exactly one of \(F_1,F_T\) is deleted.
+
+Put
+
+\[
+	z=[1]+[T]\in C_1.
+\]
+
+For \(0\leq i\leq n\), define
+
+\begin{equation}\label{eq:even-representation-cofaces}
+	\begin{split}
+	d^i\colon C_n&\longrightarrow C_{n+1},\\
+	a_0\ot\dots\ot a_{n-1}
+	&\longmapsto
+	a_0\ot\dots\ot a_{i-1}\ot z\ot
+	Ta_i\ot\dots\ot Ta_{n-1}.
+	\end{split}
+\end{equation}
+
+These are the specialization of representation insertion to \(p=2\).
+Since \(Tz=z\), they satisfy
+
+\[
+	d^jd^i=d^id^{j-1}
+	\qquad
+	i<j.
+\]
+
+If
+
+\[
+	\delta^i\colon\Delta^{n-2}\longrightarrow\Delta^{n-1}
+\]
+
+omits the \(i\)-th vertex, then
+
+\begin{equation}\label{eq:even-boundary-defect}
+	\partial\beta_n(\lambda)
+	+
+	\beta_n(\partial\lambda)
+	=
+	\sum_{i=0}^{n-1}
+	(\delta^i)_*^{\ot 2}
+	\beta_{n-1}\bigl((d^i)^\vee\lambda\bigr).
+\end{equation}
+
+Indeed, both sides enumerate a covering pair together with a vertex that occurs in exactly one member of the pair.
+The left side deletes that vertex.
+The right side removes its column, applies the corresponding facet of \(z=[1]+[T]\), and reinserts the omitted simplex face.
+
+\section{The canonical compatibility}\label{s:even-canonical-compatibility}
+
+We require maps
+
+\[
+	\psi_n\colon C_n\longrightarrow R
+\]
+
+satisfying
+
+\begin{equation}\label{eq:even-cocone-identity}
+	\psi_{n+1}d^i=s\psi_n
+	\qquad
+	0\leq i\leq n.
+\end{equation}
+
+At an odd prime, constructing such a family requires a selector on the proper faces of \(\Delta(G)\).
+For \(G=\Cyc_2\), every nonempty proper face is a singleton.
+The selector is therefore forced:
+
+\[
+	x_{\{g\}}=g.
+\]
+
+Moreover,
+
+\[
+	\operatorname{sd}(S^0)=S^0.
+\]
+
+The pair-cell complex used at the first seam has only the two zero-cells
+
+\[
+	[\{1\}:\{1\}],
+	\qquad
+	[\{T\}:\{T\}].
+\]
+
+It has no positive-dimensional cells and therefore carries no homotopy or subdivision choice.
+
+This can be seen directly in the first two blocks of \(R\).
+Identify the two vertices of \(C_1\) with \(e_0\) and \(Te_0\).
+The join rule away from the seam and the complementary-pair rule at the seam give an equivariant map
+
+\[
+	\xi\colon C_1\ot R\longrightarrow R.
+\]
+
+For \(g,h\in G\), define
+
+\begin{equation}\label{eq:even-amalgamation}
+	\begin{aligned}
+		\xi(\varnothing\ot r)&=r,\\
+		\xi(g\ot1)&=ge_0,\\
+		\xi(g\ot he_q)&=
+		\begin{cases}
+			ge_{q+1} & h=Tg,\\
+			0 & h=g.
+		\end{cases}
+	\end{aligned}
+\end{equation}
+
+On the first block, the positive-dimensional values are
+
+\begin{equation}\label{eq:even-binary-amalgamation}
+	\begin{array}{c|cc}
+		\xi & e_0 & Te_0 \\ \hline
+		e_0 & 0 & e_1 \\
+		Te_0 & Te_1 & 0.
+	\end{array}
+\end{equation}
+
+\medskip
+
+\begin{lemma}\label{l:even-amalgamation}
+	The map \(\xi\) is a \(G\)-equivariant chain map.
+\end{lemma}
+
+\begin{proof}
+	Equivariance is immediate.
+	Suppose first that \(h=Tg\).
+	The boundary of \(\xi(g\ot he_q)=ge_{q+1}\) is
+
+	\[
+		ge_q+Tge_q.
+	\]
+
+	The tensor boundary first removes \(g\), producing \(he_q=Tge_q\).
+	Its other term is \(g\ot\partial(he_q)\); of its two translates, \eqref{eq:even-amalgamation} kills the one labeled \(g\) and sends the one labeled \(Tg\) to \(ge_q\).
+	Suppose instead that \(h=g\).
+	The first tensor-boundary term is \(ge_q\), and the unique surviving translate in the second term is again \(ge_q\).
+	They cancel over \(\Ftwo\), agreeing with the zero in \eqref{eq:even-amalgamation}.
+
+	For \(q=0\), the same calculation uses \(\partial e_0=1\).
+	In particular,
+
+	\[
+		\partial(e_0\ot Te_0)
+		=
+		1\ot Te_0+e_0\ot1
+	\]
+
+	maps to
+
+	\[
+		Te_0+e_0
+		=
+		\partial e_1.
+	\]
+\end{proof}
+
+Let
+
+\[
+	\psi_1\colon C_1\longrightarrow R
+\]
+
+be the first-block identification.
+Using \eqref{eq:even-representation-cofaces} and \eqref{eq:even-binary-amalgamation}, one obtains
+
+\begin{equation}\label{eq:even-first-compatibility}
+	\xi d^0=s\psi_1=\xi d^1.
+\end{equation}
+
+For instance,
+
+\[
+	\xi d^0(e_0)
+	=
+	\xi\bigl((e_0+Te_0)\ot Te_0\bigr)
+	=
+	e_1,
+\]
+
+whereas
+
+\[
+	\xi d^1(e_0)
+	=
+	\xi\bigl(e_0\ot(e_0+Te_0)\bigr)
+	=
+	e_1.
+\]
+
+The calculation for \(Te_0\) is its translate.
+
+Define
+
+\begin{equation}\label{eq:even-psi-iteration}
+	\psi_n
+	=
+	\xi\bigl(\id\ot\psi_{n-1}\bigr)
+	\colon
+	C_1\ot C_{n-1}
+	\longrightarrow
+	R.
+\end{equation}
+
+\begin{proposition}\label{p:even-canonical-cocone}
+	The maps \(\psi_n\) satisfy \eqref{eq:even-cocone-identity}.
+\end{proposition}
+
+\begin{proof}
+	Formula \eqref{eq:even-representation-cofaces} inserts \(z\) and applies \(T\) to the factors on its right.
+	When the right-associated iteration reaches the inserted factor, it encounters one of the two expressions in \eqref{eq:even-first-compatibility}.
+	That pair is replaced by the block shift \(s\).
+	The remaining amalgamations are identical.
+\end{proof}
+
+Thus compatibility is still a condition, but it is not additional data.
+The selector is forced, the pair-cell complex is discrete, and the join and complementary-pair rules determine the binary map.
+Its required identity is the cellular boundary relation in \(S^\infty\).
+
+\section{Assembly over the simplex category}\label{s:even-assembly}
+
+\enlargethispage{2\baselineskip}
+
+Let \(\boldsymbol{\Delta}_{\mathrm{inj},+}\) be the category whose objects are
+
+\[
+	[-1]=\varnothing,[0],[1],\dots
+\]
+
+and whose morphisms are order-preserving injections.
+Augmented semisimplicial sets are presheaves on this category.
+Write
+
+\[
+	\operatorname{Nat}_{\leq n-1}\bigl(N,N^{\ot 2}\bigr)
+\]
+
+for natural transformations tested only on the full subcategory
+
+\[
+	[-1],[0],\dots,[n-1].
+\]
+
+Dualizing \(\psi_n\) and applying the covering lift gives the value on the top simplex:
+
+\begin{equation}\label{eq:even-local-operation}
+	\mu_n
+	\colon
+	(R^{(n)})^\vee
+	\xrightarrow{\ \psi_n^\vee\ }
+	C_n^\vee
+	\xrightarrow{\ \beta_n\ }
+	N(\Delta^{n-1})^{\ot 2}.
+\end{equation}
+
+Here
+
+\[
+	R^{(n)}
+	=
+	\Ftwo
+	\oplus
+	\bigoplus_{q=0}^{n-1}\Ftwo[G]e_q
+\]
+
+is the cellular complex of the \(n\)-th finite stage.
+The map \(\psi_n\) lands in \(R^{(n)}\).
+
+For fixed \(n\), the maps
+
+\[
+	\mu_1,\dots,\mu_n
+\]
+
+composed with the dual restrictions
+
+\[
+	(R^{(n)})^\vee\longrightarrow(R^{(k)})^\vee
+\]
+
+form the components of a graded map
+
+\[
+	\Phi_n
+	\colon
+	(R^{(n)})^\vee
+	\longrightarrow
+	\operatorname{Nat}_{\leq n-1}\bigl(N,N^{\ot 2}\bigr).
+\]
+
+\begin{theorem}\label{t:even-finite-assembly}
+	The map \(\Phi_n\) is a chain map.
+	Moreover, dual restriction on the source and simplex-category restriction on the target satisfy
+
+	\begin{equation}\label{eq:even-restriction-compatibility}
+		\operatorname{res}_{\boldsymbol{\Delta}}\Phi_{n+1}
+		=
+		\Phi_n\operatorname{res}_R^\vee.
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Dualizing \eqref{eq:even-cocone-identity} identifies the coefficient of every simplex face.
+	Equation \eqref{eq:even-boundary-defect} identifies that coefficient with the boundary term lost by the covering-basis lift.
+	Together, these are exactly the chain-map identity in the truncated natural-transformation complex.
+	The restriction square commutes because both routes retain the same components \(\mu_1,\dots,\mu_n\).
+\end{proof}
+
+Since
+
+\[
+	R=\colim_nR^{(n)},
+	\qquad
+	P=R^\vee=\lim_n(R^{(n)})^\vee,
+\]
+
+taking limits in the compatible squares gives
+
+\begin{equation}\label{eq:even-global-operation}
+	\Phi\colon P\longrightarrow\operatorname{Nat}\bigl(N,N^{\ot 2}\bigr),
+	\qquad
+	\mu_X\colon P\ot N(X)\longrightarrow N(X)^{\ot 2}.
+\end{equation}

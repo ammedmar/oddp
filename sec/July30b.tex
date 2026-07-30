@@ -1,0 +1,465 @@
+% !TEX root = ../main.tex
+
+\section{Alexander coordinates and the periodic coefficient tower}
+
+Fix an odd prime \(p\), put \(G=C_p\), and work over \(\Fp\).
+All semisimplicial objects are augmented.\anibal{Better to fix the augmented injective simplex category once and for all.}
+We use normalized augmented chains graded by number of vertices, and put
+\[
+	d=p-1.
+\]
+The purpose of this section is to isolate the universal construction
+\[
+	\widehat W
+	\longrightarrow
+	\operatorname{Nat}\bigl(N,N^{\ot p}\bigr)
+\]
+from its later evaluation on a semisimplicial object.
+The construction has one geometric ingredient, tensor transposition, and one nonformal ingredient, a strict comparison between the periodic coefficient tower and the Alexander-dual representation tower.
+
+\subsection{The primal totalization}
+
+Let
+\[
+	B=\partial\Delta(G),
+	\qquad
+	E_n=N(B^{*n}),
+\]
+where \(B^{*0}\) is the augmented join unit.
+Inserting the empty simplex in the \(i\)-th join position defines cofaces
+\[
+	\epsilon^i\colon E_n\longrightarrow E_{n+1}.
+\]
+Thus \(E^\bullet\) is an augmented cosimplicial chain complex.
+
+Let \(\underline n=\{0,\dots,n-1\}\), and write
+\[
+	N[n]=N\bigl(\Delta(\underline n)\bigr).
+\]
+The relabeling
+\[
+	\underline n\times G\cong G\times\underline n
+\]
+identifies a cell of \(B^{*n}\) with an incidence matrix whose columns are proper subsets of \(G\).
+Reading its rows gives a \(p\)-tuple of faces of \(\Delta(\underline n)\).
+This defines a canonical equivariant chain inclusion
+\[
+	t_n\colon E_n\longrightarrow N[n]^{\ot p}.
+\]
+\anibal{I think the statement already holds at the combinatorial level and this is simply the chain level version.}
+It commutes with cofaces: empty-column insertion on the source is carried to the tensor product of the simplex cofaces on the target.
+Consequently the maps \(t_n\) induce
+\[
+	t_{\emptyset}\colon
+	\operatorname{Tot}_{\Pi}(E^\bullet)
+	\longrightarrow
+	\operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
+\]
+
+The map \(t_{\emptyset}\) is completely canonical.
+It uses the dimension of a representation cell.
+The periodic coefficient tower instead detects its codimension, and therefore enters through a second form of the same transposition.
+
+\anibal{I think that maybe there is also a functor \([n] \to (\Delta^n)^{*p}\) and the statements in this subsection are best expressed at this level. Then a passing to chains gives the claims stated. no?}
+
+\subsection{The Alexander-coordinate functor}
+
+For a finite ordered set \(I\), let \(\mathcal P(I)\) be the chain complex with a basis element \(U\) for every subset \(U\subseteq I\), placed in degree
+\[
+	|U|_{\mathcal P}=|I|-|U|.
+\]
+Its differential adds one element to \(U\), with the Alexander incidence sign.
+An order-preserving injection \(I\to J\) sends \(U\) to its image together with the elements of \(J\) omitted by the injection.
+
+Complementation defines a natural chain isomorphism
+\[
+	A_I\colon
+	\mathcal P(I)
+	\xrightarrow{\ \cong\ }
+	N\bigl(\Delta(I)\bigr)
+\]
+which sends \(U\) to the face whose deleted-vertex set is \(U\).
+We write
+\[
+	\mathcal P[n]=\mathcal P(\underline n).
+\]
+The maps \(A_I\) extend by coend to a natural isomorphism of functors
+\[
+	A\colon\mathcal P\xrightarrow{\ \cong\ }N.
+\]
+\anibal{By coend? I don't think so, it is just a natural equivalence of functors, no?}
+Thus \(\mathcal P\) is the Alexander-coordinate presentation of \(N\), not a second chain functor.
+
+A degree-\(q\) natural transformation \(\mathcal P\to\mathcal P^{\ot p}\) is determined by elements
+\[
+	u_n\in
+	\bigl(\mathcal P[n]^{\ot p}\bigr)_{n+q}
+\]
+for all \(n\).
+Accordingly, there is a canonical identification
+\[
+	\operatorname{Nat}\bigl(\mathcal P,\mathcal P^{\ot p}\bigr)
+	\cong
+	\prod_{n\geq 0}
+	\Sigma^{-n}\mathcal P[n]^{\ot p}.
+\]
+\anibal{I am not sure about the suspensions there, didn't we incorporate the suspensions in the grading of \(\mathcal P\)?}
+The differential on the right has an internal part and a cosimplicial part. \anibal{Description below is insufficient. Make differential explicit.}
+On an element of degree \(q\), the latter sends the component in simplex dimension \(n-1\) to \((-1)^q\) times the alternating sum of its \(n\) simplex cofaces.
+\anibal{I think it is useful to say that \(\operatorname{Nat}\bigl(\mathcal P,\mathcal P^{\ot p}\bigr)\) is a coend, and that the formula on the right is an explicit computation of that over the augmented injective simplex category. Am I wrong?}
+
+\subsection{The Alexander-dual representation system}
+
+A cell of \(B^{*n}\) is an \(n\)-tuple
+\[
+	S=(S_0,\dots,S_{n-1})
+\]
+of proper subsets of \(G\), with the empty subset allowed.
+Put
+\[
+	|S|=\sum_i|S_i|.
+\]
+
+\begin{definition}\anibal{This is not the definition, this is a lemma making explicit the definition. We need a conceptual definition first. The paragraph after is doing a bit of that, but still insufficient.}
+	The Alexander-dual representation complex \(\operatorname{AD}_n\) is freely generated by symbols \(S^\dagger\), one for every cell \(S\) of \(B^{*n}\), in degree
+	\[
+		|S^\dagger|=nd-|S|.
+	\]
+	Its internal differential adds one incidence to one column, with the dual incidence sign, provided that the resulting column is still a proper subset of \(G\).\anibal{This needs more precision}
+\end{definition}
+
+This is the cellular Alexander dual of \(B^{*n}=S(n\bar\rho_p)\).\anibal{I think we need a definition of Alexander dual for this statement to make sense. It seems that it must be done in the combinatorial context with a note about the geometric relalization}.
+It is equivalently the complex of dual cells graded by representation codimension.
+No linear dual of the functor \(N\) is involved.
+
+When the \(i\)-th column is a top-dimensional face of \(B\), the one omitted incidence would fill that column to all of \(G\).
+Deleting the filled column defines a degree-zero map
+\[
+	r_i\colon
+	\operatorname{AD}_n
+	\longrightarrow
+	\operatorname{AD}_{n-1}.
+\]
+It is zero on cells whose \(i\)-th column is not top dimensional.
+Orient the dual cells so that the signs of these maps agree with the standard semisimplicial signs.
+
+\begin{proposition}
+	\label{p:july30b-ad-semisimplicial}
+	The complexes \(\operatorname{AD}_n\), with faces \(r_i\), form an augmented semisimplicial chain complex.
+\end{proposition}
+
+\begin{proof}
+	Adjoin temporarily the forbidden full column \(G\).
+	The incidence differential which adds elements to columns then splits uniquely into the internal differential of \(\operatorname{AD}_n\) and the terms which fill one column.
+	The latter terms are the maps \(r_i\).
+	The square of the enlarged incidence differential is zero.
+	Its components preserving the number of columns say that each \(r_i\) is a chain map, and its components deleting two filled columns give the semisimplicial identities.
+\end{proof}
+
+\begin{remark}
+	\label{r:july30b-variance}
+	Alexander duality reverses the variance of the empty-insertion maps.
+	Thus, in the outgoing convention used here, \(\operatorname{AD}_\bullet\) is semisimplicial rather than cosimplicial.
+	The resolution-valued convention gives the opposite cosimplicial system, whose cofaces insert the fundamental cycle of \(B\).
+\end{remark}
+
+\anibal{I feel again compelled to think about the underlying combinatorial structure first. I think that \(\mathcal P\) can be understood as suspended cochain on the combinatorial alexandre dual. That explains its contravariance.}
+
+\subsection{Alexander transposition}
+
+For \(g\in G\), let
+\[
+	U_g(S)=\{i\in\underline n\mid g\in S_i\}.
+\]
+Regard \(U_g(S)\) as a deleted-vertex subset, hence as a basis element of \(\mathcal P[n]\).
+Grid transposition defines
+\[
+	t_n^{\operatorname{AD}}\colon
+	\operatorname{AD}_n
+	\longrightarrow
+	\Sigma^{-n}\mathcal P[n]^{\ot p}
+\]
+by sending \(S^\dagger\) to the signed tensor of the \(U_g(S)\), ordered by \(g\in G\).
+\anibal{Is this not just the dual of the transposition map but after applying the combinatorial Alexander dual to both? I wonder if the direction of the map gets reversed, I don't think so though. }
+
+Indeed, if \(|S|=r\), then the target tensor has degree
+\[
+	\sum_{g\in G}\bigl(n-|U_g(S)|\bigr)
+	=
+	pn-r.
+\]
+After the shift by \(-n\), its degree is
+\[
+	pn-r-n=nd-r,
+\]
+which is the degree of \(S^\dagger\).
+Moreover,
+\[
+	\bigcap_{g\in G}U_g(S)=\varnothing
+\]
+because every column \(S_i\) is proper.
+This is the \(p\)-ary irreducibility condition in Alexander coordinates.
+Under \(A^{\ot p}\), it says that the corresponding \(p\) faces jointly cover the input simplex.
+
+\begin{proposition}[Alexander boundary defect]
+	\label{p:july30b-alexander-boundary-defect}
+	The maps \(t_n^{\operatorname{AD}}\) are equivariant.
+	For a homogeneous element \(x\in\operatorname{AD}_n\), they satisfy
+	\[
+		\partial t_n^{\operatorname{AD}}(x)
+		-
+		t_n^{\operatorname{AD}}(\partial x)
+		=
+		(-1)^{|x|}
+		\sum_{i=0}^{n-1}
+		(-1)^i
+		\mathcal P(\delta^i)^{\ot p}
+		t_{n-1}^{\operatorname{AD}}r_i(x).
+	\]
+\end{proposition}
+
+\anibal{This is a lemma for the ``remark'' you put after the proof.}
+
+\begin{proof}
+	Adding an incidence to the \(i\)-th representation column adds \(i\) to exactly one deleted-vertex subset \(U_g(S)\).
+	These are precisely the corresponding terms in the tensor differential.
+	The only unpaired term occurs when the added incidence fills the \(i\)-th column.
+	After transposition, the vertex \(i\) then belongs to every deleted-vertex subset.
+	Such a tensor is uniquely in the image of the \(i\)-th simplex coface.
+	Deleting the filled column gives \(r_i\).
+	The shift by the input degree contributes \((-1)^{|x|}\), and the simplex boundary contributes \((-1)^i\).
+	Translation in \(G\) permutes the rows and therefore gives the signed cyclic permutation of the target factors.
+\end{proof}
+
+In particular, \(t_n^{\operatorname{AD}}\) is not asserted to be a chain map in a fixed simplex dimension.
+Its defect is exactly the cosimplicial part of the differential in
+\(\operatorname{Nat}(\mathcal P,\mathcal P^{\ot p})\).\anibal{This seems to be the important statement, but it is not precise enough and the dependance on the previous ``lemma'' is not clear.}
+
+\subsection{The periodic coefficient system}
+
+Let \(W\) be the one-sided cyclic coefficient complex in the outgoing variance, and let\anibal{outgoing variance? What's that. use mathematical language. I think you simply mean the minimal resolution of F as F[Cp] module.}
+\[
+	\vartheta\colon
+	\Sigma^dW
+	\longrightarrow
+	W
+\]
+be its period face.\anibal{Its natural period is 2, I don't understand what you mean, i think you just mean a (p-1)-suspension.}
+Put
+\[
+	\mathcal W_n=\Sigma^{nd}W.
+\]
+Every face
+\[
+	r_i^{\mathcal W}\colon
+	\mathcal W_n
+	\longrightarrow
+	\mathcal W_{n-1}
+\]
+is the shifted period map \(\vartheta\).
+The semisimplicial identities hold because all faces are the same period map.
+\anibal{Is this a simplicial or cosimplicial object?}
+
+Let \(\widehat W\) be the complete periodic coefficient complex.
+\anibal{The minimal Tate complex: \(cofib(W^\vee \to W)\), or is it the fibre in this case?}
+There are compatible restriction maps
+\[
+	\pi_n\colon
+	\widehat W
+	\longrightarrow
+	\mathcal W_n
+\]
+satisfying
+\[
+	\vartheta\pi_n=\pi_{n-1}.
+\]
+\anibal{Define the generators as \(e_i\) and explicitly define the suspension and this maps}
+Degreewise, these maps identify
+\[
+	\widehat W
+	\cong
+	\lim_n\mathcal W_n.
+\]
+In the opposite, resolution-valued variance, the same statement is
+\[
+	\widehat W_{\mathrm{res}}
+	\cong
+	\operatorname*{colim}_n
+	\Sigma^{-nd}W_{\mathrm{res}}.
+\]
+\anibal{''opposite, resolution-valued variance'' this doesn't make sense to me. Do you mean taking the \(G\)-linear dual of \(W\)?}
+
+\begin{definition}
+	\label{d:july30b-ad-straightening}
+	An \emph{Alexander-dual straightening} is a family of equivariant chain maps
+	\[
+		C_n\colon
+		\mathcal W_n
+		\longrightarrow
+		\operatorname{AD}_n
+	\]
+	which is a strict map of semisimplicial chain complexes:
+	\[
+		r_iC_n=C_{n-1}\vartheta
+	\]
+	for every \(n\) and \(i\).
+\end{definition}
+
+This is the precise place where geometric straightening enters.
+A comparison of the stabilized complete resolutions exists abstractly, but it need not preserve the finite representation stages.
+Straightening lifts that comparison to the strict stagewise maps \(C_n\).
+In the resolution-valued variance, the same datum is a family of maps from \(N(B^{*n})\) to the one-sided resolution which carries fundamental-cycle insertion to the period map.
+The geometric period must be normalized by the Euler coordinate
+\[
+	e(\bar\rho_p)
+	=
+	\left(\frac{p-1}{2}\right)!
+	u^{(p-1)/2}
+\]
+for the displayed identities to hold strictly.\anibal{A lot of promises here, but it is missing the actual construction from the combinatorial data as in old/oddp.tex}
+
+\subsection{Universal assembly}
+
+\anibal{It seems to me that this section is formal. At present is way too long if that is the case.}
+
+Assume that an Alexander-dual straightening \(C_\bullet\) has been fixed.
+For \(w\in\widehat W\), define its value on the top generator of the standard \(n\)-vertex simplex by
+\[
+	\Theta_{\mathcal P}(w)[n]
+	=
+	t_n^{\operatorname{AD}}C_n\pi_n(w).
+\]
+
+\begin{theorem}[Universal Alexander assembly]
+	\label{t:july30b-universal-assembly}
+	The values above define an actual equivariant chain map
+	\[
+		\Theta_{\mathcal P}\colon
+		\widehat W
+		\longrightarrow
+		\operatorname{Nat}\bigl(\mathcal P,\mathcal P^{\ot p}\bigr).
+	\]
+	Conjugation by \(A\colon\mathcal P\cong N\) gives an actual equivariant chain map
+	\[
+		\Theta_N\colon
+		\widehat W
+		\longrightarrow
+		\operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
+	\]
+\end{theorem}
+
+\begin{proof}
+	Let \(w\) be homogeneous.
+	The maps \(C_n\) and \(\pi_n\) commute with their internal differentials.
+	Applying \cref{p:july30b-alexander-boundary-defect} gives
+	\[
+		\begin{aligned}
+			\partial\Theta_{\mathcal P}(w)[n]
+			-
+			\Theta_{\mathcal P}(\partial w)[n]
+			&=
+			(-1)^{|w|}
+			\sum_{i=0}^{n-1}
+			(-1)^i
+			\mathcal P(\delta^i)^{\ot p}
+			t_{n-1}^{\operatorname{AD}}
+			r_iC_n\pi_n(w)
+			\\
+			&=
+			(-1)^{|w|}
+			\sum_{i=0}^{n-1}
+			(-1)^i
+			\mathcal P(\delta^i)^{\ot p}
+			t_{n-1}^{\operatorname{AD}}
+			C_{n-1}\vartheta\pi_n(w)
+			\\
+			&=
+			(-1)^{|w|}
+			\sum_{i=0}^{n-1}
+			(-1)^i
+			\mathcal P(\delta^i)^{\ot p}
+			\Theta_{\mathcal P}(w)[n-1].
+		\end{aligned}
+	\]
+	This is exactly the chain-map identity in the product totalization which computes
+	\(\operatorname{Nat}(\mathcal P,\mathcal P^{\ot p})\).
+	The final assertion follows by conjugating with the natural chain isomorphism \(A\).
+\end{proof}
+
+\begin{remark}
+	\label{r:july30b-limit-totalization}
+	Two different operations are present in \cref{t:july30b-universal-assembly}.
+	The inverse limit
+	\[
+		\widehat W\cong\lim_n\Sigma^{nd}W
+	\]
+	stabilizes the coefficient tower.
+	The product totalization
+	\[
+		\operatorname{Nat}\bigl(\mathcal P,\mathcal P^{\ot p}\bigr)
+		\cong
+		\prod_n\Sigma^{-n}\mathcal P[n]^{\ot p}
+	\]
+	assembles the values in all simplex dimensions.
+	They should not be conflated as a single ordinary totalization of \(\Sigma^{d\bullet}W\).
+\end{remark}
+
+\subsection{Evaluation on a semisimplicial object}
+
+The old tensor-product construction is recovered by evaluating the universal map.
+For an augmented semisimplicial object \(X\), form
+\[
+	\mathfrak C_W(X)
+	=
+	\operatorname{Tot}
+	\left(
+		[n]\longmapsto
+		\Sigma^{nd}W\ot X_n
+	\right),
+\]
+where every face applies \(\vartheta\) to the coefficient and the corresponding face to \(X_n\).
+The maps \(C_n\) and \(t_n^{\operatorname{AD}}\) induce
+\[
+	\mu_X\colon
+	\mathfrak C_W(X)
+	\longrightarrow
+	N(X)^{\ot p}.
+\]
+The canonical restrictions \(\pi_n\) give a natural map
+\[
+	\widehat W\ot N(X)
+	\longrightarrow
+	\mathfrak C_W(X),
+\]
+and its composite with \(\mu_X\) is the evaluation of \(\Theta_N\) on \(X\).
+Thus tensoring with \(X\) is not needed to define the universal operation.
+It exhibits the connective factorization retained by the finite stages of the periodic tower.
+
+\subsection{Summary}
+
+The construction separates four roles.
+\begin{enumerate}
+	\item The primal maps \(B^{*n}\to\Delta(\underline n)^{*p}\) give the canonical map from \(\operatorname{Tot}_{\Pi}(E^\bullet)\) to \(\operatorname{Nat}(N,N^{\ot p})\).
+	\item Alexander coordinates turn the same incidence transposition into the degree-correct maps
+	\[
+		t_n^{\operatorname{AD}}\colon
+		\operatorname{AD}_n
+		\longrightarrow
+		\Sigma^{-n}\mathcal P[n]^{\ot p}.
+	\]
+	\item Straightening provides the strict semisimplicial comparison
+	\[
+		C_\bullet\colon
+		\Sigma^{d\bullet}W
+		\longrightarrow
+		\operatorname{AD}_\bullet.
+	\]
+	\item The inverse limit of the source stages and the product totalization of the simplex values produce
+	\[
+		\widehat W
+		\longrightarrow
+		\operatorname{Nat}\bigl(\mathcal P,\mathcal P^{\ot p}\bigr)
+		\cong
+		\operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
+	\]
+\end{enumerate}

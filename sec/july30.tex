@@ -1,0 +1,326 @@
+% !TEX root = ../main.tex
+
+\section{The cyclic diagonal from the Alexander-dual model}
+\label{s:july30-alexander-model}
+
+Fix an odd prime \(p\), put \(G=C_p\), and work over \(\Fp\).
+All semisimplicial objects are augmented.  We write \(N\) for normalized
+augmented chains, graded by number of vertices.  Thus the empty simplex
+has degree \(0\), a vertex has degree \(1\), and
+\[
+	N(X*Y)\cong N(X)\ot N(Y).
+\]
+
+Let \(W\) be the chosen periodic \(G\)-resolution.  The object to be
+constructed is an actual equivariant chain map
+\begin{equation}
+	\Theta_N\colon
+	W\longrightarrow
+	\operatorname{End}(N)(p)
+	=
+	\operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
+	\label{eq:july30-goal}
+\end{equation}
+The construction below has three parts: tensor transposition at the
+finite representation stages, assembly over all simplex dimensions, and
+transport through Alexander duality.  No carrier argument is used in
+any of these three parts.
+
+\subsection{The Alexander-dual presentation of \(N\)}
+
+For a finite ordered set \(I\), let \(P(I)\) have one basis element for
+every subset \(U\subseteq I\), in degree
+\[
+	|U|_P=|I|-|U|.
+\]
+Its differential adds one vertex at a time, with the incidence sign
+obtained by complementing the ordinary simplex boundary.
+
+Complementation gives a chain isomorphism
+\begin{equation}
+	A_I\colon
+	P(I)\xrightarrow{\ \cong\ }N(\Delta(I)).
+	\label{eq:july30-alexander}
+\end{equation}
+We fix the orientation sign once and for all so that \(A_I\) is a chain
+map.  The semisimplicial operators on \(P\) are transported through
+\eqref{eq:july30-alexander}.  Thus an injection \(I\hookrightarrow J\)
+sends an Alexander subset to its image together with the vertices of
+\(J\) omitted by the injection.
+
+The standard-simplex maps assemble by coend into a natural chain
+isomorphism
+\begin{equation}
+	A_X\colon P(X)\xrightarrow{\ \cong\ }N(X).
+	\label{eq:july30-natural-alexander}
+\end{equation}
+Thus \(P\) is not a second convention for chains.  It is an
+Alexander-dual presentation of the same augmented normalized-chain
+functor.
+
+\subsection{Finite representation stages}
+
+Put
+\[
+	B=\partial\Delta(G),
+	\qquad
+	E_n=B^{*n}\cong S(n\bar\rho_p),
+\]
+where \(E_0\) is the augmented join unit.  A cell of \(E_n\) is an
+\(n\)-tuple
+\[
+	\sigma=(S_0,\dots,S_{n-1}),
+	\qquad S_i\subsetneq G,
+\]
+with the empty subset allowed.
+
+Let \(D(E_n)\) be the cellular Alexander dual of \(E_n\).  This is a
+geometric dual-cell complex, not the linear dual of \(N\).  If a primal
+cell \(\sigma\) has augmented degree
+\[
+	r=\sum_i |S_i|,
+\]
+then the corresponding dual cell has degree
+\[
+	n(p-1)-r.
+\]
+
+Regard \(\sigma\) as an incidence grid with columns indexed by
+\(\underline n=\{0,\dots,n-1\}\) and rows indexed by \(G\).  Transpose
+the grid.  Its \(g\)-th row is the Alexander subset
+\[
+	F_g(\sigma)=\{i\in\underline n\mid g\in S_i\}.
+\]
+With the Koszul sign of grid transposition, this defines an actual
+equivariant graded map
+\begin{equation}
+	T_n\colon
+	D(E_n)\longrightarrow P(\underline n)^{\ot p}.
+	\label{eq:july30-transposition}
+\end{equation}
+
+The grading is the reason for using cellular Alexander duality on the
+representation side.  The tensor \(T_n(\sigma^\dagger)\) has total
+\(P\)-degree
+\[
+	pn-r.
+\]
+After subtracting the degree \(n\) of the input top generator, its
+relative degree is
+\[
+	(pn-r)-n=n(p-1)-r,
+\]
+exactly the degree of the dual representation cell.  Ordinary chains
+\(N(E_n)\), in which \(\sigma\) has degree \(r\), would give the wrong
+grading and the wrong direction for the differential.
+
+\subsection{The boundary defect is the input boundary}
+
+The map \(T_n\) takes values in the actual tensor power
+\(P(\underline n)^{\ot p}\).  It is not asserted to be a chain map at a
+fixed value of \(n\).
+
+Indeed, the dual-cell differential adds one incidence to a proper
+representation column.  Grid transposition adds the corresponding
+vertex to one Alexander subset.  These terms agree until the added
+incidence fills a column.  The latter term is absent from \(D(E_n)\);
+after transposition it is the tensor in which the corresponding input
+vertex belongs to every Alexander subset.
+
+Such an exceptional term is uniquely a coface of a tensor in dimension
+\(n-1\).  Consequently the failure of \(T_n\) to commute with the
+internal differential is precisely the alternating sum of the values on
+the faces of the input simplex.
+
+\begin{proposition}[Boundary-defect identity]
+	\label{p:july30-boundary-defect}
+	The maps \(T_n\) satisfy
+	\begin{equation}
+		\partial T_n-T_n\partial
+		=
+		\sum_{i=0}^{n-1}
+		(-1)^i
+		(\delta^i)_*^{\ot p}\,
+		T_{n-1}\partial_i^{\mathrm{rep}}.
+		\label{eq:july30-boundary-defect}
+	\end{equation}
+	Here \(\delta^i\) inserts the \(i\)-th input vertex and
+	\(\partial_i^{\mathrm{rep}}\) is the corresponding
+	representation-suspension face on dual cells.
+\end{proposition}
+
+\begin{proof}
+	The preceding incidence comparison pairs all ordinary differential
+	terms.  An unpaired tensor has a unique vertex \(i\) common to all
+	\(p\) Alexander subsets.  Delete that common vertex to obtain the
+	unique tensor in dimension \(n-1\); reinsertion is
+	\((\delta^i)_*^{\ot p}\).  On the representation side this is exactly
+	the face \(\partial_i^{\mathrm{rep}}\).  The grid-transposition sign
+	accounts for the tensor differential, and \((-1)^i\) is the input
+	simplex boundary sign.
+\end{proof}
+
+Equation \eqref{eq:july30-boundary-defect}, rather than a finite-stage
+chain-map assertion, is the identity required in the Hom complex of
+natural transformations.  In particular, no auxiliary quotient is
+needed: the terms which leave the distinguished finite-stage support are
+the input-boundary terms and must be retained.
+
+\subsection{The actual coefficient comparison}
+
+The remaining coefficient datum is also an actual map.  Since
+\(D(E_n)\) is already graded by representation codimension, its
+representation faces have degree zero.  Fix a family of equivariant chain
+maps
+\begin{equation}
+	C_n\colon W\longrightarrow D(E_n),
+	\qquad n\geq0,
+	\label{eq:july30-coefficient-comparison}
+\end{equation}
+which is augmentation preserving and strictly compatible with every
+representation face:
+\begin{equation}
+	\partial_i^{\mathrm{rep}}C_n=C_{n-1}.
+	\label{eq:july30-coefficient-compatibility}
+\end{equation}
+Equivalently, \(C_\bullet\) is a map from the constant
+semisimplicial coefficient system on \(W\) to the dual representation
+stages.
+
+The family \(C_\bullet\) is the strict representation comparison in the
+coefficient construction.  Geometrically, it is obtained from a chosen
+equivariant cellular straightening of the representation filtration,
+followed by cellular Alexander duality.  Its members are literal chain
+maps and \eqref{eq:july30-coefficient-compatibility} is a literal
+equality.  A family commuting only up to homotopy would not suffice.
+
+This is the only nonformal choice in the construction.  Once
+\(C_\bullet\) has been chosen, define actual simplexwise maps
+\begin{equation}
+	U_n
+	=
+	T_nC_n\colon
+	W\longrightarrow P(\underline n)^{\ot p}.
+	\label{eq:july30-universal-values}
+\end{equation}
+If the family \(C_\bullet\) has not yet been constructed, then neither
+has the cyclic diagonal.  No formal existence theorem below replaces
+this coefficient construction.
+
+\subsection{Assembly}
+
+A natural transformation \(P\to P^{\ot p}\) is determined by its values
+on the top generators of all standard simplices, not by its value in one
+fixed dimension.  The family \(\{U_n\}_{n\geq0}\) provides exactly these
+values.
+
+\begin{theorem}[Alexander assembly]
+	\label{t:july30-assembly}
+	The maps \eqref{eq:july30-universal-values} assemble into an actual
+	equivariant chain map
+	\[
+		\Theta_P\colon
+		W\longrightarrow
+		\operatorname{Nat}\bigl(P,P^{\ot p}\bigr).
+	\]
+\end{theorem}
+
+\begin{proof}
+	Apply \cref{p:july30-boundary-defect} to \(C_n(w)\).
+	Because \(C_n\) is a chain map, the internal representation
+	differential gives the value prescribed by the differential of \(w\).
+	Because of \eqref{eq:july30-coefficient-compatibility}, every
+	representation-face term is the coface of the value \(U_{n-1}(w)\).
+	Thus \eqref{eq:july30-boundary-defect} is exactly the chain-map
+	equation in
+	\(\operatorname{Nat}(P,P^{\ot p})\).
+
+	Semisimplicial Yoneda now extends the values \(U_n(w)\), simultaneously
+	for all \(n\), to a natural transformation.  This extension and all
+	maps entering it are actual chain maps.
+\end{proof}
+
+Conjugation by \eqref{eq:july30-natural-alexander} gives
+\begin{equation}
+	\Theta_N(w)_X
+	=
+	A_X^{\ot p}\,
+	\Theta_P(w)_X\,
+	A_X^{-1}.
+	\label{eq:july30-transport}
+\end{equation}
+Therefore \eqref{eq:july30-transport} is the required actual map
+\[
+	\Theta_N\colon
+	W\longrightarrow
+	\operatorname{End}(N)(p).
+\]
+No linear dual of \(N\) occurs.
+
+\subsection{The all-empty-insertion colimit}
+
+For completeness, let \(E_\Delta\) be the colimit of the \(E_n\) under
+all maps which insert empty join factors.  A nonempty simplex of
+\(E_\Delta\) has a unique reduced form as a finite ordered word of
+nonempty proper faces of \(\Delta(G)\).
+
+\begin{proposition}
+	\label{p:july30-full-coface}
+	The \(G\)-action on \(E_\Delta\) is free away from the empty simplex,
+	and its realization is contractible.
+\end{proposition}
+
+\begin{proof}
+	A nonidentity element of \(G\) fixes no nonempty proper subset of
+	\(G\), hence no nonempty reduced word.  Choose a vertex \(v\in B\).
+	Prepending the one-letter word \((v)\) is an extra degeneracy: the
+	face deleting \(v\) is the identity, and every other face commutes
+	with prepending after its index is shifted.  This contracts the
+	realization.
+\end{proof}
+
+Thus its nonempty normalized chains give a free resolution
+\(R_\Delta\).  This geometric fact does not make \(R_\Delta\) the source
+of \eqref{eq:july30-goal}.  Empty-column insertion leaves the primal
+cell degree \(r\) unchanged while replacing the relative Alexander
+degree
+\[
+	n(p-1)-r
+\]
+by
+\[
+	(n+1)(p-1)-r.
+\]
+Hence the ordinary colimit identifies representatives whose operation
+degrees differ by \(p-1\).  Representation suspension, not empty
+insertion, is the compatibility used by
+\eqref{eq:july30-coefficient-compatibility}.
+
+\subsection{Comparison with the usual Steenrod diagonal}
+
+An acyclic-carrier argument may be used after the construction to compare
+\(\Theta_N\) with a customary Steenrod diagonal and thereby identify the
+induced cohomology operations.  It does not define \(C_\bullet\), does
+not produce the universal values \(U_n\), and is not used to construct
+the map \(W\to\operatorname{End}(N)(p)\).
+
+\subsection{Conclusion}
+
+The construction is the composite
+\[
+	W
+	\xrightarrow{\ C_n\ }
+	D(E_n)
+	\xrightarrow{\ T_n\ }
+	P(\underline n)^{\ot p}
+	\quad\Longrightarrow\quad
+	W
+	\xrightarrow{\ \Theta_P\ }
+	\operatorname{End}(P)(p)
+	\xrightarrow{\ A_*\ }
+	\operatorname{End}(N)(p).
+\]
+The first arrow is the chosen strict representation comparison, the
+second is grid transposition, the middle implication is simultaneous
+assembly over all simplex dimensions, and the last arrow is Alexander
+transport.  These are the actual maps in the construction.
