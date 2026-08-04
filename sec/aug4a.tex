@@ -1,0 +1,289 @@
+% !TEX root = ../main.tex
+
+\providecommand{\Fp}{\mathbb F_p}
+\providecommand{\ot}{\otimes}
+\providecommand{\Nat}{\operatorname{Nat}}
+\providecommand{\Tot}{\operatorname{Tot}}
+\renewcommand{\susp}{\Sigma}
+\renewcommand{\Ch}{\operatorname{Ch}}
+
+\section{Natural diagonal maps}
+
+%We use homological grading with \(\partial(\susp^r x) = (-1)^r \susp^r \partial x\) and \((\partial \varphi)(x) = (-1)^{|\varphi|+1} \varphi(\partial x)\).
+%All identifications involving suspensions, tensor products, and linear duals use the standard Koszul interchange maps.
+
+\subsection{Bicomplex of natural diagonal maps}
+
+Let \(p\) be a prime and let \(N\) denote normalized semisimplicial chains over \(\Fp\).
+Write
+\[ \Nat(N)(p) = \operatorname{Nat}\bigl(N,N^{\ot p}\bigr) \]
+for the Hom complex of homogeneous natural transformations.
+A degree-\(m\) natural transformation is determined by its values
+\[ u_n \in \bigl(N[n]^{\ot p}\bigr)_{n+m} \]
+on the top simplices \([0,\ldots,n]\).
+Conversely, any such family defines a natural transformation by \(u_X(x) = N(x)^{\ot p}(u_n)\) for every \(n\)-simplex \(x \colon \Delta[n] \to X\).
+Thus evaluation on top simplices gives an isomorphism of graded vector spaces
+\begin{equation}\label{eq:aug4-natural-graded} \Nat(N)(p) \cong \prod_{n \geq 0} \susp^{-n} N[n]^{\ot p}. \end{equation}
+
+Define the bigraded vector space
+\[ C_{n,q} = \bigl(N[n]^{\ot p}\bigr)_q. \]
+The boundary of \(N[n]^{\ot p}\) is the vertical boundary.
+For \(n \geq 1\), let
+\[ \delta_n = \sum_{i=0}^n (-1)^i N(\delta^i)^{\ot p} \colon C_{n-1,q} \longrightarrow C_{n,q}. \]
+Define the horizontal boundary on \(C_{n-1,q}\) by
+\[ \partial_{\mathrm h} = (-1)^{q-n} \delta_n. \]
+Since each coface map is a chain map and \(\delta_{n+1}\delta_n = 0\), one has
+\[ \partial_{\mathrm v}^2 = \partial_{\mathrm h}^2 = 0 \qquad \text{and} \qquad \partial_{\mathrm v}\partial_{\mathrm h} + \partial_{\mathrm h}\partial_{\mathrm v} = 0. \]
+Thus \(C\) is a bicomplex with total degree \(q-n\).
+Its product totalization is
+\[ \Tot^\Pi(C)_m = \prod_{n \geq 0} C_{n,n+m} \]
+with boundary \((\partial x)_n = \partial_{\mathrm v}x_n + \partial_{\mathrm h}x_{n-1}\).
+
+\begin{lemma}\label{l:aug4-natural-totalization}
+	Evaluation on top simplices induces an isomorphism of chain complexes
+	\[ \Nat(N)(p) \cong \Tot^\Pi(C). \]
+\end{lemma}
+
+\begin{proof}
+	Let \(u\) have degree \(m\).
+	Evaluating \(\partial u = \partial \circ u - (-1)^m u \circ \partial\) on the top simplex gives
+	\[ (\partial u)_n = \partial u_n - (-1)^m \sum_{i=0}^n (-1)^i N(\delta^i)^{\ot p}(u_{n-1}). \]
+	Since \(u_{n-1} \in C_{n-1,n+m-1}\), its horizontal boundary is \((-1)^{m+1}\delta_n(u_{n-1})\), which is the second term above.
+\end{proof}
+
+The same argument applies to augmented normalized chains.
+For \(n \geq -1\), evaluation on top simplices gives
+\[ \Nat(N_a)(p) \cong \prod_{n \geq -1} \susp^{-n} N_a[n]^{\ot p}. \]
+The bottom level \(n=-1\) records the empty simplex and its coface contributes the augmentation term.
+
+We will also use the suspended augmented functor \(\susp N_a\), whose top \(n\)-simplex has degree \(n+1\).
+For this functor the same argument gives
+\begin{equation}\label{eq:aug4-suspended-augmented-totalization} \Nat(\susp N_a)(p) \cong \prod_{n \geq -1} \susp^{-(n+1)} \bigl(\susp N_a[n]\bigr)^{\ot p}. \end{equation}
+
+\subsection{Pairing}
+
+The join defines a chain map
+\[ * \colon \susp N_a[n] \ot \susp N_a[n] \longrightarrow \susp N_a[n]. \]
+For disjoint faces \(S,T \subseteq [n]\), set \([S]*[T] = \epsilon_n(S,T)[S \cup T]\), where \(\epsilon_n(S,T)\) orders the concatenation \(S,T\) increasingly, and set the join to zero when \(S \cap T \neq \varnothing\).
+Let \(\omega_n\) be the basis cochain which takes value \(1\) on \([0,\ldots,n]\) and vanishes on every other face.
+The formula
+\[ \langle x,y \rangle_n = \omega_n(x*y) \]
+defines a nondegenerate pairing of degree \(n+1\) satisfying
+\[ \langle \partial x,y \rangle_n + (-1)^{|x|} \langle x,\partial y \rangle_n = 0. \]
+The primal class occupies the left slot in this pairing.
+The induced chain isomorphism is
+\[ \mathrm D_n^a \colon \susp N_a[n] \xrightarrow{\ \cong\ } \susp^{n+1}\bigl(\susp N_a[n]\bigr)^\vee. \]
+
+Define the boundary subcomplex
+\[ B(n) = \operatorname{span}\{[S] \mid S \subsetneq [n]\} \subseteq \susp N_a[n]. \]
+Since \(\susp N[n] \cong \susp N_a[n]/\Fp[\varnothing]\), restriction of \(\mathrm D_n^a\) gives
+\[ B(n) \xrightarrow{\ \cong\ } \susp^n N[n]^\vee. \]
+Dualizing gives the combinatorial Alexander duality isomorphism
+\begin{equation}\label{eq:aug4-alexander-duality} \mathrm D_n \colon N[n] \xrightarrow{\ \cong\ } \susp^n B(n)^\vee. \end{equation}
+
+\subsection{Predual}
+
+Taking tensor powers in \eqref{eq:aug4-alexander-duality} gives
+\[ \susp^{-n}N[n]^{\ot p} \xrightarrow{\ \cong\ } \susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}. \]
+This suggests defining
+\begin{equation}\label{eq:aug4-predual-definition} \Nat(N)(p)^\circ = \bigoplus_{n \geq 0} \susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}. \end{equation}
+Since every \(B(n)\) is finite-dimensional, one has an isomorphism of graded vector spaces
+\[ \bigl(\Nat(N)(p)^\circ\bigr)^\vee \cong \prod_{n \geq 0} \susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p} \cong \Nat(N)(p). \]
+
+\subsection{Predual bicomplex}
+
+Define
+\[ C^\circ_{n,q} = \left(\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right)_q. \]
+Its direct-sum totalization is
+\[ \Tot^\oplus(C^\circ)_m = \bigoplus_{n \geq 0} C^\circ_{n,m-n} = \bigoplus_{n \geq 0}\left(\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right)_m. \]
+Each bidegree is finite-dimensional, but a fixed total-degree diagonal can contain infinitely many nonzero columns.
+This is why the direct sum here and the product in \(\Tot^\Pi(C)\) are essential.
+
+The fixed Koszul conventions and the maps \(\mathrm D_n\) give perfect pairings
+\[ \susp^{-n}N[n]^{\ot p} \ot \susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p} \longrightarrow \Fp. \]
+Define the boundary \(\partial^\circ\) by the adjunction identity
+\begin{equation}\label{eq:aug4-predual-boundary} \langle \partial u,x \rangle = (-1)^{|u|+1}\langle u,\partial^\circ x \rangle. \end{equation}
+The target-boundary summand transposes to a vertical boundary preserving \(n\), and the domain-boundary summand transposes to a horizontal boundary lowering \(n\).
+Nondegeneracy gives
+\[ (\partial_{\mathrm v}^\circ)^2 = (\partial_{\mathrm h}^\circ)^2 = 0 \qquad \text{and} \qquad \partial_{\mathrm v}^\circ\partial_{\mathrm h}^\circ + \partial_{\mathrm h}^\circ\partial_{\mathrm v}^\circ = 0. \]
+
+\begin{lemma}\label{l:aug4-predual}
+	There is a natural \(\Sigma_p\)-equivariant isomorphism of chain complexes
+	\[ \Nat(N)(p) \cong \bigl(\Tot^\oplus(C^\circ)\bigr)^\vee. \]
+\end{lemma}
+
+\begin{proof}
+	Alexander duality and finite-dimensional linear duality give \((C^\circ_{n,-q})^\vee \cong C_{n,q}\).
+	Equation \eqref{eq:aug4-predual-boundary} is exactly the boundary formula on the linear dual.
+	Dualizing the direct-sum totalization therefore gives \((\Tot^\oplus(C^\circ))^\vee \cong \Tot^\Pi(C)\), and \cref{l:aug4-natural-totalization} finishes the proof.
+\end{proof}
+
+Consequently, for every chain complex \(V\), transposition gives
+\begin{equation}\label{eq:aug4-hom-adjunction} \operatorname{Hom}_{\Ch}\bigl(V,\Nat(N)(p)\bigr) \cong \operatorname{Hom}_{\Ch}\bigl(\Nat(N)(p)^\circ,V^\vee\bigr). \end{equation}
+The augmented construction is obtained by replacing \(B(n)\) with \(\susp N_a[n]\) and allowing \(n \geq -1\).
+The inclusions \(B(n) \to \susp N_a[n]\) assemble into an inclusion of predual bicomplexes.
+
+\section{Representation spheres}
+
+From now on, fix an odd prime \(p\), write \(G=C_p=\langle\rho\rangle\), and set \(d=p-1\).
+Order \(G\) as \(1,\rho,\ldots,\rho^{p-1}\), and put
+\[ \mathrm S = \partial\Delta(G). \]
+The realization of \(\mathrm S\) is the unit sphere of the reduced regular representation \(\bar\rho_p\).
+
+\subsection{Fundamental-cycle insertions}
+
+Let
+\[ z = \partial[1,\rho,\ldots,\rho^{p-1}] \in \bigl(\susp N_a(\mathrm S)\bigr)_d. \]
+The cycle \(z\) is \(G\)-invariant because the cyclic permutation of its vertices has sign \((-1)^d=1\).
+For \(n \geq -1\), define
+\[ J_n = \bigl(\susp N_a(\mathrm S)\bigr)^{\ot(n+1)} \qquad \text{and} \qquad J_{-1} = \Fp. \]
+For \(0 \leq i \leq n\), define the degree-\(d\) map
+\begin{equation}\label{eq:aug4-zeta} \zeta_i(a_0 \ot \cdots \ot a_{n-1}) = a_0 \ot \cdots \ot a_{i-1} \ot z \ot \rho^{-1}a_i \ot \cdots \ot \rho^{-1}a_{n-1}. \end{equation}
+The maps \(\zeta_i \colon J_{n-1} \to J_n\) are equivariant chain maps and satisfy
+\[ \zeta_j\zeta_i = \zeta_i\zeta_{j-1} \qquad \text{for} \qquad i<j. \]
+
+\subsection{Cellular Alexander dual}
+
+Define
+\[ \operatorname{AD}_n = C_*^{\mathrm{cell}}\bigl(\Delta(G)^{n+1};\Fp\bigr) \qquad \text{and} \qquad \operatorname{AD}_{-1} = \Fp. \]
+For a proper face \(S \subsetneq G\), pair \(S\) with the complementary cell \(\Delta(G\setminus S)\) using the sign which orders \(S,G\setminus S\) as \(G\).
+On tensor powers use the Koszul pairing
+\begin{equation}\label{eq:aug4-representation-pairing} \left\langle \bigotimes_{i=0}^n S_i,\bigotimes_{i=0}^n C_i \right\rangle_n = (-1)^{\sum_{i<j}|C_i||S_j|}\prod_{i=0}^n\langle S_i,C_i\rangle. \end{equation}
+This is a perfect pairing
+\[ (J_n)_r \ot (\operatorname{AD}_n)_{(n+1)d-r} \longrightarrow \Fp \]
+satisfying
+\[ \langle \partial x,y \rangle_n + (-1)^{|x|}\langle x,\partial y \rangle_n = 0. \]
+Let \(r_i \colon \operatorname{AD}_n \to \operatorname{AD}_{n-1}\) be the adjoint of \(\zeta_i\).
+It applies the cellular augmentation to factor \(i\), deletes that factor, and applies \(\rho\) to every factor on its right.
+
+\subsection{Alexander transposition}
+
+Let \(\mathcal P([n])\) have one basis element \([U]\) for every \(U \subseteq [n]\), in degree \(n+1-|U|\), with differential
+\[ \partial[U] = \sum_{i \in [n]\setminus U} (-1)^{\operatorname{pos}_{[n]\setminus U}(i)-1}[U \cup \{i\}]. \]
+Complementation gives a natural chain isomorphism
+\[ \mathcal P([n]) \xrightarrow{\ \cong\ } \susp N_a[n] \qquad \text{by} \qquad [U] \longmapsto [[n]\setminus U]. \]
+
+Write a basis cell of \(\operatorname{AD}_n\) as \(C=C_0\times\cdots\times C_n\) with \(\varnothing \neq C_i \subseteq G\).
+For \(g \in G\), put \(F_g(C)=\{i \in [n] \mid g \in C_i\}\).
+Let \(\epsilon_{\mathrm{tr}}(C)\) be the sign changing the column order on \(\{(i,g) \mid g \in C_i\}\) into the row order.
+Define
+\[ \mathfrak t_n(C) = \epsilon_{\mathrm{tr}}(C)\bigotimes_{g \in G}[[n]\setminus F_g(C)]. \]
+The column twist is
+\[ \Theta_n(C_0\times\cdots\times C_n) = C_0\times\rho C_1\times\cdots\times\rho^nC_n. \]
+Put \(\widetilde{\mathfrak t}_n = \mathfrak t_n\Theta_n\) and \(\widetilde{\mathfrak t}_{-1}=\operatorname{id}_{\Fp}\).
+
+\begin{proposition}[Alexander-transposition identity]\label{p:aug4-transposition}
+	For \(n \geq 0\) and homogeneous \(x \in \operatorname{AD}_n\) of degree \(q\), one has
+	\begin{equation}\label{eq:aug4-transposition-defect} \partial\widetilde{\mathfrak t}_n(x) - \widetilde{\mathfrak t}_n(\partial x) = (-1)^q\sum_{i=0}^n(-1)^i\mathcal P(\delta^i)^{\ot p}\widetilde{\mathfrak t}_{n-1}(r_ix). \end{equation}
+\end{proposition}
+
+\begin{proof}
+	Deleting a nonsingleton incidence gives the same internal boundary term before and after transposition.
+	Deleting a singleton column gives the corresponding coface term.
+	The twist \(\Theta_n\) converts ordinary column deletion into \(r_i\).
+\end{proof}
+
+Define the strict inverse limit
+\[ \lim \operatorname{AD}_\bullet = \left\{(x_n)_{n \geq -1} \in \prod_{n \geq -1}\operatorname{AD}_n \mid r_ix_n=x_{n-1}\right\}. \]
+By \cref{p:aug4-transposition}, the maps \(\widetilde{\mathfrak t}_n\) give an equivariant chain map
+\begin{equation}\label{eq:aug4-limit-to-natural} \lim \operatorname{AD}_\bullet \longrightarrow \Nat(\susp N_a)(p). \end{equation}
+
+\section{Equivariant subdivisions}
+
+\subsection{Selectors and pair cells}
+
+Choose, for every nonempty proper subset \(A \subset G\), an element \(x_A \in A\) such that
+\[ x_{\rho A} = \rho x_A \qquad \text{and} \qquad \rho^{-1}x_A \notin A. \]
+The resulting simplicial map \(g_x \colon \operatorname{sd}\mathrm S \to \mathrm S\) satisfies
+\[ (g_x)_*\operatorname{sd}_* = \operatorname{id}_{\susp N_a(\mathrm S)}. \]
+
+For \(\varnothing \neq C \subseteq A \subsetneq G\), let \([A:C]\) be the Boolean interval oriented by the order on \(A\setminus C\).
+Its boundary is
+\[ \partial[A:C] = \sum_{a \in A\setminus C}(-1)^{\operatorname{pos}_{A\setminus C}(a)-1}\bigl([A:C\cup\{a\}]-[A\setminus\{a\}:C]\bigr). \]
+Let \(s_{\mathrm{pair}}[A:C]\) be the signed sum of the flags from \(C\) to \(A\) in \(\operatorname{sd}\mathrm S\).
+Using the cellular Alexander orientation, define
+\[ q(A \ot C) = \begin{cases}\epsilon_{\mathrm{pair}}(A,C)[A:G\setminus C] & A\cup C=G,\\0 & A\cup C\neq G.\end{cases} \]
+Then
+\begin{equation}\label{eq:aug4-pair-cell-identities} (g_x)_*s_{\mathrm{pair}}q(a \ot z)=a \qquad \text{and} \qquad (g_x)_*s_{\mathrm{pair}}q(z \ot \rho^{-1}a)=a. \end{equation}
+
+\subsection{Binary and higher straightening}
+
+Define the stacked complex
+\[ \mathcal R = \Fp \oplus \bigoplus_{k \geq 0}\susp^{kd}\bigl(\susp N_a(\mathrm S)\bigr)^+. \]
+For a nonempty face \(A \subsetneq G\), its boundary in block \(k\) is
+\[ \partial(\susp^{kd}A) = \begin{cases}\susp^{kd}\partial A & |A|>1,\\1 & |A|=1\text{ and }k=0,\\\susp^{(k-1)d}z & |A|=1\text{ and }k>0.\end{cases} \]
+Let \(s_{\mathcal R}\) be the degree-\(d\) block translation sending \(1\) to \(z\).
+Write
+\[ \mathcal R(m) = \Fp \oplus \bigoplus_{0 \leq k<m}\susp^{kd}\bigl(\susp N_a(\mathrm S)\bigr)^+. \]
+
+Below total degree \(d\), define \(\xi_x\) by the signed join, with zero on intersecting faces.
+Above total degree \(d\), define it by \((g_x)_*s_{\mathrm{pair}}q\) and place the result in the next block.
+The empty face is the unit.
+
+\begin{proposition}[Binary straightening]\label{p:aug4-binary-straightening}
+	The map
+	\[ \xi_x \colon \susp N_a(\mathrm S) \ot \susp N_a(\mathrm S) \longrightarrow \mathcal R \]
+	is equivariant, is a chain map, and satisfies
+	\[ \xi_x(a \ot z) = s_{\mathcal R}(a) \qquad \text{and} \qquad \xi_x(z \ot \rho^{-1}a) = s_{\mathcal R}(a). \]
+\end{proposition}
+
+\begin{proof}
+	Below the seam this is the ordinary join-chain map.
+	Above the seam the pair-cell boundary is the tensor boundary.
+	At the seam the fundamental-cycle term from the join boundary cancels the bottom boundary of the next block.
+	The two identities are \eqref{eq:aug4-pair-cell-identities}.
+\end{proof}
+
+Extend \(\xi_x\) only in its second variable to \(\susp N_a(\mathrm S) \ot \mathcal R \to \mathcal R\) by block translation.
+No extension to \(\mathcal R \ot \mathcal R\) is used.
+Define \(c_0^{\mathrm{cell}}=\operatorname{id}_{\Fp}\) and recursively define
+\[ c_m^{\mathrm{cell}} = \xi_x\bigl(\operatorname{id} \ot c_{m-1}^{\mathrm{cell}}\bigr) \colon J_{m-1} \longrightarrow \mathcal R(m). \]
+The binary identities imply
+\begin{equation}\label{eq:aug4-all-insertions} c_{n+1}^{\mathrm{cell}}\zeta_i = s_{\mathcal R}c_n^{\mathrm{cell}} \qquad \text{for} \qquad 0 \leq i \leq n. \end{equation}
+
+\subsection{Comparison with the minimal resolution}
+
+Let \(W\) be the connective minimal resolution with \(W_q=\Fp[G]\langle e_q\rangle\) for \(q \geq 0\) and
+\[ \partial e_q = \begin{cases}(1+\rho+\cdots+\rho^{p-1})e_{q-1} & q>0\text{ even},\\(\rho-1)e_{q-1} & q\text{ odd}.\end{cases} \]
+For \(n \geq -1\), let \(W_{\leq(n+1)d}\) be the finite truncation with trivial top \(G\)-module, and define
+\[ L(n)_r = \operatorname{Hom}_{\Fp}\bigl((W_{\leq(n+1)d})_{(n+1)d-r},\Fp\bigr). \]
+The adjoint of truncation is a degree-\(d\) chain map \(\iota_n \colon L(n-1) \to L(n)\).
+
+Choose an augmentation-preserving equivariant chain map
+\[ c_1^{\mathrm{alg}} \colon \susp N_a(\mathrm S) \longrightarrow L(0). \]
+There is a unique scalar \(a \in \Fp^\times\) such that
+\[ c_1^{\mathrm{alg}}(z) = a(1+\rho+\cdots+\rho^{p-1})f_d. \]
+Its nonvanishing follows from
+\[ e(\bar\rho_p) = \left(\frac{p-1}{2}\right)!u^{(p-1)/2} \neq 0. \]
+Translating \(c_1^{\mathrm{alg}}\) blockwise gives maps \(c_{n+1}^{\mathrm{alg}} \colon \mathcal R(n+1) \to L(n)\) satisfying
+\[ c_{n+1}^{\mathrm{alg}}s_{\mathcal R} = a\iota_n c_n^{\mathrm{alg}}. \]
+Set \(c_0^{\mathrm{alg}}=\operatorname{id}_{\Fp}\), and define
+\begin{equation}\label{eq:aug4-hn} h_n = a^{-(n+1)}c_{n+1}^{\mathrm{alg}}c_{n+1}^{\mathrm{cell}} \colon J_n \longrightarrow L(n). \end{equation}
+Then
+\begin{equation}\label{eq:aug4-hn-compatibility} h_n\zeta_i = \iota_nh_{n-1} \qquad \text{for} \qquad 0 \leq i \leq n. \end{equation}
+
+\subsection{Assembly}
+
+Let \(s_n \colon W_{\leq(n+1)d} \to \operatorname{AD}_n\) be the adjoint of \(h_n\) with respect to the representation pairing and the coefficient pairing.
+Equation \eqref{eq:aug4-hn-compatibility} gives
+\[ r_is_n = s_{n-1}\pi_{n,n-1}. \]
+Therefore, for every \(w \in W\), the family \((s_n\pi_n(w))_{n \geq -1}\) belongs to \(\lim\operatorname{AD}_\bullet\).
+This defines an equivariant chain map
+\[ W \longrightarrow \lim\operatorname{AD}_\bullet. \]
+Composing with \eqref{eq:aug4-limit-to-natural} gives
+\begin{equation}\label{eq:aug4-main-map} \Phi \colon W \longrightarrow \Nat(\susp N_a)(p). \end{equation}
+
+\begin{theorem}\label{t:aug4-main-map}
+	The map \(\Phi\) is an equivariant quasi-isomorphism.
+\end{theorem}
+
+\begin{proof}
+	Both complexes have homology \(\Fp\) concentrated in degree \(0\).
+	For the natural-operation complex this is the standard acyclic-model calculation on simplices.
+	At level \(n=-1\), every comparison map is the identity of \(\Fp\), so \(\Phi\) induces the identity on degree-zero homology.
+\end{proof}
+
+\begin{remark}
+	The degree-zero image consists of unit-padded operations and their cyclic translates.
+	The augmented Alexander--Whitney diagonal is not homogeneous for the vertex-count grading on \(\susp N_a\), so it is not the degree-zero image of \(e_0\).
+\end{remark}

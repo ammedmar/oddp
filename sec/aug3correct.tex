@@ -1,0 +1,162 @@
+% !TEX root = ../main.tex
+
+\providecommand{\Fp}{\mathbb F_p}
+\providecommand{\ot}{\otimes}
+\providecommand{\Nat}{\operatorname{Nat}}
+\providecommand{\pNat}{\operatorname{pNat}}
+\providecommand{\Tot}{\operatorname{Tot}}
+\renewcommand{\susp}{\Sigma}
+\renewcommand{\Ch}{\operatorname{Ch}}
+\providecommand{\AD}{\operatorname{AD}}
+
+
+\subsection{Algebraic preliminaries}
+
+\(\partial_{\susp M}=-\partial_M\)
+
+\subsection{Simplicial preliminaries}
+
+We work on the semisimplicial context, both augmented and not.
+We denote their corresponding functors of chains by \(N \colon \simplex^n \to \Ch\) and \(N_a \colon \simplex^n_a \to \Ch\).
+
+\section{Universal diagonal maps}
+
+
+\subsection{Bicomplex of natural diagonal maps}
+
+%Consider a prime \(p\) and the functor \(N\) of normalized semisimplicial chains with coefficients in \(\Fp\).
+Write \(\Nat_N(p) \defeq \operatorname{Nat}\bigl(N,N^{\ot p}\bigr)\) for the chain complex of natural transformations.
+Since each of these is completely determined by its values on top-dimensional generators, there is an isomorphism of graded vector spaces
+\begin{equation}\label{eq:as_graded_modules}
+	\Nat_N(p)\cong\prod_{n\geq0}\susp^{-n}N[n]^{\ot p},
+\end{equation}
+where the suspension appears since a degree \(m\) map sends a degree \(n\) element to one of degree \(n+m\).
+
+\medskip
+
+The transferred differential can be described as resulting from the product totalization of the bicomplex associated to the cosemisimplicial chain complex \(n\mapsto N[n]^{\ot p}\).
+Explicitly, this bicomplex is
+\[
+C_{n,q} = \big( N[n]^{\ot p} \big)_q, \qquad n \geq 0,
+\]
+with vertical and horizontal boundaries
+\[
+\partial_{\mathrm v} \colon C_{n,q}\longrightarrow C_{n,q-1}, \qquad
+\partial_{\mathrm h} \colon C_{n-1,q}\longrightarrow C_{n,q}
+\]
+defined respectively by the boundary of \(N[n]^{\ot p}\) and by the alternating sum of the cofaces \(N(\delta^i)^{\ot p}\) with the sign \((-1)^{q-n}\).
+Its product totalization is
+\[
+\Tot^\Pi(C)_m=\prod_{n\geq0}C_{n,n+m},
+\]
+with boundary
+\[
+(\partial x)_n=\partial_{\mathrm v}x_n+\partial_{\mathrm h}x_{n-1}.
+\]
+In particular, the graded vector space underlying \(\Tot^\Pi(C)\) is the right-hand side of \eqref{eq:as_graded_modules}.
+
+\begin{lemma}\label{l:natural_operations_totalization}
+	Evaluation on top simplices induces an isomorphism of chain complexes
+	\[
+	\Nat_N(p)\cong\Tot^\Pi(C).
+	\]
+\end{lemma}
+
+\subsection{Pairing}
+
+Consider the augmented semisimplex category \(\simplex^a_{inj}\) and let \(N_a[n]\) denote the standard chain complex.
+In particular, \([\varnothing]\) has degree \(0\), and
+\begin{equation}\label{eq:augmented_quotient}
+	N_a[n]\big/\Fp[\varnothing]\cong\susp N[n].
+\end{equation}
+The join defines a product
+\[
+* \colon N_a[n]\ot N_a[n] \longrightarrow N_a[n],
+\]
+and the top simplex, a trace map
+\[
+\omega_n \colon N_a[n] \longrightarrow \Fp.
+\]
+Together, they define a non-degenerate pairing
+\[
+\angles{x,y} = \omega_n(x*y)
+\]
+of degree \(n+1\) satisfying
+\[
+\angles{\partial x,y}+(-1)^{|x|}\angles{x,\partial y}=0.
+\]
+We denote the induced chain isomorphism by
+\[
+\rD_n^a \colon N_a[n] \xrightarrow{\ \cong\ }\susp^{n+1} N_a^\vee [n], \qquad
+x \longmapsto \angles{x,-}.
+\]
+Using \eqref{eq:augmented_quotient} we obtain an induced isomorphism
+\[
+\rD_n\colon N[n]\xrightarrow{\ \cong\ }\susp^n N_a^\vee\, \mathrm S(n),
+\]
+where \(\mathrm S(n)\) is the combinatorial boundary of \(\Delta^n_a\).
+
+\subsection{Pre-dual}
+
+Taking \(p\)-fold tensor powers gives
+\[
+\susp^{-n}N[n]^{\ot p}
+\xrightarrow{\ \cong\ }
+\susp^{-n}\bigl(\susp^nN_a^\vee\mathrm S(n)\bigr)^{\ot p}.
+\]
+Together with \cref{l:natural_operations_totalization}, these isomorphisms identify \(\Nat_N(p)\), as a graded vector space, with
+\[
+\Nat_N(p)\cong\prod_{n\geq0}\susp^{-n}\bigl(\susp^nN_a^\vee\mathrm S(n)\bigr)^{\ot p}.
+\]
+This suggests defining a pre-dual directly by
+\[
+\pNat_N(p)\defeq\bigoplus_{n\geq0}\susp^n\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}.
+\]
+Since every \(N_a\mathrm S(n)\) is finite-dimensional,
+\[
+\left[\susp^n\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}\right]^\vee
+\cong
+\susp^{-n}\bigl(\susp^nN_a^\vee\mathrm S(n)\bigr)^{\ot p}.
+\]
+Consequently, as graded vector spaces,
+\[
+\bigl(\pNat_N(p)\bigr)^\vee
+\cong
+\prod_{n\geq0}\susp^{-n}\bigl(\susp^nN_a^\vee\mathrm S(n)\bigr)^{\ot p}
+\cong
+\Nat_N(p).
+\]
+
+We next describe the transferred boundaries of \(\Nat_N(p)\) to \(\pNat_N(p)\) at the level of bicomplexes.
+Set
+\[
+C^\circ_{n,q}\defeq\Bigl(\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}\Bigr)_q,
+\qquad n\geq0,
+\]
+whose vertical boundary is \((-1)^n\) times the boundary of \(\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}\), and whose horizontal boundary
+\[
+\partial^\circ_{\mathrm h}\colon C^\circ_{n,q}\longrightarrow C^\circ_{n-1,q}
+\]
+is the alternating sum of the \(p\)-fold tensor powers of the maps \(\bigl(\rD_nN(\delta^i)\rD_{n-1}^{-1}\bigr)^\vee\).
+This is a bicomplex of total degree \(n+q\), and by construction its direct-sum totalization is
+\[
+\Tot^\oplus(C^\circ)_j=\bigoplus_{n\geq0}C^\circ_{n,j-n}=\pNat_N(p).
+\]
+
+\subsection{Co/semisimplicial interpretation}
+
+A cosemisimplicial chain complex \(X^\bullet\) gives a bicomplex whose horizontal maps raise the cosemisimplicial degree and whose total degree is \(q-n\).
+Its product totalization has underlying graded vector space \(\prod_{n\geq0}\susp^{-n}X^n\).
+Dually, a semisimplicial chain complex \(Y_\bullet\) gives a bicomplex whose horizontal maps lower the semisimplicial degree and whose total degree is \(n+q\).
+Its direct-sum totalization has underlying graded vector space \(\bigoplus_{n\geq0}\susp^nY_n\).
+We use the standard totalization signs in both cases.
+
+For the pre-dual bicomplex set
+\[
+[n] \mapsto K_n=\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}
+\]
+The Alexander adjoints of the cofaces define face maps \(K_n\to K_{n-1}\), whose alternating sum is \(\partial_{\mathrm h}^\circ\).
+They make \(K_\bullet\) a semisimplicial chain complex, and
+\[
+\pNat_N(p)=\Tot^\oplus(K_\bullet)=\bigoplus_{n\geq0}\susp^nK_n=\bigoplus_{n\geq0}\susp^{-n(p-1)}\bigl(N_a\mathrm S(n)\bigr)^{\ot p}
+\]

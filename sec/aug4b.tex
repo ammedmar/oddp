@@ -1,0 +1,118 @@
+\section{From the pre-dual to representation spheres}
+
+Fix an odd prime \(p\) and write \(G\) for the cyclic group of order \(p\).
+We write \(\Delta_a[G]\) for the standard augmented simplex together with a bijection between its vertices and the elements of \(G\), and \(\mathrm S(G)\) for its combinatorial boundary.
+The realization of \(\mathrm S(G)\) is the unit sphere of the reduced regular representation of \(G\).
+We write \(N_a[G]\) for the augmented chains of \(\Delta_a[G]\).
+
+\subsection{Symmetric monoidal property}
+
+The decompositions
+\[
+N_a[n]\cong N_a[0]^{\ot(n+1)},\qquad N_a[G]\cong N_a[0]^{\ot G}
+\]
+and the symmetric monoidal structure give an isomorphism of chain complexes
+\begin{equation}\label{eq:augmented-transposition}
+	\tau_n^a \colon N_a[n]^{\ot G}\cong\bigotimes_{g\in G}\bigotimes_{i=0}^nN_a[0]\xrightarrow{\ \cong\ }\bigotimes_{i=0}^n\bigotimes_{g\in G}N_a[0]\cong N_a[G]^{\ot(n+1)}
+\end{equation}
+Up to the Koszul sign, \(\tau_n^a\) maps a basis element \(\bigotimes_{g \in G} [T_g] \in N_a[n]^{\otimes G}\) to \(\bigotimes_{i=0}^n [S_i]\), where \(S_i = \{g \in G \mid i \in T_g\}\).
+
+Recall from \cref{???} that \(K_\bullet^a\) is a semisimplicial chain complex with \(K_n^a\) isomorphic to \(\bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\).\anibal{We will need to add this example to S1.4}
+Using \(\susp^{-n}\tau_n^a\) we can transfer this cosimplicial structure to \(K_\bullet^\tau\), defined by  \(K_n^\tau \defeq \susp^{-n} N_a[G]^{\ot(n+1)}\) and \(K^\tau[\delta_i] = ...\)
+
+\anibal{most of what is below is not necessary. I want the for of the maps only}
+
+We can transfer the semisimplicial structure on \(\set[\big]{[n] \mapsto \bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}}\)
+
+The coface \(\delta^i \colon [n-1] \to [n]\) induces, by Alexander adjunction in every \(G\)-indexed factor, a face map
+\[
+d_i^a\colon\bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\longrightarrow\bigl(\susp^{-(n-1)}N_a[n-1]\bigr)^{\ot G}
+\]
+It vanishes on \(\bigotimes_{g\in G}[T_g]\) unless \(i\in T_g\) for every \(g\in G\), and otherwise deletes \(i\) from every \(T_g\) and reindexes along \(\delta^i\).
+
+The isomorphism \eqref{eq:augmented-transposition} induces
+\[
+\tau_n^a\colon\bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\xrightarrow{\ \cong\ }\susp^{-np}N_a[G]^{\ot(n+1)}
+\]
+On its target, let
+\[
+r_i^a\colon\susp^{-np}N_a[G]^{\ot(n+1)}\longrightarrow\susp^{-(n-1)p}N_a[G]^{\ot n}
+\]
+apply the functional dual to \([G]\) in the \(i\)-th factor and omit that factor, with the sign induced by the tensor permutation in \(\tau_n^a\).
+The description on basis tensors gives
+\[
+r_i^a\tau_n^a=\tau_{n-1}^a d_i^a
+\]
+The maps \(r_i^a\) satisfy the semisimplicial identities because the maps \(d_i^a\) do.
+Consequently, the maps \(\tau_n^a\) assemble into an isomorphism of semisimplicial chain complexes.
+
+\subsection{Passage to ordinary chains}
+
+As established in the previous section, the pre-dual semisimplicial chain complex for ordinary chains is the subcomplex
+\[
+K_n=\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot G}
+\]
+of \(\bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\).
+A basis tensor \(\bigotimes_{g\in G}[T_g]\) belongs to \(K_n\) precisely when \(T_g\subsetneq[n]\) for every \(g\in G\).
+Under \(\tau_n^a\), this condition is equivalent to
+\[
+\bigcap_{i=0}^nS_i=\varnothing
+\]
+Therefore \eqref{eq:augmented-transposition} restricts to an isomorphism of semisimplicial chain complexes
+\begin{equation}\label{eq:ordinary-transposition}
+	\tau_n\colon K_n\xrightarrow{\ \cong\ }\widetilde K_n
+\end{equation}
+where
+\[
+\widetilde K_n=\susp^{-np}\operatorname{span}\left\{[S_0]\ot\cdots\ot[S_n]\in N_a[G]^{\ot(n+1)}\mid\bigcap_{i=0}^nS_i=\varnothing\right\}
+\]
+
+\subsection{Passage to representation spheres}
+
+Let \(\pi\colon N_a[G]\to N_a\mathrm S(G)\) be the graded projection which fixes every proper face and kills \([G]\).
+For \(n\geq0\), put
+\[
+E_n=\mathrm S(G)^{*(n+1)},\qquad J_n=N_a(E_n)\cong N_a\mathrm S(G)^{\ot(n+1)}
+\]
+The realization of \(E_n\) is the representation sphere \(S\bigl((n+1)\bar\rho_p\bigr)\).
+
+Applying \(\pi\) in every column after transposition defines a canonical \(G\)-equivariant graded map
+\begin{equation}\label{eq:predual-to-representation-spheres}
+	\kappa_n\colon K_n\xrightarrow{\ \tau_n\ }\widetilde K_n\longrightarrow\susp^{-np}J_n
+\end{equation}
+It preserves a transposed matrix when every column \(S_i\) is proper and kills it otherwise.
+On the \(n\)-th summand of the totalization it has the form
+\[
+\susp^n\kappa_n\colon\susp^nK_n\longrightarrow\susp^{-n(p-1)}J_n
+\]
+
+The maps \(\kappa_n\) are not semisimplicial.
+Indeed, the \(i\)-th face of \(\widetilde K_n\) is supported precisely on matrices with \(S_i=G\), while \(\pi^{\ot(n+1)}\) kills precisely those matrices.
+This is a structural failure rather than a failure confined to particular chain degrees.
+
+It is also the only failure of \(\kappa_n\) to commute with the chain boundaries.
+Let \(\omega_G\colon N_a[G]\to\Fp\) extract the coefficient of \([G]\), and set
+\[
+z=\partial[1,\rho,\ldots,\rho^{p-1}]\in N_a\mathrm S(G)
+\]
+Then
+\[
+\pi\partial-\partial\pi=z\omega_G
+\]
+The cycle \(z\) is \(G\)-invariant and has degree \(p-1\).
+Insertion of \(z\) in the \(i\)-th column, with the cyclic reindexing transported from the face maps, defines
+\[
+\widehat\zeta_i\colon\susp^{-(n-1)p}J_{n-1}\longrightarrow\susp^{-np}J_n
+\]
+of degree \(-1\).
+
+Let \(d_i^\circ\colon K_n\to K_{n-1}\) denote the signed \(i\)-th pre-dual face map.
+The tensor-product boundary gives
+\begin{equation}\label{eq:predual-sphere-defect}
+	\partial\kappa_n-\kappa_n\partial=\sum_{i=0}^n\widehat\zeta_i\kappa_{n-1}d_i^\circ
+\end{equation}
+The identity says that a full column is deleted by the semisimplicial face map and restored as the fundamental cycle of \(\mathrm S(G)\).
+
+Hence the first stage is semisimplicial through the augmented and ordinary transposition maps.
+Projection to the representation spheres is a graded map with the controlled defect \eqref{eq:predual-sphere-defect}, but it does not yet induce a chain map from \(\Tot^\oplus(K_\bullet)\).
+The next stage must absorb the fundamental-cycle insertions into the splice construction.
