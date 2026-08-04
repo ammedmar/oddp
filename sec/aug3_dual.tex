@@ -1,0 +1,1692 @@
+\providecommand{\Fp}{\mathbb F_p}
+\providecommand{\ot}{\otimes}
+\providecommand{\Nat}{\operatorname{Nat}}
+\providecommand{\Tot}{\operatorname{Tot}}
+\renewcommand{\susp}{\Sigma}
+\renewcommand{\Ch}{\operatorname{Ch}}
+\providecommand{\AD}{\operatorname{AD}}
+
+
+\section{Natural diagonal maps}
+
+\subsection{Bicomplex of natural diagonal maps}
+
+Consider a prime \(p\) and the functor \(N\) of normalized semisimplicial chains with coefficients in \(\Fp\).
+A homogeneous natural transformation
+\[
+u\colon N\longrightarrow N^{\ot p}
+\]
+is completely determined by its values on the top-dimensional basis generators.
+This defines an isomorphism of graded vector spaces
+\begin{equation}\label{eq:as_graded_modules}
+	\Nat(N)(p)\cong\prod_{n\geq0}\susp^{-n}N[n]^{\ot p}.
+\end{equation}
+
+To promote this isomorphism to one of chain complexes, define the bigraded vector space \(C\) by
+\[
+C_{n,q}=\bigl(N[n]^{\ot p}\bigr)_q,\qquad n\geq0.
+\]
+The boundary of \(N[n]^{\ot p}\) defines the vertical boundary
+\[
+\partial_{\mathrm v}\colon C_{n,q}\longrightarrow C_{n,q-1}.
+\]
+The alternating sum of the cofaces is
+\[
+\delta_n=\sum_{i=0}^n(-1)^iN(\delta^i)^{\ot p}\colon C_{n-1,q}\longrightarrow C_{n,q}.
+\]
+Define the horizontal boundary by
+\[
+\partial_{\mathrm h}\big|_{C_{n-1,q}}=(-1)^{q-n}\delta_n\colon C_{n-1,q}\longrightarrow C_{n,q}.
+\]
+Since each \(N(\delta^i)^{\ot p}\) is a chain map and \(\delta_{n+1}\delta_n=0\), one has
+\[
+\partial_{\mathrm v}^2=\partial_{\mathrm h}^2=0,\qquad \partial_{\mathrm v}\partial_{\mathrm h}+\partial_{\mathrm h}\partial_{\mathrm v}=0.
+\]
+Thus \(C\) is a bicomplex whose total degree is \(q-n\).
+
+Its product totalization is
+\[
+\Tot^\Pi(C)_m=\prod_{n\geq0}C_{n,n+m},
+\]
+with boundary
+\[
+(\partial x)_n=\partial_{\mathrm v}x_n+\partial_{\mathrm h}x_{n-1}.
+\]
+No filtration is required for this definition; the product is taken along each diagonal \(q-n=m\).
+
+\begin{lemma}\label{l:natural_operations_totalization}
+	Evaluation on top simplices induces an isomorphism of chain complexes
+	\[
+	\Nat(N)(p)\cong\Tot^\Pi(C).
+	\]
+\end{lemma}
+
+\begin{proof}
+	The graded isomorphism is \cref{eq:as_graded_modules}.
+	Let \(u\) be homogeneous of degree \(m\).
+	Its Hom boundary is
+	\[
+	\partial u=\partial\circ u-(-1)^m u\circ\partial.
+	\]
+	Evaluating on the top simplex gives
+	\[
+	(\partial u)_n=\partial u_n-(-1)^m u_{[n]}\partial[0,\ldots,n].
+	\]
+	Since
+	\[
+	\partial[0,\ldots,n]=\sum_{i=0}^n(-1)^iN(\delta^i)[0,\ldots,n-1],
+	\]
+	naturality implies
+	\[
+	(\partial u)_n=\partial u_n-(-1)^m\sum_{i=0}^n(-1)^iN(\delta^i)^{\ot p}(u_{n-1}).
+	\]
+	Here \(u_{n-1}\in C_{n-1,n+m-1}\), and therefore
+	\[
+	\partial_{\mathrm h}u_{n-1}=(-1)^{m+1}\delta_n(u_{n-1})=-(-1)^m\delta_n(u_{n-1}).
+	\]
+	This is precisely the boundary of \(\Tot^\Pi(C)\).
+\end{proof}
+
+\subsection{Pairing}
+
+Let
+\[
+A(n)=\susp N_a\bigl(\Delta[n]\bigr),
+\]
+so that \(A(n)\) is the augmented chain complex of the standard \(n\)-simplex graded by cardinality.
+In particular, \([\varnothing]\) has degree \(0\).
+
+The join defines a chain map
+\[
+*\colon A(n)\ot A(n)\longrightarrow A(n),
+\]
+where the join of two basis faces is \(0\) when they intersect and is their signed union otherwise.
+Let
+\[
+\omega_n\colon A(n)\longrightarrow\Fp
+\]
+be the basis cochain taking the value \(1\) on \([0,\ldots,n]\) and \(0\) on every other basis face.
+The join and \(\omega_n\) define a non-degenerate pairing
+\[
+\angles{x,y}=\omega_n(x*y)
+\]
+of degree \(n+1\) satisfying
+\[
+\angles{\partial x,y}+(-1)^{|x|}\angles{x,\partial y}=0.
+\]
+We denote the induced chain isomorphism by
+\[
+\rD_n^a\colon A(n)\xrightarrow{\ \cong\ }\susp^{n+1}A(n)^\vee,\qquad x\longmapsto\angles{x,-}.
+\]
+
+Since
+\[
+\susp N[n]\cong A(n)/\Fp[\varnothing],
+\]
+dualizing the quotient gives
+\[
+\bigl(\susp N[n]\bigr)^\vee\cong\{\varphi\in A(n)^\vee\mid\varphi([\varnothing])=0\}.
+\]
+Define the subcomplex
+\[
+B(n)=\operatorname{span}\{[S]\mid S\subsetneq[0,\ldots,n]\}\subseteq A(n).
+\]
+For \(x\in A(n)\), one has
+\[
+\rD_n^a(x)([\varnothing])=\angles{x,[\varnothing]}=\omega_n(x),
+\]
+so \(\rD_n^a(x)\) vanishes on \([\varnothing]\) if and only if \(x\in B(n)\).
+The restriction of \(\rD_n^a\) therefore gives an isomorphism
+\[
+B(n)\xrightarrow{\ \cong\ }\susp^{n+1}\bigl(\susp N[n]\bigr)^\vee\cong\susp^nN[n]^\vee.
+\]
+Since these complexes are finite-dimensional, dualizing gives the combinatorial Alexander duality isomorphism
+\[
+\rD_n\colon N[n]\xrightarrow{\ \cong\ }\susp^nB(n)^\vee.
+\]
+
+\subsection{Pre-dual}
+
+Taking \(p\)-fold tensor powers gives
+\[
+\susp^{-n}N[n]^{\ot p}\xrightarrow{\ \cong\ }\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+\]
+Together with \cref{l:natural_operations_totalization}, these isomorphisms identify \(\Nat(N)(p)\), as a graded vector space, with
+\[
+\Nat(N)(p)\cong\prod_{n\geq0}\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+\]
+
+This suggests defining the pre-dual directly by
+\[
+\Nat(N)(p)^\circ\defeq\bigoplus_{n\geq0}\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}.
+\]
+Since every \(B(n)\) is finite-dimensional,
+\[
+\left[\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right]^\vee\cong\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+\]
+Consequently, as graded vector spaces,
+\[
+\bigl(\Nat(N)(p)^\circ\bigr)^\vee\cong\prod_{n\geq0}\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}\cong\Nat(N)(p).
+\]
+We next transfer the boundary of \(\Nat(N)(p)\) to \(\Nat(N)(p)^\circ\).
+
+\subsection{Explicit bicomplex}
+
+Define the underlying bigraded vector space \(C^\circ\) by
+\[
+C^\circ_{n,q}=\left(\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right)_q,\qquad n\geq0.
+\]
+Its direct-sum totalization is
+\[
+\Tot^\oplus(C^\circ)_m=\bigoplus_{n\geq0}C^\circ_{n,m-n}=\bigoplus_{n\geq0}\left(\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right)_m.
+\]
+
+For \(0\leq i\leq n\), transport \(N(\delta^i)\) through Alexander duality and then take its linear dual.
+This defines the Alexander adjoint
+\[
+(\delta^i)^\dagger=\left(\rD_nN(\delta^i)\rD_{n-1}^{-1}\right)^\vee\colon\susp^{-n}B(n)\longrightarrow\susp^{-(n-1)}B(n-1).
+\]
+For a proper face \(T\subsetneq[0,\ldots,n]\), it is given by
+\[
+(\delta^i)^\dagger\bigl(\susp^{-n}[T]\bigr)=\begin{cases}(-1)^{|\{j>i\mid j\notin T\}|}\susp^{-(n-1)}\bigl[(\delta^i)^{-1}(T\setminus\{i\})\bigr],&i\in T,\\0,&i\notin T.\end{cases}
+\]
+Define
+\[
+\delta_n^\dagger=\sum_{i=0}^n(-1)^i\bigl((\delta^i)^\dagger\bigr)^{\ot p}\colon C^\circ_{n,q}\longrightarrow C^\circ_{n-1,q}.
+\]
+
+Let \(\partial_n\) denote the internal boundary of \((\susp^{-n}B(n))^{\ot p}\).
+Define the vertical and horizontal boundaries by
+\[
+\partial_{\mathrm v}^\circ=(-1)^n\partial_n\colon C^\circ_{n,q}\longrightarrow C^\circ_{n,q-1},
+\]
+and
+\[
+\partial_{\mathrm h}^\circ=-\delta_n^\dagger\colon C^\circ_{n,q}\longrightarrow C^\circ_{n-1,q}.
+\]
+The maps \((\delta^i)^\dagger\) are chain maps and satisfy the adjoints of the coface identities, so
+\[
+\delta_{n-1}^\dagger\delta_n^\dagger=0.
+\]
+The factor \((-1)^n\) in the vertical boundary changes sign under the horizontal boundary, and therefore
+\[
+(\partial_{\mathrm v}^\circ)^2=(\partial_{\mathrm h}^\circ)^2=0,\qquad \partial_{\mathrm v}^\circ\partial_{\mathrm h}^\circ+\partial_{\mathrm h}^\circ\partial_{\mathrm v}^\circ=0.
+\]
+Thus \(C^\circ\) is a bicomplex with total degree \(n+q\).
+
+The boundary on its direct-sum totalization is
+\[
+\partial=\partial_{\mathrm v}^\circ+\partial_{\mathrm h}^\circ.
+\]
+Under the graded identification above, this boundary is transpose to the boundary of \(\Nat(N)(p)\).
+
+\begin{lemma}\label{l:natural_operations_predual}
+	There is a natural isomorphism of chain complexes
+	\[
+	\Nat(N)(p)\cong\bigl(\Tot^\oplus(C^\circ)\bigr)^\vee.
+	\]
+\end{lemma}
+
+\begin{proof}
+	Alexander duality and finite-dimensional linear duality give
+	\[
+	\bigl(C^\circ_{n,-q}\bigr)^\vee\cong C_{n,q}.
+	\]
+	The factor \((-1)^n\) in \(\partial_{\mathrm v}^\circ\) is the suspension sign arising from the outer suspension \(\susp^n\), while the minus sign in \(\partial_{\mathrm h}^\circ\) is the sign in the Hom boundary.
+	Consequently, the vertical and horizontal boundaries of \(C^\circ\) are transpose to those of \(C\).
+	Dualizing the direct-sum totalization therefore gives
+	\[
+	\bigl(\Tot^\oplus(C^\circ)\bigr)^\vee\cong\Tot^\Pi(C)\cong\Nat(N)(p).
+	\]
+\end{proof}
+
+In particular,
+\[
+\Nat(N)(p)^\circ=\Tot^\oplus(C^\circ)
+\]
+as chain complexes, and
+\[
+\Nat(N)(p)\cong\bigl(\Nat(N)(p)^\circ\bigr)^\vee.
+\]
+Consequently, for every chain complex \(V\), transposition gives a natural isomorphism
+\[
+\Hom_{\Ch}\bigl(V,\Nat(N)(p)\bigr)\cong\Hom_{\Ch}\bigl(\Nat(N)(p)^\circ,V^\vee\bigr).
+\]
+
+The augmented construction is obtained by replacing \(B(n)\) with \(A(n)\) and allowing \(n\geq-1\).
+The inclusions
+\[
+B(n)\longrightarrow A(n)
+\]
+assemble into an inclusion of pre-dual bicomplexes
+\[
+C^\circ\longrightarrow C_a^\circ.
+\]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%\section{Natural diagonal maps}
+%
+%\subsection{Bicomplex of natural diagonal maps}
+%
+%Consider a prime \(p\) and the functor \(N\) of semisimplicial chains with coefficients in \(\Fp\).
+%A natural transformation
+%\[
+%u \colon N \longrightarrow N^{\ot p}
+%\]
+%is completely determined by its values on top dimensional basis generators.
+%This defines an isomorphism of graded vector spaces
+%\begin{equation}\label{eq:as_graded_modules}
+%	\Nat(N)(p)\cong\prod_{n\ge0}\susp^{-n}N[n]^{\ot p}.
+%\end{equation}
+%To promote this isomorphism to one of chain complexes define the bicomplex \(C\) by
+%\[
+%C^{n,m}=\bigl(\susp^{-n}N[n]^{\ot p}\bigr)_m, \qquad n\ge0.
+%\]
+%\anibal{Do we need a filtration to speak of the totalizations below? Also, since degrees are reduced I would think that subindices are preferable. DO not speak of differential, boundary is better.}
+%The boundary of \(N[n]^{\ot p}\) defines the vertical boundary
+%\[
+%d_{\mathrm v}\colon C^{n,m}\longrightarrow C^{n,m-1}.
+%\]
+%The alternating sum of the cofaces,
+%\[
+%\delta_n=\sum_{i=0}^n(-1)^iN(\delta^i)^{\ot p},
+%\]
+%preserves the ordinary chain degree and therefore, after the suspension by \(n\), induces
+%\[
+%d_{\mathrm h}\colon C^{n-1,m}\longrightarrow C^{n,m-1}, \qquad d_{\mathrm h}=(-1)^{m+1}\delta_n.
+%\]
+%\anibal{This is not a horizontal boundary. I think I suggested the wrong regrading. I now think that it is better to have \(C^{n,q}\) with \(m=q+n \)so it is horizontal}
+%Since each \(N(\delta^i)^{\ot p} \colon N[n]^{\ot p} \to N[n+1]^{\ot p}\) is a chain map and \(\delta_{n+1}\delta_n = 0\) one has
+%\[
+%d_{\mathrm v}^2=d_{\mathrm h}^2=0, \qquad d_{\mathrm v}d_{\mathrm h}+d_{\mathrm h}d_{\mathrm v}=0.
+%\]
+%
+%Its product totalization is
+%\[
+%\Tot^\Pi(C)_m=\prod_{n\ge0}C^{n,m},
+%\]
+%equipped boundary
+%\[
+%d_{\Tot}=d_{\mathrm v}+d_{\mathrm h}.\anibal{This should be \(\partial\)}
+%\]
+%
+%\begin{lemma}\label{l:natural_operations_totalization}
+%	Evaluation on top simplices induces an isomorphism of chain complexes
+%	\[
+%	\Nat(N)(p)\cong\Tot^\Pi(C).
+%	\]
+%\end{lemma}
+%
+%\begin{proof}
+%	The graded isomorphism is \cref{eq:as_graded_modules}.
+%	It therefore suffices to compare the differentials.
+%	Let \(u\) be homogeneous of degree \(m\).
+%	Its Hom differential is
+%	\[
+%	Du=\partial u-(-1)^m u\partial.
+%	\]
+%	Evaluating on the top simplex gives
+%	\[
+%	(Du)_n=\partial u_n-(-1)^m u_{[n]}\partial[0,\ldots,n].
+%	\]
+%	Since
+%	\[
+%	\partial[0,\ldots,n]=\sum_{i=0}^n(-1)^iN(\delta^i)[0,\ldots,n-1],
+%	\]
+%	naturality implies
+%	\[
+%	(Du)_n=\partial u_n-(-1)^m\sum_{i=0}^n(-1)^iN(\delta^i)^{\ot p}(u_{n-1}),
+%	\]
+%	which is precisely the differential of \(\Tot^\Pi(C)\).
+%\end{proof}
+%
+%%The same construction applies to augmented normalized chains.
+%%Let \(N_a\) denote normalized chains on the augmented semi-simplicial category and define
+%%\[
+%%C_a^{n,m}=\bigl(\susp^{-n}N_a[n]^{\ot p}\bigr)_m, \qquad n\ge-1.
+%%\]
+%%The internal differential together with the alternating sums of the cofaces again defines a bicomplex.
+%%Its product totalization satisfies
+%%\[
+%%\Nat(N_a)(p)\cong\Tot^\Pi(C_a).
+%%\]
+%%The additional column
+%%\[
+%%C_a^{-1,*}=\susp N_a[-1]^{\ot p}
+%%\]
+%%accounts for the augmentation, and the unique coface
+%%\[
+%%[-1]\longrightarrow[0]
+%%\]
+%%provides the first horizontal differential.
+%%
+%%The ordinary normalized chains are the quotient
+%%\[
+%%N[n]=N_a[n]/\Fp[\varnothing].
+%%\]
+%\anibal{The commente out content doesn't seem needed.}
+%
+%\subsection{Pairing}
+%
+%Let
+%\[
+%A(n)=\susp N_a\bigl(\Delta[n]\bigr),
+%\]
+%so that \(A(n)\) is the augmented chain complex of the standard \(n\)-simplex graded by cardinality.
+%In particular, \([\varnothing]\) has degree \(0\).
+%
+%The join defines a chain map
+%\[
+%*\colon A(n)\ot A(n)\longrightarrow A(n),
+%\]
+%where the join of two basis faces is \(0\) when they intersect and is their signed union otherwise.
+%Let
+%\[
+%\omega_n\colon A(n)\longrightarrow\Fp
+%\]
+%be the basis cochain defined by the top simplex \([0,\ldots,n]\).
+%The join and \(\omega_n\) define a non-degenerate pairing
+%\[
+%\angles{x,y}=\omega_n(x*y)
+%\]
+%of degree \(n+1\) satisfying
+%\[
+%\angles{\partial x,y}+(-1)^{|x|}\angles{x,\partial y}=0.
+%\]
+%We denote the induced chain isomorphism by
+%\[
+%\rD_n^a\colon A(n)\xrightarrow{\ \cong\ }\susp^{n+1}A(n)^\vee,\qquad x\longmapsto\angles{x,-}.
+%\]
+%
+%Since
+%\[
+%\susp N[n]\cong A(n)/\Fp[\varnothing],
+%\]
+%dualizing the quotient gives
+%\[
+%\bigl(\susp N[n]\bigr)^\vee\cong\{\varphi\in A(n)^\vee\mid\varphi([\varnothing])=0\}\subseteq A(n)^\vee.
+%\]
+%Under \(\rD_n^a\), this subcomplex corresponds to
+%\[
+%B(n)=\operatorname{span}\{[S]\mid S\subsetneq[0,\ldots,n]\}\subseteq A(n).
+%\]
+%Indeed,
+%\[
+%\rD_n^a(x)([\varnothing])=\angles{x,[\varnothing]}=\omega_n(x),
+%\]
+%so \(\rD_n^a(x)\) vanishes on \([\varnothing]\) precisely when \(x\) has no top-dimensional component.
+%
+%The restriction of \(\rD_n^a\) therefore gives an isomorphism
+%\[
+%B(n)\xrightarrow{\ \cong\ }\susp^{n+1}\bigl(\susp N[n]\bigr)^\vee\cong\susp^nN[n]^\vee.
+%\]
+%Since the complexes are finite-dimensional, dualizing this isomorphism gives
+%\[
+%\rD_n\colon N[n]\xrightarrow{\ \cong\ }\susp^nB(n)^\vee.
+%\]
+%
+%\subsection{Pre-dual bicomplex}
+%
+%Taking \(p\)-fold tensor powers of \(\rD_n\) gives
+%\[
+%\susp^{-n}N[n]^{\ot p}\xrightarrow{\ \cong\ }\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+%\]
+%Together with \cref{l:natural_operations_totalization}, these levelwise isomorphisms identify \(\Nat(N)(p)\) with the product
+%\[
+%\Nat(N)(p)\cong\prod_{n\geq0}\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p},
+%\]
+%equipped with the differential transported from the bicomplex \(C\).
+%
+%\medskip
+%This description suggests defining the pre-dual directly by
+%\[
+%\Nat(N)(p)^\circ \defeq \bigoplus_{n\geq0}\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}.
+%\]
+%Since every \(B(n)\) is finite-dimensional,
+%\[
+%\left[\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right]^\vee\cong\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+%\]
+%and we have, as graded modules,
+%\[
+%\Big(\Nat(N)(p)^{\circ}\Big)^\vee = \Big(\bigoplus_{n\geq0}\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\Big)^\vee \cong \prod_{n\geq0}\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}\cong\Nat(N)(p).
+%\]
+%We now describe the boundary in \(\Nat(N)(p)^{\circ}\) making this isomorphism one of chain complexes.
+%
+%%For every chain complex \(V\),
+%%\[
+%%\Hom_{\Ch}\bigl(V,\Nat(N)(p)\bigr)\cong\Hom_{\Ch}\bigl(\Nat(N)(p)^\circ,V^\vee\bigr)
+%%\]
+%
+%\subsection{Explicit bicomplex}
+%
+%\anibal{This is not so good. I think we want to motivate this by transfering via \(\rD\) the maps \(N(\delta^i)\) and then transfer via the linear duality to get the contravariant maps}
+%
+%Define the bicomplex \(C^\circ\) by
+%\[
+%(C^\circ)^{n,m}=\left(\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right)_m,\qquad n\geq0.
+%\]
+%Its vertical differential is the internal differential:
+%\[
+%d_{\mathrm v}^\circ\bigl(\susp^n x\bigr)=(-1)^n\susp^n\partial x.
+%\]
+%
+%For \(0\leq i\leq n\), let
+%\[
+%N(\delta^i)^\dagger\colon\susp^{-n}B(n)\longrightarrow\susp^{-(n-1)}B(n-1)
+%\]
+%be the Alexander adjoint of \(N(\delta^i)\), characterized by
+%\[
+%\rD_nN(\delta^i)=\bigl(N(\delta^i)^\dagger\bigr)^\vee\rD_{n-1}.
+%\]
+%For a proper face \(T\subsetneq[0,\ldots,n]\), this map is given by
+%\[
+%N(\delta^i)^\dagger\bigl(\susp^{-n}[T]\bigr)=\begin{cases}(-1)^{|\{j>i\mid j\notin T\}|}\susp^{-(n-1)}\bigl[(\delta^i)^{-1}(T\setminus\{i\})\bigr],&i\in T,\\0,&i\notin T.\end{cases}
+%\]
+%
+%Define
+%\[
+%\delta_n^\dagger=\sum_{i=0}^n(-1)^i\bigl(N(\delta^i)^\dagger\bigr)^{\ot p}.
+%\]
+%The horizontal differential is
+%\[
+%d_{\mathrm h}^\circ\bigl(\susp^n x\bigr)=\susp^{n-1}\delta_n^\dagger(x).
+%\]
+%It has bidegree
+%\[
+%d_{\mathrm h}^\circ\colon(C^\circ)^{n,m}\longrightarrow(C^\circ)^{n-1,m-1}.
+%\]
+%
+%The Alexander adjoint identities imply
+%\[
+%(\delta_n^\dagger)(\delta_{n+1}^\dagger)=0,
+%\]
+%and the maps \(N(\delta^i)^\dagger\) commute with the internal differentials.
+%Hence
+%\[
+%(d_{\mathrm v}^\circ)^2=(d_{\mathrm h}^\circ)^2=0,\qquad d_{\mathrm v}^\circ d_{\mathrm h}^\circ+d_{\mathrm h}^\circ d_{\mathrm v}^\circ=0.
+%\]
+%Thus \(C^\circ\) is a bicomplex.
+%
+%Its direct-sum totalization is
+%\[
+%\Tot^\oplus(C^\circ)_m=\bigoplus_{n\geq0}(C^\circ)^{n,m},
+%\]
+%with differential
+%\[
+%d_{\Tot}=d_{\mathrm v}^\circ+d_{\mathrm h}^\circ.
+%\]
+%The factor \((-1)^{m+1}\) in the horizontal differential of \(C\) is supplied automatically by the differential on the linear dual, so the horizontal differential of \(C^\circ\) is the alternating Alexander adjoint without an additional sign.
+%Consequently,
+%\[
+%\Nat(N)(p)^\circ=\Tot^\oplus(C^\circ).
+%\]
+%
+%The augmented construction is obtained by replacing \(B(n)\) with \(A(n)\) and allowing \(n\geq-1\).
+%The inclusions
+%\[
+%B(n)\longrightarrow A(n)
+%\]
+%assemble into an inclusion of pre-dual bicomplexes
+%\[
+%C^\circ\longrightarrow C_a^\circ.
+%\]
+%
+
+
+
+
+
+
+%\section{Dual perspective}\label{s:dual_perspective}
+%
+%\anibal{This should be splot into 3 subsection: Pairing, Pre-dual, Explicit bimodule}
+%
+%We now describe a predual of the bicomplex \(C\) from \cref{s:natural_cooperations} using combinatorial Alexander duality\anibal{remove sentence.}.
+%Let
+%\[
+%A(n)=\susp N_a\bigl(\Delta[n]\bigr),
+%\]
+%so that \(A(n)\) is the augmented chain complex of the standard \(n\)-simplex graded by cardinality.
+%In particular, \([\varnothing]\) has degree \(0\) \anibal{remove rest of sentence}, and a nonempty face has degree equal to its number of vertices.
+%
+%The join defines a chain map
+%\[
+%*\colon A(n)\ot A(n)\longrightarrow A(n),
+%\]
+%where the join of two basis faces is zero when they intersect and is their signed union otherwise.\anibal{\(0\) not zero}
+%Let
+%\[
+%\omega_n\colon A(n)\longrightarrow\Fp
+%\]
+%be the functional dual to the top simplex \([0,\ldots,n]\).\anibal{not functiona, basis cochain defined by}
+%The join and \(\omega_n\) define a non-degenerate pairing
+%\[
+%\angles{x,y}_n=\omega_n(x*y)
+%\]
+%of degree \(n+1\) satisfying
+%\[
+%\angles{\partial x,y}_n+(-1)^{|x|}\angles{x,\partial y}_n=0.
+%\]
+%\anibal{worth removing the subindex from the pairing}.
+%We denote the induced chain isomorphism by
+%\[
+%\rD_n^a\colon A(n)\xrightarrow{\ \cong\ }\susp^{n+1}A(n)^\vee, \qquad x\longmapsto\angles{x,-}_n.
+%\]
+%
+%We now pass to ordinary, non-augmented chains\anibal{remove sentence}.
+%Since
+%\[
+%\susp N[n]\cong A(n)/\Fp[\varnothing],
+%\]
+%we consider the quotient of \(\rD_n^a\) by the line generated by the empty simplex.\anibal{\([\varnothing]\) instead of empty simplex}
+%Since, the empty simplex is paired only with the top simplex,
+%\[
+%\rD_n^a[\varnothing]=\omega_n.
+%\]
+%Hence \(\rD_n^a\) induces an isomorphism
+%\[
+%A(n)/\Fp[\varnothing]\xrightarrow{\ \cong\ }\susp^{n+1}\bigl(A(n)^\vee/\Fp\omega_n\bigr).
+%\]
+%\anibal{I am surprised that there is not a more direct isomorphism as duals of quotients are subobjects.}
+%
+%Let
+%\[
+%B(n)=\susp N_a\bigl(\partial\Delta[n]\bigr)\subseteq A(n).\anibal{\(\partial\Delta[n]\) is bad notation. By the previous remark you already have the subcomplex of which you are taking chains of.}
+%\]
+%Restriction of functionals along \(B(n)\subseteq A(n)\) has kernel \(\Fp\omega_n\), and therefore induces an isomorphism
+%\[
+%A(n)^\vee/\Fp\omega_n\xrightarrow{\ \cong\ }B(n)^\vee.
+%\]
+%Combining these identifications gives
+%\[
+%\susp N[n]\xrightarrow{\ \cong\ }\susp^{n+1}B(n)^\vee.
+%\]
+%After desuspending, \anibal{remove rest of sentence} we obtain the combinatorial Alexander duality isomorphism
+%\[
+%\rD_n\colon N[n]\xrightarrow{\ \cong\ }\susp^nB(n)^\vee.
+%\]
+%
+%Taking \(p\)-fold tensor powers \anibal{remove rest of sentence}  and applying the suspension appearing in the definition of \(C\) gives an isomorphism
+%\[
+%\susp^{-n}N[n]^{\ot p}\xrightarrow{\ \cong\ }\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+%\]
+%
+%\anibal{This below should be done at the end. The line about defining a pre-dual is much sharper and appreciated. Bring that back. The only think that was missing was the bicomplex description as a subsection on its own. Rescue whatever is worth from below and complete the section. Tight and crisp}
+%
+%Define a bicomplex \(\rD C\) by
+%\[
+%(\rD C)^{n,m}=\left(\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}\right)_m, \qquad n\geq0,
+%\]
+%with vertical and horizontal differentials transported from \(C\) along the levelwise maps \(\rD_n^{\ot p}\).
+%The Alexander duality isomorphisms then give an isomorphism of bicomplexes
+%\[
+%C\xrightarrow{\ \cong\ }\rD C.
+%\]
+%Combining this with \cref{l:natural_operations_totalization} gives an isomorphism of chain complexes
+%\begin{equation}\label{eq:natural_operations_dual_totalization}
+%	\Nat(N)(p)\cong\Tot^\Pi(\rD C).
+%\end{equation}
+%Explicitly,
+%\[
+%\Tot^\Pi(\rD C)_m=\prod_{n\geq0}\left(\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}\right)_m.
+%\]
+%
+%We now define a predual bicomplex directly in terms of the boundary complexes \(B(n)\).
+%Set
+%\[
+%(C^\circ)^{n,m}=\left(\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right)_m, \qquad n\geq0.
+%\]
+%The internal differential of \(\susp^n(\susp^{-n}B(n))^{\ot p}\) induces a vertical differential
+%\[
+%d_{\mathrm v}^\circ\colon(C^\circ)^{n,m}\longrightarrow(C^\circ)^{n,m-1}.
+%\]
+%
+%To define the horizontal differential, let
+%\[
+%(\delta^i)^\dagger\colon\susp^{-n}B(n)\longrightarrow\susp^{-(n-1)}B(n-1)
+%\]
+%be the Alexander adjoint of \(N(\delta^i)\), characterized by
+%\[
+%\rD_nN(\delta^i)=\bigl((\delta^i)^\dagger\bigr)^\vee\rD_{n-1}.
+%\]
+%With the join-sign convention above, its value on a basis face \(T\subsetneq[0,\ldots,n]\) is
+%\[
+%(\delta^i)^\dagger\bigl(\susp^{-n}[T]\bigr)=\begin{cases}(-1)^{|\{j>i\mid j\notin T\}|}\susp^{-(n-1)}\bigl[(\delta^i)^{-1}(T\setminus\{i\})\bigr],&i\in T,\\0,&i\notin T.\end{cases}
+%\]
+%Define the alternating Alexander adjoint by
+%\[
+%\delta_n^\dagger=\sum_{i=0}^n(-1)^i\bigl((\delta^i)^\dagger\bigr)^{\ot p}\colon\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\longrightarrow\bigl(\susp^{-(n-1)}B(n-1)\bigr)^{\ot p}.
+%\]
+%After applying the outer suspensions, this induces the horizontal differential
+%\[
+%d_{\mathrm h}^\circ\colon(C^\circ)^{n,m}\longrightarrow(C^\circ)^{n-1,m-1}, \qquad d_{\mathrm h}^\circ=-\delta_n^\dagger.
+%\]
+%The minus sign is the one induced by the Hom differential on the linear dual.
+%Since the coface maps are chain maps and their alternating sums square to zero, one has
+%\[
+%(d_{\mathrm v}^\circ)^2=(d_{\mathrm h}^\circ)^2=0, \qquad d_{\mathrm v}^\circ d_{\mathrm h}^\circ+d_{\mathrm h}^\circ d_{\mathrm v}^\circ=0.
+%\]
+%Hence \(C^\circ\) is a bicomplex.
+%
+%Its direct-sum totalization is
+%\[
+%\Tot^\oplus(C^\circ)_m=\bigoplus_{n\geq0}(C^\circ)^{n,m},
+%\]
+%equipped with differential
+%\[
+%d_{\Tot}=d_{\mathrm v}^\circ+d_{\mathrm h}^\circ.
+%\]
+%
+%\begin{lemma}\label{l:natural_operations_predual}
+%	The direct-sum totalization of \(C^\circ\) is a predual of the natural co-operation complex:
+%	\[
+%	\Nat(N)(p)\cong\bigl(\Tot^\oplus(C^\circ)\bigr)^\vee.
+%	\]
+%\end{lemma}
+%
+%\begin{proof}
+%	Since every \(B(n)\) is finite-dimensional, there is a natural levelwise isomorphism
+%	\[
+%	\left[\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right]^\vee\cong\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+%	\]
+%	Consequently,
+%	\[
+%	\bigl(\Tot^\oplus(C^\circ)\bigr)^\vee\cong\prod_{n\geq0}\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}=\Tot^\Pi(\rD C).
+%	\]
+%	The vertical differentials correspond by finite-dimensional chain duality.
+%	The horizontal differential on \(C\) is \(d_{\mathrm h}=(-1)^{m+1}\delta_n\), and the Hom differential on the linear dual contributes the same degree-dependent sign.
+%	Their product leaves the negative transpose \(-\delta_n^\dagger\), which is precisely the horizontal differential of \(C^\circ\).
+%	The result now follows from \cref{eq:natural_operations_dual_totalization}.
+%\end{proof}
+%
+%We define the predual of the natural co-operation complex by
+%\[
+%\Nat(N)(p)^\circ=\Tot^\oplus(C^\circ)=\bigoplus_{n\geq0}\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}.
+%\]
+%By \cref{l:natural_operations_predual},
+%\[
+%\Nat(N)(p)\cong\Nat(N)(p)^{\circ\vee}.
+%\]
+%Consequently, for every chain complex \(V\), transposition gives a natural isomorphism
+%\[
+%\Hom_{\Ch}\bigl(V,\Nat(N)(p)\bigr)\cong\Hom_{\Ch}\bigl(\Nat(N)(p)^\circ,V^\vee\bigr).
+%\]
+%
+%The same construction applies to augmented normalized chains.
+%Replacing \(B(n)\) by \(A(n)\) and allowing \(n\geq-1\) defines a bicomplex \(C_a^\circ\) satisfying
+%\[
+%\Nat(N_a)(p)\cong\bigl(\Tot^\oplus(C_a^\circ)\bigr)^\vee.
+%\]
+%The inclusion \(B(n)\subseteq A(n)\) induces an inclusion of predual bicomplexes
+%\[
+%C^\circ\longrightarrow C_a^\circ.
+%\]
+
+
+
+
+%\section{Dual perspective}\label{s:dual_perspective}
+%
+%\subsection{Alexander duality pairing}
+%
+%Let
+%\[
+%A(n)=\susp N_a\bigl(\Delta[n]\bigr),
+%\]
+%so that \(A(n)\) is the augmented chain complex of the standard \(n\)-simplex graded by number of vertices.
+%In particular, the empty simplex has degree \(0\), and a nonempty face has degree equal to its number of vertices.
+%
+%The join defines a chain map
+%\[
+%*\colon A(n)\ot A(n)\longrightarrow A(n),
+%\]
+%where the join of two basis faces is zero when they intersect and is their signed union otherwise.
+%Let
+%\[
+%\omega_n\colon A(n)\longrightarrow\Fp
+%\]
+%be the functional dual to the top simplex \([0,\ldots,n]\).
+%The join and \(\omega_n\) define a non-degenerate pairing
+%\[
+%\angles{x,y}_n=\omega_n(x*y)
+%\]
+%of degree \((n+1)\) satisfying
+%\[
+%\angles{\partial x,y}_n+(-1)^{|x|}\angles{x,\partial y}_n=0.
+%\]
+%We denote the induced chain isomorphism by
+%\[
+%\rD_n^a\colon A(n)\xrightarrow{\ \cong\ }\susp^{n+1}A(n)^\vee, \qquad x\longmapsto\angles{x,-}_n.
+%\]
+%
+%We now pass to ordinary, non-augmented chains.
+%Since
+%\[
+%\susp N[n]\cong A(n)/\Fp[\varnothing],
+%\]
+%we consider the quotient of \(\rD_n^a\) by the line generated by the empty simplex.
+%The empty simplex is paired only with the top simplex, so
+%\[
+%\rD_n^a[\varnothing]=\omega_n.
+%\]
+%Hence \(\rD_n^a\) induces an isomorphism
+%\[
+%A(n)/\Fp[\varnothing]\xrightarrow{\ \cong\ }\susp^{n+1}\bigl(A(n)^\vee/\Fp\omega_n\bigr).
+%\]
+%
+%Let
+%\[
+%B(n)=\susp N_a\bigl(\partial\Delta[n]\bigr)\subseteq A(n).
+%\]
+%Restriction of functionals along \(B(n)\subseteq A(n)\) has kernel \(\Fp\omega_n\), and therefore induces an isomorphism
+%\[
+%A(n)^\vee/\Fp\omega_n\xrightarrow{\ \cong\ }B(n)^\vee.
+%\]
+%Combining these identifications gives
+%\[
+%\susp N[n]\xrightarrow{\ \cong\ }\susp^{n+1}B(n)^\vee.
+%\]
+%After desuspending, we obtain the combinatorial Alexander duality isomorphism
+%\[
+%\rD_n\colon N[n]\xrightarrow{\ \cong\ }\susp^nB(n)^\vee.
+%\]
+%Taking \(p\)-fold tensor powers and applying the suspension appearing in the definition of \(C\) gives an isomorphism
+%\[
+%\susp^{-n}N[n]^{\ot p}\xrightarrow{\ \cong\ }\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+%\]
+%
+%\subsubsection{Pre-dual of natural co-operations}
+%
+%This suggests defining a predual of \(\Nat(N)(p)\) directly in terms of the boundary complexes \(B(n)\).
+%Set
+%\[
+%\Nat(N)(p)^\circ \defeq \bigoplus_{n\geq0}\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p},
+%\]
+%with differential characterized as the transpose of the differential on \(\Nat(N)(p)\) under the levelwise Alexander pairings.
+%Explicitly, \anibal{complete}
+%
+%Since every \(B(n)\) is finite-dimensional, the linear dual of the \(n\)-th summand is naturally
+%\[
+%\left[\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right]^\vee\cong\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+%\]
+%Therefore,
+%\[
+%\bigl(\Nat(N)(p)^\circ\bigr)^\vee\cong\prod_{n\geq0}\left[\susp^n\bigl(\susp^{-n}B(n)\bigr)^{\ot p}\right]^\vee\cong\prod_{n\geq0}\susp^{-n}\bigl(\susp^nB(n)^\vee\bigr)^{\ot p}.
+%\]
+%By \cref{eq:natural_operations_dual_totalization}, the right-hand side is naturally isomorphic to \(\Nat(N)(p)\), and hence
+%\[
+%\Nat(N)(p)\cong\bigl(\Nat(N)(p)^\circ\bigr)^\vee.
+%\]
+%\anibal{Add the right equation to reference.}
+%
+%Consequently, for every chain complex \(V\), transposition gives a natural isomorphism
+%\[
+%\Hom_{\Ch}\bigl(V,\Nat(N)(p)\bigr)\cong\Hom_{\Ch}\bigl(\Nat(N)(p)^\circ,V^\vee\bigr).
+%\]
+%
+%
+%\anibal{Most of what is downstream from here is redundant or superseeded except the explicit description of the bicomplex defining the predual. Bring up what is useful}
+%
+%The description in \cref{eq:natural_operations_dual_totalization} is still expressed in terms of the linear duals \(B(n)^\vee\).
+%To obtain a model involving the complexes \(B(n)\) themselves, we pass to the continuous dual of the product totalization.
+%We equip \(\Nat(N)(p)\) with the product topology induced by \cref{eq:natural_operations_dual_totalization} and define
+%\[
+%\Nat(N)(p)^\circ
+%=
+%\bigoplus_{n\geq0}
+%\left(
+%\susp^{-n}
+%\bigl(
+%\susp^nB(n)^\vee
+%\bigr)^{\ot p}
+%\right)^\vee.
+%\]
+%Since every \(B(n)\) is finite-dimensional, this is the continuous linear dual of \(\Nat(N)(p)\).
+%
+%If \(V\) is a degreewise finite-dimensional chain complex, levelwise adjunction and finite-dimensional biduality give a natural isomorphism
+%\begin{equation}\label{eq:finite_type_adjunction}
+%	\Hom_{\Ch}
+%	\bigl(
+%	V,\Nat(N)(p)
+%	\bigr)
+%	\cong
+%	\Hom_{\Ch}
+%	\bigl(
+%	\Nat(N)(p)^\circ,V^\vee
+%	\bigr).
+%\end{equation}
+%It is therefore useful to describe \(\Nat(N)(p)^\circ\) directly in terms of the boundary complexes \(B(n)\).
+%
+%Define a bigraded vector space \(K\) by
+%\[
+%K^{n,m}
+%=
+%\left(
+%\susp^n
+%\bigl(
+%\susp^{-n}B(n)
+%\bigr)^{\ot p}
+%\right)_m,
+%\qquad
+%n\geq0.
+%\]
+%The two suspensions have different origins: the suspension \(\susp^{-n}\) in each tensor factor is dual to the Alexander suspension \(\susp^n\), whereas the outer suspension \(\susp^n\) is dual to the suspension \(\susp^{-n}\) used in the product totalization.
+%Equivalently,
+%\[
+%K^{n,m}
+%=
+%\left(
+%\susp^{-n(p-1)}B(n)^{\ot p}
+%\right)_m.
+%\]
+%
+%The internal differential of \(B(n)^{\ot p}\) induces a vertical differential
+%\[
+%d_{\mathrm v}\colon
+%K^{n,m}
+%\longrightarrow
+%K^{n,m-1}.
+%\]
+%To describe the horizontal differential, we first identify the Alexander adjoints of the coface maps.
+%
+%For \(0\leq i\leq n\), let
+%\[
+%\lambda_i\colon
+%B(n)
+%\longrightarrow
+%B(n-1)
+%\]
+%be characterized by
+%\[
+%\angles{N(\delta^i)x,y}_n
+%=
+%\angles{x,\lambda_i y}_{n-1}.
+%\]
+%The map \(\lambda_i\) has degree \(-1\) in the vertex grading.
+%For a basis face \(T\subsetneq[0,\ldots,n]\), set
+%\[
+%\nu_i(T)
+%=
+%\left|
+%\{j>i\mid j\notin T\}
+%\right|.
+%\]
+%Then
+%\[
+%\lambda_i[T]
+%=
+%\begin{cases}
+%	(-1)^{\nu_i(T)}
+%	\left[
+%	(\delta^i)^{-1}
+%	\bigl(T\setminus\{i\}\bigr)
+%	\right],
+%	&
+%	i\in T,\\
+%	0,
+%	&
+%	i\notin T.
+%\end{cases}
+%\]
+%The coface identities dualize to
+%\[
+%\lambda_i\lambda_j
+%=
+%\lambda_{j-1}\lambda_i,
+%\qquad
+%i<j.
+%\]
+%
+%After suspension, each \(\lambda_i\) induces a degree-zero chain map
+%\[
+%\susp^{-n}B(n)
+%\longrightarrow
+%\susp^{-(n-1)}B(n-1),
+%\qquad
+%\susp^{-n}x
+%\longmapsto
+%\susp^{-(n-1)}\lambda_i(x).
+%\]
+%Taking \(p\)-fold tensor powers and applying the outer suspensions gives maps
+%\[
+%K^{n,m}
+%\longrightarrow
+%K^{n-1,m-1}.
+%\]
+%Their alternating sum, with the Koszul sign determined by columnwise duality, defines the horizontal differential
+%\[
+%d_{\mathrm h}\colon
+%K^{n,m}
+%\longrightarrow
+%K^{n-1,m-1}.
+%\]
+%Equivalently, \(d_{\mathrm h}\) is uniquely characterized by
+%\[
+%\angles{d_{\mathrm h}x,u}
+%+
+%(-1)^{|x|}
+%\angles{x,d_{\mathrm h}u}
+%=
+%0
+%\]
+%under the levelwise tensor pairing between \(K^{n,*}\) and \((\rD C)^{n,*}\).
+%With these conventions,
+%\[
+%d_{\mathrm v}^2
+%=
+%d_{\mathrm h}^2
+%=
+%0,
+%\qquad
+%d_{\mathrm v}d_{\mathrm h}
+%+
+%d_{\mathrm h}d_{\mathrm v}
+%=
+%0,
+%\]
+%so \(K\) is a bicomplex.
+%
+%\begin{lemma}\label{l:continuous_dual_totalization}
+%	There is a natural isomorphism of chain complexes
+%	\[
+%	\Nat(N)(p)^\circ
+%	\cong
+%	\Tot^\oplus(K).
+%	\]
+%	In particular,
+%	\[
+%	\Nat(N)(p)^\circ
+%	\cong
+%	\bigoplus_{n\geq0}
+%	\susp^n
+%	\bigl(
+%	\susp^{-n}B(n)
+%	\bigr)^{\ot p}.
+%	\]
+%\end{lemma}
+%
+%\begin{proof}
+%	For every \(n\), finite-dimensional duality and the standard Koszul tensor pairing give
+%	\[
+%	\begin{aligned}
+%		\left(
+%		\susp^{-n}
+%		\bigl(
+%		\susp^nB(n)^\vee
+%		\bigr)^{\ot p}
+%		\right)^\vee
+%		&\cong
+%		\susp^n
+%		\left(
+%		\bigl(
+%		\susp^nB(n)^\vee
+%		\bigr)^\vee
+%		\right)^{\ot p}
+%		\\
+%		&\cong
+%		\susp^n
+%		\bigl(
+%		\susp^{-n}B(n)
+%		\bigr)^{\ot p}.
+%	\end{aligned}
+%	\]
+%	These are precisely the levelwise identifications
+%	\[
+%	\left(
+%	(\rD C)^{n,*}
+%	\right)^\vee
+%	\cong
+%	K^{n,*}.
+%	\]
+%
+%	The vertical differentials correspond because each \(\rD_n\) is a chain isomorphism.
+%	The horizontal differential of \(\rD C\) is transported from the alternating sum of the coface maps \(N(\delta^i)^{\ot p}\).
+%	By the defining adjunction for \(\lambda_i\), its columnwise dual is the alternating sum of the \(p\)-fold tensor powers of the suspended maps
+%	\[
+%	\susp^{-n}B(n)
+%	\longrightarrow
+%	\susp^{-(n-1)}B(n-1).
+%	\]
+%	This is the horizontal differential of \(K\).
+%	Taking direct-sum totalizations gives the result.
+%\end{proof}
+%
+%The augmented construction is identical with \(B(n)\) replaced by \(A(n)\) and with levels \(n\geq-1\).
+%Define
+%\[
+%K_a^{n,m}
+%=
+%\left(
+%\susp^n
+%\bigl(
+%\susp^{-n}A(n)
+%\bigr)^{\ot p}
+%\right)_m.
+%\]
+%The augmented Alexander duality isomorphisms give
+%\[
+%\Nat(N_a)(p)^\circ
+%\cong
+%\Tot^\oplus(K_a).
+%\]
+%The inclusion
+%\[
+%B(n)
+%\longrightarrow
+%A(n)
+%\]
+%is dual to the quotient
+%\[
+%N_a[n]
+%\longrightarrow
+%N[n],
+%\]
+%and therefore \(K\) is naturally a sub-bicomplex of \(K_a\).
+%
+%Combining \cref{eq:finite_type_adjunction,l:continuous_dual_totalization}, constructing a natural co-operation
+%\[
+%V
+%\longrightarrow
+%\Nat(N)(p)
+%\]
+%from a degreewise finite-dimensional chain complex \(V\) is equivalent to constructing a chain map
+%\[
+%\Tot^\oplus(K)
+%\longrightarrow
+%V^\vee.
+%\]
+
+
+
+
+
+
+
+
+
+%\anibal{start modifying here}
+%
+%\medskip
+%For \(0\leq i\leq n\), let
+%\[
+%\lambda_i\colon
+%B(n)
+%\longrightarrow
+%B(n-1)
+%\]
+%be the Alexander adjoint of the coface map \(N(\delta^i)\), characterized by
+%\[
+%\angles{N(\delta^i)x,y}_n
+%=
+%\angles{x,\lambda_i y}_{n-1}.
+%\]
+%The map \(\lambda_i\) has degree \(-1\) in the vertex grading.
+%For a basis face \(T\subsetneq[0,\ldots,n]\), set
+%\[
+%\nu_i(T)
+%=
+%\left|
+%\{j>i\mid j\notin T\}
+%\right|.
+%\]
+%Then
+%\[
+%\lambda_i[T]
+%=
+%\begin{cases}
+%	(-1)^{\nu_i(T)}
+%	\left[
+%	(\delta^i)^{-1}
+%	\bigl(T\setminus\{i\}\bigr)
+%	\right],
+%	&
+%	i\in T,\\
+%	0,
+%	&
+%	i\notin T.
+%\end{cases}
+%\]
+%The coface identities dualize to
+%\[
+%\lambda_i\lambda_j
+%=
+%\lambda_{j-1}\lambda_i,
+%\qquad
+%i<j.
+%\]
+%
+%After suspension, each \(\lambda_i\) determines a degree-zero chain map
+%\[
+%\susp^{-n}B(n)
+%\longrightarrow
+%\susp^{-(n-1)}B(n-1),
+%\qquad
+%\susp^{-n}x
+%\longmapsto
+%\susp^{-(n-1)}\lambda_i(x).
+%\]
+%Taking \(p\)-fold tensor powers gives
+%\[
+%\bigl(\susp^{-n}B(n)\bigr)^{\ot p}
+%\longrightarrow
+%\bigl(\susp^{-(n-1)}B(n-1)\bigr)^{\ot p}.
+%\]
+%
+%We now define the bicomplex dual to \(C\).
+%Set
+%\[
+%K^{n,m}
+%=
+%\left(
+%\susp^n
+%\bigl(\susp^{-n}B(n)\bigr)^{\ot p}
+%\right)_m,
+%\qquad
+%n\geq0.
+%\]
+%Equivalently,
+%\[
+%K^{n,m}
+%=
+%\left(
+%\susp^{-n(p-1)}B(n)^{\ot p}
+%\right)_m,
+%\]
+%but the first expression records separately the suspension coming from the totalization and the suspension in each tensor factor.
+%
+%The internal differential of \(B(n)^{\ot p}\) induces
+%\[
+%d_{\mathrm v}\colon
+%K^{n,m}
+%\longrightarrow
+%K^{n,m-1}.
+%\]
+%The alternating sum of the \(p\)-fold tensor powers of the suspended maps \(\lambda_i\) induces
+%\[
+%d_{\mathrm h}\colon
+%K^{n,m}
+%\longrightarrow
+%K^{n-1,m-1}.
+%\]
+%We use the dual sign convention characterized by
+%\[
+%\angles{d_{\mathrm h}x,u}
+%+
+%(-1)^{|x|}
+%\angles{x,d_{\mathrm h}u}
+%=
+%0
+%\]
+%under the levelwise tensor Alexander pairing between \(K^{n,*}\) and \(C^{n,*}\).
+%With this convention,
+%\[
+%d_{\mathrm v}^2
+%=
+%d_{\mathrm h}^2
+%=
+%0,
+%\qquad
+%d_{\mathrm v}d_{\mathrm h}
+%+
+%d_{\mathrm h}d_{\mathrm v}
+%=
+%0.
+%\]
+%
+%Taking linear duals columnwise reverses the horizontal direction of \(C\).
+%Denote the resulting bicomplex by \(C^\vee\), so that
+%\[
+%(C^\vee)^{n,m}
+%=
+%\left(C^{n,-m}\right)^\vee.
+%\]
+%
+%\begin{lemma}\label{l:alexander_bicomplex}
+%	The levelwise Alexander duality isomorphisms induce an isomorphism of bicomplexes
+%	\[
+%	C^\vee
+%	\cong
+%	K.
+%	\]
+%	Consequently, they induce an isomorphism of direct-sum totalizations
+%	\[
+%	\Tot^\oplus(C^\vee)
+%	\cong
+%	\Tot^\oplus(K).
+%	\]
+%\end{lemma}
+%
+%\begin{proof}
+%	Since each \(N[n]\) is finite-dimensional, the standard Koszul tensor pairing and \(\rD_n\) give
+%	\[
+%	\begin{aligned}
+%		\left(
+%		\susp^{-n}N[n]^{\ot p}
+%		\right)^\vee
+%		&\cong
+%		\susp^n
+%		\left(
+%		N[n]^\vee
+%		\right)^{\ot p}
+%		\\
+%		&\cong
+%		\susp^n
+%		\left(
+%		\susp^{-n}B(n)
+%		\right)^{\ot p}.
+%	\end{aligned}
+%	\]
+%	This is precisely the levelwise identification
+%	\[
+%	(C^\vee)^{n,*}
+%	\cong
+%	K^{n,*}.
+%	\]
+%
+%	The internal differentials correspond because \(\rD_n\) is a chain isomorphism.
+%	The horizontal differential of \(C\) is induced by the alternating sum of the coface maps \(N(\delta^i)^{\ot p}\).
+%	By the defining adjunction for \(\lambda_i\), its columnwise dual is the alternating sum of the \(p\)-fold tensor powers of the suspended maps
+%	\[
+%	\susp^{-n}B(n)
+%	\longrightarrow
+%	\susp^{-(n-1)}B(n-1).
+%	\]
+%	This is the horizontal differential of \(K\).
+%\end{proof}
+%
+%The augmented construction is identical with \(B(n)\) replaced by \(A(n)\).
+%Define
+%\[
+%K_a^{n,m}
+%=
+%\left(
+%\susp^n
+%\bigl(\susp^{-n}A(n)\bigr)^{\ot p}
+%\right)_m,
+%\qquad
+%n\geq-1.
+%\]
+%The augmented Alexander duality isomorphisms induce an isomorphism
+%\[
+%C_a^\vee
+%\cong
+%K_a
+%\]
+%and therefore
+%\[
+%\Tot^\oplus(C_a^\vee)
+%\cong
+%\Tot^\oplus(K_a).
+%\]
+%The inclusion
+%\[
+%B(n)\longrightarrow A(n)
+%\]
+%is dual to the quotient
+%\[
+%N_a[n]\longrightarrow N[n],
+%\]
+%so \(K\) is naturally a sub-bicomplex of \(K_a\).
+%
+%We now return to the product totalization of \cref{s:natural_cooperations}.
+%The algebraic dual of an infinite product is generally larger than the direct sum of its levelwise duals.
+%We therefore define the restricted dual of the natural co-operation complex by
+%\[
+%\Nat(N)(p)^\circ
+%=
+%\Tot^\oplus(C^\vee)
+%=
+%\bigoplus_{n\geq0}
+%\left(
+%\susp^{-n}N[n]^{\ot p}
+%\right)^\vee.
+%\]
+%By \cref{l:alexander_bicomplex}, there is a natural isomorphism of chain complexes
+%\[
+%\Nat(N)(p)^\circ
+%\cong
+%\Tot^\oplus(K).
+%\]
+%Explicitly,
+%\[
+%\Tot^\oplus(K)
+%=
+%\bigoplus_{n\geq0}
+%\susp^n
+%\bigl(\susp^{-n}B(n)\bigr)^{\ot p}.
+%\]
+%
+%Similarly,
+%\[
+%\Nat(N_a)(p)^\circ
+%=
+%\Tot^\oplus(C_a^\vee)
+%\cong
+%\Tot^\oplus(K_a).
+%\]
+%
+%Finally, let \(V\) be a degreewise finite-dimensional chain complex.
+%Levelwise adjunction and finite-dimensional biduality give a natural correspondence
+%\[
+%\operatorname{Hom}_{\Ch}
+%\bigl(
+%V,\Nat(N)(p)
+%\bigr)
+%\cong
+%\operatorname{Hom}_{\Ch}
+%\bigl(
+%\Nat(N)(p)^\circ,V^\vee
+%\bigr).
+%\]
+%Using the preceding identification, constructing a chain map
+%\[
+%V\longrightarrow\Nat(N)(p)
+%\]
+%is therefore equivalent to constructing a chain map
+%\[
+%\Tot^\oplus(K)
+%\longrightarrow
+%V^\vee.
+%\]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%\section{Dual perspective}\label{s:dual_perspective}
+%
+%We now dualize the preceding totalization using combinatorial Alexander duality.
+%To keep the complementary degrees uniform, let
+%\[
+%A(n)
+%=
+%\susp N_a\bigl(\Delta[n]\bigr)
+%\]
+%denote the augmented chains of the standard \(n\)-simplex graded by number of vertices.
+%
+%\anibal{It is equipped with a degree \(n\) non-degenerate inner product
+%
+%\[
+%\angles{\sigma_1, \sigma_2}_n = ...
+%\]
+%}
+%induced by the join \(A(n) \ot A(n) \to A(n)\) and the dual basis element associated to the top simplex \([0,\dots,n]^\vee \colon A(n)_n \to \Fp[-n]\).\anibal{Use \(\susp\) not [..] for suspensions}
+%Let
+%\[
+%\rD_n^a\colon
+%A(n)
+%\xrightarrow{\ \cong\ }
+%\susp^n A(n)^\vee
+%\]
+%be the induced chain isomorphism.\anibal{NO Need to use AD, roman D will do}
+%
+%Under \(\AD_n^a\), the empty simplex corresponds to the functional dual to the top simplex \([0,\dots,n]\).
+%Hence \(\AD_n^a\) descends to
+%\[
+%\AD_n\colon
+%N[n]
+%\xrightarrow{\ \cong\ }
+%\susp^n
+%\left(
+%A(n)^\vee/
+%\Fp[0,\dots,n]^\vee
+%\right).
+%\]
+%Restriction of functionals identifies the quotient on the right with \(B(n)^\vee\), so
+%\[
+%\AD_n\colon
+%N[n]
+%\xrightarrow{\ \cong\ }
+%\susp^n B(n)^\vee.
+%\]
+%Thus passing from augmented to ordinary chains corresponds under Alexander duality to replacing the simplex complex \(A(n)\) by its boundary subcomplex \(B(n)\).
+%
+%and let
+%\[
+%B(n)
+%=
+%\susp N_a\bigl(\partial\Delta[n]\bigr)
+%\subseteq
+%A(n).
+%\]
+%Thus the empty simplex has degree \(0\), and a nonempty face has degree equal to its number of vertices.\anibal{This needs to appear after the \(\rD_n^a\) map is defined}
+%
+%\anibal{Everything below here should be expressed in terms of an isomorphism of bicomplexes. as before, lets lower the cosemisimplicial perspective and promote bicomplexes}
+%The coface maps also admit a direct Alexander-dual description.
+%For \(0\leq i\leq n\), let
+%\[
+%\lambda_i\colon
+%A(n)
+%\longrightarrow
+%A(n-1)
+%\]
+%be the Alexander adjoint of \(N(\delta^i)\), characterized by
+%\[
+%\left\langle
+%N(\delta^i)x,y
+%\right\rangle_n
+%=
+%\left\langle
+%x,\lambda_i y
+%\right\rangle_{n-1}.
+%\]
+%Explicitly, for a basis face \(T\subseteq[n]\), put
+%\[
+%\nu_i(T)
+%=
+%\left|
+%\{j>i\mid j\notin T\}
+%\right|.
+%\]
+%Then
+%\[
+%\lambda_i[T]
+%=
+%\begin{cases}
+%(-1)^{\nu_i(T)}
+%\left[
+%(\delta^i)^{-1}
+%\bigl(T\setminus\{i\}\bigr)
+%\right],
+%&
+%i\in T,\\
+%0,
+%&
+%i\notin T.
+%\end{cases}
+%\]
+%The map \(\lambda_i\) has degree \(-1\) in the vertex grading.
+%It preserves \(B(n)\), and its restriction
+%\[
+%\lambda_i\colon
+%B(n)
+%\longrightarrow
+%B(n-1)
+%\]
+%is the Alexander adjoint of the coface map on ordinary chains.
+%
+%The coface identities dualize to
+%\[
+%\lambda_i\lambda_j
+%=
+%\lambda_{j-1}\lambda_i
+%\qquad
+%i<j.
+%\]
+%After shifting, the maps
+%\[
+%\widehat\lambda_i\colon
+%\susp^{-n}B(n)
+%\longrightarrow
+%\susp^{-(n-1)}B(n-1)
+%\]
+%have degree \(0\) and satisfy the semi-simplicial identities.\anibal{No new symbol, worth keeping the suspension on the map}
+%Consequently,
+%\[
+%n\longmapsto
+%\bigl(\susp^{-n}B(n)\bigr)^{\ot p}
+%\]
+%is a semi-simplicial chain complex with face maps
+%\[
+%\widehat\lambda_i^{\ot p}.
+%\]
+%
+%\medskip
+%
+%Since every \(N[n]\) is finite-dimensional, Alexander duality gives levelwise isomorphisms
+%\[
+%\begin{aligned}
+%\left(
+%\susp^{-n}N[n]^{\ot p}
+%\right)^\vee
+%&\cong
+%\susp^n
+%\left(
+%N[n]^\vee
+%\right)^{\ot p}
+%\\
+%&\cong
+%\susp^n
+%\left(
+%\susp^{-n}B(n)
+%\right)^{\ot p}
+%\\
+%&\cong
+%\susp^{-n(p-1)}
+%B(n)^{\ot p}.
+%\end{aligned}
+%\]
+%Writing
+%\[
+%d=p-1,
+%\]
+%\anibal{I don't like d as new notation. Also, we can group the n(p-1) suspensions better. Suspension n for each B and overall desuspension n to match what was talked about last section}
+%we obtain an isomorphism of graded vector spaces
+%\[
+%\Nat(N)(p)^\circ
+%\cong
+%\bigoplus_{n\geq 0}
+%\susp^{-nd}B(n)^{\ot p}.
+%\]
+%\anibal{State this not using the \(\circle\) state it in terms of the product totalization of linear duals. We will then pull-out the linear dual to obtain the circle dual, notice I move things down}
+%
+%This identification is compatible with the differentials when the right-hand side is regarded as a direct-sum totalization.
+%More precisely, set \anibal{We do not need notation K. You can use notation K for the bicomplex as done before for C if you want.}
+%\[
+%K_n(p)
+%=
+%\bigl(
+%\susp^{-n}B(n)
+%\bigr)^{\ot p}.
+%\]
+%The semi-simplicial face maps of \(K_\bullet(p)\) are \(\widehat\lambda_i^{\ot p}\), and
+%\[
+%\Tot^\oplus K_\bullet(p)
+%=
+%\bigoplus_{n\geq 0}
+%\susp^n K_n(p)
+%=
+%\bigoplus_{n\geq 0}
+%\susp^{-nd}B(n)^{\ot p}.
+%\]
+%Under the standard homological totalization convention, the differential on the summand \(\susp^nK_n(p)\) is
+%\[
+%d_{\Tot}
+%=
+%(-1)^n\partial
+%+
+%\sum_{i=0}^n
+%(-1)^i
+%\widehat\lambda_i^{\ot p}.
+%\]
+%The first summand is dual to the internal differential in \(N[n]^{\ot p}\), and the second is dual to the term induced by the boundary in the domain.
+%With the Koszul tensor pairing, the levelwise Alexander isomorphisms assemble into an isomorphism of chain complexes
+%\[
+%\Nat(N)(p)^\circ
+%\cong
+%\Tot^\oplus K_\bullet(p).
+%\]
+%\anibal{This is the main lemma of this section}
+%
+%The augmented construction is identical with \(B(n)\) replaced by \(A(n)\) and with levels \(n\geq-1\).
+%In particular,
+%\[
+%\Nat(N_a)(p)^\circ
+%\cong
+%\Tot^\oplus
+%\left(
+%n\longmapsto
+%\bigl(\susp^{-n}A(n)\bigr)^{\ot p}
+%\right).
+%\]
+%The inclusion
+%\[
+%B(n)\longrightarrow A(n)
+%\]
+%is dual to the quotient
+%\[
+%N_a[n]\longrightarrow N[n],
+%\]
+%so the ordinary dual totalization is naturally a subcomplex of the augmented one.
+%
+%
+%There is a minor finiteness point in dualizing the product totalization.
+%The algebraic dual of an infinite product is generally larger than the direct sum of the levelwise duals.
+%We therefore define the finite-support, or restricted, dual by
+%\[
+%\Nat(N)(p)^\circ
+%=
+%\bigoplus_{n\geq 0}
+%\left(
+%\susp^{-n}N[n]^{\ot p}
+%\right)^\vee
+%=
+%\anibal{Direct sum totalization of the B bicomplex}
+%\]
+%\anibal{This is the main lemma of the section}
+%
+%Let \(V\) be a degreewise finite-dimensional chain complex.
+%Levelwise adjunction and finite-dimensional biduality give a natural correspondence
+%\[
+%\operatorname{Hom}_{\Ch}
+%\bigl(
+%V,\Nat(N)(p)
+%\bigr)
+%\cong
+%\operatorname{Hom}_{\Ch}
+%\bigl(
+%\Nat(N)(p)^\circ,V^\vee
+%\bigr).
+%\]
+
+
+

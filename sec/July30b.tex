@@ -411,7 +411,16 @@ On a basis cell \(S^\dagger\), it is zero unless
 	S_i=G\setminus\{g\}
 \]
 for some \(g\in G\).
-In that case it deletes the \(i\)-th factor and multiplies by the incidence coefficient of \(G\setminus\{g\}\) in \(z\), together with the product-pairing sign in \eqref{eq:july30b-alexander-pairing}.
+In that case the incidence coefficient in \(z\) and the complementary-cell sign multiply to \(1\).
+Indeed, if \(g=\rho^{j-1}\), these signs are
+\[
+	(-1)^{j-1}
+	\qquad\text{and}\qquad
+	(-1)^{p-j},
+\]
+whose product is \(1\) because \(p\) is odd.
+The tensor-pairing sign contributes nothing because the deleted dual cell has degree \(0\) and \(p-1\) is even.
+Thus \(r_i\) literally deletes the \(i\)-th factor and applies \(\rho\) to every factor on its right.
 
 \begin{corollary}
 	\label{c:july30b-ad-semisimplicial}
@@ -483,20 +492,62 @@ The degree assertion follows from
 	n+|C|.
 \]
 
+The map \(\mathfrak t_n\) is equivariant.
+Indeed, translating the vertices of every \(C_i\) changes the column-to-row permutation by the ratio between the orientation sign on the product cell and the Koszul sign of the cyclic permutation of the \(G\)-indexed target factors.
+These are exactly the source and target signs in the two actions.
+
+Let
+\[
+	d_i^{\mathrm{col}}\colon
+	\operatorname{AD}_n
+	\longrightarrow
+	\operatorname{AD}_{n-1}
+\]
+apply the cellular augmentation to the \(i\)-th factor and leave the other factors unchanged.
+The boundary defect of the raw transposition is governed by these untwisted column deletions.
+To compare it with \(r_i\), define
+\[
+	\Theta_n
+	\bigl(
+	C_1\times\dots\times C_n
+	\bigr)
+	=
+	C_1
+	\times
+	\rho C_2
+	\times\dots\times
+	\rho^{n-1}C_n
+\]
+and put
+\[
+	\widetilde{\mathfrak t}_n
+	=
+	\mathfrak t_n\Theta_n.
+\]
+The maps \(\Theta_n\) are equivariant chain isomorphisms because \(G\) is abelian, and direct inspection gives
+\begin{equation}
+	\label{eq:july30b-twist-intertwining}
+	d_i^{\mathrm{col}}\Theta_n
+	=
+	\Theta_{n-1}r_i.
+\end{equation}
+Before position \(i\), both sides apply \(\rho^{k-1}\) to the factor in position \(k\).
+At and after position \(i\), the surviving factor originally in position \(k+1\) receives \(\rho^k\) on both sides: directly from \(\Theta_n\) on the left, and from the translation in \(r_i\) followed by \(\rho^{k-1}\) on the right.
+
 \begin{proposition}[Alexander-transposition identity]
 	\label{p:july30b-ad-transposition}
 	For a homogeneous \(x\in\operatorname{AD}_n\) of degree \(q\),
 	\begin{equation}
 		\label{eq:july30b-ad-defect}
-		\partial\mathfrak t_n(x)
+		\partial\widetilde{\mathfrak t}_n(x)
 		-
-		\mathfrak t_n(\partial x)
+		\widetilde{\mathfrak t}_n(\partial x)
 		=
 		(-1)^q
 		\sum_{i=1}^n
 		(-1)^{i-1}
 		\mathcal P(\delta_i)^{\ot p}
-		\mathfrak t_{n-1}(r_i x).
+		\widetilde{\mathfrak t}_{n-1}(r_i x).
 	\end{equation}
 \end{proposition}
 
@@ -519,11 +570,26 @@ The degree assertion follows from
 	If \(C_i=\{g\}\), the same deletion makes \(i\) absent from every target face.
 	The resulting tensor is uniquely in the image of
 	\(\mathcal P(\delta_i)^{\ot p}\).
-	Deleting the \(i\)-th column gives the cell appearing in \(r_i x\).
+	Deleting the \(i\)-th column gives \(d_i^{\mathrm{col}}x\).
 	The column deletion contributes the simplex sign \((-1)^{i-1}\), and moving the input differential past an operation of relative degree \(q\) contributes \((-1)^q\).
-	The incidence coefficient and the translations on the columns to the right are those in the adjoint of \(\zeta_i\) by
-	\eqref{eq:july30b-alexander-pairing}.
-	This gives precisely the right side of \eqref{eq:july30b-ad-defect}.
+	This proves the untwisted identity
+	\[
+		\partial\mathfrak t_n(x)
+		-
+		\mathfrak t_n(\partial x)
+		=
+		(-1)^q
+		\sum_{i=1}^n
+		(-1)^{i-1}
+		\mathcal P(\delta_i)^{\ot p}
+		\mathfrak t_{n-1}
+		\bigl(
+		d_i^{\mathrm{col}}x
+		\bigr).
+	\]
+	Apply this identity to \(\Theta_nx\) and use
+	\eqref{eq:july30b-twist-intertwining}.
+	This gives \eqref{eq:july30b-ad-defect}.
 \end{proof}
 
 Define the strict inverse limit
@@ -545,7 +611,9 @@ Its differential is componentwise.
 
 \begin{corollary}
 	\label{c:july30b-limit-to-natural}
-	The Alexander transpositions define an equivariant chain map
+	The corrected Alexander transpositions
+	\(\widetilde{\mathfrak t}_n\)
+	define an equivariant chain map
 	\[
 		\lim_{\boldsymbol\Delta_{\mathrm{inj},+}^{\mathrm{op}}}
 		\operatorname{AD}_\bullet
@@ -561,7 +629,7 @@ Its differential is componentwise.
 \begin{proof}
 	For a compatible family \(x=(x_n)\), put
 	\[
-		u_n=\mathfrak t_n(x_n).
+		u_n=\widetilde{\mathfrak t}_n(x_n).
 	\]
 	Substituting \(r_i x_n=x_{n-1}\) into
 	\eqref{eq:july30b-ad-defect} gives
@@ -696,7 +764,7 @@ It is simplicial because every selected vertex in a flag lies in its largest fac
 	\]
 	The formula
 	\[
-		g_x^\natural(A)
+		g_x^{\mathrm c}(A)
 		=
 		\rho^{-1}x_{G\setminus A}
 	\]
@@ -720,7 +788,7 @@ It is simplicial because every selected vertex in a flag lies in its largest fac
 	\[
 		\rho^{-1}x_{G\setminus A}\in A.
 	\]
-	Hence \(g_x^\natural\) is also carried by faces.
+	Hence \(g_x^{\mathrm c}\) is also carried by faces.
 	The same unique-flag calculation proves its chain identity.
 \end{proof}
 
@@ -837,6 +905,17 @@ Thus this sign is fixed by \eqref{eq:july30b-alexander-pairing}, including when 
 	This proves the first assertion, including the terms at the boundary of the support condition.
 
 	Expand \(z\) as the alternating sum of the facets of \(\Delta(G)\).
+	If \(A\) and \(C\) are complementary, the Alexander sign in the definition of \(q\) is
+	\[
+		\epsilon(C,A)
+		=
+		(-1)^{|A||C|}
+		\epsilon(A,C)
+		=
+		\epsilon(A,C),
+	\]
+	since \(|A|+|C|=p\) is odd.
+	Thus the pair-cell orientation at the seam is exactly the join orientation.
 	The nonzero pair cells in \(q(a\ot z)\) are precisely the intervals whose lower vertex is obtained by successively choosing the first member of a flag subdividing \(a\).
 	Their oriented flag sums partition the barycentric subdivision of \(a\).
 	Thus
@@ -846,7 +925,7 @@ Thus this sign is fixed by \eqref{eq:july30b-alexander-pairing}, including when 
 		\operatorname{sd}_*(a).
 	\]
 	Applying \cref{l:july30b-selector-cancellation} gives the first identity.
-	For the second identity, complementing and reversing every interval identifies the displayed composite using \(g_x\) with the subdivision composite using \(g_x^\natural\).
+	For the second identity, complementing and reversing every interval identifies the displayed composite using \(g_x\) with the subdivision composite using \(g_x^{\mathrm c}\).
 	The second identity of \cref{l:july30b-selector-cancellation} then gives the result.
 \end{proof}
 
@@ -918,18 +997,21 @@ The empty face is the unit.
 	\cref{l:july30b-pair-cell-identities}, followed by the definition of block translation.
 \end{proof}
 
-Extend \(\xi_x\) to
+Extend only in the second variable to
 \[
-	\mathcal R\ot\mathcal R
+	N(B)\ot\mathcal R
 	\longrightarrow
 	\mathcal R
 \]
-by translating its output by \(k+\ell\) blocks on inputs from blocks \(k\) and \(\ell\).
+by translating its output by \(\ell\) blocks when the second input lies in block \(\ell\).
 There is no block Koszul sign because \(p-1\) is even.
 Inside blocks this is a translate of the chain map already constructed.
-At a bottom differential in either variable, the two identities
-\eqref{eq:july30b-binary-identities} give exactly the bottom differential of the translated output.
+At a bottom differential in the second variable, the first identity in
+\eqref{eq:july30b-binary-identities} gives exactly the bottom differential of the translated output.
 Hence the extension is a chain map.
+No extension to all of
+\(\mathcal R\ot\mathcal R\)
+is asserted or needed.
 
 Let
 \[
@@ -1048,7 +1130,7 @@ Its \(G\)-action and differential are
 	\qquad
 	(\partial\lambda)(w)
 	=
-	(-1)^r\lambda(\partial w)
+	(-1)^{r+1}\lambda(\partial w)
 \]
 for \(\lambda\in L(n)_r\).
 The evaluation pairing
@@ -1064,8 +1146,17 @@ The evaluation pairing
 \end{equation}
 is perfect and satisfies the analogue of
 \eqref{eq:july30b-pairing-differential}.
+Indeed,
+\[
+	\langle\partial\lambda,w\rangle
+	+
+	(-1)^r
+	\langle\lambda,\partial w\rangle
+	=
+	0.
+\]
 
-Identify the dual of \(\Fp[G]\) with \(\Fp[G]\) by the coefficient-of-\(1\) pairing and rescale alternate free generators.
+Identify the dual of \(\Fp[G]\) with \(\Fp[G]\) by the coefficient-of-\(1\) pairing and multiply the generator in degree \(q\) by \((-1)^q\).
 Then \(L(n)\) has generators
 \[
 	f_0
@@ -1151,55 +1242,56 @@ This constructs an actual augmentation-preserving equivariant chain map
 	L(1).
 \]
 
-\begin{proposition}[Euler coordinate]
+\begin{proposition}[Euler nonvanishing]
 	\label{p:july30b-euler-coordinate}
-	With the orientations and generators fixed above,
+	There is a unique scalar
+	\[
+		a\in\Fp^\times
+	\]
+	such that
 	\[
 		c_1^{\mathrm{alg}}(z)
 		=
-		a\mathcal N_Gf_{p-1},
-		\qquad
-		a
-		=
-		\left(
-		\left(\frac{p-1}{2}\right)!
-		\right)^{-1}
-		\in
-		\Fp^\times.
+		a\mathcal N_Gf_{p-1}.
 	\]
 \end{proposition}
 
 \begin{proof}
+	The element \(c_1^{\mathrm{alg}}(z)\) is a cycle in the top degree of \(L(1)\).
+	The kernel of the top differential is the one-dimensional invariant subspace
+	\[
+		\Fp\mathcal N_Gf_{p-1},
+	\]
+	so a unique scalar \(a\in\Fp\) exists.
+
 	Write \(m=(p-1)/2\).
 	The oriented reduced regular representation decomposes as
-\[
-	\bar\rho_p
-	\cong
-	\lambda_1\oplus\dots\oplus\lambda_m,
-\]
-where the Euler class of \(\lambda_j\) is \(j u\) for the standard class
-\[
-	u\in H^2(BG;\Fp).
-\]
-Consequently,
-\[
-	e(\bar\rho_p)
-	=
-	\prod_{j=1}^m j u
-	=
-	m!u^m.
-\]
-	The extension represented by the cellular sphere \(B=S(\bar\rho_p)\) therefore has coordinate \(m!\) relative to the minimal extension represented by
-	\eqref{eq:july30b-positive-differential}.
-	An augmentation-preserving comparison from the cellular extension to the minimal one has the inverse coordinate on the top syzygy.
-	This gives
-\[
-		c_1^{\mathrm{alg}}(z)
+	\[
+		\bar\rho_p
+		\cong
+		\lambda_1\oplus\dots\oplus\lambda_m.
+	\]
+	If
+	\[
+		u\in H^2(BG;\Fp)
+	\]
+	is a generator, then
+	\[
+		e(\bar\rho_p)
 		=
-		\frac{1}{m!}
-		\mathcal N_Gf_{p-1}.
-\]
-	Since \(m<p\), the scalar \(m!\) is nonzero in \(\Fp\).
+		\prod_{j=1}^m j u
+		=
+		m!u^m.
+	\]
+	The cellular extension represented by
+	\(B=S(\bar\rho_p)\)
+	therefore represents a nonzero multiple of the minimal extension represented by
+	\eqref{eq:july30b-positive-differential}.
+	The augmentation-preserving comparison \(c_1^{\mathrm{alg}}\) carries the corresponding top syzygies by the same nonzero change of coordinates.
+	Hence \(a\neq0\).
+
+	The precise representative of \(a\) changes with the orientation of the top cell and the normalization of the minimal generator.
+	Only its invertibility is used below.
 \end{proof}
 
 Let \(\mathcal R(n)\subset\mathcal R\) be the subcomplex in degrees at most \(n(p-1)\).
@@ -1363,6 +1455,27 @@ Finally, precomposition with the connective quotient gives
 	\longrightarrow
 	\operatorname{Nat}\bigl(N,N^{\ot p}\bigr).
 \]
+
+\begin{remark}[The degree-zero component]
+	In vertex-count grading, the degree-zero part of the strict inverse limit maps to the span of the unit-padded operations.
+	Indeed, a compatible basis family of degree-zero cells in the Alexander system consists of vertices
+	\[
+		\bigl(
+		g,\rho^{-1}g,\dots,\rho^{-(n-1)}g
+		\bigr),
+	\]
+	and \(\Theta_n\) turns this into the constant tuple
+	\[
+		(g,\dots,g).
+	\]
+	After transposition, one tensor factor contains the input simplex and every other factor contains the augmented unit.
+	Thus the image of \(e_0\) is a linear combination of unit-padded operations, with coefficients determined by the chosen comparison.
+
+	This is expected in the augmented convention used here.
+	The augmented Alexander--Whitney diagonal is not homogeneous in vertex-count grading: its value on the empty simplex has degree \(0\), while its nonempty-simplex terms have relative degree \(p-1\).
+	It is therefore not the degree-zero image of \(e_0\).
+	The construction above records homogeneous augmented operations, and no change of grading or replacement of \(N\) is intended.
+\end{remark}
 
 No quotient of the target and no carrier argument occurs.
 The noncanonical choices are the cyclic selector, the orbit representatives, and the boundary sections.

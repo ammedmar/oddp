@@ -1,0 +1,290 @@
+% !TEX root = aug3_dual_review.tex
+
+\section{Review: the Alexander-dual inverse limit}
+
+\subsection{Verdict}
+
+The architecture is sound and most of the individual lemmas check out, but the document is not correct as written.
+There is one genuine inconsistency that breaks the main line of argument (the cyclic twist), one false auxiliary claim, one sign-convention slip, and one structural question about the target that should be settled before going further.
+
+\subsection{What I verified}
+
+The following I checked in detail and they are correct.
+The identification of \(B^{*n}\) with the subcomplex of \(\Delta(\overline n)^{*G}\) cut out by \(\bigcap_g U_g=\varnothing\).
+The functor \(\mathcal P\), the naturality of \(A_{\overline n}\), and the degree bookkeeping \(|[U]|=n-|U|\).
+The differential \eqref{eq:july30b-natural-differential} as the evaluation of \(\partial u-(-1)^qu\partial\) on top generators.
+The cosimplicial identity \(\zeta_j\zeta_i=\zeta_i\zeta_{j-1}\) (checked by twisting position by position).
+The Leibniz identity for the one-factor Alexander pairing, and the fact that the exponent \(\sum_{i<j}|C_i||S_j|\) is exactly the sign needed to tensor it.
+The assertion that \(r_i\) is literally the cellular augmentation on factor \(i\) followed by \(\rho\) on the right: the incidence coefficient of \(G\setminus\{\rho^{j-1}\}\) in \(z\) times \(\epsilon(S,G\setminus S)\) is \((-1)^{j-1}(-1)^{p-j}=+1\) uniformly, and the Koszul exponent contributes nothing since \(|z|\) is even and \(|C_i|=0\).
+That \(f\mapsto f^\natural\) is a chain map for \(|f|\) even (the two expansions agree).
+The selector existence and the unique-flag argument in both directions.
+That \eqref{eq:july30b-pair-boundary} is the cubical boundary of the Boolean interval.
+\(\partial^2=0\) on \(\mathcal R\) and the chain-map property of \(s_{\mathcal R}\).
+Equivariance of the signed join (the extra factor \(s(A\cup C)\) cancels correctly).
+\(\sigma_{k,n}\) is a chain map, \(\sigma_{k+1,n}=\iota_n\sigma_{k,n-1}\), the seam check for \(c_n^{\mathrm{alg}}\), and the arithmetic \(h_n\zeta_i=\iota_nh_{n-1}\).
+\(W\cong\lim W_{\le n(p-1)}\), and \(\pi_n\) is a chain map precisely because \(n(p-1)\) is even.
+
+\subsection{The cyclic twist is inconsistent}
+
+This point is fatal, but locally fixable.
+
+The proposition ``Alexander-transposition identity'' is false with \(r_i\) as defined.
+The defect terms are, as the proof says, exactly those with \(C_i=\{g\}\), and after deleting \((i,g)\) one has \(i\notin F'_h\) for all \(h\), so the term lies uniquely in the image of \(\mathcal P(\delta_i)^{\ot p}\).
+But the preimage is \(\mathfrak t_{n-1}\) of the untwisted column deletion, not of \(r_i\).
+
+Concretely, take \(p=3\), \(n=2\), \(i=1\), \(C=\{1\}\times\{1,\rho\}\).
+\begin{itemize}
+	\item Defect term \(=\mathcal P(\delta_1)^{\ot3}\bigl([\varnothing]\ot[\varnothing]\ot[\{1\}]\bigr)\).
+	\item \(\mathfrak t_1(\pi_1C)=\mathfrak t_1(\{1,\rho\})=\pm[\varnothing]\ot[\varnothing]\ot[\{1\}]\).
+	This matches.
+	\item \(\mathfrak t_1(r_1C)=\mathfrak t_1(\{\rho,\rho^2\})=\pm[\{1\}]\ot[\varnothing]\ot[\varnothing]\).
+	This does not match.
+\end{itemize}
+The discrepancy is not a global \(\rho\): for \(i=n\) there is no twist at all, for \(i<n\) only the columns to the right are twisted, so no reindexing of the tensor factors repairs it uniformly.
+
+The twist is not spurious, however; it is forced on the other side.
+With your selector (\(p=3\), \(x_{\{1,\rho\}}=1\)),
+\[
+	(g_x)_*s_{\mathrm{pair}}q(z\ot[1])=\pm[\rho],
+\]
+whereas
+\[
+	(g_x)_*s_{\mathrm{pair}}q(z\ot\rho^{-1}[1])=\pm[1].
+\]
+So the second identity of the pair-cell lemma genuinely needs \(\rho^{-1}\), and the straightening genuinely needs the twisted \(\zeta_i\).
+
+\paragraph{Fix.}
+Absorb the twist into the transposition.
+Let \(T_n\colon\operatorname{AD}_n\to\operatorname{AD}_n\) apply \(\rho^{i-1}\) to the \(i\)-th factor, and set \(\tilde{\mathfrak t}_n=\mathfrak t_nT_n\).
+Then \(\pi_iT_n=T_{n-1}r_i\).
+Indeed, position \(k<i\) gives \(\rho^{k-1}C_k\) on both sides, and position \(k\geq i\) gives \(\rho^kC_{k+1}\) on both sides.
+Consequently
+\[
+	\partial\tilde{\mathfrak t}_n(x)-\tilde{\mathfrak t}_n(\partial x)
+	=
+	(-1)^q
+	\sum_i(-1)^{i-1}
+	\mathcal P(\delta_i)^{\ot p}\tilde{\mathfrak t}_{n-1}(r_ix)
+\]
+holds verbatim, and \(\tilde{\mathfrak t}_n\) is still equivariant since \(G\) is abelian.
+Nothing downstream (\(s_n\), the pairings, the limit) is affected.
+
+\subsection{The extension of \(\xi_x\) to \(\mathcal R\ot\mathcal R\) is not a chain map}
+
+The paragraph after the binary-straightening proposition asserts that at a bottom differential in either variable, the two identities \eqref{eq:july30b-binary-identities} give the bottom differential of the translated output.
+This is true in the second variable but false in the first, precisely because the identities are asymmetric: \(\xi_x(a\ot z)=s_{\mathcal R}(a)\) is untwisted, while \(\xi_x(z\ot a)=s_{\mathcal R}(\rho a)\).
+
+Take \(p=3\), \(x=\Sigma^{p-1}[1]\ot\Sigma^0[\rho]\).
+\[
+	\partial\xi_x(x)=\Sigma^{p-1}\bigl([\rho]-[1]\bigr),
+	\qquad
+	\xi_x(\partial x)=\pm\Sigma^{p-1}[\rho^2]-\Sigma^{p-1}[1].
+\]
+
+The damage is contained.
+\(c_n^{\mathrm{cell}}=\xi_x(\operatorname{id}\ot c_{n-1}^{\mathrm{cell}})\) only ever uses \(N(B)\ot\mathcal R\to\mathcal R\), where the first variable sits in block \(0\) and its bottom differential produces the unit rather than \(z\).
+That restricted extension is a chain map, and the proof of the all-insertions proposition only needs block-translation compatibility, which holds by definition.
+So the sentence in question should be weakened to the restricted statement rather than deleted.
+
+\subsection{Which operation does \(e_0\) hit?}
+
+With augmented chains graded by vertex count, a degree-\(q\) element has \(\sum_g|F_g|=n+q\); the \(p\)-fold Alexander--Whitney diagonal would sit in degree \(p-1\) (and in fact is not homogeneous at all in this convention, since \(\varnothing\mapsto\varnothing^{\ot p}\)).
+The assembly is degree-preserving, so \(e_0\in W_0\) lands in \(\operatorname{Nat}_0\), where the covering condition forces the \(F_g\) to partition \(\overline n\).
+
+Tracing it through for \(p=3\) (with the corrected, untwisted compatibility), \(h_1=c_1^{\mathrm{alg}}\) sends \([1,\rho]\mapsto f_2\), so \(s_1(e_0)\) is the vertex \(\{\rho^2\}\), hence \(x_n=(\rho^2,\dots,\rho^2)\) and
+\[
+	u_n=[\varnothing]\ot[\varnothing]\ot[\overline n],
+\]
+i.e.\ \(e_0\) maps to \(x\mapsto1\ot\dots\ot1\ot x\).
+This is a legitimate unital degree-\(0\) cycle (checked that \(Du_2=0\)), but it is the padded unit, not an iterated diagonal, and the induced map on homology is not the \(p\)-th power.
+If the intended output is the classical \(W\)-action underlying Steenrod's \(\mathcal P^i\), the augmented, vertex-count framework has to be revisited: no degree shift alone will produce the diagonal here.
+If instead the join-theoretic structure is what is wanted, this is the expected answer and should be said explicitly.
+
+\subsection{Sign slip in the coefficient duality}
+
+For \(\lambda\in L(n)_r\) the definition sets \((\partial\lambda)(w)=(-1)^r\lambda(\partial w)\).
+This gives
+\[
+	\langle\partial\lambda,w\rangle=(-1)^{|\lambda|}\langle\lambda,\partial w\rangle,
+\]
+i.e.\ the opposite of \eqref{eq:july30b-pairing-differential}, so the evaluation pairing does not satisfy the stated analogue, and \(s_n\) would anticommute with \(\partial\).
+It should read
+\[
+	(\partial\lambda)(w)=(-1)^{r+1}\lambda(\partial w).
+\]
+
+\subsection{Minor points}
+
+\begin{itemize}
+	\item Equivariance of \(\mathfrak t_n\) is asserted in the corollary but never proved; only the chain-map part is.
+	Checked \(n=1\), \(p=3\), including the case \(C_1=\{1,\rho^2\}\), where the sign of \(\rho\) on the cell and the Koszul sign of the cyclic permutation do cancel, but given how delicate \(\epsilon_{\mathrm{tr}}\) is, this deserves a proof.
+	\item The seam sign in the binary-straightening proof requires \(\epsilon_{\mathrm{pair}}(A,C)=\epsilon(A,C)\) when \(A\sqcup C=G\).
+	That is exactly the point at which the join boundary and the bottom differential of the next block must agree, and it is asserted rather than checked.
+	It is the one place where the definition of \(\epsilon_{\mathrm{pair}}\) (``moving its complementary dual cell past \(A\)'') does real work.
+	\item The Euler-coordinate proposition: the constant is well posed, since \(c_1^{\mathrm{alg}}(z)\) is choice-independent because \(L(1)\) vanishes above degree \(p-1\), so no homotopy can move it, and \(m!\) is the expected constant (it is the classical \(\nu(q)\) factor).
+	But the proof is a sketch: the passage from \(e(\bar\rho_p)=m!u^m\) to ``the comparison has the inverse coordinate on the top syzygy'' is not justified, the sign is not pinned down (classically one expects \((-1)^m\)), and ``rescale alternate free generators'' leaves the normalization of \(f_q\) underdetermined, so \(a=(m!)^{-1}\) rather than \(\pm m!\) is not yet meaningful.
+	\item Notation clash: \(g_x^\natural\) collides with the Alexander adjoint \(f^\natural\) of the cellular-adjoints lemma.
+	Rename one of them.
+	\item The \(\widehat W\) preamble is vestigial: the construction produces \(W\to\operatorname{Nat}\), and the composite with the connective quotient carries no information.
+	Consider dropping it, or say why the Tate complex is wanted.
+\end{itemize}
+
+\section{Review: natural diagonal maps and the pre-dual bicomplex}
+
+\subsection{Verdict}
+
+Structurally this is right, and it is a real improvement on the companion section.
+The grading conventions here put the diagonal in degree \(0\), the pre-dual is genuinely constructed rather than asserted, and the closing adjunction is exactly the right payoff.
+\cref{l:natural_operations_totalization} is correct as stated and proved.
+The problem is that the section's entire purpose is to pin down signs, and it never fixes the four conventions on which every displayed sign depends.
+As a result the signs in \S``Explicit bicomplex,'' the only genuinely new content, are unverifiable, and a diagnostic below shows they are not compatible with the naive identification.
+\cref{l:natural_operations_predual}'s proof is a gesture, not an argument.
+
+\subsection{What I verified}
+
+\cref{l:natural_operations_totalization} is correct, including all signs.
+The bicomplex identities hold: \(\partial_{\mathrm h}^2=0\) from \(\delta_{n+1}\delta_n=0\), and
+\[
+	\partial_{\mathrm v}\partial_{\mathrm h}+\partial_{\mathrm h}\partial_{\mathrm v}
+	=
+	\bigl[(-1)^{q-n}+(-1)^{q-n-1}\bigr]\delta_n\partial_{\mathrm v}=0.
+\]
+The proof's sign chase is correct: with \(u_{n-1}\in C_{n-1,n+m-1}\) one gets \(\partial_{\mathrm h}u_{n-1}=(-1)^{m-1}\delta_n(u_{n-1})=-(-1)^m\delta_n(u_{n-1})\), matching the Hom boundary.
+
+The graded isomorphism \eqref{eq:as_graded_modules} is correct and slightly stronger than stated.
+Restriction to top generators is not merely injective: for \(X\) a semisimplicial set and \(x\) an \(n\)-simplex (i.e.\ a map \(\Delta[n]\to X\)), setting \(u_X(x)=N(x)^{\ot p}(u_n)\) is natural for any family \((u_n)\), since \(u_Y(fx)=N(fx)^{\ot p}(u_n)=N(f)^{\ot p}u_X(x)\).
+So the restriction is a bijection onto the unrestricted product, and no naturality condition survives.
+This is worth one sentence; as written, ``is completely determined by'' only gives injectivity.
+
+The pairing subsection is correct.
+\(A(n)\) with the join is the Koszul complex \(\Lambda(e_0,\dots,e_n)\), \(\partial e_j=1\), and the join is an honest degree-\(0\) product in the cardinality grading.
+Non-degeneracy (\(\langle[S],[T]\rangle\neq0\) iff \(T=S^c\)) holds.
+\(D_n^a(x)([\varnothing])=\omega_n(x)\), hence \(\ker=B(n)\).
+Dimension count \(\dim B(n)=2^{n+1}-1=\dim\Sigma N[n]\) holds.
+The shift arithmetic \(\Sigma^{n+1}(\Sigma N[n])^\vee\cong\Sigma^nN[n]^\vee\) and its dual \(N[n]\cong\Sigma^nB(n)^\vee\) hold, with the homology check: \(H_*(\Sigma^nB(n)^\vee)=\Fp\) concentrated in degree \(0\), matching \(H_*(N[n])\).
+
+One genuine simplification not being used: the Leibniz identity
+\[
+	\langle\partial x,y\rangle+(-1)^{|x|}\langle x,\partial y\rangle=0
+\]
+holds for degree reasons alone, since \(x*y\) lives in degree \(n+2\) and \(A(n)_{n+2}=0\).
+One line, and it makes the identity independent of the join's sign conventions.
+
+The pre-dual bookkeeping is correct.
+\(\bigl[\Sigma^n(\Sigma^{-n}B(n))^{\ot p}\bigr]^\vee\cong\Sigma^{-n}(\Sigma^nB(n)^\vee)^{\ot p}\) holds, and \((\bigoplus)^\vee=\prod\) is exactly why \(\Tot^\oplus\) on the pre-dual side matches \(\Tot^\Pi\) on the operation side.
+Checked degreewise: \(C^\circ_{n,q}\neq0\) only for \(-pn\leq q\leq0\), so in each total degree \(m\) the index \(n\) is bounded below but unbounded above; the sum really is infinite, and finite-dimensionality is only used bidegreewise, which is what the argument needs.
+
+The support of \((\delta^i)^\dagger\) is correct, and the dual simplicial identities \((\delta^i)^\dagger(\delta^j)^\dagger=(\delta^{j-1})^\dagger(\delta^i)^\dagger\) for \(i<j\) were confirmed by hand at \(n=2\), whence \(\delta_{n-1}^\dagger\delta_n^\dagger=0\).
+
+The closing adjunction is correct and needs no finiteness:
+\[
+	\Hom(V,W^\vee)\cong\Hom(V\ot W,k)\cong\Hom(W,V^\vee).
+\]
+
+The augmented paragraph survives the one nontrivial check it does not itself mention.
+The shift is the same (\(N_a[n]\cong\Sigma^nA(n)^\vee\), including \(n=-1\), since \(\Sigma N_a[n]=A(n)\cong\Sigma^{n+1}A(n)^\vee\)), \((\delta^i)^\dagger\) carries \(B(n)\) into \(B(n-1)\) because \(|T|-1\leq n-1<n\), and at the boundary \(n=0\) the potentially obstructing composite vanishes: \(B(0)=\Fp[\varnothing]\) and \((\delta^0)^\dagger[\varnothing]=0\) since \(0\notin\varnothing\).
+So \(C^\circ\to C^\circ_a\) really is a map of bicomplexes.
+
+\subsection{The signs in \S``Explicit bicomplex'' are unverifiable, and probably not the naive ones}
+
+Every displayed sign in that subsection depends on four conventions that are never fixed.
+\begin{enumerate}
+	\item \(\partial_{\Sigma M}=\pm\partial_M\).
+	\item \(\partial_{M^\vee}\varphi=(-1)^{|\varphi|+\epsilon}\varphi\circ\partial\), \(\epsilon\in\{0,1\}\).
+	\item The sign in \(f^\vee\) and the identification \(M^{\vee\vee}\cong M\).
+	\item The interchange \((\Sigma^nB^\vee)^{\ot p}\cong\bigl((\Sigma^{-n}B)^{\ot p}\bigr)^\vee\).
+\end{enumerate}
+These are not pedantry here.
+Two observations follow.
+
+\paragraph{(a) \(\epsilon=1\) is forced.}
+For \(D_n^a\) to be a chain map one needs \(s^{n+1}(-1)^{n+\epsilon}=1\) for all \(n\), where \(\partial_{\Sigma M}=s\,\partial_M\).
+This forces \(s=-1\) and \(\epsilon=1\).
+And \(\epsilon=1\) is also what the Hom boundary \(\partial u=\partial\circ u-(-1)^{|u|}u\circ\partial\) specializes to.
+Good, but then observation (b) applies.
+
+\paragraph{(b) A diagnostic that the identification cannot be naive.}
+Nothing in this section uses primality, so take \(p=1\) and test on the identity operation \(u_n=[0,\dots,n]\), which is a cycle in \(\Tot^\Pi(C)_0\) (indeed \((\partial u)_n=\partial[0..n]-\delta_n[0..n-1]=0\)).
+Its transpose \(\varphi_u\) must be a cycle.
+Write \(c_n\) for the scalar with \(\varphi_u(\Sigma^{-n}[\varnothing])=c_n\).
+Total degree \(1\) in \(\Tot^\oplus(C^\circ)\) is spanned by \(x=\Sigma^{-n}[\{a\}]\), and
+\[
+	\delta_n^\dagger x
+	=
+	(-1)^a(-1)^{n-a}\Sigma^{-(n-1)}[\varnothing]
+	=
+	(-1)^n\Sigma^{-(n-1)}[\varnothing].
+\]
+With \(\partial_{\mathrm v}^\circ(\Sigma^{-n}[a])=\eta\,\Sigma^{-n}[\varnothing]\) and \(\partial_{\mathrm h}^\circ=-\delta_n^\dagger\), the cycle condition \(\varphi_u(\partial x)=0\) reads
+\[
+	\eta\,c_n=(-1)^nc_{n-1},
+	\qquad\text{i.e.}\qquad
+	c_n=\pm(-1)^{\binom{n+1}{2}}c_0.
+\]
+So the isomorphism \((C^\circ_{n,-q})^\vee\cong C_{n,q}\) cannot be the transparent one \(c_n\equiv1\); it must carry a quadratic-in-\(n\) sign coming from the suspension and double-dual conventions.
+Either that sign is exhibited, or one of \(\partial_{\mathrm v}^\circ=(-1)^n\partial_n\), \(\partial_{\mathrm h}^\circ=-\delta_n^\dagger\) is wrong.
+(Under \(s=+1\) the same computation gives \(c_n\equiv c_0\) and both stated signs are fine, but \(s=+1\) is excluded by (a).)
+
+My own tracing, taking \(\dagger\) to be the literal transpose of a degree-\(0\) map and the vertical duality to be \(\langle\partial^Wu,x\rangle=(-1)^{|u|+\epsilon}\langle u,\partial^Vx\rangle\), gives: the factor \((-1)^n\) in \(\partial_{\mathrm v}^\circ\) is correct for either value of \(\epsilon\) (it is genuinely the outer \(\Sigma^n\)), while the horizontal terms match only when \(\epsilon=0\).
+That is the same tension from a different angle.
+This should be resolved by writing the identification \(C_{n,q}\cong(C^\circ_{n,-q})^\vee\) down explicitly on basis elements, with its sign, before stating \(\partial^\circ_{\mathrm v}\) and \(\partial^\circ_{\mathrm h}\).
+
+\subsection{The sign in \((\delta^i)^\dagger\) does not follow from the stated definition}
+
+The displayed formula uses \((-1)^{|\{j>i\,\colon\,j\notin T\}|}\).
+Since \(S\coloneqq T^c\) and \(\epsilon_n(S,T)=(-1)^{\#\{(s,t)\,\colon\,t<s\}}\), one has
+\[
+	\epsilon_n(S,T)=(-1)^{\#\{s\in S\,\colon\,s>i\}}\epsilon_{n-1}(S',T'),
+\]
+so the stated sign is the adjoint of \(N(\delta^i)\) when \(D_n\) pairs the primal class in the left slot.
+But \(D_n\) is defined as the dual of \(D_n^a|_{B(n)}\), which puts the primal class in the right slot, and the join pairing is only graded-symmetric, \(\langle y,x\rangle=(-1)^{|x||y|}\langle x,y\rangle\) with \(|x||y|=|S|(n+1-|S|)\), not a constant.
+The right-slot computation yields \((-1)^{|\{j<i\,\colon\,j\notin T\}|}\) instead.
+The two differ by \((-1)^{|T^c|}\) and are interchanged by the rescaling \([T]\mapsto(-1)^{n(n+1-|T|)}[T]\).
+Confirmed at \(n=2\) that both satisfy the simplicial identities, so the identities are not a discriminating test.
+Either derive the formula, or state which slot defines \(D_n\).
+
+\subsection{\cref{l:natural_operations_predual}'s proof is not a proof}
+
+``The vertical and horizontal boundaries of \(C^\circ\) are transpose to those of \(C\)'' is literally false.
+Dualization is not transposition; it is transposition twisted by \((-1)^{|\varphi|+\epsilon}\), and it is precisely that twist that converts the \(q\)-dependent sign \((-1)^{q-n}\) in \(\partial_{\mathrm h}\) into the constant sign in \(\partial_{\mathrm h}^\circ\).
+The one-sentence justification (``the suspension sign\dots the sign in the Hom boundary'') names the right two sources but does no bookkeeping.
+Given \S``The signs in `Explicit bicomplex' are unverifiable,'' this is where the argument has to be made explicit.
+
+\subsection{Smaller gaps}
+
+\begin{itemize}
+	\item \(\operatorname{Nat}(N)(p)\) is never defined.
+	It should be introduced as \(\operatorname{Nat}(N,N^{\ot p})\) with its Hom-complex differential, and if the \((p)\) is meant to indicate an arity in a coendomorphism operad, that structure should be named.
+	\item The \(\Sigma_p\)-action is never mentioned, although it is the entire reason for the construction.
+	It is in fact unproblematic: \(D_n^{\ot p}\) is a tensor power of a degree-\(0\) map, hence equivariant on the nose, and \(\delta_n^\dagger\) and \(\partial_n\) are built from degree-\(0\) maps.
+	But the statement ``\(\operatorname{Nat}(N)(p)\cong(\operatorname{Nat}(N)(p)^\circ)^\vee\) as \(\Sigma_p\)-complexes'' needs to be made, since the companion section's target is an equivariant one.
+	\item The anticommutation justification for \(C\) is incomplete.
+	``Since each \(N(\delta^i)^{\ot p}\) is a chain map and \(\delta_{n+1}\delta_n=0\)'' gives \(\partial_{\mathrm h}^2=0\) but does not give \(\partial_{\mathrm v}\partial_{\mathrm h}+\partial_{\mathrm h}\partial_{\mathrm v}=0\); the \(q\)-dependence of the sign is exactly what does that, and it goes unremarked.
+	\item Base cases.
+	In the proof of \cref{l:natural_operations_totalization}, \(\partial[0,\dots,n]=\sum_i(-1)^iN(\delta^i)[0,\dots,n-1]\) requires \(n\geq1\); at \(n=0\) the unaugmented \(\partial[0]=0\) and \(\delta_0=0\), which is consistent but should be said.
+	Likewise \(\delta_n^\dagger\) should be declared for \(n\geq1\).
+	\item ``Pre-dual'' is a choice, not an invariant.
+	\(\operatorname{Nat}(N)(p)\) is not degreewise finite-dimensional, so it has no canonical pre-dual; what is canonical is the bigraded finite-dimensionality.
+	Worth a sentence, since the notation \((-)^\circ\) suggests functoriality.
+	\item State the payoff.
+	The value of the adjunction is that a map \(\operatorname{Nat}^\circ\to V^\vee\) can be built by induction on \(n\) out of a colimit, whereas a map \(V\to\Tot^\Pi\) requires a compatible family.
+	That is the whole point, and it is left implicit.
+	\item \([0,\dots,n]\) denotes both the top generator and the vertex set (in the definition of \(B(n)\)).
+	Disambiguate.
+\end{itemize}
+
+\subsection{Consistency with the companion section}
+
+Worth flagging explicitly: here \(N\) is unaugmented with simplicial grading, so the Alexander--Whitney diagonal \([0..n]\mapsto\sum_i[0..i]\ot[i..n]\) sits in \(C_{n,n}\), i.e.\ total degree \(0\), homogeneous, as it should be.
+In the companion section \(N\) is augmented and graded by vertex count, where the same diagonal is not homogeneous at all (\([0..n]\) contributes in degree \(+1\), \(\varnothing\mapsto\varnothing^{\ot p}\) in degree \(0\)).
+This section's conventions are the correct ones and repair the problem raised in the companion section; the two sections need a stated dictionary, or the earlier one needs rewriting in this grading.
+
+Related: the pre-dual here is \(\bigotimes_{g\in G}\)(proper faces of \(\Delta(\overline n)\)), whereas the companion's \(\operatorname{AD}_n\) is \(\bigotimes_{i\in\overline n}\)(nonempty faces of \(\Delta(G)\)).
+Under the transpose \((i,g)\leftrightarrow(g,i)\) these impose different conditions on the incidence matrix, ``every column non-full'' versus ``every row nonempty,'' so they are not the same object, and \(\mathfrak t_n\) is correspondingly not surjective.
+Whether that gap is intended deserves a remark.
+
+\subsection{\LaTeX{} notes}
+
+\(\verb|\renewcommand{\susp}|\) and \(\verb|\renewcommand{\Ch}|\) will error if the macros are undefined; use \(\verb|\providecommand|\) or \(\verb|\let|\).
+\(\verb|\rD|\), \(\verb|\angles|\), \(\verb|\defeq|\), \(\verb|\Hom|\) are used but not provided in the shown preamble.
+\(\verb|\AD|\) is provided but unused.
