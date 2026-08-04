@@ -1,4 +1,4 @@
-\section{From the pre-dual to representation spheres}
+\section{Representation spheres}
 
 Fix an odd prime \(p\) and write \(G\) for the cyclic group of order \(p\).
 We write \(\Delta_a[G]\) for the standard augmented simplex together with a bijection between its vertices and the elements of \(G\), and \(\mathrm S(G)\) for its combinatorial boundary.
@@ -9,110 +9,186 @@ We write \(N_a[G]\) for the augmented chains of \(\Delta_a[G]\).
 
 The decompositions
 \[
-N_a[n]\cong N_a[0]^{\ot(n+1)},\qquad N_a[G]\cong N_a[0]^{\ot G}
+N_a[n] \cong N_a[0]^{\ot(n+1)} \qquad N_a[G] \cong N_a[0]^{\ot G}
 \]
 and the symmetric monoidal structure give an isomorphism of chain complexes
 \begin{equation}\label{eq:augmented-transposition}
-	\tau_n^a \colon N_a[n]^{\ot G}\cong\bigotimes_{g\in G}\bigotimes_{i=0}^nN_a[0]\xrightarrow{\ \cong\ }\bigotimes_{i=0}^n\bigotimes_{g\in G}N_a[0]\cong N_a[G]^{\ot(n+1)}
+	\tau_n^a \colon N_a[n]^{\ot G} \cong \bigotimes_{g \in G}\bigotimes_{i=0}^nN_a[0] \xrightarrow{\ \cong\ } \bigotimes_{i=0}^n\bigotimes_{g \in G}N_a[0] \cong N_a[G]^{\ot(n+1)}
 \end{equation}
-Up to the Koszul sign, \(\tau_n^a\) maps a basis element \(\bigotimes_{g \in G} [T_g] \in N_a[n]^{\otimes G}\) to \(\bigotimes_{i=0}^n [S_i]\), where \(S_i = \{g \in G \mid i \in T_g\}\).
+Up to the Koszul sign, \(\tau_n^a\) maps a basis element \(\bigotimes_{g \in G}[T_g] \in N_a[n]^{\otimes G}\) to \(\bigotimes_{i=0}^n[S_i]\), where \(S_i = \{g \in G \mid i \in T_g\}\).
 
-Recall from \cref{???} that \(K_\bullet^a\) is a semisimplicial chain complex with \(K_n^a\) isomorphic to \(\bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\).\anibal{We will need to add this example to S1.4}
-Using \(\susp^{-n}\tau_n^a\) we can transfer this cosimplicial structure to \(K_\bullet^\tau\), defined by  \(K_n^\tau \defeq \susp^{-n} N_a[G]^{\ot(n+1)}\) and \(K^\tau[\delta_i] = ...\)
-
-\anibal{most of what is below is not necessary. I want the for of the maps only}
-
-We can transfer the semisimplicial structure on \(\set[\big]{[n] \mapsto \bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}}\)
-
-The coface \(\delta^i \colon [n-1] \to [n]\) induces, by Alexander adjunction in every \(G\)-indexed factor, a face map
+Recall from \cref{s:co-semisimplicial-interpretation} the semisimplicial chain complex \(K_\bullet^a\) with \(K_n^a = \bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\).
+After suspension, which we omit from the notation, the maps \(\tau_n^a\) transfer this structure to the complexes
 \[
-d_i^a\colon\bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\longrightarrow\bigl(\susp^{-(n-1)}N_a[n-1]\bigr)^{\ot G}
+L_n^a = \susp^{-np}N_a[G]^{\ot(n+1)}
 \]
-It vanishes on \(\bigotimes_{g\in G}[T_g]\) unless \(i\in T_g\) for every \(g\in G\), and otherwise deletes \(i\) from every \(T_g\) and reindexes along \(\delta^i\).
-
-The isomorphism \eqref{eq:augmented-transposition} induces
+Writing \(\omega_G \colon N_a[G] \to \Fp\) for the top-simplex functional, the face maps have the form
 \[
-\tau_n^a\colon\bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\xrightarrow{\ \cong\ }\susp^{-np}N_a[G]^{\ot(n+1)}
+L^a[\delta_i] = \operatorname{id}^{\ot i} \ot \omega_G \ot \operatorname{id}^{\ot(n-i)}
 \]
-On its target, let
-\[
-r_i^a\colon\susp^{-np}N_a[G]^{\ot(n+1)}\longrightarrow\susp^{-(n-1)p}N_a[G]^{\ot n}
-\]
-apply the functional dual to \([G]\) in the \(i\)-th factor and omit that factor, with the sign induced by the tensor permutation in \(\tau_n^a\).
-The description on basis tensors gives
-\[
-r_i^a\tau_n^a=\tau_{n-1}^a d_i^a
-\]
-The maps \(r_i^a\) satisfy the semisimplicial identities because the maps \(d_i^a\) do.
-Consequently, the maps \(\tau_n^a\) assemble into an isomorphism of semisimplicial chain complexes.
+with the suspension and Koszul signs induced by \(\tau_n^a\).
+Thus \(\tau_\bullet^a \colon K_\bullet^a \to L_\bullet^a\) is an isomorphism of semisimplicial chain complexes.
 
 \subsection{Passage to ordinary chains}
 
-As established in the previous section, the pre-dual semisimplicial chain complex for ordinary chains is the subcomplex
+Recall the predual semisimplicial chain complex \(K_\bullet\) with
 \[
-K_n=\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot G}
+K_n = \bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot G} \subseteq K^a_n.
 \]
-of \(\bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\).
-A basis tensor \(\bigotimes_{g\in G}[T_g]\) belongs to \(K_n\) precisely when \(T_g\subsetneq[n]\) for every \(g\in G\).
+A basis tensor \(\bigotimes_{g \in G}[T_g] \in K^a_n\) belongs to \(K_n\) precisely when \(T_g \subsetneq [n]\) for every \(g \in G\).
 Under \(\tau_n^a\), this condition is equivalent to
 \[
-\bigcap_{i=0}^nS_i=\varnothing
+\bigcap_{i=0}^nS_i = \varnothing
 \]
-Therefore \eqref{eq:augmented-transposition} restricts to an isomorphism of semisimplicial chain complexes
+Therefore \eqref{eq:augmented-transposition} defines an isomorphism of semisimplicial chain complexes
 \begin{equation}\label{eq:ordinary-transposition}
-	\tau_n\colon K_n\xrightarrow{\ \cong\ }\widetilde K_n
+	\tau_n \colon K_n \xrightarrow{\ \cong\ } L_n
 \end{equation}
 where
 \[
-\widetilde K_n=\susp^{-np}\operatorname{span}\left\{[S_0]\ot\cdots\ot[S_n]\in N_a[G]^{\ot(n+1)}\mid\bigcap_{i=0}^nS_i=\varnothing\right\}
+L_n = \susp^{-np}\operatorname{span}\left\{[S_0] \ot \cdots \ot [S_n] \in N_a[G]^{\ot(n+1)} \mid \bigcap_{i=0}^nS_i = \varnothing\right\}.
 \]
 
-\subsection{Passage to representation spheres}
+\subsection{Combinatorial representation spheres}
 
-Let \(\pi\colon N_a[G]\to N_a\mathrm S(G)\) be the graded projection which fixes every proper face and kills \([G]\).
-For \(n\geq0\), put
+Let \(\bar\rho_p\) be the kernel of the augmentation \(\mathbb R[G] \to \mathbb R\), the reduced real regular representation of \(G\).
+Translation by the barycenter identifies the realization of \(\mathrm S(G)\) with its unit sphere \(S(\bar\rho_p)\).
+Consequently,
 \[
-E_n=\mathrm S(G)^{*(n+1)},\qquad J_n=N_a(E_n)\cong N_a\mathrm S(G)^{\ot(n+1)}
+\left|\mathrm S(G)^{*(n+1)}\right| \cong S\bigl((n+1)\bar\rho_p\bigr).
 \]
-The realization of \(E_n\) is the representation sphere \(S\bigl((n+1)\bar\rho_p\bigr)\).
 
-Applying \(\pi\) in every column after transposition defines a canonical \(G\)-equivariant graded map
+Put \(d = p-1\) and define\anibal{Do not use d, explicit p-1 is preferable}
+\[
+\mathcal J^n \defeq \susp^{-nd}N_a\bigl(\mathrm S(G)^{*(n+1)}\bigr) \cong \susp^{-nd}\bigl(N_a\mathrm S(G)\bigr)^{\ot(n+1)}.
+\]
+If
+\[
+z = \partial[1, \rho, \ldots, \rho^{p-1}] \in N_a\mathrm S(G),
+\]
+then \(z\) is a \(G\)-invariant cycle of degree \(d\).
+Insertion of \(z\) in the \(i\)-th tensor factor defines degree-zero cofaces
+\[
+\zeta_i \colon \mathcal J^{n-1} \longrightarrow \mathcal J^n \qquad 0 \leq i \leq n.
+\]
+Here and below, the suspensions supply the standard Koszul signs.
+They satisfy the cosemisimplicial identities \(\zeta_j\zeta_i = \zeta_i\zeta_{j-1}\) for \(i < j\).
+Thus \(\mathcal J^\bullet\) is a cosemisimplicial chain complex of combinatorial representation spheres.
+The suspension \(\susp^{-nd}\), rather than \(\susp^{-np}\), is forced here because insertion of the fundamental cycle has degree \(d\).
+\anibal{Do we know what the totalizations is? Since it is cosimplicial I expect a product totalization.}
+
+\subsection{The transposition--projection comparison}
+
+Let \(\pi \colon N_a[G] \to N_a\mathrm S(G)\) be the graded projection which fixes the proper faces of \(\Delta_a[G]\) and kills its top simplex.
+Since \(\susp^{-n}\mathcal J^n \cong \susp^{-np}\bigl(N_a\mathrm S(G)\bigr)^{\ot(n+1)}\), transposition followed by \(\pi^{\ot(n+1)}\) gives a canonical \(G\)-equivariant graded map
 \begin{equation}\label{eq:predual-to-representation-spheres}
-	\kappa_n\colon K_n\xrightarrow{\ \tau_n\ }\widetilde K_n\longrightarrow\susp^{-np}J_n
+	\kappa_n \colon K_n \xrightarrow{\ \tau_n\ } L_n \xrightarrow{\ \pi^{\ot(n+1)}\ } \susp^{-n}\mathcal J^n.
 \end{equation}
-It preserves a transposed matrix when every column \(S_i\) is proper and kills it otherwise.
-On the \(n\)-th summand of the totalization it has the form
-\[
-\susp^n\kappa_n\colon\susp^nK_n\longrightarrow\susp^{-n(p-1)}J_n
-\]
+It sends \([S_0] \ot \cdots \ot [S_n]\) to the same tensor when every \(S_i\) is proper and to zero otherwise.\anibal{proper means \(\subsetneq G\), if so, use that not the word throughout.}
 
-The maps \(\kappa_n\) are not semisimplicial.
-Indeed, the \(i\)-th face of \(\widetilde K_n\) is supported precisely on matrices with \(S_i=G\), while \(\pi^{\ot(n+1)}\) kills precisely those matrices.
-This is a structural failure rather than a failure confined to particular chain degrees.
-
-It is also the only failure of \(\kappa_n\) to commute with the chain boundaries.
-Let \(\omega_G\colon N_a[G]\to\Fp\) extract the coefficient of \([G]\), and set
+The projection \(\pi\) is not a chain map.
+The precise defect is
 \[
-z=\partial[1,\rho,\ldots,\rho^{p-1}]\in N_a\mathrm S(G)
+\pi\partial - \partial\pi = z\omega_G,
 \]
-Then
-\[
-\pi\partial-\partial\pi=z\omega_G
-\]
-The cycle \(z\) is \(G\)-invariant and has degree \(p-1\).
-Insertion of \(z\) in the \(i\)-th column, with the cyclic reindexing transported from the face maps, defines
-\[
-\widehat\zeta_i\colon\susp^{-(n-1)p}J_{n-1}\longrightarrow\susp^{-np}J_n
-\]
-of degree \(-1\).
-
-Let \(d_i^\circ\colon K_n\to K_{n-1}\) denote the signed \(i\)-th pre-dual face map.
-The tensor-product boundary gives
+where \(\omega_G\) is the top-simplex cochain introduced above.
+Let \(\widehat\zeta_i \colon \susp^{-(n-1)}\mathcal J^{n-1} \to \susp^{-n}\mathcal J^n\) denote the degree-\(-1\) desuspension of \(\zeta_i\), with the induced Koszul sign, and let \(d_i^\circ \colon K_n \to K_{n-1}\) be the signed \(i\)-th face map.
+The tensor-product boundary then gives, for \(n \geq 1\),
 \begin{equation}\label{eq:predual-sphere-defect}
-	\partial\kappa_n-\kappa_n\partial=\sum_{i=0}^n\widehat\zeta_i\kappa_{n-1}d_i^\circ
+	\partial\kappa_n - \kappa_n\partial = \sum_{i=0}^n\widehat\zeta_i\kappa_{n-1}d_i^\circ.
 \end{equation}
-The identity says that a full column is deleted by the semisimplicial face map and restored as the fundamental cycle of \(\mathrm S(G)\).
+Thus \(\kappa_\bullet\) is a mixed comparison from the semisimplicial object \(K_\bullet\) to the cosemisimplicial object \(\mathcal J^\bullet\), rather than a levelwise chain map.\anibal{I have never read mixed comparison. Is that a well-known concept? I doubt it. I wonder if this is best understood as a pairing.}
+Its failure to commute with the internal boundary is exactly a pre-dual face followed by the corresponding representation-sphere coface.
 
-Hence the first stage is semisimplicial through the augmented and ordinary transposition maps.
-Projection to the representation spheres is a graded map with the controlled defect \eqref{eq:predual-sphere-defect}, but it does not yet induce a chain map from \(\Tot^\oplus(K_\bullet)\).
-The next stage must absorb the fundamental-cycle insertions into the splice construction.
+After the suspension used in totalization, the levelwise map is
+\[
+\susp^n\kappa_n \colon \susp^nK_n \longrightarrow \mathcal J^n.
+\]
+Consequently, a compatible family of chain maps out of \(\mathcal J^\bullet\) which identifies all the cofaces \(\zeta_i\) absorbs the right-hand side of \eqref{eq:predual-sphere-defect} and produces a chain map out of \(\Tot^\oplus(K_\bullet)\).
+Constructing such a family through the splice model is the next step.
+
+\section{Equivariant subdivisions}
+
+\subsection{The splice complex}
+
+Put \(C = N_a\mathrm S(G)\), and let \(C^+\) be the subspace generated by the nonempty faces of \(\mathrm S(G)\).
+For \(r \geq 1\), define the \(r\)-fold splice of the augmented cellular complex \(C\) by
+\[
+R_r \defeq \Fp \oplus \bigoplus_{k=0}^{r-1}\susp^{kd}C^+.
+\]
+Inside each block the differential is the suspended boundary of \(C\).
+At the bottom of the first block, every vertex maps to \(1 \in \Fp\), while at the bottom of block \(k > 0\), every vertex maps to the copy of \(z\) in block \(k-1\).
+Thus the augmentation at one end of a copy of \(C\) is joined to the fundamental cycle at the other end of the preceding copy.
+
+The block shift
+\[
+s_{\mathcal R} \colon R_r \longrightarrow R_{r+1}
+\]
+has degree \(d\), sends \(1\) to \(z\) in the first block, and sends a face in block \(k\) to the same face in block \(k+1\).
+After regrading, it gives a degree-zero map
+\[
+\sigma_n \colon \susp^{-(n-1)d}R_n \longrightarrow \susp^{-nd}R_{n+1}.
+\]
+The stabilized splice complex is
+\[
+\operatorname{St}_{\mathrm{sp}}(G) \defeq \operatorname*{colim}_{n}\bigl(\susp^{-nd}R_{n+1}, \sigma_{n+1}\bigr).
+\]
+
+\subsection{From joins to splices}
+
+The comparison with the splice is not formal because the join of two proper faces can fill \(G\).
+Below that seam, the signed join is a chain map into the first block of \(R_2\).
+Across the seam, combinatorial Alexander duality identifies the excess terms with interval cells in the barycentric subdivision of \(\mathrm S(G)\).
+Choosing an equivariant face-carried straightening of this subdivision produces an equivariant chain map
+\[
+\xi \colon C \ot \left(\Fp \oplus \bigoplus_{k \geq 0}\susp^{kd}C^+\right) \longrightarrow \Fp \oplus \bigoplus_{k \geq 0}\susp^{kd}C^+,
+\]
+which restricts to \(C \ot R_r \to R_{r+1}\) and satisfies
+\begin{equation}\label{eq:binary-splice-identities}
+	\xi(a \ot z) = s_{\mathcal R}(a) \qquad \xi(z \ot \rho^{-1}a) = s_{\mathcal R}(a).
+\end{equation}
+The first formula controls an insertion encountered in the second variable, and the second controls one encountered in the first variable.
+These two identities are the chain-level content of the equivariant subdivision.
+
+To compare them with the untwisted cofaces of \(\mathcal J^\bullet\), define
+\[
+\Theta_n(a_0 \ot \cdots \ot a_n) = a_0 \ot \rho^{-1}a_1 \ot \cdots \ot \rho^{-n}a_n.
+\]
+If \(\zeta_i^{\mathrm{tw}}\) inserts \(z\) in position \(i\) and applies \(\rho^{-1}\) to every factor on its right, then
+\begin{equation}\label{eq:twist-intertwines-insertions}
+	\Theta_n\zeta_i = \zeta_i^{\mathrm{tw}}\Theta_{n-1}.
+\end{equation}
+
+Let \(c_1 \colon C \to R_1\) be the canonical identification and define right-associatively
+\[
+c_r \defeq \xi\bigl(\operatorname{id}_C \ot c_{r-1}\bigr) \colon C^{\ot r} \longrightarrow R_r.
+\]
+No associativity of \(\xi\) is required.
+The identities \eqref{eq:binary-splice-identities} imply
+\[
+c_{n+1}\zeta_i^{\mathrm{tw}} = s_{\mathcal R}c_n \qquad 0 \leq i \leq n \text{ and } n \geq 1.
+\]
+Consequently, the maps
+\[
+c^n \defeq \susp^{-nd}c_{n+1}\Theta_n \colon \mathcal J^n \longrightarrow \susp^{-nd}R_{n+1}
+\]
+satisfy
+\begin{equation}\label{eq:sphere-to-splice-cofaces}
+	c^n\zeta_i = \sigma_nc^{n-1} \qquad 0 \leq i \leq n \text{ and } n \geq 1.
+\end{equation}
+
+Let \(q_n \colon \susp^{-nd}R_{n+1} \to \operatorname{St}_{\mathrm{sp}}(G)\) be the structure map and set \(h_n = q_nc^n\).
+By \eqref{eq:sphere-to-splice-cofaces},
+\[
+h_n\zeta_i = h_{n-1}.
+\]
+This is exactly the compatibility required at the end of the previous section.
+With the standard totalization signs, the formulas
+\begin{equation}\label{eq:predual-to-splice}
+	\Phi_{\mathrm{sp}}\big|_{\susp^nK_n} = h_n\susp^n\kappa_n
+\end{equation}
+therefore define a \(G\)-equivariant chain map
+\[
+\Phi_{\mathrm{sp}} \colon \Tot^\oplus(K_\bullet) \longrightarrow \operatorname{St}_{\mathrm{sp}}(G).
+\]
+The remaining step is to compare the stabilized splice with \(W^\vee\).
