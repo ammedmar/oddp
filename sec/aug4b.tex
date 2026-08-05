@@ -5,50 +5,6 @@ We identify the \(p\) tensor factors in the previous section with the elements o
 We write \(\Delta_a[G]\) for the standard augmented simplex together with a bijection between its vertices and the elements of \(G\), and \(\mathrm S(G)\) for its combinatorial boundary.
 We write \(N_a[G]\) for the augmented chains of \(\Delta_a[G]\).
 
-\subsection{Symmetric monoidal property}
-
-The decompositions
-\[
-N_a[n] \cong N_a[0]^{\ot(n+1)} \qquad N_a[G] \cong N_a[0]^{\ot G}
-\]
-and the symmetric monoidal structure give an isomorphism of chain complexes
-\begin{equation}\label{eq:augmented-transposition}
-	\tau_n^a \colon N_a[n]^{\ot G} \cong \bigotimes_{g \in G}\bigotimes_{i=0}^nN_a[0] \xrightarrow{\ \cong\ } \bigotimes_{i=0}^n\bigotimes_{g \in G}N_a[0] \cong N_a[G]^{\ot(n+1)}
-\end{equation}
-Up to the Koszul sign, \(\tau_n^a\) maps a basis element \(\bigotimes_{g \in G}[T_g] \in N_a[n]^{\otimes G}\) to \(\bigotimes_{i=0}^n[S_i]\), where \(S_i = \{g \in G \mid i \in T_g\}\).
-
-Recall from \cref{s:co-semisimplicial-interpretation} the semisimplicial chain complex \(K_\bullet^a\) with \(K_n^a = \bigl(\susp^{-n}N_a[n]\bigr)^{\ot G}\).
-After suspension, which we omit from the notation, the maps \(\tau_n^a\) transfer this structure to the complexes
-\[
-L_n^a = \susp^{-np}N_a[G]^{\ot(n+1)}.
-\]
-Writing \(\omega_G \colon N_a[G] \to \Fp\) for the top-simplex functional, the face maps have the form
-\[
-d_i^{L,a} = \operatorname{id}^{\ot i} \ot \omega_G \ot \operatorname{id}^{\ot(n-i)}\anibal{Use the functor to name the induced maps \(L_n^a(\delta_i) \) in this case}
-\]
-with the suspension and Koszul signs induced by \(\tau_n^a\).
-Thus \(\tau_\bullet^a \colon K_\bullet^a \to L_\bullet^a\) is an isomorphism of semisimplicial chain complexes.
-
-\subsection{Passage to ordinary chains}
-
-Recall the predual semisimplicial chain complex \(K_\bullet\) with
-\[
-K_n = \bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot G} \subseteq K^a_n.
-\]
-A basis tensor \(\bigotimes_{g \in G}[T_g] \in K^a_n\) belongs to \(K_n\) precisely when \(T_g \subsetneq [n]\) for every \(g \in G\).
-Under \(\tau_n^a\), this condition is equivalent to
-\[
-\bigcap_{i=0}^nS_i = \varnothing
-\]
-Therefore \eqref{eq:augmented-transposition} defines an isomorphism of semisimplicial chain complexes
-\begin{equation}\label{eq:ordinary-transposition}
-	\tau_n \colon K_n \xrightarrow{\ \cong\ } L_n
-\end{equation}
-where
-\[
-L_n = \susp^{-np}\operatorname{span}\left\{[S_0] \ot \cdots \ot [S_n] \in N_a[G]^{\ot(n+1)} \mid \bigcap_{i=0}^nS_i = \varnothing\right\}.
-\]
-
 \subsection{Combinatorial representation spheres}
 
 Let \(\bar\rho_p\) be the kernel of the augmentation \(\mathbb R[G] \to \mathbb R\), the reduced real regular representation of \(G\).
@@ -77,7 +33,7 @@ They satisfy the cosemisimplicial identities \(\zeta_j\zeta_i = \zeta_i\zeta_{j-
 Thus \(\mathcal J^\bullet\) is a cosemisimplicial chain complex of combinatorial representation spheres.
 The suspension \(\susp^{-n(p-1)}\), rather than \(\susp^{-np}\), is forced because insertion of the fundamental cycle has degree \(p-1\).
 
-Its product totalization has underlying graded vector space
+\anibal{If not used, not worth including.} Its product totalization has underlying graded vector space
 \[
 \Tot^\Pi(\mathcal J^\bullet) = \prod_{n \geq 0}\susp^{-n}\mathcal J^n = \prod_{n \geq 0}\susp^{-np}\bigl(N_a\mathrm S(G)\bigr)^{\ot(n+1)}.
 \]
