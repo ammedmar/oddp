@@ -224,82 +224,105 @@ Thus \(\Tot^\oplus(L_\bullet)\) is the transposed model of the predual of \(\Nat
 \]
 
 %%%%%%%%%%%%%%%%%
-\section{Models for \(E\Cyc_p\)}
+\section{Algebraic models of \(E\Cyc_p\)}
 
-Fix an odd prime \(p\) and let \(G\) be the cyclic group of order \(p\).
-Recall the minimal model resolution of \(\Fp\) as an \(\Fp[G]\)-module:
+Fix an odd prime \(p\) and write \(G = \langle\rho\rangle\) for the cyclic group of order \(p\).
+
+\subsection{The minimal model and its dual}
+
+Put \(T = \rho-1\) and \(N=1+\rho+\dots+\rho^{p-1}\).
+The minimal model of \(\Fp\) as an \(\Fp[G]\)-module is
 \[
- \Fp \xla{\varepsilon} W \defeq \Fp[G] \xla{T} \Fp[G] \xla{N} \dotsb
+\Fp \xla{\varepsilon} W \defeq \Fp[G] \xla{T} \Fp[G] \xla{N} \Fp[G] \xla{T} \dotsb,
 \]
-and irs linear dual \(W^\vee \defeq \Hom(W, \Ftwo)\).
+and its linear dual is \(W^\vee \defeq \Hom_{\Fp}(W,\Fp)\).
 
-\medskip
+\subsection{Representation sphere}
+
 Let \(\bar\rho_p\) be the kernel of the augmentation \(\mathbb R[G] \to \mathbb R\), the reduced real regular representation of \(G\).
 We have the following combinatorial model for its representation sphere \(S(\bar\rho_p)\).
-Consider the standard augmented simplex together with a bijection between its verticesand the elements of \(G\), denote it \(\Delta_a[G]\), and let \(\mathrm S(G)\) be its combinatorial boundary.
-Translation by the barycenter identifies the geometric realization of \(\mathrm S(G)\) with \(S(\bar\rho_p)\).
+Consider the standard augmented simplex together with a bijection between its vertices and the elements of \(G\), denote it by \(\Delta_a[G]\), and let \(\rS(G)\) be its combinatorial boundary.
+Translation by the barycenter identifies the geometric realization of \(\rS(G)\) with \(S(\bar\rho_p)\).\anibal{Is is better to say that they are homeomorphic as \(G\)-spaces?}
 
-\medskip
-In the derived category there is a product on \(\operatorname{Ext}^\bullet_{\Fp[G]}(\Fp, \Fp)\) modeled by the splice of extensions:
+\subsection{The splice model}
+
+The augmented simplex determines the extension
 \[
-\anibal{add formulas ...}
+0 \longleftarrow \Fp\langle[\varnothing]\rangle \longleftarrow \bigl(N_a\rS(G)\bigr)_1 \longleftarrow \dots \longleftarrow \bigl(N_a\rS(G)\bigr)_{p-1} \longleftarrow \Fp\langle[G]\rangle \longleftarrow 0.
 \]
-Consider
-\[
-0 \longleftarrow \Fp\set{[\varnothing]} \longleftarrow \bigl(N_a\rS(G)\bigr)_1 \longleftarrow \dots \longleftarrow \bigl(N_a\rS(G)\bigr)_{p-1} \longleftarrow \Fp\set{[G]} \longleftarrow 0,
-\]
-the complex \(N_a [G]\), as representing an extension class.
+Its middle terms are free \(\Fp[G]\)-modules, and it represents a class in \(\operatorname{Ext}^{p-1}_{\Fp[G]}(\Fp,\Fp)\).
+The \(r\)-fold Yoneda product of this class is represented by the \(r\)-fold splice.
 For \(r \geq 0\), denote by \(R_r\) the \(r\)-fold splice \(N_a[G]^{\circ r}\).
-The inclusions \(R_r \to R_{r+1}\) retain the first \(r\) splices and add one more above them.
-By direct inspection,
+Identify \(R_r\) with the subcomplex of \(R_{r+1}\) consisting of the first \(r\) splices.
+The structure map
+\begin{equation}\label{eq:splice-inclusion}
+	j_r \colon R_r \longrightarrow R_{r+1}
+\end{equation}
+is the identity in degrees at most \(r(p-1)\); in higher degrees its source is zero.
+Set
 \[
-\operatorname*{colim}_{r}R_r \cong W.
+R \defeq \operatorname*{colim}_{r}R_r.
 \]
+By direct inspection, \(R\) is a free resolution of \(\Fp\).
 
-%Combinatorial duality identifies the linear dual of the finite splice with its complementary regrading:
-%\[
-%R_r^\vee \cong \susp^{-r(p-1)}R_r.
-%\]
-%Let \(s_r \colon R_r \to R_{r+1}\) be the degree-\((p-1)\) splice shift defined by
-%\[
-%s_r(1)=z,\qquad s_r\bigl(\susp^{k(p-1)}[S]\bigr)=\susp^{(k+1)(p-1)}[S].
-%\]
-%After complementary regrading, it induces a degree-zero map
-%\[
-%R_r^\vee \cong \susp^{-r(p-1)}R_r \longrightarrow \susp^{-(r+1)(p-1)}R_{r+1} \cong R_{r+1}^\vee.
-%\]
-%This is the fixed-above map: it retains the existing splices above and adds one combinatorially dual splice below.
-%It is not the linear dual of the inclusion \(R_r\to R_{r+1}\), which has the opposite variance.
-%With these maps,
-%\begin{equation}\label{eq:dual-splice-colimit}
-%	\operatorname*{colim}_{r}R_r^\vee \simeq W^\vee.
-%\end{equation}
+\subsection{From the splice to the minimal model}
 
-For \(r \geq 0\), denote by \(R_r\) the \(r\)-fold splice \(N_a [G]^{\circ r}\).
-The inclusions \(R_r \to R_{r+1}\) retain the first \(r\) splices and adds one more above them.
-By direct inspection we have that
+Let \(\theta \colon W \to \susp^{-(p-1)}W\) be the period map, determined by \(\theta(e_q)=e_{q+p-1}\) in positive degrees and by the identification of the augmentation generator with \(Ne_{p-1}\).
+Choose an augmentation-preserving equivariant chain map
 \[
-\operatorname*{colim}_{r}R_r \cong W.
+\Phi_1 \colon N_a\rS(G) \longrightarrow W
 \]
-Combinatorial duality gives rise to another directed system with \(R_r^\vee \to R_{r+1}^\vee\) sending \(1\) to the fundamental cocycle of \(\mathrm{S}(G)\) and such that
-\begin{equation}\label{eq:dual-splice-colimit}
-	\operatorname*{colim}_{r}R_r^\vee \simeq W^\vee.
+whose image is concentrated in degrees at most \(p-1\).
+There is a unique \(a\in\Fp^\times\) such that
+\[
+\Phi_1\bigl(\partial[G]\bigr)=aNe_{p-1}.
+\]
+The nonvanishing of \(a\) is the nonvanishing of the Euler class of \(\bar\rho_p\).
+For a face \(x\) in the \(k\)-th splice, define
+\[
+\Phi\bigl(\susp^{k(p-1)}x\bigr)=a^k\theta^k\Phi_1(x).
+\]
+The top-cycle identity makes this formula compatible with the differential between consecutive splices.
+It therefore defines an augmentation-preserving equivariant chain map
+\begin{equation}\label{eq:splice-to-minimal}
+	\Phi \colon R \longrightarrow W.
+\end{equation}
+This is the periodic comparison constructed in the original odd-primary model.
+
+\subsection{The dual splice model}
+
+Combinatorial duality on the finite splices gives degree-zero fixed-above maps
+\[
+\sigma_r \colon R_r^\vee \longrightarrow R_{r+1}^\vee.
+\]
+The map \(\sigma_r\) keeps the upper endpoint fixed and attaches the combinatorial dual of one splice below.
+It is not the linear dual of the inclusion \(R_r \to R_{r+1}\), which has the opposite variance.
+Define the combinatorial-dual splice colimit by
+\[
+R^{\mathrm{cd}} \defeq \operatorname*{colim}_{r}\bigl(R_r^\vee,\sigma_r\bigr).
+\]
+This direct system is not obtained by linearly dualizing the system \(\{R_r,j_r\}\), and its colimit is not formally the linear dual \(R^\vee\).
+
+\subsection{From the dual splice to the dual minimal model}
+
+The linear dual of \eqref{eq:splice-to-minimal} has direction \(W^\vee\to R^\vee\), so it does not give the desired comparison.
+Instead, one constructs compatible finite-stage maps
+\[
+\Phi_r^\vee \colon R_r^\vee \longrightarrow W^\vee
+\]
+by applying complementary combinatorial duality to the one-splice comparison and extending it across the \(r\) dual splices.
+The scalar \(a\) in the top-cycle identity appears once at every new splice; multiplying the \(r\)-th comparison by \(a^{-r}\) gives the strict compatibility
+\[
+\Phi_{r+1}^\vee\sigma_r=\Phi_r^\vee.
+\]
+Passing to the colimit defines
+\begin{equation}\label{eq:dual-splice-to-minimal}
+	\Phi^{\mathrm{cd}} \colon R^{\mathrm{cd}} \longrightarrow W^\vee.
 \end{equation}
 
-%The finite complex \(R_r\) has a complementary combinatorial dual obtained by pairing a face of \(\rS(G)\) with the cell indexed by its complement in \(G\) and reversing the order of the \(r\) splices.
-%With complementary grading, this dual is supported in degrees \(-r(p-1)\) through \(0\) and is naturally identified with the linear dual \(R_r^\vee\).
-%
-%The transition \(R_r^\vee \to R_{r+1}^\vee\) is the above-fixed splice map: it keeps the upper endpoint in degree \(0\) and attaches one combinatorially dual copy of the finite extension below.
-%It is not the linear dual of the inclusion \(R_r \to R_{r+1}\).
-%With these transition maps, the combinatorial dual splices form a direct system, and
-%\begin{equation}\label{eq:dual-splice-colimit}
-%	\operatorname*{colim}_{r}R_r^\vee \simeq W^\vee.
-%\end{equation}
-%Equivalently, dualizing a comparison between the one-fold splice and the corresponding finite part of \(W\), and then extending it across the dual splice maps, gives a comparison from this colimit to \(W^\vee\).
+\subsection{The join model}
 
-\subsection{From joins to splices}
-
-The geometric realization of the infinite join \(\rS(G)^{*\infty}\) is a free contractible \(G\)-space, so \(N_a\rS(G)^{*\infty}\) defines another model for \(W\).
+The geometric realization of the infinite join \(\rS(G)^{*\infty}\) is a free contractible \(G\)-space, so \(N_a\rS(G)^{*\infty}\) is another free resolution of \(\Fp\).
 At each finite stage, the join product gives a natural chain isomorphism
 \[
 N_a\rS(G)^{*r} \cong \bigl(N_a\rS(G)\bigr)^{\ot r}.
@@ -308,7 +331,12 @@ Let
 \[
 \epsilon_r \colon N_a\rS(G)^{*r} \longrightarrow N_a\rS(G)^{*(r+1)}, \qquad \epsilon_r(x) = [\varnothing] \ot x,
 \]
-be the fixed-below inclusions, and let \(j_r \colon R_r \to R_{r+1}\) be the splice inclusions.
+where the old \(r\) join factors occupy the last \(r\) positions and the new first factor is the empty face.
+\anibal{The colimit is a model ....}
+
+\subsection{From joins to splices}
+
+Recall \(j_r \colon R_r \to R_{r+1}\), the splice inclusion defined in \eqref{eq:splice-inclusion}.
 
 The comparison problem is to construct augmentation-preserving equivariant chain maps
 \[
@@ -320,27 +348,124 @@ satisfying
 \end{equation}
 Such a compatible family induces a comparison
 \begin{equation}\label{eq:join-to-splice-colimit}
-	N_a(Milnor) \cong \operatorname*{colim}_{r}N_a\rS(G)^{*r} \longrightarrow \operatorname*{colim}_{r}R_r \cong W.
+	N_a\rS(G)^{*\infty} \cong \operatorname*{colim}_{r}N_a\rS(G)^{*r} \longrightarrow R.
 \end{equation}
-This is where the straightening comes in.
-We will have to do this for the dual diagrams as well.
 
-%A recursive construction of the maps \(c_r\) can be organized through chain maps
-%\[
-%\xi_r \colon N_a\rS(G) \ot R_r \longrightarrow R_{r+1}.
-%\]
-%The required fixed-below compatibility is
-%\begin{equation}\label{eq:binary-straightening-unit}
-%	\xi_r\bigl([\varnothing] \ot w\bigr) = j_r(w).
-%\end{equation}
-%If \(c_0=\operatorname{id}_{\Fp}\), the formulas
-%\[
-%c_{r+1} = \xi_r\bigl(\operatorname{id} \ot c_r\bigr)
-%\]
-%then imply \eqref{eq:join-splice-fixed-below}.
-%No associativity of the maps \(\xi_r\) is required.
-%
-%The nonformal step is the construction of \(\xi_r\).
-%It must compare the join of faces with their placement in consecutive splice summands while preserving the empty face strictly.
-%This is the straightening problem.
-%Its solution should be retained at every finite stage, since the later comparison with \(W^\vee\) will require an additional compatibility with the fundamental cycle \(z\).
+Choose an equivariant simplicial straightening
+\[
+g \colon \operatorname{sd}\rS(G) \longrightarrow \rS(G)
+\]
+whose induced chain map is a left inverse to subdivision.
+The signed join defines a chain map while the total degree remains at most \(p-1\).
+In higher degrees, complementary interval cells in the barycentric subdivision are carried through \(g\) and placed in the next splice.
+Together these formulas define an equivariant chain map
+\[
+\xi \colon N_a\rS(G) \ot R \longrightarrow R
+\]
+which restricts to \(N_a\rS(G)\ot R_r\to R_{r+1}\) and satisfies
+\begin{equation}\label{eq:straightening-empty-unit}
+	\xi\bigl([\varnothing]\ot w\bigr)=j_r(w) \qquad w\in R_r.
+\end{equation}
+It is compatible with the splice inclusions:
+\begin{equation}\label{eq:straightening-splice-inclusion}
+	j_{r+1}\xi\bigl(x\ot w\bigr)=\xi\bigl(x\ot j_rw\bigr) \qquad w\in R_r.
+\end{equation}
+Define \(c_0=\operatorname{id}_{\Fp}\) and recursively
+\[
+c_{r+1}=\xi\bigl(\operatorname{id}\ot c_r\bigr).
+\]
+No associativity of \(\xi\) is required.
+Equation \eqref{eq:straightening-empty-unit} gives \eqref{eq:join-splice-fixed-below}, and hence the colimit comparison \eqref{eq:join-to-splice-colimit}.
+The finite-stage maps are retained because the dual comparison requires the additional identities obtained by inserting the fundamental cycle \(\partial[G]\).
+
+\subsection{From the join model to the dual splice model}\label{s:join-to-dual-splice}
+
+The maps \(c_r\) constructed above land in the ordinary splices \(R_r\), so they do not yet define a comparison with \(R^{\mathrm{cd}}\).
+This requires a second finite-stage construction.
+For every \(n\geq0\), the required map has the form
+\[
+\widehat c_n\colon\susp^{-n(p-1)}N_a\bigl(\rS(G)^{*(n+1)}\bigr)\longrightarrow R_{n+1}^\vee,
+\]
+where the target carries the complementary grading appropriate to the fixed-above dual splice.
+Its construction must make explicit the complementary cellular pairing on the finite splice and how the straightening map is transported through that pairing.
+It is not obtained by linearly dualizing \(c_{n+1}\), which would reverse the arrow.
+
+Let \(z=\partial[1,\rho,\dots,\rho^{p-1}]\).
+Insertion of \(z\) in any of the \(n+1\) join positions must correspond to the same fixed-above map on the dual splice.
+Thus the finite-stage comparisons are required to satisfy
+\begin{equation}\label{eq:join-dual-splice-compatibility}
+	\widehat c_n\bigl(\operatorname{id}^{\ot i}\ot z\ot\operatorname{id}^{\ot(n-i)}\bigr)=\sigma_n\widehat c_{n-1}\qquad 0\leq i\leq n\text{ and }n\geq1.
+\end{equation}
+The straightening identities for fundamental-cycle insertions and the complementary pairing on each finite splice are the two inputs to this construction.
+Once \cref{eq:join-dual-splice-compatibility} is established, the maps \(\widehat c_n\) define a cocone with target \(R^{\mathrm{cd}}\).
+
+\section{Comparison through representation spheres}
+
+The preceding sections provide the two endpoints of the construction.
+On one side, \(\Tot^\oplus(L_\bullet)\) is the transposed model of the predual of \(\Nat_N(p)\).
+On the other, the combinatorial-dual splice comparison \cref{eq:dual-splice-to-minimal} gives a map \(R^{\mathrm{cd}}\to W^\vee\).
+The purpose of this section is to construct the missing comparison between them.
+It will be organized as a factorization
+\[
+\Tot^\oplus(L_\bullet)\longrightarrow\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet\longrightarrow R^{\mathrm{cd}}\xrightarrow{\ \Phi^{\mathrm{cd}}\ }W^\vee.
+\]
+The cosemisimplicial chain complex \(\mathcal J^\bullet\) is an intermediary rather than another model of \(E G\).
+Its role is to express the boundary defect in the passage from the transposed predual to representation spheres and, separately, to formulate the compatibility required to reach the fixed-above dual-splice system.
+These two arrows will be treated in turn.
+
+\subsection{The representation-sphere intermediary}
+
+Put \(d=p-1\), and let
+\[
+z=\partial[1,\rho,\dots,\rho^{p-1}]\in\bigl(N_a\rS(G)\bigr)_d.
+\]
+The cycle \(z\) is \(G\)-invariant.
+For \(n\geq0\), define
+\[
+\mathcal J^n\defeq\susp^{-nd}N_a\bigl(\rS(G)^{*(n+1)}\bigr)\cong\susp^{-nd}\bigl(N_a\rS(G)\bigr)^{\ot(n+1)}.
+\]
+The realization of its underlying join is the representation sphere \(S\bigl((n+1)\bar\rho_p\bigr)\).
+For \(n\geq1\), insertion of \(z\) in the \(i\)-th factor defines a degree-zero coface
+\[
+\mathcal J(\delta_i)\colon\mathcal J^{n-1}\longrightarrow\mathcal J^n\qquad 0\leq i\leq n.
+\]
+These maps satisfy the cosemisimplicial identities because \(z\) is a cycle of even degree.
+Thus \(\mathcal J^\bullet\) is the cosemisimplicial chain complex of representation spheres whose cofaces insert the fundamental cycle.
+
+\subsection{From the transposed predual to representation spheres}
+
+Let
+\[
+\pi\colon N_a[G]\longrightarrow N_a\rS(G)
+\]
+be the graded projection that fixes every proper face and kills the top simplex \([G]\).
+Applying \(\pi\) to every tensor factor defines graded maps
+\[
+\kappa_n\colon\susp^nL_n\longrightarrow\mathcal J^n.
+\]
+Explicitly, \(\kappa_n\) retains a tensor \([S_0]\ot\dots\ot[S_n]\) when every \(S_i\) is a proper subset of \(G\), and kills it otherwise.
+
+The projection \(\pi\) is not a chain map.
+Its defect is
+\begin{equation}\label{eq:projection-boundary-defect}
+	\pi\partial-\partial\pi=z\omega_{p-1}.
+\end{equation}
+The top-simplex cochain \(\omega_{p-1}\) defines the semisimplicial faces of \(L_\bullet\), while \(z\) defines the cosemisimplicial cofaces of \(\mathcal J^\bullet\).
+Consequently, after passing to \(\Tot^\oplus(L_\bullet)\), the defect in \cref{eq:projection-boundary-defect} is exactly cancelled by its horizontal boundary.
+The maps \(\kappa_n\) therefore assemble to an equivariant chain map
+\begin{equation}\label{eq:transposed-predual-to-representation-spheres}
+	\kappa\colon\Tot^\oplus(L_\bullet)\longrightarrow\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet.
+\end{equation}
+
+\subsection{From representation spheres to the dual splice}
+
+The second arrow is obtained from the finite-stage comparisons \(\widehat c_n\) isolated in \cref{s:join-to-dual-splice}.
+Under the identification of their sources with \(\mathcal J^n\), condition \cref{eq:join-dual-splice-compatibility} says that they respect every coface of \(\mathcal J^\bullet\) and hence induce a map from its colimit to \(R^{\mathrm{cd}}\).
+Once these finite-stage maps have been constructed, denote the induced map by
+\begin{equation}\label{eq:representation-spheres-to-dual-splice}
+	\widehat c\colon\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet\longrightarrow R^{\mathrm{cd}}.
+\end{equation}
+Together with \cref{eq:transposed-predual-to-representation-spheres,eq:dual-splice-to-minimal}, it completes the desired chain map
+\[
+\Tot^\oplus(L_\bullet)\xrightarrow{\ \kappa\ }\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet\xrightarrow{\ \widehat c\ }R^{\mathrm{cd}}\xrightarrow{\ \Phi^{\mathrm{cd}}\ }W^\vee.
+\]
