@@ -412,6 +412,65 @@ where $\mathcal Q^n$ remains conditional on the outcome of Section 2.5.
 
 The transpose $W\to\operatorname{Nat}_N(p)$ and its final properties belong after this construction and are not the immediate next step.
 
+## Provisional grading audit of the endpoint
+
+This audit records evidence only.
+It does not settle the final coefficient object or authorize a change of notation in `aug6.tex`.
+
+Put $d=p-1$.
+The augmented chains of $\mathrm S(G)$ have homology $\mathbb F_p$ in degree $d$, represented by the fundamental cycle, and no other homology.
+Therefore every regraded representation-sphere stage has
+\[
+H_*\left(\Sigma^{-nd}N_a\bigl(\mathrm S(G)^{*(n+1)}\bigr)\right)\cong\Sigma^d\mathbb F_p.
+\]
+Insertion of the fundamental cycle is nonzero on this class.
+In particular, the degree $d$ class is forced by the stage grading and is not caused by the later Alexander-duality identification.
+
+The $r$-th initially completed splice has its only homology at its terminal end, in degree $rd$.
+After the displayed desuspension in the period diagram, this class lies in degree $d$.
+The period structure map carries it to the corresponding terminal class at the next stage.
+Since the period diagram is sequential, its colimit has homology $\mathbb F_p$ in degree $d$ and no other homology.
+
+The terminally completed projection stages have homology $\mathbb F_p$ in degree zero.
+Linear duality followed by the explicit suspension $\Sigma^d$ places this class in degree $d$.
+Thus the comparison
+\[
+\operatorname*{colim}_{r}\Sigma^{-(r-1)d}\bigl(\mathbb F_p\oplus\Sigma R_r\bigr)\cong\Sigma^dR^\vee\longrightarrow\Sigma^dW^\vee
+\]
+has the grading required by the finite stages.
+
+The homology calculation alone does not prohibit a chain map $\Sigma^dW^\vee\to W^\vee$.
+It does show that every such map kills the degree $d$ homology class.
+The stronger obstruction is at the bottom of the connective resolution.
+Let $T=\rho-1$ and $N=1+\rho+\dots+\rho^{p-1}$, and suppose a chain map
+\[
+W\longrightarrow\Sigma^{-d}W
+\]
+agrees in positive degrees with a nonzero scalar multiple of block translation, so that $e_q$ is sent to $c e_{q+d}$ for $q\geq1$ and $c\neq0$.
+If $e_0$ is sent to $x e_d$, the bottom chain condition gives $Nx=0$, hence $x\in(T)$.
+The chain condition on $e_1$ then requires $Tx=cT$, which is impossible because $Tx\in(T^2)$ while $cT\notin(T^2)$.
+Consequently the nonzero periodic translation does not descend to the connective resolution.
+
+A complete two-sided minimal resolution, provisionally written $\widehat W$ in this audit because that notation already occurs in the earlier drafts, removes this bottom obstruction.
+Block translation is then a chain isomorphism
+\[
+\widehat W\xrightarrow{\ \cong\ }\Sigma^{-d}\widehat W,
+\]
+whose linear dual is the explicitly suspended isomorphism
+\[
+\Sigma^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
+\]
+The connective quotient $\widehat W\to W$ therefore gives a well-typed provisional continuation
+\[
+\Sigma^dW^\vee\longrightarrow\Sigma^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
+\]
+After transposition, this produces a map with source $\widehat W$.
+It does not automatically factor through the connective quotient: under block translation, the generators in degrees $-d,\dots,-1$ enter nonnegative degrees before the quotient is applied.
+Recovering a map with source $W$ would require a separate factorization or connectivity statement.
+
+The audit therefore supports a Tate-type endpoint if the construction is required to retain the nonzero period translation.
+It does not yet show that the original connective target can be recovered, and this conclusion remains provisional until Anibal approves it.
+
 ## Smaller corrections
 
 Translation by the barycenter identifies the simplex boundary with the boundary of a centered simplex, not directly with the unit sphere.
