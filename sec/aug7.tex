@@ -1,0 +1,395 @@
+% !TEX root = ../main.tex
+
+\providecommand{\Nat}{\operatorname{Nat}}
+\providecommand{\pNat}{\operatorname{pNat}}
+\providecommand{\rS}{\mathrm S}
+\renewcommand{\susp}{\Sigma}
+
+
+\subsection{Algebraic preliminaries}
+
+For a chain complex \(V\), our suspension and linear-dual conventions are
+\[
+\partial_{\susp V}(\susp v)=-\susp(\partial_Vv), \qquad (V^\vee)_q=\Hom_{\Fp}(V_{-q},\Fp).
+\]
+For \(f\in(V^\vee)_q\), the differential is
+\[
+\partial_{V^\vee}(f)(v)=(-1)^{q+1}f(\partial_Vv).
+\]
+
+\subsection{Simplicial preliminaries}
+
+We work in the semisimplicial context, both ordinary and augmented.
+Let \(\simplex_{\mathrm{inj}}\) and \(\simplex^a_{\mathrm{inj}}\) denote the corresponding simplex categories.
+The chains of their representables define functors \(N \colon \simplex_{\mathrm{inj}} \to \Ch\) and \(N_a \colon \simplex^a_{\mathrm{inj}} \to \Ch\).
+The complex \(N\) is graded by simplex dimension, while \(N_a\) is graded by number of vertices, so its empty face has degree \(0\).
+
+\section{Universal diagonal maps}
+
+\subsection{Bicomplex of natural diagonal maps}
+
+Write \(\Nat_N(p) \defeq \operatorname{Nat}\bigl(N, N^{\ot p}\bigr)\) for the chain complex of natural transformations.
+The symmetric group \(\Sigma_p\) acts by signed permutation of the \(p\) target factors.
+Since each of these is completely determined by its values on top-dimensional generators, there is an isomorphism of graded vector spaces
+\begin{equation}\label{eq:as_graded_modules}
+	\Nat_N(p) \cong \prod_{n \geq 0} \susp^{-n}N[n]^{\ot p},
+\end{equation}
+where the suspension appears since a degree \(m\) map sends a degree \(n\) element to one of degree \(n+m\).
+
+\medskip
+
+The transferred differential can be described as resulting from the product totalization of the bicomplex associated to the cosemisimplicial chain complex \(n \mapsto N[n]^{\ot p}\).
+Explicitly, this bicomplex is
+\[
+C_{n,q} = \bigl(N[n]^{\ot p}\bigr)_q \qquad n \geq 0,
+\]
+with vertical and horizontal boundaries
+\[
+\partial_{\mathrm v} \colon C_{n,q} \longrightarrow C_{n,q-1} \qquad \partial_{\mathrm h} \colon C_{n-1,q} \longrightarrow C_{n,q}
+\]
+defined respectively by the boundary of \(N[n]^{\ot p}\) and by the alternating sum of the cofaces \(N(\delta^i)^{\ot p}\) with the sign \((-1)^{q-n}\).
+Its product totalization is
+\[
+\Tot^\Pi(C)_m = \prod_{n \geq 0} C_{n,n+m},
+\]
+with boundary
+\[
+(\partial x)_n = \partial_{\mathrm v}x_n + \partial_{\mathrm h}x_{n-1}.
+\]
+In particular, the graded vector space underlying \(\Tot^\Pi(C)\) is the right-hand side of \eqref{eq:as_graded_modules}.
+
+\begin{lemma}\label{l:natural_operations_totalization}
+	Evaluation on top simplices induces an isomorphism of chain complexes
+	\[
+	\Nat_N(p) \cong \Tot^\Pi(C).
+	\]
+\end{lemma}
+
+\subsection{Pairing}
+
+Consider the augmented semisimplex category \(\simplex^a_{inj}\) and let \(N_a[n]\) denote the standard chain complex.
+In particular, \([\varnothing]\) has degree \(0\), and
+\begin{equation}\label{eq:augmented_quotient}
+	N_a[n] \big/ \Fp[\varnothing] \cong \susp N[n].
+\end{equation}
+The join defines a product
+\[
+* \colon N_a[n] \ot N_a[n] \longrightarrow N_a[n],
+\]
+and the top simplex, a trace map
+\[
+\omega_n \colon N_a[n] \longrightarrow \Fp.
+\]
+Together, they define a non-degenerate pairing
+\[
+\angles{x, y} = \omega_n(x * y)
+\]
+of degree \(n+1\) satisfying
+\[
+\angles{\partial x, y} + (-1)^{|x|}\angles{x, \partial y} = 0.
+\]
+We denote the induced chain isomorphism by
+\[
+\rD_n^a \colon N_a[n] \xrightarrow{\ \cong\ } \susp^{n+1}N_a^\vee[n] \qquad x \longmapsto \angles{x, -}.
+\]
+Using \eqref{eq:augmented_quotient} we obtain an induced isomorphism
+\[
+\rD_n \colon N[n] \xrightarrow{\ \cong\ } \susp^nN_a^\vee\mathrm S(n),
+\]
+where \(\mathrm S(n)\) is the combinatorial boundary of \(\Delta^n_a\).
+
+\subsection{Pre-dual}
+
+Taking \(p\)-fold tensor powers gives
+\[
+\susp^{-n}N[n]^{\ot p} \xrightarrow{\ \cong\ } \susp^{-n}\bigl(\susp^nN_a^\vee\mathrm S(n)\bigr)^{\ot p}.
+\]
+Together with \cref{l:natural_operations_totalization}, these isomorphisms identify \(\Nat_N(p)\), as a graded vector space, with
+\[
+\Nat_N(p) \cong \prod_{n \geq 0} \susp^{-n}\bigl(\susp^nN_a^\vee\mathrm S(n)\bigr)^{\ot p}.
+\]
+This suggests defining a pre-dual directly by
+\[
+\pNat_N(p) \defeq \bigoplus_{n \geq 0} \susp^n\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}.
+\]
+Since every \(N_a\mathrm S(n)\) is finite-dimensional,
+\[
+\left[\susp^n\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}\right]^\vee \cong \susp^{-n}\bigl(\susp^nN_a^\vee\mathrm S(n)\bigr)^{\ot p}.
+\]
+Consequently, as graded vector spaces,
+\[
+\bigl(\pNat_N(p)\bigr)^\vee \cong \prod_{n \geq 0} \susp^{-n}\bigl(\susp^nN_a^\vee\mathrm S(n)\bigr)^{\ot p} \cong \Nat_N(p).
+\]
+
+We next describe the transferred boundaries of \(\Nat_N(p)\) to \(\pNat_N(p)\) at the level of bicomplexes.
+Set
+\[
+C^\circ_{n,q} \defeq \Bigl(\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}\Bigr)_q \qquad n \geq 0,
+\]
+whose vertical boundary is \((-1)^n\) times the boundary of \(\bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}\), and whose horizontal boundary
+\[
+\partial^\circ_{\mathrm h} \colon C^\circ_{n,q} \longrightarrow C^\circ_{n-1,q}
+\]
+is the alternating sum of the \(p\)-fold tensor powers of the maps \(\bigl(\rD_n N(\delta^i)\rD_{n-1}^{-1}\bigr)^\vee\).
+This is a bicomplex of total degree \(n+q\), and by construction its direct-sum totalization is
+\[
+\Tot^\oplus(C^\circ)_j = \bigoplus_{n \geq 0} C^\circ_{n,j-n} = \pNat_N(p).
+\]
+
+\begin{lemma}\label{l:natural_operations_predual}
+	The Alexander pairings induce a \(\Sigma_p\)-equivariant isomorphism of chain complexes
+	\[
+	\Nat_N(p) \cong \bigl(\Tot^\oplus(C^\circ)\bigr)^\vee = \bigl(\pNat_N(p)\bigr)^\vee.
+	\]
+\end{lemma}
+
+\begin{proof}
+	In each semisimplicial degree, the Alexander pairing and finite-dimensional linear duality identify the corresponding columns of \(C\) and \((C^\circ)^\vee\).
+	The boundary of \(C^\circ\) was defined as the transpose of the boundary of \(C\), so these identifications respect both bicomplex boundaries and the \(\Sigma_p\)-actions.
+	Dualizing the direct-sum totalization gives the product totalization, and \cref{l:natural_operations_totalization} finishes the proof.
+\end{proof}
+
+\subsection{Co/semisimplicial interpretation}\label{s:co-semisimplicial-interpretation}
+
+A cosemisimplicial chain complex \(X^\bullet\) gives a bicomplex whose horizontal maps raise the cosemisimplicial degree and whose total degree is \(q-n\).
+Its product totalization has underlying graded vector space \(\prod_{n \geq 0}\susp^{-n}X^n\).
+Dually, a semisimplicial chain complex \(Y_\bullet\) gives a bicomplex whose horizontal maps lower the semisimplicial degree and whose total degree is \(n+q\).
+Its direct-sum totalization has underlying graded vector space \(\bigoplus_{n \geq 0}\susp^nY_n\).
+We use the standard totalization signs in both cases.
+
+The Alexander adjoints of the cofaces with respect to \(\rD_n^a\) define face maps on
+\[
+K_n^a = \bigl(\susp^{-n}N_a[n]\bigr)^{\ot p}
+\]
+and make \(K_\bullet^a\) a semisimplicial chain complex.
+
+For the pre-dual bicomplex set
+\[
+[n] \longmapsto K_n = \bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p}.
+\]
+The Alexander adjoints of the cofaces define face maps \(K_n \to K_{n-1}\), whose alternating sum is \(\partial_{\mathrm h}^\circ\).
+They make \(K_\bullet\) a semisimplicial chain complex, and
+\[
+\pNat_N(p) = \Tot^\oplus(K_\bullet) = \bigoplus_{n \geq 0} \susp^nK_n = \bigoplus_{n \geq 0} \susp^{-n(p-1)}\bigl(N_a\mathrm S(n)\bigr)^{\ot p}.
+\]
+
+\subsection{Symmetric monoidal property}
+
+The decompositions
+\[
+N_a[n] \cong N_a[0]^{\ot(n+1)} \qquad N_a[p-1] \cong N_a[0]^{\ot p},
+\]
+and the symmetric monoidal structure give an isomorphism of chain complexes
+\begin{equation}\label{eq:augmented-transposition}
+	\tau_n^a \colon N_a[n]^{\ot p} \cong \bigotimes_{j=0}^{p-1}\bigotimes_{i=0}^nN_a[0] \xrightarrow{\ \cong\ } \bigotimes_{i=0}^n\bigotimes_{j=0}^{p-1}N_a[0] \cong N_a[p-1]^{\ot(n+1)}.
+\end{equation}
+Up to the Koszul sign, \(\tau_n^a\) maps a basis element \(\bigotimes_{j=0}^{p-1}[T_j]\) to \(\bigotimes_{i=0}^n[S_i]\), where \(S_i = \set{j \in [p-1] \mid i \in T_j}\).
+
+Recall from \cref{s:co-semisimplicial-interpretation} the semisimplicial chain complex \(K_\bullet^a\) with \(K_n^a = \bigl(\susp^{-n}N_a[n]\bigr)^{\ot p}\).
+After suspension, which we omit from the notation, the maps \(\tau_n^a\) transfer this structure to the complexes
+\[
+L_n^a = \susp^{-np}N_a[p-1]^{\ot(n+1)}.
+\]
+Writing \(\omega_{p-1} \colon N_a[p-1] \to \Fp\) for the top-simplex functional, the induced face maps are
+\[
+L^a(\delta_i) \colon L_n^a \longrightarrow L_{n-1}^a, \qquad L^a(\delta_i) = \operatorname{id}^{\ot i} \ot \omega_{p-1} \ot \operatorname{id}^{\ot(n-i)},
+\]
+with the suspension and Koszul signs induced by \(\tau_n^a\).
+Thus \(\tau_\bullet^a \colon K_\bullet^a \to L_\bullet^a\) is an isomorphism of semisimplicial chain complexes.
+
+\subsection{Passage to ordinary chains}
+
+Recall the predual semisimplicial chain complex \(K_\bullet\) with
+\[
+K_n = \bigl(\susp^{-n}N_a\mathrm S(n)\bigr)^{\ot p} \subseteq K^a_n.
+\]
+A basis tensor \(\bigotimes_{j=0}^{p-1}[T_j] \in K^a_n\) belongs to \(K_n\) precisely when \(T_j \subsetneq [n]\) for every \(0 \leq j < p\).
+Under \(\tau_n^a\), this condition is equivalent to
+\[
+\bigcap_{i=0}^nS_i = \varnothing.
+\]
+Therefore \eqref{eq:augmented-transposition} defines an isomorphism of semisimplicial chain complexes
+\begin{equation}\label{eq:ordinary-transposition}
+	\tau_n \colon K_n \xrightarrow{\ \cong\ } L_n,
+\end{equation}
+where
+\[
+L_n = \susp^{-np}\operatorname{span}\set[\Big]{[S_0] \ot \dots \ot [S_n] \in N_a[p-1]^{\ot(n+1)} \mid \bigcap_{i=0}^nS_i = \varnothing}.
+\]
+In particular, if
+\[
+\Tot^\oplus(L_\bullet) \defeq \bigoplus_{n \geq 0}\susp^nL_n,
+\]
+with the standard semisimplicial totalization differential, then \(\tau_\bullet\) induces an isomorphism
+\begin{equation}\label{eq:predual-as-transposed-totalization}
+	\pNat_N(p) = \Tot^\oplus(K_\bullet) \xrightarrow{\ \cong\ } \Tot^\oplus(L_\bullet).
+\end{equation}
+Thus \(\Tot^\oplus(L_\bullet)\) is the transposed model of the predual of \(\Nat_N(p)\), and \cref{l:natural_operations_predual} gives
+\[
+\Nat_N(p) \cong \bigl(\Tot^\oplus(L_\bullet)\bigr)^\vee.
+\]
+
+%%%%%%%%%%%%%%%%%
+\section{A cocone with values in the dual complete resolution}
+
+Fix an odd prime \(p\), write \(G=\angles{\rho\mid\rho^p=1}\), and put \(d=p-1\).
+
+\subsection{The complete minimal resolution}
+
+Put \(T=\rho-1\) and \(N=1+\rho+\dots+\rho^{p-1}\).
+The connective minimal resolution \(W\) has \(W_q=\Fp[G]\set{e_q}\) for \(q\geq0\), with differential given by \(T\) from odd degrees and by \(N\) from positive even degrees, and with external augmentation \(\varepsilon(e_0)=1\).
+
+The complete minimal resolution has
+\[
+\widehat W_q=\Fp[G]\set{e_q} \qquad q\in\mathbb Z
+\]
+with differential given by \(T\) from odd degrees and by \(N\) from even degrees.
+Its quotient by the subcomplex generated by the \(e_q\) with \(q<0\) is \(W\).
+Since \(d\) is even, block translation is a chain isomorphism
+\[
+\widehat W\xrightarrow{\ \cong\ }\susp^{-d}\widehat W \qquad e_q\longmapsto e_{q+d}
+\]
+and its linear dual is
+\[
+\susp^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
+\]
+The linear dual of the quotient \(\widehat W\to W\) therefore gives a canonical composite
+\[
+\susp^dW^\vee\longrightarrow\susp^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
+\]
+
+\subsection{The simplex and minimal extensions}
+
+Let \(\Delta_a[G]\) be the augmented simplex whose ordered vertex set is \(1,\rho,\dots,\rho^{p-1}\), let \(\rS(G)\) be its boundary, and write \(N_a[G]\) for its augmented chains.
+Translation by the barycenter followed by radial projection identifies the realization of \(\rS(G)\) equivariantly with the unit sphere of the reduced regular representation.
+Put
+\[
+z=\partial[1,\rho,\dots,\rho^{p-1}]\in\bigl(N_a\rS(G)\bigr)_d.
+\]
+The boundary of the augmented simplex gives the \(d\)-extension
+\[
+0\longleftarrow\Fp\set{[\varnothing]}\xleftarrow{\varepsilon}\bigl(N_a\rS(G)\bigr)_1\longleftarrow\dots\longleftarrow\bigl(N_a\rS(G)\bigr)_d\xleftarrow{z}\Fp\set{[G]}\longleftarrow0
+\]
+where the terminal map sends \([G]\) to \(z\).
+
+If \(E\) and \(F\) are extensions of \(\Fp\) by itself, their splice \(E\circ F\) places \(E\) to the left of \(F\) and replaces the seam
+\[
+E_{m-1}\xleftarrow{\eta_E}\Fp\xleftarrow{\varepsilon_F}F_0
+\]
+by \(E_{m-1}\xleftarrow{\eta_E\varepsilon_F}F_0\).
+There is a canonical identification
+\[
+(E\circ F)^\vee\cong F^\vee\circ E^\vee.
+\]
+The \(r\)-fold splice of the simplex extension is denoted by \(N_a[G]^{\circ r}\).
+Let \(R_r\) be its complex of middle free modules, with the first free module in degree zero and both endpoint copies of \(\Fp\) kept external.
+
+The first \(d\) free modules of \(W\) form the minimal \(d\)-extension
+\[
+0\longleftarrow\Fp\xleftarrow{\varepsilon}W_0\longleftarrow\dots\longleftarrow W_{d-1}\xleftarrow{N}\Fp\longleftarrow0
+\]
+where the terminal map sends \(1\) to \(Ne_{d-1}\).
+Choose an equivariant comparison from the minimal extension to the simplex extension which is the identity on the initial copy of \(\Fp\).
+Its terminal map is multiplication by a scalar \(a\in\Fp^\times\), whose nonvanishing is the nonvanishing of the Euler class of the reduced regular representation.
+Splicing this comparison \(r\) times gives comparisons of the iterated extensions.
+
+\subsection{Projection and period diagrams}
+
+The terminally completed \(r\)-fold simplex splice is
+\[
+R_r\oplus\susp^{rd}\Fp.
+\]
+Its terminal differential is the copy \(\susp^{(r-1)d}z\) in the last splice.
+The projection from stage \(r+1\) to stage \(r\) is the identity on the first \(r\) splices, is \(\varepsilon\) from the first free module of the last splice to the terminal copy of \(\Fp\) at stage \(r\), and is zero on the remaining terms of the last splice and on the terminal copy at stage \(r+1\).
+
+The corresponding period stage is
+\[
+\susp^{-(r-1)d}\bigl(\Fp\oplus\susp R_r\bigr).
+\]
+Before the displayed regrading, its structure map has degree \(d\).
+It sends the initial generator to the fundamental cycle in the first splice and translates every splice block one position upward.
+
+The Alexander isomorphism of the simplex extension and its compatibility with splicing give an isomorphism
+\[
+\susp^{-(r-1)d}\bigl(\Fp\oplus\susp R_r\bigr)\xrightarrow{\ \cong\ }\susp^d\bigl(R_r\oplus\susp^{rd}\Fp\bigr)^\vee.
+\]
+Under these isomorphisms, the period structure maps correspond to the linear duals of the projections.
+The endpoint compatibility follows from the one-factor Alexander pairing: for \(g=\rho^{j-1}\), the coefficient of \([G\setminus\set{g}]\) in \(\partial[G]\) and its pairing sign with \([g]\) have product \(1\).
+
+The iterated comparison from the minimal extension to the simplex extension commutes with the projection maps.
+After taking linear duals and applying \(\susp^d\), it gives a map from the suspended dual simplex projection diagram to the suspended dual minimal projection diagram.
+The latter is degreewise eventually constant with colimit \(\susp^dW^\vee\).
+Consequently, the period diagram has a canonical composite
+\[
+\operatorname*{colim}_{r}\susp^{-(r-1)d}\bigl(\Fp\oplus\susp R_r\bigr)\longrightarrow\susp^dW^\vee\longrightarrow\susp^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
+\]
+
+\subsection{Finite joins and the cocone}
+
+Choose a \(G\)-equivariant self-dual straightening of the barycentric subdivision of \(\rS(G)\).
+Its signed-join construction gives equivariant chain maps
+\[
+c_r\colon N_a\bigl(\rS(G)^{*r}\bigr)\longrightarrow\Fp\oplus\susp R_r.
+\]
+After the required factorwise cyclic correction, the self-dual identities say that insertion of the fundamental cycle in any join position is carried to the structure map of the period diagram.
+Thus, for every \(n\geq0\), the finite composite
+\[
+\susp^{-nd}N_a\bigl(\rS(G)^{*(n+1)}\bigr)\xrightarrow{\ \susp^{-nd}c_{n+1}\ }\susp^{-nd}\bigl(\Fp\oplus\susp R_{n+1}\bigr)\longrightarrow\widehat W^\vee
+\]
+is compatible with insertion of the fundamental cycle in every factor.
+These composites form the cocone used below.
+
+\section{From the predual to the complete minimal resolution}
+
+\subsection{The representation-sphere diagram}
+
+For \(n\geq0\), set
+\[
+\mathcal J^n\defeq\susp^{-nd}N_a\bigl(\rS(G)^{*(n+1)}\bigr)\cong\susp^{-nd}\bigl(N_a\rS(G)\bigr)^{\ot(n+1)}.
+\]
+Insertion of \(z\) in the \(i\)-th factor defines a degree-zero coface
+\[
+\mathcal J(\delta_i)\colon\mathcal J^{n-1}\longrightarrow\mathcal J^n \qquad 0\leq i\leq n.
+\]
+Since \(z\) is an invariant cycle of even degree, these maps make \(\mathcal J^\bullet\) a cosemisimplicial \(G\)-complex.
+The finite composites constructed above agree along every coface and therefore define a cocone
+\[
+\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet\longrightarrow\widehat W^\vee.
+\]
+
+\subsection{The projection defect}
+
+Let
+\[
+\pi\colon N_a[G]\longrightarrow N_a\rS(G)
+\]
+be the graded projection which fixes every proper face and kills \([G]\).
+Applying \(\pi\) to every tensor factor gives graded maps
+\[
+\kappa_n\colon\susp^nL_n\longrightarrow\mathcal J^n.
+\]
+The projection has boundary defect
+\begin{equation}\label{eq:projection-boundary-defect}
+	\pi\partial-\partial\pi=z\omega_{p-1}.
+\end{equation}
+Here \(\omega_{p-1}\) defines the semisimplicial faces of \(L_\bullet\), while \(z\) defines the cosemisimplicial cofaces of \(\mathcal J^\bullet\).
+After the totalization suspensions and signs, the tensor-power expansion of this identity says that the internal boundary defect of the \(\kappa_n\) is exactly the image of the horizontal differential of \(\Tot^\oplus(L_\bullet)\).
+The maps \(\kappa_n\) therefore assemble to an equivariant chain map
+\[
+\Tot^\oplus(L_\bullet)\longrightarrow\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet.
+\]
+
+\subsection{Assembly}
+
+Composing with the cocone gives the desired equivariant chain map
+\[
+\pNat_N(p)\xrightarrow{\ \cong\ }\Tot^\oplus(L_\bullet)\longrightarrow\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet\longrightarrow\widehat W^\vee.
+\]
+On the summand \(\susp^nL_n\), it is the finite composite
+\[
+\susp^nL_n\xrightarrow{\ \kappa_n\ }\mathcal J^n\longrightarrow\susp^{-nd}\bigl(\Fp\oplus\susp R_{n+1}\bigr)\longrightarrow\widehat W^\vee.
+\]
+Using the degreewise finite identification \(\widehat W\cong(\widehat W^\vee)^\vee\), taking the linear dual gives the corresponding equivariant chain map
+\[
+\widehat W\longrightarrow\Nat_N(p).
+\]

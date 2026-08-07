@@ -3,11 +3,12 @@
 \providecommand{\cA}{\mathrm{c}\mathcal A}
 \providecommand{\Ns}{\mathrm N_\Delta}
 \providecommand{\Nc}{\mathrm N^\Delta}
+\providecommand{\Tot}{\mathrm{Tot}}
 
 \subsection{Augmented Dold--Kan}
 
-Let $\mathcal A$ be an abelian category and let $\simplex^a$ denote the augmented simplex category obtained from $\simplex$ by adjoining the initial object $[-1] = \varnothing$.
-An \defn{augmented simplicial object} in $\mathcal A$ is a functor $(\simplex^a)^{\mathrm{op}} \to \mathcal A$.
+Let $\mathcal A$ be an abelian category and let $\simplex_a$ denote the augmented simplex category obtained from $\simplex$ by adjoining the initial object $[-1] = \varnothing$.
+An \defn{augmented simplicial object} in $\mathcal A$ is a functor $\simplex_a^{\mathrm{op}} \to \mathcal A$.
 
 Let $\Cha(\mathcal A)$ denote the category of diagrams
 \[
@@ -16,7 +17,7 @@ V \xrightarrow{\varepsilon} R,
 where $V$ is a non-negatively graded chain complex in $\mathcal A$, the object $R \in \mathcal A$ is regarded as a chain complex concentrated in degree $0$, and $\varepsilon$ is a chain map.
 The augmented Dold--Kan correspondence is an equivalence
 \[
-\Ns^a \colon \Fun\bigl((\simplex^a)^{\mathrm{op}},\mathcal A\bigr) \xrightarrow{\ \simeq\ } \Cha(\mathcal A).
+\Ns^a \colon \Fun\bigl((\simplex_a)^{\mathrm{op}},\mathcal A\bigr) \xrightarrow{\ \simeq\ } \Cha(\mathcal A).
 \]
 For an augmented simplicial object $X_\bullet$, its underlying chain complex is the normalization
 \[
