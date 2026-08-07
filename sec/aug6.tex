@@ -2,14 +2,20 @@
 
 \providecommand{\Nat}{\operatorname{Nat}}
 \providecommand{\pNat}{\operatorname{pNat}}
-\providecommand{\Tot}{\operatorname{Tot}}
 \providecommand{\rS}{\mathrm S}
 \renewcommand{\susp}{\Sigma}
 
 
 \subsection{Algebraic preliminaries}
 
-\(\partial_{\susp M} = -\partial_M\).
+For a chain complex \(V\), our suspension and linear-dual conventions are
+\[
+\partial_{\susp V}(\susp v)=-\susp(\partial_Vv), \qquad (V^\vee)_q=\Hom_{\Fp}(V_{-q},\Fp).
+\]
+For \(f\in(V^\vee)_q\), the differential is
+\[
+\partial_{V^\vee}(f)(v)=(-1)^{q+1}f(\partial_Vv).
+\]
 
 \subsection{Simplicial preliminaries}
 
@@ -252,38 +258,45 @@ E = \bigl(0 \longleftarrow \Fp \xleftarrow{\epsilon_E} E_0 \longleftarrow \dots 
 \]
 If \(F\) is an \(n\)-extension, their splice \(E \circ F\) is the \((m+n)\)-extension obtained by replacing the two adjacent copies of \(\Fp\) by the composite
 \[
-F_0 \xrightarrow{\epsilon_F} \Fp \xrightarrow{\eta_E} E_{m-1}.
+E_{m-1}\xleftarrow{\eta_E}\Fp\xleftarrow{\epsilon_F}F_0
+\]
+and hence by the map \(E_{m-1}\xleftarrow{\eta_E\epsilon_F}F_0\).
+Thus
+\[
+E\circ F=\bigl(0\longleftarrow\Fp\longleftarrow E_0\longleftarrow\dots\longleftarrow E_{m-1}\longleftarrow F_0\longleftarrow\dots\longleftarrow F_{n-1}\longleftarrow\Fp\longleftarrow0\bigr).
 \]
 This operation is associative and represents composition of extensions.
 Taking the linear dual of every term defines another extension, and there is a canonical identification
 \[
 (E \circ F)^\vee \cong F^\vee \circ E^\vee.
 \]
+With the displayed order, \(E\circ F\) represents the Yoneda product in which \(E\) is applied after \(F\), equivalently the corresponding composition in the derived endomorphism ring of \(\Fp\).
 
 \subsection{The splice model}
 
 The augmented simplex determines the extension
 \[
-0 \longleftarrow \Fp\langle[\varnothing]\rangle \longleftarrow \bigl(N_a\rS(G)\bigr)_1 \longleftarrow \dots \longleftarrow \bigl(N_a\rS(G)\bigr)_{p-1} \longleftarrow \Fp\langle[G]\rangle \longleftarrow 0.
+0\longleftarrow\Fp\set{[\varnothing]}\xleftarrow{\varepsilon}\bigl(N_a\rS(G)\bigr)_1\longleftarrow\dots\longleftarrow\bigl(N_a\rS(G)\bigr)_{p-1}\xleftarrow{z}\Fp\set{[G]}\longleftarrow0.
 \]
-Its middle terms are free \(\Fp[G]\)-modules, and it represents a class in \(\operatorname{Ext}^{p-1}_{\Fp[G]}(\Fp,\Fp)\).
+Its middle terms are free \(\Fp[G]\)-modules.
 Its \(r\)-fold splice is denoted by \(N_a[G]^{\circ r}\).
-For \(r \geq 1\), let \(R_r\) be the chain complex formed by the middle terms of this extension, with its first free module in degree zero and with the augmentation \(R_r\to\Fp\) kept external.
+For \(r \geq 1\), let \(R_r\) be the chain complex formed by the middle terms of \(N_a[G]^{\circ r}\), with its first free module in degree zero and with the augmentation \(R_r\to\Fp\) kept external.
 Set \(R_0=0\).
 Identify \(R_r\) with the subcomplex of \(R_{r+1}\) consisting of the first \(r\) splices.
 The structure map
 \begin{equation}\label{eq:splice-inclusion}
 	j_r \colon R_r \longrightarrow R_{r+1}
 \end{equation}
-is the identity in degrees at most \(r(p-1)\); in higher degrees its source is zero.
+is the identity in degrees \(0\leq q<r(p-1)\); in higher degrees its source is zero.
 These maps form the inclusion diagram.
 Set
 \[
 R \defeq \operatorname*{colim}_{r}R_r.
 \]
-By direct inspection, \(R\) is a free resolution of \(\Fp\).
+The external augmentations are compatible and induce a map \(\varepsilon_R\colon R\to\Fp\).
+By direct inspection, \(R\) with this augmentation is a free resolution of \(\Fp\).
 
-\subsection{From the splice to the minimal model}
+\subsection{Comparison of the simplex and minimal extensions}
 
 The first \(p-1\) free modules of \(W\), together with the terminal map \(1\mapsto Ne_{p-2}\), form the extension
 \[
@@ -297,6 +310,14 @@ They define an augmentation-preserving equivariant chain map
 \begin{equation}\label{eq:splice-to-minimal}
 	\Phi \colon R \longrightarrow W.
 \end{equation}
+The augmentations appear explicitly in the commutative diagram
+\[
+\begin{tikzcd} R \arrow[r,"\Phi"] \arrow[d,"\varepsilon_R"'] & W \arrow[d,"\varepsilon"] \\ \Fp \arrow[r,equal] & \Fp \end{tikzcd}
+\]
+Equivalently, after adjoining the augmentation targets and shifting the free terms, the comparison is the chain map
+\[
+\operatorname{id}_{\Fp}\oplus\susp\Phi\colon\Fp\oplus\susp R\longrightarrow\Fp\oplus\susp W.
+\]
 
 \subsection{The projection and period diagrams}
 
@@ -306,8 +327,9 @@ The \(r\)-th term of the projection diagram is the terminally completed complex
 \[
 R_r \oplus \susp^{r(p-1)}\Fp.
 \]
-Its terminal differential is the final map in \(N_a[G]^{\circ r}\).
-The projection from stage \(r+1\) to stage \(r\) is the identity on the first \(r\) splices and collapses the last splice through its augmentation.
+Its terminal differential is the final map in \(N_a[G]^{\circ r}\).\anibal{We have names for the maps, this is a bit unclear.}
+
+The projection from stage \(r+1\) to stage \(r\) is the identity on the first \(r\) splices and collapses the last splice through its augmentation.\anibal{This is not clear, we have notation that can make it precise.}
 
 The \(r\)-th term used by the period diagram is the initially completed complex
 \[
@@ -347,7 +369,30 @@ Taking linear duals and applying \(\susp^{p-1}\) gives a map on colimits
 \[
 \susp^{p-1}R^\vee \longrightarrow \susp^{p-1}W^\vee.
 \]
-The further comparison with \(W^\vee\) requires the period map at the initial end of the minimal resolution and will be stated separately after its bottom degree has been checked.
+This is the endpoint supplied by the connective minimal resolution.
+
+\subsection{Passage to the complete resolution}
+
+Let \(\widehat W\) be the complete minimal resolution with
+\[
+\widehat W_q=\Fp[G]\langle e_q\rangle \qquad q\in\mathbb Z.
+\]
+Its differential is multiplication by \(T\) from odd degrees and by \(N\) from even degrees.
+The quotient of \(\widehat W\) by the subcomplex generated by the \(e_q\) with \(q<0\) is the connective resolution \(W\).
+Since \(p-1\) is even, translation by one block defines a chain isomorphism
+\[
+\widehat W\xrightarrow{\ \cong\ }\susp^{-(p-1)}\widehat W \qquad e_q\longmapsto e_{q+p-1}.
+\]
+Taking linear duals gives the explicitly suspended isomorphism
+\[
+\susp^{p-1}\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
+\]
+The linear dual of the connective quotient, followed by this isomorphism, extends the comparison of the minimal projection diagrams to
+\[
+\susp^{p-1}R^\vee\longrightarrow\susp^{p-1}W^\vee\longrightarrow\susp^{p-1}\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
+\]
+After transposition, the resulting map has source \(\widehat W\).
+Its factorization through the connective quotient \(\widehat W\to W\) is a separate question and is not asserted here.
 
 \subsection{The join model}
 
@@ -429,11 +474,11 @@ Consequently, the finite-stage maps define a map from the representation-sphere 
 
 The preceding sections provide the two endpoints of the construction.
 On one side, \(\Tot^\oplus(L_\bullet)\) is the transposed model of the predual of \(\Nat_N(p)\).
-On the other, the period diagram has colimit \(\susp^{p-1}R^\vee\), and the comparison of projection diagrams gives a map to \(\susp^{p-1}W^\vee\).
+On the other, the period diagram has colimit \(\susp^{p-1}R^\vee\), and the comparison of projection diagrams followed by passage to the complete resolution gives a map to \(\widehat W^\vee\).
 The purpose of this section is to construct the missing comparison between them.
 It will be organized as a factorization
 \[
-\Tot^\oplus(L_\bullet)\longrightarrow\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet\longrightarrow\operatorname*{colim}_{r}\susp^{-(r-1)(p-1)}\bigl(\Fp\oplus\susp R_r\bigr)\longrightarrow\susp^{p-1}W^\vee.
+\Tot^\oplus(L_\bullet)\longrightarrow\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet\longrightarrow\operatorname*{colim}_{r}\susp^{-(r-1)(p-1)}\bigl(\Fp\oplus\susp R_r\bigr)\longrightarrow\susp^{p-1}W^\vee\longrightarrow\susp^{p-1}\widehat W^\vee\longrightarrow\widehat W^\vee.
 \]
 The cosemisimplicial chain complex \(\mathcal J^\bullet\) is an intermediary rather than another model of \(E G\).
 Its role is to express the boundary defect in the passage from the transposed predual to representation spheres and, separately, to formulate the compatibility required to reach the period diagram.
@@ -492,6 +537,10 @@ Its compatibility with insertion of the fundamental cycle gives a map
 \end{equation}
 Together with \cref{eq:transposed-predual-to-representation-spheres}, the comparison of the period and projection diagrams, and the comparison with the minimal projection diagram, this gives a chain map
 \[
-\Tot^\oplus(L_\bullet)\longrightarrow\susp^{p-1}W^\vee.
+\Tot^\oplus(L_\bullet)\longrightarrow\widehat W^\vee.
 \]
-The final map to \(W^\vee\) remains to be defined from the minimal period map with its behavior at the initial end stated explicitly.
+Its transpose is an equivariant chain map
+\[
+\widehat W\longrightarrow\Nat_N(p).
+\]
+Whether this map factors through the connective quotient \(\widehat W\to W\) remains open.

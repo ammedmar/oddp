@@ -2,31 +2,21 @@
 
 ## Purpose
 
-The architecture of `sec/aug5.tex` appears capable of being completed to correct mathematics, and its proposed final factorization should guide the investigation.
-It cannot, however, be completed merely by filling in the omitted proofs.
-The object provisionally called the dual splice must first be understood, the self-dual cyclic twist must be restored, and the sign-sensitive predual construction must be stated in a form that determines its differential unambiguously.
+The architecture of `sec/aug5.tex` can be completed after replacing its provisional dual-splice object by the projection and period diagrams determined by the iterated extensions.
+Alexander duality identifies the period diagram with the explicitly suspended linear dual of the projection diagram.
+The self-dual cyclic twist must still be restored, and the sign-sensitive predual construction must be stated in a form that determines its differential unambiguously.
 
 The rewrite should focus first on correct statements and well-typed maps.
 Proofs and safe expansions come only after the statement layer is stable.
 Existing notation should be reused whenever possible.
 If a genuinely new piece of notation is needed, it should be discussed with Anibal before being introduced.
 
-The proposed final construction is
+The approved statement-level construction is
 \[
-\operatorname{pNat}_N(p)
-\longrightarrow
-\operatorname*{colim}_{\Delta_{\mathrm{inj}}}\mathcal J^\bullet
-\longrightarrow
-R^{\mathrm{cd}}
-\longrightarrow
-W^\vee,
+\operatorname{pNat}_N(p)\longrightarrow\operatorname*{colim}_{\Delta_{\mathrm{inj}}}\mathcal J^\bullet\longrightarrow\operatorname*{colim}_{r}\Sigma^{-(r-1)(p-1)}\bigl(\mathbb F_p\oplus\Sigma R_r\bigr)\longrightarrow\Sigma^{p-1}W^\vee\longrightarrow\Sigma^{p-1}\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
 \]
-whose transpose is the desired equivariant chain map
-\[
-W \longrightarrow \operatorname{Nat}\bigl(N,N^{\otimes p}\bigr).
-\]
-Here $R^{\mathrm{cd}}$ is only a placeholder inherited from `aug5.tex`.
-Neither this notation nor the mathematical nature of the object has been approved.
+Its transpose has source $\widehat W$.
+Whether it factors through the connective quotient $\widehat W\to W$ is a separate open question.
 
 ## Fixed conventions
 
@@ -41,7 +31,6 @@ C^\vee
 \operatorname{Hom}_{\mathbb F_p}(C_{-q},\mathbb F_p),
 \]
 where \(\mathbb F_p\) is concentrated in degree zero.
-Thus linear duality reverses degrees.
 The differential on $C^\vee$ will be stated explicitly once the homological sign convention is fixed in `aug6.tex`.
 
 Every suspension or desuspension must be displayed explicitly.
@@ -57,15 +46,15 @@ The notation $W$ is reserved for the ordinary free resolution
 W_0=\mathbb F_p[G],
 \]
 where the augmentation $W_0\to\mathbb F_p$ is external to the chain complex $W$.
-The augmented acyclic extension obtained by adjoining the augmentation target is a different complex and must have a different symbol.
-No symbol for that extension will be introduced until it is needed and approved.
+The augmented acyclic extension obtained by adjoining the augmentation target is a different complex and must not share the symbol $W$.
+The notation $\widehat W$ is approved for the complete two-sided minimal resolution.
 
 The following notational distinctions are approved constraints on the rewrite.
 
-- A superscript $(-)^\vee$ means only the degree-reversing linear dual defined above.
+- A superscript $(-)^\vee$ means only the linear dual defined above.
 - A combinatorial or Alexander-dual cell complex is a primal complex and should be named as such, not denoted by decorating the original complex with $\vee$.
-- The existing finite-stage notation $\mathcal Q^n$ may be retained if the investigation confirms that those are the required complementary-cell stages.
-- Their colimit should be denoted by $\operatorname*{colim}_n\mathcal Q^n$ until its mathematical meaning has been proved and a permanent name has been approved.
+- The period stages should be written explicitly unless notation for the diagram is later approved.
+- Their colimit is identified with $\Sigma^{p-1}R^\vee$ through Alexander duality with the suspension displayed.
 - The notations $R^{\mathrm{cd}}$ and $\mathrm{St}^{\vee}_{\mathrm{sp}}(G)$ are not to be used in `aug6.tex`.
 
 ## Parts of `aug5.tex` to preserve
@@ -88,16 +77,19 @@ This defect converts the horizontal differential of the predual totalization int
 5. The representation-sphere diagram is an intermediary used to assemble a cocone.
 Its all-coface colimit is not being asserted to be another geometric model of $E G$.
 
-6. The comparison is expected to pass through finite joins, finite splices, a combinatorial/Alexander-dual construction associated to the finite splices, and the dual minimal model.
-The precise dual construction and its colimit remain unresolved.
+6. The comparison passes through finite joins, the period diagram of the finite splices, its Alexander-duality identification with the suspended dual projection diagram, the dual minimal resolution, and the complete resolution.
 
 7. The scalar comparing representation suspension with the minimal period is governed by the Euler class and is nonzero over \(\mathbb F_p\).
 
-## Corrections that are not optional
+## Superseded investigation of the dual-splice placeholder
+
+This section records the questions that led to the projection and period diagrams.
+It is retained as investigative history and does not describe the current architecture.
+The approved conclusions are stated in the purpose, the endpoint audit, and the current next steps below.
 
 ### The dual of the splice model is unresolved
 
-The notation $R_r^\vee$ can only denote the ordinary degree-reversing linear dual fixed above.
+The notation $R_r^\vee$ can only denote the linear dual fixed above.
 It cannot silently denote a complementary regrading or a primal dual-cell complex.
 
 The hope in `aug5.tex` is that the object provisionally called $R^{\mathrm{cd}}$ is constructed from combinatorial/Alexander duality on the finite splice model.
@@ -277,7 +269,10 @@ The approved convention for $W$ must be used when fixing the Alexander-duality s
 The splice complex must use the matching convention.
 Statements that it is a free resolution should distinguish the resolution itself from its augmented acyclic extension.
 
-## Immediate scope and next steps in `aug6.tex`
+## Superseded initial work plan for `aug6.tex`
+
+This plan records the route proposed before the projection and period diagrams were separated.
+It is not the current work plan.
 
 `sec/aug6.tex` begins as a verbatim copy of `sec/aug5.tex`.
 Section 1, “Universal diagonal maps,” is accepted as the starting point and is not part of the present rewrite.
@@ -291,7 +286,7 @@ The first pass should correct their statements and dependencies while preserving
 #### 2.1 The minimal model and its dual
 
 Use the approved convention that $W$ is the ordinary free resolution with an external augmentation.
-State $W^\vee$ using the fixed degree-reversing linear dual, with no hidden suspension.
+State $W^\vee$ using the fixed linear dual, with no hidden suspension.
 
 #### 2.2 Representation sphere
 
@@ -412,10 +407,10 @@ where $\mathcal Q^n$ remains conditional on the outcome of Section 2.5.
 
 The transpose $W\to\operatorname{Nat}_N(p)$ and its final properties belong after this construction and are not the immediate next step.
 
-## Provisional grading audit of the endpoint
+## Grading audit of the approved Tate endpoint
 
-This audit records evidence only.
-It does not settle the final coefficient object or authorize a change of notation in `aug6.tex`.
+This audit establishes the grading of the approved complete-resolution endpoint.
+It does not settle the separate connective factorization question.
 
 Put $d=p-1$.
 The augmented chains of $\mathrm S(G)$ have homology $\mathbb F_p$ in degree $d$, represented by the fundamental cycle, and no other homology.
@@ -451,7 +446,7 @@ If $e_0$ is sent to $x e_d$, the bottom chain condition gives $Nx=0$, hence $x\i
 The chain condition on $e_1$ then requires $Tx=cT$, which is impossible because $Tx\in(T^2)$ while $cT\notin(T^2)$.
 Consequently the nonzero periodic translation does not descend to the connective resolution.
 
-A complete two-sided minimal resolution, provisionally written $\widehat W$ in this audit because that notation already occurs in the earlier drafts, removes this bottom obstruction.
+A complete two-sided minimal resolution $\widehat W$ removes this bottom obstruction.
 Block translation is then a chain isomorphism
 \[
 \widehat W\xrightarrow{\ \cong\ }\Sigma^{-d}\widehat W,
@@ -460,7 +455,7 @@ whose linear dual is the explicitly suspended isomorphism
 \[
 \Sigma^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
 \]
-The connective quotient $\widehat W\to W$ therefore gives a well-typed provisional continuation
+The connective quotient $\widehat W\to W$ therefore gives the continuation
 \[
 \Sigma^dW^\vee\longrightarrow\Sigma^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee.
 \]
@@ -468,8 +463,23 @@ After transposition, this produces a map with source $\widehat W$.
 It does not automatically factor through the connective quotient: under block translation, the generators in degrees $-d,\dots,-1$ enter nonnegative degrees before the quotient is applied.
 Recovering a map with source $W$ would require a separate factorization or connectivity statement.
 
-The audit therefore supports a Tate-type endpoint if the construction is required to retain the nonzero period translation.
-It does not yet show that the original connective target can be recovered, and this conclusion remains provisional until Anibal approves it.
+The Tate-type endpoint retains the nonzero period translation.
+The audit does not show that the original connective target can be recovered.
+
+## Current next steps in `aug6.tex`
+
+The current statement-level factorization ends at $\widehat W^\vee$ and transposes to a map with source $\widehat W$.
+The passage from $\Sigma^{p-1}W^\vee$ to $\widehat W^\vee$ must display both the map induced by the connective quotient and the complete periodicity isomorphism.
+No map $\Sigma^{p-1}W^\vee\to W^\vee$ should be asserted.
+
+The next mathematical tasks are:
+
+1. verify the finite-stage join-to-period comparison, including the two fundamental-cycle identities and the cyclic correction;
+2. verify the tensor-power expansion of the projection defect with the totalization signs;
+3. check that the comparison through the minimal projection diagrams has the stated scalar and equivariance; and
+4. only after the complete-resolution construction is established, investigate whether its transpose has an independent connective factorization.
+
+The fourth task must remain separate from the construction of the map with source $\widehat W$.
 
 ## Smaller corrections
 
