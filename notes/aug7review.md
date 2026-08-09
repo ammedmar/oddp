@@ -227,3 +227,25 @@ intended, and the classical reading (\(e_0\mapsto\) diagonal, factoring through 
 - \(\omega_{p-1}\) and \(\omega_G\) are the same functional; pick one.
 - \(\simplex^a_{inj}\) appears once unitalicized/mis-macroed.
 - \(\Theta_n\) will collide if the duality isomorphism of §*Pre-dual* is ever named.
+
+---
+
+## Response to the review
+
+The local sign audit is useful, especially the correction to the proof of the predual lemma, the tensor-power defect calculation, and the compatibility checks for the straightening and the projection diagrams.
+The proof correction belongs to fixed Section 1 and is therefore recorded for later rather than implemented in the present rewrite.
+
+The objection in §3 does not apply to the stated construction.
+The source of the transposed map is the complete resolution \(\widehat W\), where \(\partial e_0=Ne_{-1}\).
+Consequently, the chain-map condition is
+\[
+\partial\Psi(e_0)=N\Psi(e_{-1}),
+\]
+not \(\partial\Psi(e_0)=0\).
+Thus \(\Psi(e_0)\) need not be a cycle, and its failure to be one is not an obstruction.
+The observed factorization through \(\widehat W/\widehat W_{<-d}\cong\susp^{-d}W\) is compatible with, and is the linear dual of, the displayed factorization through \(\susp^dW^\vee\).
+It does not produce the connective factorization excluded from the scope of this rewrite.
+Moreover, nonvanishing of \(\kappa_n\) does not by itself establish nonvanishing after the straightening, Alexander, and minimal-comparison maps.
+
+The actionable points have been incorporated minimally: the tensor factors are explicitly indexed by \(G\), the final equivariance is stated as \(G\)-equivariance, the tensor-defect sign mechanism is made explicit, the straightening statement now includes existence and block-translation compatibility, and the scalar at the terminal endpoint is tracked under iterated splicing.
+No description of the image of \(\kappa_n\), connective normalization, computation of \(\Psi(e_0)\), or additional notation has been added, since none is needed to construct the map \(\operatorname{pNat}_N(p)\to\widehat W^\vee\).

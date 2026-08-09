@@ -5,25 +5,6 @@
 \providecommand{\rS}{\mathrm S}
 \renewcommand{\susp}{\Sigma}
 
-
-\subsection{Algebraic preliminaries}
-
-For a chain complex \(V\), our suspension and linear-dual conventions are
-\[
-\partial_{\susp V}(\susp v)=-\susp(\partial_Vv), \qquad (V^\vee)_q=\Hom_{\Fp}(V_{-q},\Fp).
-\]
-For \(f\in(V^\vee)_q\), the differential is
-\[
-\partial_{V^\vee}(f)(v)=(-1)^{q+1}f(\partial_Vv).
-\]
-
-\subsection{Simplicial preliminaries}
-
-We work in the semisimplicial context, both ordinary and augmented.
-Let \(\simplex_{\mathrm{inj}}\) and \(\simplex^a_{\mathrm{inj}}\) denote the corresponding simplex categories.
-The chains of their representables define functors \(N \colon \simplex_{\mathrm{inj}} \to \Ch\) and \(N_a \colon \simplex^a_{\mathrm{inj}} \to \Ch\).
-The complex \(N\) is graded by simplex dimension, while \(N_a\) is graded by number of vertices, so its empty face has degree \(0\).
-
 \section{Universal diagonal maps}
 
 \subsection{Bicomplex of natural diagonal maps}
@@ -233,6 +214,7 @@ Thus \(\Tot^\oplus(L_\bullet)\) is the transposed model of the predual of \(\Nat
 \section{A cocone with values in the dual complete resolution}
 
 Fix an odd prime \(p\), write \(G=\angles{\rho\mid\rho^p=1}\), and put \(d=p-1\).
+We index the \(p\) tensor factors from the preceding section by the elements of \(G\), so the action used below is the restriction of the \(\Sigma_p\)-action to \(G\).
 
 \subsection{The complete minimal resolution}
 
@@ -292,6 +274,7 @@ where the terminal map sends \(1\) to \(Ne_{d-1}\).
 Choose an equivariant comparison from the minimal extension to the simplex extension which is the identity on the initial copy of \(\Fp\).
 Its terminal map is multiplication by a scalar \(a\in\Fp^\times\), whose nonvanishing is the nonvanishing of the Euler class of the reduced regular representation.
 Splicing this comparison \(r\) times gives comparisons of the iterated extensions.
+The terminal scalar of the iterated comparison is \(a^r\).
 
 \subsection{Projection and period diagrams}
 
@@ -317,6 +300,7 @@ Under these isomorphisms, the period structure maps correspond to the linear dua
 The endpoint compatibility follows from the one-factor Alexander pairing: for \(g=\rho^{j-1}\), the coefficient of \([G\setminus\set{g}]\) in \(\partial[G]\) and its pairing sign with \([g]\) have product \(1\).
 
 The iterated comparison from the minimal extension to the simplex extension commutes with the projection maps.
+Indeed, at stage \(r\), both composites at the terminal endpoint are \(a^r\varepsilon\).
 After taking linear duals and applying \(\susp^d\), it gives a map from the suspended dual simplex projection diagram to the suspended dual minimal projection diagram.
 The latter is degreewise eventually constant with colimit \(\susp^dW^\vee\).
 Consequently, the period diagram has a canonical composite
@@ -327,11 +311,18 @@ Consequently, the period diagram has a canonical composite
 \subsection{Finite joins and the cocone}
 
 Choose a \(G\)-equivariant self-dual straightening of the barycentric subdivision of \(\rS(G)\).
-Its signed-join construction gives equivariant chain maps
+Such straightenings exist because every nonempty proper face contains a vertex whose predecessor lies outside it, and the action of \(G\) on these faces is free.
+The associated binary signed-join construction is a chain map, satisfies the two complementary fundamental-cycle identities, and commutes with translation by one splice block.
+Right-associated iteration, preceded on \(r\) factors by the cyclic correction
+\[
+a_0\ot\dots\ot a_{r-1}\longmapsto a_0\ot\rho^{-1}a_1\ot\dots\ot\rho^{-(r-1)}a_{r-1},
+\]
+gives equivariant chain maps
 \[
 c_r\colon N_a\bigl(\rS(G)^{*r}\bigr)\longrightarrow\Fp\oplus\susp R_r.
 \]
-After the required factorwise cyclic correction, the self-dual identities say that insertion of the fundamental cycle in any join position is carried to the structure map of the period diagram.
+The cyclic correction is \(G\)-equivariant because \(G\) is abelian.
+The complementary fundamental-cycle identities and compatibility with block translation say precisely that insertion of \(z\) in any join position is carried to the structure map of the period diagram.
 Thus, for every \(n\geq0\), the finite composite
 \[
 \susp^{-nd}N_a\bigl(\rS(G)^{*(n+1)}\bigr)\xrightarrow{\ \susp^{-nd}c_{n+1}\ }\susp^{-nd}\bigl(\Fp\oplus\susp R_{n+1}\bigr)\longrightarrow\widehat W^\vee
@@ -374,6 +365,8 @@ The projection has boundary defect
 \end{equation}
 Here \(\omega_{p-1}\) defines the semisimplicial faces of \(L_\bullet\), while \(z\) defines the cosemisimplicial cofaces of \(\mathcal J^\bullet\).
 After the totalization suspensions and signs, the tensor-power expansion of this identity says that the internal boundary defect of the \(\kappa_n\) is exactly the image of the horizontal differential of \(\Tot^\oplus(L_\bullet)\).
+More explicitly, on a homogeneous tensor the contribution from the \(i\)-th factor has the Koszul sign of the \(i\)-th semisimplicial face; its remaining factors are \(\mathcal J(\delta_i)\), \(\kappa_{n-1}\), and the \(i\)-th face of \(L_\bullet\).
+After composition with the cocone, every \(\mathcal J(\delta_i)\) is identified with the preceding stage, so these terms are exactly the horizontal boundary terms.
 The maps \(\kappa_n\) therefore assemble to an equivariant chain map
 \[
 \Tot^\oplus(L_\bullet)\longrightarrow\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet.
@@ -381,7 +374,7 @@ The maps \(\kappa_n\) therefore assemble to an equivariant chain map
 
 \subsection{Assembly}
 
-Composing with the cocone gives the desired equivariant chain map
+Composing with the cocone gives the desired \(G\)-equivariant chain map
 \[
 \pNat_N(p)\xrightarrow{\ \cong\ }\Tot^\oplus(L_\bullet)\longrightarrow\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^\bullet\longrightarrow\widehat W^\vee.
 \]
@@ -389,7 +382,7 @@ On the summand \(\susp^nL_n\), it is the finite composite
 \[
 \susp^nL_n\xrightarrow{\ \kappa_n\ }\mathcal J^n\longrightarrow\susp^{-nd}\bigl(\Fp\oplus\susp R_{n+1}\bigr)\longrightarrow\widehat W^\vee.
 \]
-Using the degreewise finite identification \(\widehat W\cong(\widehat W^\vee)^\vee\), taking the linear dual gives the corresponding equivariant chain map
+Using the degreewise finite identification \(\widehat W\cong(\widehat W^\vee)^\vee\), taking the linear dual gives the corresponding \(G\)-equivariant chain map
 \[
 \widehat W\longrightarrow\Nat_N(p).
 \]

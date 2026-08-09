@@ -23,6 +23,10 @@ Its linear dual is the corresponding map
 \widehat W\longrightarrow\operatorname{Nat}_N(p).
 \]
 A factorization through the connective resolution is outside the scope of this rewrite.
+In particular, the image of \(e_0\in\widehat W\) is not required to be a cycle: the chain-map identity at \(e_0\) is the image of \(\partial e_0=Ne_{-1}\).
+
+The proof of the predual lemma in fixed Section 1 should eventually distinguish the transpose of the unsigned semisimplicial differential from the totalization signs.
+This correction is deferred until Section 1 is reopened.
 
 ## Fixed conventions
 
@@ -88,6 +92,7 @@ A self-dual equivariant straightening gives maps
 c_r\colon N_a\bigl(\mathrm S(G)^{*r}\bigr)\longrightarrow\mathbb F_p\oplus\Sigma R_r.
 \]
 After the required factorwise cyclic correction, insertion of the fundamental cycle in any join factor is carried to the structure map of the period diagram.
+The required straightening statement must include existence, the two complementary fundamental-cycle identities, and compatibility with translation by one splice block.
 The regraded maps therefore form a cocone on \(\mathcal J^\bullet\).
 
 Only these finite join maps are needed.
@@ -127,8 +132,10 @@ The construction is complete once the following three claims are proved with the
 \pi\partial-\partial\pi=z\omega_{p-1}
 \]
 identifies the internal boundary defect of the \(\kappa_n\) with the horizontal differential of the predual.
+The term from the \(i\)-th tensor factor must carry exactly the sign of the \(i\)-th semisimplicial face after totalization.
 
 2. The self-dual straightening, including the factorwise cyclic correction, carries insertion of \(z\) in every position to the period structure map.
+This must follow from the two complementary fundamental-cycle identities together with compatibility with translation by one splice block.
 
 3. Alexander duality respects the differentials at the splice seams and identifies the period maps with the linear duals of the projections.
 The comparison of the minimal and simplex extensions must commute with these projections.

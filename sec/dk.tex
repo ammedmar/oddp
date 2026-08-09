@@ -1,84 +1,134 @@
-\providecommand{\Cha}{\Ch_{\mathrm a}}
-\providecommand{\sA}{\mathrm{s}\mathcal A}
-\providecommand{\cA}{\mathrm{c}\mathcal A}
-\providecommand{\Ns}{\mathrm N_\Delta}
-\providecommand{\Nc}{\mathrm N^\Delta}
-\providecommand{\Tot}{\mathrm{Tot}}
+% !TEX root = ../main.tex
 
-\subsection{Augmented Dold--Kan}
+\providecommand{\Na}{N_a}
+\providecommand{\asMod}{\operatorname{asMod}}
+\providecommand{\Tot}{\operatorname{Tot}}
 
-Let $\mathcal A$ be an abelian category and let $\simplex_a$ denote the augmented simplex category obtained from $\simplex$ by adjoining the initial object $[-1] = \varnothing$.
-An \defn{augmented simplicial object} in $\mathcal A$ is a functor $\simplex_a^{\mathrm{op}} \to \mathcal A$.
+\subsection{Dold--Kan correspondance}
 
-Let $\Cha(\mathcal A)$ denote the category of diagrams
+Let \(\cA\) be an abelian category.
+For this work we consider either \(\Mod\) or \(\Ch\) both over a field \(\k\).
+Dold--Kan gives equivalences\anibal{The notation should have \(\cA\) as super and sub indices, not \(\Delta\)}
 \[
-V \xrightarrow{\varepsilon} R,
+N_\cA \colon \Fun(\simplex^\op,\cA)\xrightarrow{\ \simeq\ }\Ch_{\geq0}(\cA) \qquad \text{and} \qquad
+N^\cA \colon \Fun(\simplex,\cA)\xrightarrow{\ \simeq\ }\Ch^{\geq0}(\cA).
 \]
-where $V$ is a non-negatively graded chain complex in $\mathcal A$, the object $R \in \mathcal A$ is regarded as a chain complex concentrated in degree $0$, and $\varepsilon$ is a chain map.
-The augmented Dold--Kan correspondence is an equivalence
+The composition
 \[
-\Ns^a \colon \Fun\bigl((\simplex_a)^{\mathrm{op}},\mathcal A\bigr) \xrightarrow{\ \simeq\ } \Cha(\mathcal A).
+N \colon \simplex \xra{\cY} \Fun(\simplex^\op, \sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex^\op, \Mod) \xrightarrow{\ N_\Mod\ } \Ch
 \]
-For an augmented simplicial object $X_\bullet$, its underlying chain complex is the normalization
+is the usual cosimplicial chain complex.
+The image \(N_\cA Y\) of a simplicial chain complex \(Y\) is a bicomplex whose horizontal differential lowers the simplicial degree.
+The coend
 \[
-(\Ns X)_n = X_n \bigg/ \sum_{i=0}^{n-1}\operatorname{im}(s_i),
+N \ot_\simplex Y
 \]
-with differential induced by the alternating sum of the face maps, while $R = X_{-1}$ and the augmentation is induced by $X_0 \to X_{-1}$.
-Thus the augmented correspondence is the usual Dold--Kan correspondence together with the augmentation in simplicial degree $-1$.
-
-For completeness, the cosimplicial Dold--Kan correspondence is obtained from the simplicial one by applying it to the opposite abelian category $\mathcal A^{\mathrm{op}}$.
-Writing $\cA = \Fun(\simplex,\mathcal A)$, this gives an equivalence
+is the direct-sum totalization
 \[
-\Nc \colon \cA \xrightarrow{\ \simeq\ } \Ch^{\geq 0}(\mathcal A),
+\Tot^\oplus(N_\cA Y)_m = \bigoplus_{n\geq0} \,(N_\cA Y)_{n,m-n}.
 \]
-where the right-hand side consists of non-negatively graded cochain complexes in $\mathcal A$.
-Explicitly, for a cosimplicial object $X^\bullet$,
+Similarly, for a cosimplicial chain complex \(X\) its image \(N^\cA X\) is a bicomplex whose horizontal differential raises the cosimplicial degree.
+The end
 \[
-(\Nc X)^n = \bigcap_{i=0}^{n-1} \ker\bigl(\sigma^i \colon X^n \to X^{n-1}\bigr),
+\Hom_\simplex(N, X)
 \]
-and its differential is the restriction of
+is the product totalization
 \[
-d_{\mathrm h} = \sum_{i=0}^{n+1}(-1)^i \delta^i \colon X^n \longrightarrow X^{n+1}.
-\]
-Thus cosimplicial Dold--Kan is not obtained by linear duality, but is simply ordinary Dold--Kan in $\mathcal A^{\mathrm{op}}$.
-Dually, augmented cosimplicial objects correspond to non-negatively graded cochain complexes equipped with a coaugmentation from an object concentrated in degree $0$.
-
-We now specialize to $\mathcal A = \Ch$.
-For a simplicial chain complex $Y_\bullet$, its normalization $\Ns Y$ is a bicomplex
-\[
-(\Ns Y)_{n,q},
-\]
-whose vertical differential lowers $q$ and whose horizontal differential lowers $n$.
-Giving $(n,q)$ total degree $n+q$, its direct-sum totalization is
-\[
-\Tot^\oplus(\Ns Y)_m = \bigoplus_{n \geq 0}(\Ns Y)_{n,m-n}.
-\]
-This chain complex is the algebraic realization of the simplicial chain complex $Y_\bullet$, which we may write as
-\[
-|Y_\bullet| = \Tot^\oplus(\Ns Y).
+\Tot^\Pi(N^\cA X)_m = \prod_{n\geq0}(N^\cA X)^n_{m+n}.
 \]
 
-For a cosimplicial chain complex $X^\bullet$, its normalization $\Nc X$ is a bicomplex
+%Over a field, objectwise linear duality sends a simplicial chain complex to a cosimplicial one.
+%When the normalized bidegrees are finite-dimensional, the standard totalization signs give
+%\[
+%\bigl(\Tot^\oplus(N_\cA Y)\bigr)^\vee\cong\Tot^\Pi\bigl(N^\cA(Y^\vee)\bigr).
+%\]
+
+\subsection{Natural \(p\)-fold maps}
+
+Consider the composition
 \[
-(\Nc X)_{n,q},
+N^{\ot p} \colon \simplex \xra{\mathrm{diag}} \simplex^{\times p} \xra{\ N^{\times p}\ } \Ch^{\times p} \xra{\, \ot\, } \Ch
 \]
-whose vertical differential lowers $q$ and whose horizontal differential raises $n$.
-Giving $(n,q)$ total degree $q-n$, its product totalization is
+for some non-negative integer \(p\).
+The chain complex of natural \(p\)-fold maps is
 \[
-\Tot^\Pi(\Nc X)_m = \prod_{n \geq 0}(\Nc X)_{n,m+n}.
+\Nat_N(p) \defeq \Hom_\simplex(N, N^{\ot p}).
 \]
-This is the algebraic totalization of the cosimplicial chain complex $X^\bullet$, which we write as
+%Thus \(\Nat_N(p)\) is the chain complex of natural transformations from \(N(\Delta^\bullet)\) to its objectwise \(p\)-fold tensor power with the usual boundary
+%\[
+%\partial f = \partial\circ f-(-1)^{|f|}f\circ\partial.
+%\]
+The symmetric group \(\Sigma_p\) acts on \(\Nat_N(p)\) by permutation of the target factors.
+
+\anibal{Everything above here is fixed content-wise. Do not change.}
+
+\subsection{Augmented simplices and chains}
+
+The ordinal sum
 \[
-\Tot(X^\bullet) = \Tot^\Pi(\Nc X).
+[m] \star [n] = [m+n+1]
+\]
+has no unit in \(\simplex\).
+Adjoining the empty ordinal \([-1] = \varnothing\) gives the \defn{augmented simplex category} \(\simplex_a\), in which ordinal sum has unit \([-1]\).
+Day convolution gives augmented simplicial sets a join for which the Yoneda embedding \(Y \colon \simplex_a \to \Fun(\simplex_a^\op,\Set)\) is strong monoidal \cite{ehlersPorter2000joins}.
+Hence
+\[
+Y[m] \star Y[n] \cong Y[m+n+1], \qquad Y[-1] \star X \cong X, \qquad Y[n] \cong Y[0]^{\star(n+1)}
+\]
+The underlying simplicial set of the unit \(Y[-1]\) is empty.
+
+Let \(R\) be a commutative ring.
+The objectwise free-module functor is strong monoidal because it preserves colimits and
+\[
+R[S \times T] \cong R[S] \ot_R R[T]
+\]
+It therefore carries join to the Day convolution join of augmented simplicial \(R\)-modules.
+
+An augmented simplicial \(R\)-module \(A\) with a fixed identification \(A_{-1}=R\) is equivalently a simplicial module with an augmentation
+\[
+A|_{\simplex^\op} \longrightarrow \operatorname{const}(R)
+\]
+If morphisms preserve the identification in degree \(-1\), these objects form the slice category \(\Fun(\simplex^\op,\Mod{R})/\operatorname{const}(R)\).
+Ordinary Dold--Kan induces an equivalence
+\[
+\Fun(\simplex^\op,\Mod{R})/\operatorname{const}(R) \simeq \Ch_{\geq 0}(R)/R[0]
+\]
+An arrow \(\epsilon \colon C \to R[0]\) is internalized by placing \(C_q\) in degree \(q+1\), placing \(R\) in degree zero, and using the complex
+\[
+\dots \longrightarrow C_2 \xrightarrow{\partial_C} C_1 \xrightarrow{\partial_C} C_0 \xrightarrow{\epsilon_0} R
+\]
+This identifies the slice with the category of non-negatively graded chain complexes whose degree-zero term is identified with \(R\), with morphisms equal to the identity in degree zero.
+
+For an augmented simplicial set \(X\) with \(X_{-1}=*\), define its \defn{augmented normalized chains} \(N_a(X)\) by applying this construction to
+\[
+N_\cA\bigl(R[X|_{\simplex^\op}]\bigr) \longrightarrow R[0]
+\]
+Equivalently, the empty simplex has degree zero and a simplex with \(q\) vertices has degree \(q\).
+Normalized simplices in a join split according to its two ordinal factors, so this construction is strong monoidal:
+\[
+N_a(X \star Z) \cong N_a(X) \ot_R N_a(Z)
 \]
 
-In both cases one may take the total differential on an element of internal degree $q$ to be
+Write \(N_a[n]=N_a(Y[n])\).
+The preceding construction gives
 \[
-\partial_{\Tot} = \partial_{\mathrm v} + (-1)^q \partial_{\mathrm h},
+N_a[-1] \cong R[0], \qquad N_a[m+n+1] \cong N_a[m] \ot_R N_a[n], \qquad N_a[n] \cong N_a[0]^{\ot_R(n+1)}
 \]
-where $\partial_{\mathrm h}$ denotes the appropriate alternating simplicial or cosimplicial differential.
-The sign ensures that the vertical and horizontal contributions anticommute.
+Explicitly, \(N_a[n]\) has one basis element \([S]\) for every subset \(S \subseteq [n]\), in degree \(\lvert S\rvert\), with the usual signed deletion differential.
 
-Thus, under Dold--Kan, direct-sum totalization is the chain-complex realization of a simplicial object, whereas product totalization is the totalization of a cosimplicial object.
-The distinction between sums and products reflects the colimit-like nature of realization and the limit-like nature of cosimplicial totalization.
-After forgetting degeneracies the same alternating-face bicomplexes remain, but there is no longer a Dold--Kan equivalence and no normalization by the degenerate subobjects.
+\subsection{Algebraic preliminaries}
+
+For a chain complex \(V\), our suspension and linear-dual conventions are
+\[
+\partial_{\susp V}(\susp v)=-\susp(\partial_Vv), \qquad (V^\vee)_q=\Hom_{\Fp}(V_{-q},\Fp).
+\]
+For \(f\in(V^\vee)_q\), the differential is
+\[
+\partial_{V^\vee}(f)(v)=(-1)^{q+1}f(\partial_Vv).
+\]
+
+\subsection{Simplicial preliminaries}
+
+The chains of the standard representables define cosimplicial chain complexes on \(\simplex\) and \(\simplex_a\), whose values are denoted by \(N[n]\) and \(N_a[n]\), respectively.
+The complex \(N[n]\) is graded by simplex dimension, while \(N_a[n]\) is graded by number of vertices, so its empty face has degree \(0\).
+Restriction to the injective maps gives the corresponding ordinary and augmented cosemisimplicial chain complexes.
