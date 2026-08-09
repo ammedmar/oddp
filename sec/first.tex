@@ -60,18 +60,15 @@ There is a fully faithful functor
 \[
 j \colon \simplex \longrightarrow \simplex_a, \qquad j[n]=\overline{n+1}.
 \]
-The empty simplex defines a natural inclusion
+Write
 \[
-\eta\colon\underline{\k}\longrightarrow j^*N_a.
+A\defeq j^*N_a.
 \]
-Define the reduced augmented chains by
-\[
-\widetilde N_a\defeq\coker(\eta).
-\]
-Removing the empty simplex and shifting by vertex count gives a natural isomorphism
-\begin{equation}\label{eq:reduced-augmented-chains}
-\theta\colon\widetilde N_a\xrightarrow{\ \cong\ }\susp N.
+The empty simplex and the shift from vertex count to dimension define a natural short exact sequence of cosimplicial chain complexes
+\begin{equation}\label{eq:augmented-ordinary-chains}
+0\longrightarrow\underline{\k}\xrightarrow{\ \eta\ }A\xrightarrow{\ q\ }\susp N\longrightarrow0.
 \end{equation}
+On positive degrees, \(q\) is the graded identification \(A^n_r\cong N^n_{r-1}\), multiplied by \((-1)^{r-1}\) to account for the suspension differential.
 
 \subsection{Natural \(p\)-fold maps}
 
@@ -104,9 +101,69 @@ Similarly, define
 \begin{proof}
 	For \(f\colon N_a\to N_a^{\ot p}\), the composite
 	\[
-	j^*N_a\xrightarrow{\ j^*f\ }(j^*N_a)^{\ot p}\longrightarrow\widetilde N_a^{\ot p}
+	A\xrightarrow{\ j^*f\ }A^{\ot p}\xrightarrow{\ q^{\ot p}\ }(\susp N)^{\ot p}
 	\]
-	vanishes on \(\eta(\underline\k)\), so it factors through \(\widetilde N_a\).
-	Using \eqref{eq:reduced-augmented-chains} identifies the resulting map with
+	vanishes on \(\eta(\underline\k)\), so it factors uniquely through \(q\).
+	By \eqref{eq:augmented-ordinary-chains}, the resulting map has the form
 	\(\susp N\to(\susp N)^{\ot p}\), and the canonical suspension isomorphisms give \(\Phi_p\).
+\end{proof}
+
+\subsection{Alexander duality}
+
+For every \(n\geq0\), the external join and the characteristic maps of faces define a chain map
+\[
+*\colon A^n\ot A^n\longrightarrow A^n.
+\]
+Let
+\[
+\omega_n\colon A^n\longrightarrow\susp^{n+1}\k
+\]
+be the trace determined by the top-dimensional generator.
+The join and the trace define a non-degenerate pairing
+\[
+\angles{x,y}\defeq\omega_n(x*y)
+\]
+and hence a chain isomorphism
+\[
+\rD_n^a\colon A^n\xrightarrow{\ \cong\ }\susp^{n+1}(A^n)^\vee,
+\qquad x\longmapsto\angles{x,-}.
+\]
+
+The kernel of \(\omega_n\) is the subcomplex of \(A^n\) obtained by removing its top-degree generator.
+The isomorphism \(\rD_n^a\), together with \eqref{eq:augmented-ordinary-chains}, induces the Alexander duality isomorphism
+\begin{equation}\label{eq:alexander-duality}
+\rD_n\colon N^n\xrightarrow{\ \cong\ }\susp^n\ker(\omega_n)^\vee.
+\end{equation}
+
+Define
+\[
+(A^\circ)_n\defeq\susp^{-n}\ker(\omega_n).
+\]
+Transporting the cosimplicial structure of \(N\) through \eqref{eq:alexander-duality} and applying pointwise linear duality makes \(A^\circ\) a simplicial chain complex and assembles the maps \(\rD_n\) into an isomorphism of cosimplicial chain complexes
+\begin{equation}\label{eq:cosimplicial-alexander-duality}
+\rD\colon N\xrightarrow{\ \cong\ }(A^\circ)^\vee.
+\end{equation}
+
+\subsection{Predual of natural maps}
+
+Define
+\begin{equation}\label{eq:natural-maps-predual}
+\pNat_N(p)\defeq N\ot_\simplex(A^\circ)^{\ot p}.
+\end{equation}
+
+\begin{lemma}\label{l:natural-maps-predual}
+	Alexander duality induces a natural \(\Sigma_p\)-equivariant isomorphism of chain complexes
+	\[
+	\Nat_N(p)\xrightarrow{\ \cong\ }\pNat_N(p)^\vee.
+	\]
+\end{lemma}
+
+\begin{proof}
+	Linear duality sends the coend in \eqref{eq:natural-maps-predual} to an end, and pointwise finite-dimensionality gives
+	\[
+	\pNat_N(p)^\vee
+	\cong\Hom_\simplex\bigl(N,((A^\circ)^{\ot p})^\vee\bigr)
+	\cong\Hom_\simplex\bigl(N,((A^\circ)^\vee)^{\ot p}\bigr).
+	\]
+	Using \eqref{eq:cosimplicial-alexander-duality} identifies the last chain complex with \(\Nat_N(p)\).
 \end{proof}
