@@ -1,0 +1,112 @@
+% !TEX root = ../main.tex
+
+\providecommand{\Na}{N_a}
+\providecommand{\asMod}{\operatorname{asMod}}
+\providecommand{\Tot}{\operatorname{Tot}}
+
+\subsection{Dold--Kan correspondence}
+
+Let \(\cA\) be an abelian category.
+Dold--Kan gives equivalences
+\[
+N_\cA \colon \Fun(\simplex^\op,\cA)\xrightarrow{\ \simeq\ }\Ch_{\geq0}(\cA) \qquad \text{and} \qquad
+N^\cA \colon \Fun(\simplex,\cA)\xrightarrow{\ \simeq\ }\Ch^{\geq0}(\cA).
+\]
+For this work we consider either \(\Mod\) or \(\Ch\), both over a field \(\k\).
+
+The composition
+\[
+N \colon \simplex \xra{\cY} \Fun(\simplex^\op, \sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex^\op, \Mod) \xrightarrow{\ N_\Mod\ } \Ch
+\]
+is the usual cosimplicial chain complex.
+
+For a simplicial chain complex \(Y\), the bicomplex \(N_\Ch Y\) has horizontal differential lowering simplicial degree, and there is a natural isomorphism between the coend
+\[
+N \ot_\simplex Y
+\]
+and the direct-sum totalization
+\[
+\Tot^\oplus(N_\Ch Y)_m = \bigoplus_{n\geq0} \,(N_\Ch Y)_{n,m-n}.
+\]
+Similarly, for a cosimplicial chain complex \(X\), the bicomplex \(N^\Ch X\) has horizontal differential raising cosimplicial degree, and the end
+\[
+\Hom_\simplex(N, X)
+\]
+is isomorphic to the product totalization
+\[
+\Tot^\Pi(N^\Ch X)_m = \prod_{n\geq0}(N^\Ch X)^n_{m+n}.
+\]
+
+\subsection{Augmented simplices and chains}
+
+The augmented simplex category \(\simplex_a\) is equipped with the monoidal structure \(\overline n \ast \overline m = \overline{n+m}\) with unit \(\overline 0 = \emptyset\), where \(\overline n \defeq \set{1,\dots,n}\).
+Day convolution endows the category of augmented simplicial sets with the join product, for which the Yoneda embedding is strong monoidal.
+The augmented Dold--Kan correspondence gives an equivalence
+\[
+N_{\cA,a} \colon \Fun(\simplex_a^\op,\cA) \xrightarrow{\ \simeq\ } \Ch_{\geq0}(\cA).
+\]
+For \(\cA = \Mod\), this equivalence is strong monoidal \cite[Theorem~4.2.14]{mertens2022templicial}.
+
+The value of the composition
+\[
+N_a \colon \simplex_a \xra{\cY} \Fun(\simplex_a^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex_a^\op,\Mod) \xrightarrow{\ N_{\Mod,a}\ } \Ch
+\]
+on any \(\overline n\) is determined by \(N_a \overline 1\) since \(N_a \overline n \cong (N_a \overline 1)^{\ot n}\).
+Explicitly \(N_a \overline 1\) is isomorphic to \(\k \xla{1} \k\) in degrees \(0\) and \(1\).
+
+\subsection{Comparison}
+
+There is a fully faithful functor
+\[
+j \colon \simplex \longrightarrow \simplex_a, \qquad j[n]=\overline{n+1}.
+\]
+The empty simplex defines a natural inclusion
+\[
+\eta\colon\underline{\k}\longrightarrow j^*N_a.
+\]
+Define the reduced augmented chains by
+\[
+\widetilde N_a\defeq\coker(\eta).
+\]
+Removing the empty simplex and shifting by vertex count gives a natural isomorphism
+\begin{equation}\label{eq:reduced-augmented-chains}
+\theta\colon\widetilde N_a\xrightarrow{\ \cong\ }\susp N.
+\end{equation}
+
+\subsection{Natural \(p\)-fold maps}
+
+For \(p\geq1\), consider
+\[
+N^{\ot p} \colon \simplex \xra{\mathrm{diag}} \simplex^{\times p} \xra{\ N^{\times p}\ } \Ch^{\times p} \xra{\ \ot\ } \Ch.
+\]
+The chain complex of natural \(p\)-fold maps is
+\[
+\Nat_N(p) \defeq \Hom_\simplex(N,N^{\ot p}).
+\]
+The symmetric group \(\Sigma_p\) acts on \(\Nat_N(p)\) by signed permutation of the target factors.
+Similarly, define
+%\[
+%N_a^{\ot p} \colon \simplex_a \xra{\mathrm{diag}} \simplex_a^{\times p} \xra{\ N_a^{\times p}\ } \Ch^{\times p} \xra{\ \ot\ } \Ch
+%\]
+%and
+\[
+\Nat_{N_a}(p) \defeq \Hom_{\simplex_a}(N_a,N_a^{\ot p}).
+\]
+
+\begin{lemma}\label{l:augmented-ordinary-natural-maps}
+	For every \(p\geq1\), restriction along \(j\) and reduction by \(\eta\) define a natural \(\Sigma_p\)-equivariant chain map
+	\[
+	\Phi_p\colon\Nat_{N_a}(p)\longrightarrow\susp^{p-1}\Nat_N(p).
+	\]
+	Thus a degree \(d\) augmented natural map induces an ordinary natural map of degree \(d-p+1\).
+\end{lemma}
+
+\begin{proof}
+	For \(f\colon N_a\to N_a^{\ot p}\), the composite
+	\[
+	j^*N_a\xrightarrow{\ j^*f\ }(j^*N_a)^{\ot p}\longrightarrow\widetilde N_a^{\ot p}
+	\]
+	vanishes on \(\eta(\underline\k)\), so it factors through \(\widetilde N_a\).
+	Using \eqref{eq:reduced-augmented-chains} identifies the resulting map with
+	\(\susp N\to(\susp N)^{\ot p}\), and the canonical suspension isomorphisms give \(\Phi_p\).
+\end{proof}

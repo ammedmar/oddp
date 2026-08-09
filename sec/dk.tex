@@ -7,128 +7,91 @@
 \subsection{Dold--Kan correspondance}
 
 Let \(\cA\) be an abelian category.
-For this work we consider either \(\Mod\) or \(\Ch\) both over a field \(\k\).
-Dold--Kan gives equivalences\anibal{The notation should have \(\cA\) as super and sub indices, not \(\Delta\)}
+Dold--Kan gives equivalences
 \[
 N_\cA \colon \Fun(\simplex^\op,\cA)\xrightarrow{\ \simeq\ }\Ch_{\geq0}(\cA) \qquad \text{and} \qquad
 N^\cA \colon \Fun(\simplex,\cA)\xrightarrow{\ \simeq\ }\Ch^{\geq0}(\cA).
 \]
+For this work we consider either \(\Mod\) or \(\Ch\), both over a field \(\k\).
+
 The composition
 \[
 N \colon \simplex \xra{\cY} \Fun(\simplex^\op, \sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex^\op, \Mod) \xrightarrow{\ N_\Mod\ } \Ch
 \]
 is the usual cosimplicial chain complex.
-The image \(N_\cA Y\) of a simplicial chain complex \(Y\) is a bicomplex whose horizontal differential lowers the simplicial degree.
-The coend
+
+For a simplicial chain complex \(Y\), the bicomplex \(N_\Ch Y\) has horizontal differential lowering simplicial degree, and there is a natural isomorphism between the coend
 \[
 N \ot_\simplex Y
 \]
-is the direct-sum totalization
+and the direct-sum totalization
 \[
-\Tot^\oplus(N_\cA Y)_m = \bigoplus_{n\geq0} \,(N_\cA Y)_{n,m-n}.
+\Tot^\oplus(N_\Ch Y)_m = \bigoplus_{n\geq0} \,(N_\Ch Y)_{n,m-n}.
 \]
-Similarly, for a cosimplicial chain complex \(X\) its image \(N^\cA X\) is a bicomplex whose horizontal differential raises the cosimplicial degree.
-The end
+Similarly, for a cosimplicial chain complex \(X\), the bicomplex \(N^\Ch X\) has horizontal differential raising cosimplicial degree, and the end
 \[
 \Hom_\simplex(N, X)
 \]
-is the product totalization
+is isomorphic to the product totalization
 \[
-\Tot^\Pi(N^\cA X)_m = \prod_{n\geq0}(N^\cA X)^n_{m+n}.
+\Tot^\Pi(N^\Ch X)_m = \prod_{n\geq0}(N^\Ch X)^n_{m+n}.
 \]
-
-%Over a field, objectwise linear duality sends a simplicial chain complex to a cosimplicial one.
-%When the normalized bidegrees are finite-dimensional, the standard totalization signs give
-%\[
-%\bigl(\Tot^\oplus(N_\cA Y)\bigr)^\vee\cong\Tot^\Pi\bigl(N^\cA(Y^\vee)\bigr).
-%\]
-
-\subsection{Natural \(p\)-fold maps}
-
-Consider the composition
-\[
-N^{\ot p} \colon \simplex \xra{\mathrm{diag}} \simplex^{\times p} \xra{\ N^{\times p}\ } \Ch^{\times p} \xra{\, \ot\, } \Ch
-\]
-for some non-negative integer \(p\).
-The chain complex of natural \(p\)-fold maps is
-\[
-\Nat_N(p) \defeq \Hom_\simplex(N, N^{\ot p}).
-\]
-%Thus \(\Nat_N(p)\) is the chain complex of natural transformations from \(N(\Delta^\bullet)\) to its objectwise \(p\)-fold tensor power with the usual boundary
-%\[
-%\partial f = \partial\circ f-(-1)^{|f|}f\circ\partial.
-%\]
-The symmetric group \(\Sigma_p\) acts on \(\Nat_N(p)\) by permutation of the target factors.
-
-\anibal{Everything above here is fixed content-wise. Do not change.}
 
 \subsection{Augmented simplices and chains}
 
-The ordinal sum
+The augmented simplex category \(\simplex_a\) is equipped with the monoidal structure \(\overline n \ast \overline m = \overline{n+m}\) with unit \(\overline 0 = \emptyset\), where \(\overline n \defeq \set{1,\dots,n}\).
+Day convolution endows the category of augmented simplicial sets with the join product, for which the Yoneda embedding is strong monoidal.
+The augmented Dold--Kan correspondence gives an equivalence
 \[
-[m] \star [n] = [m+n+1]
+N_{\cA,a} \colon \Fun(\simplex_a^\op,\cA) \xrightarrow{\ \simeq\ } \Ch_{\geq0}(\cA).\anibal{The simplicial should be also included}
 \]
-has no unit in \(\simplex\).
-Adjoining the empty ordinal \([-1] = \varnothing\) gives the \defn{augmented simplex category} \(\simplex_a\), in which ordinal sum has unit \([-1]\).
-Day convolution gives augmented simplicial sets a join for which the Yoneda embedding \(Y \colon \simplex_a \to \Fun(\simplex_a^\op,\Set)\) is strong monoidal \cite{ehlersPorter2000joins}.
-Hence
-\[
-Y[m] \star Y[n] \cong Y[m+n+1], \qquad Y[-1] \star X \cong X, \qquad Y[n] \cong Y[0]^{\star(n+1)}
-\]
-The underlying simplicial set of the unit \(Y[-1]\) is empty.
+For \(\cA = \Mod\), this is a strong monoidal \cite[Proposition~3.5]{lowenMertens}.
 
-Let \(R\) be a commutative ring.
-The objectwise free-module functor is strong monoidal because it preserves colimits and
+The value of the composition
 \[
-R[S \times T] \cong R[S] \ot_R R[T]
+N_a \colon \simplex_a \xra{\cY} \Fun(\simplex_a^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex_a^\op,\Mod) \xrightarrow{\ N_{\Mod,a}\ } \Ch
 \]
-It therefore carries join to the Day convolution join of augmented simplicial \(R\)-modules.
+on any \(\overline n\) is determined by \(N_a \overline 1\) since \(N_a \overline n \cong (N_a \overline 1)^{\ot n}\).
+Explicitly \(N_a \overline 1\) is isomorphic to \(\k \xla{1} \k\) in degrees \(0\) and \(1\).
 
-An augmented simplicial \(R\)-module \(A\) with a fixed identification \(A_{-1}=R\) is equivalently a simplicial module with an augmentation
-\[
-A|_{\simplex^\op} \longrightarrow \operatorname{const}(R)
-\]
-If morphisms preserve the identification in degree \(-1\), these objects form the slice category \(\Fun(\simplex^\op,\Mod{R})/\operatorname{const}(R)\).
-Ordinary Dold--Kan induces an equivalence
-\[
-\Fun(\simplex^\op,\Mod{R})/\operatorname{const}(R) \simeq \Ch_{\geq 0}(R)/R[0]
-\]
-An arrow \(\epsilon \colon C \to R[0]\) is internalized by placing \(C_q\) in degree \(q+1\), placing \(R\) in degree zero, and using the complex
-\[
-\dots \longrightarrow C_2 \xrightarrow{\partial_C} C_1 \xrightarrow{\partial_C} C_0 \xrightarrow{\epsilon_0} R
-\]
-This identifies the slice with the category of non-negatively graded chain complexes whose degree-zero term is identified with \(R\), with morphisms equal to the identity in degree zero.
+%or, more algebraically, to the exterior power \(\Lambda \set{x}\) generated by a degree \(1\) element and differential the product with \(x\).
+%Therefore, \(N_a \overline n\) is isomorphic to \(\Lambda_n \defeq \Lambda \set{x_1,\dots,x_n}\) with differential the product with \(x_1+\dots+x_n\) and morphisms are determined the action on basis elements.\anibal{This differential is for cochains...}
 
-For an augmented simplicial set \(X\) with \(X_{-1}=*\), define its \defn{augmented normalized chains} \(N_a(X)\) by applying this construction to
-\[
-N_\cA\bigl(R[X|_{\simplex^\op}]\bigr) \longrightarrow R[0]
-\]
-Equivalently, the empty simplex has degree zero and a simplex with \(q\) vertices has degree \(q\).
-Normalized simplices in a join split according to its two ordinal factors, so this construction is strong monoidal:
-\[
-N_a(X \star Z) \cong N_a(X) \ot_R N_a(Z)
-\]
+\subsection{Comparison}\anibal{This is lacking clarity}
 
-Write \(N_a[n]=N_a(Y[n])\).
-The preceding construction gives
+There is a fully faithful functor
 \[
-N_a[-1] \cong R[0], \qquad N_a[m+n+1] \cong N_a[m] \ot_R N_a[n], \qquad N_a[n] \cong N_a[0]^{\ot_R(n+1)}
+j \colon \simplex \longrightarrow \simplex_a, \qquad j[n]=\overline{n+1}.
 \]
-Explicitly, \(N_a[n]\) has one basis element \([S]\) for every subset \(S \subseteq [n]\), in degree \(\lvert S\rvert\), with the usual signed deletion differential.
+\anibal{What is the efect in DK?}
 
-\subsection{Algebraic preliminaries}
-
-For a chain complex \(V\), our suspension and linear-dual conventions are
+The empty simplex defines a constant subcomplex \(\underline{\k}\subset j^*N_a\), and
 \[
-\partial_{\susp V}(\susp v)=-\susp(\partial_Vv), \qquad (V^\vee)_q=\Hom_{\Fp}(V_{-q},\Fp).
+(j^*N_a/\underline{\k})_{n+1}\cong N_n.
 \]
-For \(f\in(V^\vee)_q\), the differential is
+Thus ordinary simplex chains are recovered from augmented simplex chains by removing the empty simplex and shifting the grading down by one.\anibal{There is a better way to express this, for sure}
+
+\subsection{Natural \(p\)-fold maps}
+
+For \(p\geq0\), with \(N^{\ot0}=\k\), consider
 \[
-\partial_{V^\vee}(f)(v)=(-1)^{q+1}f(\partial_Vv).
+N^{\ot p} \colon \simplex \xra{\mathrm{diag}} \simplex^{\times p} \xra{\ N^{\times p}\ } \Ch^{\times p} \xra{\ \ot\ } \Ch.
 \]
+The chain complex of natural \(p\)-fold maps is
+\[
+\Nat_N(p) \defeq \Hom_\simplex(N,N^{\ot p}).
+\]
+The symmetric group \(\Sigma_p\) acts on \(\Nat_N(p)\) by permutation of the target factors.
+Similarly, define
+\[
+N_a^{\ot p} \colon \simplex_a \xra{\mathrm{diag}} \simplex_a^{\times p} \xra{\ N_a^{\times p}\ } \Ch^{\times p} \xra{\ \ot\ } \Ch
+\]
+and
+\[
+\Nat_{N_a}(p) \defeq \Hom_{\simplex_a}(N_a,N_a^{\ot p}).
+\]
+Restricting along \(j\) and quotienting by the empty simplex gives a canonical comparison between augmented and ordinary natural maps.
+Explicitly, a degree \(d\) element of \(\Nat_{N_a}(p)\) induces a degree \(d-p+1\) element of \(\Nat_N(p)\).
 
-\subsection{Simplicial preliminaries}
 
-The chains of the standard representables define cosimplicial chain complexes on \(\simplex\) and \(\simplex_a\), whose values are denoted by \(N[n]\) and \(N_a[n]\), respectively.
-The complex \(N[n]\) is graded by simplex dimension, while \(N_a[n]\) is graded by number of vertices, so its empty face has degree \(0\).
-Restriction to the injective maps gives the corresponding ordinary and augmented cosemisimplicial chain complexes.
+
