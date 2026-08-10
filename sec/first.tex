@@ -51,7 +51,7 @@ The composition
 N_a \colon \simplex_a \xra{\cY} \Fun(\simplex_a^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex_a^\op,\Mod) \xrightarrow{\ N_{\Mod,a}\ } \Ch
 \]
 is the usual functor of augmented simplicial chains.
-More explicitly, on any \(\overline n\) is determined by \(N_a \overline 1\) since \(N_a \overline n \cong (N_a \overline 1)^{\ot n}\) and \(N_a \overline 1\) is isomorphic to \(\k \xla{1} \k\) concentrated in degrees \(0\) and \(1\).
+More explicitly, \(N_a\overline n\) is determined by \(N_a\overline 1\) since \(N_a \overline n \cong (N_a \overline 1)^{\ot n}\) and \(N_a \overline 1\) is isomorphic to \(\k \xla{1} \k\) concentrated in degrees \(0\) and \(1\).
 
 \subsection{Alexander duality}
 
@@ -77,14 +77,22 @@ x \longmapsto \angles{x,-}_a.
 
 Define
 \[
-(\pN_a)_{\overline n} \defeq \susp^{-n} N_a \overline n.
+\pN_a\overline n \defeq \susp^{-n}N_a\overline n.
 \]
-\anibal{Evaluation on objects is not in the subscript level \(\pN_a \overline n\) is the norm. Also, we do not need the parenthesis around \(\pN\) for anything}
-Transporting the cosimplicial structure of \(N_a\) through the maps \(\rD_n^a\) and applying pointwise linear duality makes \(\pN_a\) an augmented simplicial chain complex.
+Transporting the cosimplicial structure of \(N_a\) through the maps \(\rD_n^a\) and applying pointwise linear duality makes \(\pN_a\) into an augmented simplicial chain complex.
 The maps \(\rD_n^a\) then assemble into an isomorphism of cosimplicial chain complexes
 \begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
-	\rD^a \colon N_a \xrightarrow{\ \cong\ } (\pN_a)^\vee.
+	\rD^a \colon N_a \xrightarrow{\ \cong\ } \pN_a^\vee.
 \end{equation}
+The shifted traces assemble into a map of augmented simplicial chain complexes
+\begin{equation}\label{eq:augmented-predual-trace}
+	\mathring\omega^a \colon \pN_a \longrightarrow \underline\k,
+	\qquad
+	\mathring\omega^a_{\overline n} \defeq \susp^{-n}\omega_n^a.
+\end{equation}
+Under \(\rD^a\), this map is dual to the natural inclusion of the empty simplex.\anibal{Spell this out a bit in the co/simplicial language. Seems related to the \(\eta\) in the next section? We might not need to say anything here as this is treated next. But maybe better treated clearly here so we can rely on it}
+
+\anibal{Conceptually good, but the notation is lacking: \(\rD_n^a\) should be \(\rD_a \overline n\). Similarly for \(\omega_n^a\)}
 
 \subsection{Comparison}
 
@@ -92,64 +100,62 @@ There is a fully faithful functor
 \[
 j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n+1}.
 \]
-Write
-\[
-A \defeq j^*N_a.
-\]
-\anibal{We do not need \(A\) anymore, let's use \(j^*\) everywhere.}
 The empty simplex and the shift from vertex count to dimension define a natural short exact sequence of cosimplicial chain complexes
 \begin{equation}\label{eq:augmented-ordinary-chains}
-	0 \longrightarrow \underline{\k} \xrightarrow{\ \eta\ } A \xrightarrow{\ q\ } \susp N \longrightarrow 0.
+	0 \longrightarrow \underline{\k} \xrightarrow{\ \eta\ } j^*N_a \xrightarrow{\ q\ } \susp N \longrightarrow 0.
 \end{equation}
-\anibal{If it is split, say it. Do not explain what split is.}
-On positive degrees, \(q\) is the graded identification \(A^n_r \cong N^n_{r-1}\), multiplied by \((-1)^{r-1}\) to account for the suspension differential.
+It is canonically split on underlying graded cosimplicial modules.
+On positive degrees, \(q\) is the graded identification \((j^*N_a)^n_r \cong N^n_{r-1}\), multiplied by \((-1)^{r-1}\) to account for the suspension differential.
+\anibal{Big notational issue \(N[n]_r\)}
 
-Write
-\begin{equation}\label{eq:ordinary-top-trace}
-	\omega_n \defeq \omega_{n+1}^a \colon A^n \longrightarrow \susp^{n+1}\k.
-\end{equation}
-\anibal{There must be a \(j\) based description of this.}
-The shifted traces define a map of simplicial chain complexes
+Restricting \cref{eq:augmented-predual-trace} along \(j\) gives a map of simplicial chain complexes
 \[
-\overline\omega \colon j^*\pN_a \longrightarrow \underline\k,
-\qquad
-\overline\omega_n \defeq \susp^{-(n+1)}\omega_n.
+\mathring\omega \defeq j^*\mathring\omega^a \colon j^*\pN_a \longrightarrow \underline\k.
 \]
-\anibal{\(\overline\omega_n\) seems to be best denoted \(\mathring\omega_n\)}
-Its kernel in simplicial degree \(n\) is \(\susp^{-(n+1)}\ker(\omega_n)\).
 Define
 \[
-(\pN)_n \defeq \susp^{-n}\ker(\omega_n).
+\pN \defeq \susp\ker(\mathring\omega).
 \]
-Thus \(\pN\) is a simplicial chain complex and there is a natural short exact sequence
+Equivalently,
+\begin{equation}\label{eq:ordinary-predual-components}
+	\pN_n
+	=
+	\susp^{-n}\ker\bigl(\omega_{n+1}^a \colon N_a\overline{n+1}\longrightarrow\susp^{n+1}\k\bigr).
+\end{equation}
+There is a natural short exact sequence of simplicial chain complexes
 \begin{equation}\label{eq:augmented-ordinary-preduals}
 	0 \longrightarrow \susp^{-1}\pN \longrightarrow j^*\pN_a
-	\xrightarrow{\ \overline\omega\ } \underline\k \longrightarrow 0.
+	\xrightarrow{\ \mathring\omega\ } \underline\k \longrightarrow 0.
 \end{equation}
-Pointwise linear duality and \cref{eq:augmented-cosimplicial-alexander-duality} identify the dual of \cref{eq:augmented-ordinary-preduals} with \cref{eq:augmented-ordinary-chains}:
+\anibal{Is this ses expresible in terms of j and some previously defined ses? Maybe there is \(\mathring q\)}
+Linear duality and \cref{eq:augmented-cosimplicial-alexander-duality} identify the dual of \cref{eq:augmented-ordinary-preduals} with \cref{eq:augmented-ordinary-chains}:
 \[
 \begin{tikzcd}
 0 \ar[r] &
 \underline\k \ar[r,"\eta"] \ar[d,equal] &
-A \ar[r,"q"] \ar[d,"j^*\rD^a","\cong"'] &
+j^*N_a \ar[r,"q"] \ar[d,"j^*\rD^a","\cong"'] &
 \susp N \ar[r] \ar[d,"\susp\rD","\cong"'] &
 0
 \\
 0 \ar[r] &
 \underline\k \ar[r] &
-(j^*\pN_a)^\vee \ar[r] &
-\susp(\pN)^\vee \ar[r] &
+j^*\pN_a^\vee \ar[r] &
+\susp\pN^\vee \ar[r] &
 0.
 \end{tikzcd}
 \]
+\anibal{Add the name of the maps, I see for example \(\mathring\omega^\vee\), I also see \(\underline\k^\vee\)}
 In particular, the right vertical map defines an isomorphism of cosimplicial chain complexes
 \begin{equation}\label{eq:cosimplicial-alexander-duality}
-	\rD \colon N \xrightarrow{\ \cong\ } (\pN)^\vee.
+	\rD \colon N \xrightarrow{\ \cong\ } \pN^\vee.
 \end{equation}
 Its component in cosimplicial degree \(n\) is
 \begin{equation}\label{eq:alexander-duality}
-	\rD_n \colon N^n \xrightarrow{\ \cong\ } \susp^n\ker(\omega_n)^\vee.
+	\rD_n \colon N^n
+	\xrightarrow{\ \cong\ }
+	\susp^n\ker(\omega_{n+1}^a)^\vee.
 \end{equation}
+\anibal{\(\rD[n] \colon N[n]\) is the right notation.}
 
 \subsection{Natural \(p\)-fold maps}
 
@@ -178,7 +184,7 @@ Similarly, define
 \begin{proof}
 	For \(f \colon N_a \to N_a^{\ot p}\), the composite
 	\[
-	A \xrightarrow{\ j^*f\ } A^{\ot p} \xrightarrow{\ q^{\ot p}\ } (\susp N)^{\ot p}
+	j^*N_a \xrightarrow{\ j^*f\ } (j^*N_a)^{\ot p} \xrightarrow{\ q^{\ot p}\ } (\susp N)^{\ot p}
 	\]
 	vanishes on \(\eta(\underline\k)\), so it factors uniquely through \(q\).
 	By \cref{eq:augmented-ordinary-chains}, the resulting map has the form \(\susp N \to (\susp N)^{\ot p}\), and the canonical suspension isomorphisms give \(\Phi_p\).
@@ -187,20 +193,15 @@ Similarly, define
 \subsection{Predual of natural maps}
 
 Define the augmented and ordinary preduals of natural maps by
-\begin{align}
-	\pNat_{N_a}(p)
-	&\defeq N_a \ot_{\simplex_a} (\pN_a)^{\ot p},
-	\label{eq:augmented-natural-maps-predual}\\
-	\pNat_N(p)
-	&\defeq N \ot_\simplex (\pN)^{\ot p}.
-	\label{eq:natural-maps-predual}
-\end{align}
+\[
+\pNat_{N_a}(p) \defeq N_a \ot_{\simplex_a} \pN_a^{\ot p}, \qquad
+\pNat_N(p) \defeq N \ot_\simplex \pN^{\ot p}.
+\]
 
 \begin{lemma}\label{l:natural-maps-predual}
 	Alexander duality induces natural \(\Sigma_p\)-equivariant isomorphisms of chain complexes
 	\[
-	\Nat_{N_a}(p) \xrightarrow{\ \cong\ } \pNat_{N_a}(p)^\vee,
-	\qquad
+	\Nat_{N_a}(p) \xrightarrow{\ \cong\ } \pNat_{N_a}(p)^\vee, \qquad
 	\Nat_N(p) \xrightarrow{\ \cong\ } \pNat_N(p)^\vee.
 	\]
 \end{lemma}
@@ -210,13 +211,13 @@ Define the augmented and ordinary preduals of natural maps by
 	Pointwise finite-dimensionality and \cref{eq:augmented-cosimplicial-alexander-duality} give
 	\[
 	\pNat_{N_a}(p)^\vee
-	\cong \Hom_{\simplex_a}\bigl(N_a,((\pN_a)^{\ot p})^\vee\bigr)
+	\cong \Hom_{\simplex_a}\bigl(N_a,(\pN_a^{\ot p})^\vee\bigr)
 	\cong \Hom_{\simplex_a}\bigl(N_a,N_a^{\ot p}\bigr).
 	\]
 	Similarly, \cref{eq:cosimplicial-alexander-duality} gives
 	\[
 	\pNat_N(p)^\vee
-	\cong \Hom_\simplex\bigl(N,((\pN)^{\ot p})^\vee\bigr)
-	\cong \Hom_\simplex\bigl(N,N^{\ot p}\bigr).
+	\cong \Hom_\simplex\bigl(N,(\pN^{\ot p})^\vee\bigr)
+	\cong \Hom_\simplex\bigl(N,N^{\ot p}\bigr).\qedhere
 	\]
 \end{proof}

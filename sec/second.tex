@@ -16,11 +16,16 @@ V \defeq \Na \overline 1.
 \]
 The strong symmetric monoidal structure of augmented chains gives canonical isomorphisms
 \[
-A^n \cong V^{\ot(n+1)} \qquad\text{and}\qquad A^{p-1} \cong V^{\ot p}.
+N_a\overline{n+1} \cong V^{\ot(n+1)}
+\qquad\text{and}\qquad
+N_a\overline p \cong V^{\ot p}.
 \]
 Associativity and symmetry therefore give a canonical transposition
 \begin{equation}\label{eq:tensor-transposition}
-	\tau_n^a \colon (A^n)^{\ot p} \xrightarrow{\ \cong\ } (A^{p-1})^{\ot(n+1)}.
+	\tau_n^a \colon
+	(N_a\overline{n+1})^{\ot p}
+	\xrightarrow{\ \cong\ }
+	(N_a\overline p)^{\ot(n+1)}.
 \end{equation}
 It is the coherence isomorphism which changes the order of the two finite indexing sets in
 \[
@@ -28,63 +33,71 @@ It is the coherence isomorphism which changes the order of the two finite indexi
 \]
 Recall that
 \[
-(\pN)_n = \susp^{-n} \ker(\omega_n) \subseteq \susp^{-n} A^n.
+\pN_n =
+\susp^{-n}\ker(\omega_{n+1}^a)
+\subseteq
+\susp^{-n}N_a\overline{n+1}.
 \]
 After the corresponding suspension of \cref{eq:tensor-transposition}, define
 \begin{equation}\label{eq:def-L-p}
-	L(p)_n \defeq \tau_n^a\bigl(((\pN)_n)^{\ot p}\bigr) \subseteq \susp^{-np}(A^{p-1})^{\ot(n+1)}.
+	L(p)_n
+	\defeq
+	\tau_n^a\bigl(\pN_n^{\ot p}\bigr)
+	\subseteq
+	\susp^{-np}(N_a\overline p)^{\ot(n+1)}.
 \end{equation}
-We give \(L(p)\) the simplicial structure transported from \((\pN)^{\ot p}\).
+We give \(L(p)\) the simplicial structure transported from \(\pN^{\ot p}\).
 Thus transposition gives an isomorphism of simplicial chain complexes
 \begin{equation}\label{eq:L-p-transposition}
-	\tau \colon (\pN)^{\ot p} \xrightarrow{\ \cong\ } L(p),
-\end{equation}
-and hence a \(G\)-equivariant identification
-\begin{equation}\label{eq:pNat-L-p}
+	\tau \colon \pN^{\ot p} \xrightarrow{\ \cong\ } L(p),
+	\qquad
 	\pNat_N(p) \cong N \ot_\simplex L(p).
 \end{equation}
-\anibal{These two eq in one line like the lemma below.}
 Definition \cref{eq:def-L-p} is intrinsic: no choice of bases and no description in terms of intersections of subsets is involved.
 Let
 \[
-\omega \colon A^{p-1} \longrightarrow \susp^p \k
+\omega \defeq \omega_p^a \colon N_a\overline p \longrightarrow \susp^p \k
 \]
 be the top trace.
 Under transposition, the \(i\)-th face of \(L(p)\) is the restriction of
 \begin{equation}\label{eq:L-p-faces}
-	\id^{\ot i} \ot \omega \ot \id^{\ot(n-i)} \colon \susp^{-np}(A^{p-1})^{\ot(n+1)} \longrightarrow \susp^{-(n-1)p}(A^{p-1})^{\ot n},
+	\id^{\ot i} \ot \omega \ot \id^{\ot(n-i)}
+	\colon
+	\susp^{-np}(N_a\overline p)^{\ot(n+1)}
+	\longrightarrow
+	\susp^{-(n-1)p}(N_a\overline p)^{\ot n},
 \end{equation}
 with the Koszul sign supplied by the transposition and suspensions.
 This follows from the definition of the simplicial structure on \(\pN\) as the Alexander adjoint of the cosimplicial structure on \(N\).
 The degeneracies of \(L(p)\) are also transported by \cref{eq:L-p-transposition}.
 We retain this intrinsic definition.
-In particular, they are not to be identified without proof with insertion of the top generator of \(A^{p-1}\).
+In particular, they are not to be identified without proof with insertion of the top generator of \(N_a\overline p\).
 
 \subsection{The representation sphere}
 
 The top trace fits into a short exact sequence
 \begin{equation}\label{eq:top-trace-sequence}
-	0 \longrightarrow C \longrightarrow A^{p-1} \xrightarrow{\ \omega\ } \susp^p \k \longrightarrow 0,
+	0 \longrightarrow C \longrightarrow N_a\overline p \xrightarrow{\ \omega\ } \susp^p \k \longrightarrow 0,
 	\qquad
 	C \defeq \ker(\omega).
 \end{equation}
-Thus \(C\) is the subcomplex of \(A^{p-1}\) with its top-degree generator removed, and
+Thus \(C\) is the subcomplex of \(N_a\overline p\) with its top-degree generator removed, and
 \[
-(\pN)_{p-1} = \susp^{-d} C.
+\pN_{p-1} = \susp^{-d} C.
 \]
 Under the identification of the \(p\) vertices with \(G\), this is the augmented chain complex of the boundary of the simplex on \(G\), hence of the representation sphere.
-Let \(t \in A^{p-1}_p\) be the top generator, normalized by \(\omega(t) = 1\), and put
+Let \(t \in (N_a\overline p)_p\) be the top generator, normalized by \(\omega(t) = 1\), and put
 \[
 z \defeq \partial t \in C_d.
 \]
 As graded objects there is a canonical decomposition
 \[
-A^{p-1} = C \oplus \k\set{t}.
+N_a\overline p = C \oplus \k\set{t}.
 \]
-Equivalently, \(A^{p-1}\) is obtained from \(C\) by attaching the generator \(t\) along the cycle \(z\).
+Equivalently, \(N_a\overline p\) is obtained from \(C\) by attaching the generator \(t\) along the cycle \(z\).
 Let
 \[
-\pi \colon A^{p-1} \longrightarrow C
+\pi \colon N_a\overline p \longrightarrow C
 \]
 be the associated graded projection.
 Its failure to commute with the differential is the rank-one operator
@@ -122,7 +135,7 @@ In particular, the correction term is forced by the symmetric monoidal transposi
 \subsection{The unresolved degeneracy problem}
 
 The object \(L(p)\) is simplicial, whereas \(\mathcal J_{\mathrm{inj}}\) has so far only been defined on injections.
-Consequently, \cref{eq:kappa-MC} settles the compatibility with faces but does not by itself show that a cocone under \(\mathcal J_{\mathrm{inj}}\) produces a map out of the full coend \cref{eq:pNat-L-p}.
+Consequently, \cref{eq:kappa-MC} settles the compatibility with faces but does not by itself show that a cocone under \(\mathcal J_{\mathrm{inj}}\) produces a map out of the full coend \cref{eq:L-p-transposition}.
 One must still verify the relations arising from the degeneracies of \(L(p)\).
 There is a concrete obstruction to the most immediate extension of \(\mathcal J_{\mathrm{inj}}\).
 A codegeneracy which simply deletes a tensor factor would require a \(G\)-equivariant map
