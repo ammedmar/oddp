@@ -1,6 +1,7 @@
 % !TEX root = ../main.tex
 
 \providecommand{\Na}{N_a}
+\providecommand{\pN}{\mathring{N}}
 
 \section{Tensor transposition and the projection defect}
 
@@ -27,21 +28,22 @@ It is the coherence isomorphism which changes the order of the two finite indexi
 \]
 Recall that
 \[
-(A^\circ)_n = \susp^{-n} \ker(\omega_n) \subseteq \susp^{-n} A^n.
+(\pN)_n = \susp^{-n} \ker(\omega_n) \subseteq \susp^{-n} A^n.
 \]
 After the corresponding suspension of \cref{eq:tensor-transposition}, define
 \begin{equation}\label{eq:def-L-p}
-	L(p)_n \defeq \tau_n^a\bigl(((A^\circ)_n)^{\ot p}\bigr) \subseteq \susp^{-np}(A^{p-1})^{\ot(n+1)}.
+	L(p)_n \defeq \tau_n^a\bigl(((\pN)_n)^{\ot p}\bigr) \subseteq \susp^{-np}(A^{p-1})^{\ot(n+1)}.
 \end{equation}
-We give \(L(p)\) the simplicial structure transported from \((A^\circ)^{\ot p}\).
+We give \(L(p)\) the simplicial structure transported from \((\pN)^{\ot p}\).
 Thus transposition gives an isomorphism of simplicial chain complexes
 \begin{equation}\label{eq:L-p-transposition}
-	\tau \colon (A^\circ)^{\ot p} \xrightarrow{\ \cong\ } L(p),
+	\tau \colon (\pN)^{\ot p} \xrightarrow{\ \cong\ } L(p),
 \end{equation}
 and hence a \(G\)-equivariant identification
 \begin{equation}\label{eq:pNat-L-p}
 	\pNat_N(p) \cong N \ot_\simplex L(p).
 \end{equation}
+\anibal{These two eq in one line like the lemma below.}
 Definition \cref{eq:def-L-p} is intrinsic: no choice of bases and no description in terms of intersections of subsets is involved.
 Let
 \[
@@ -53,7 +55,7 @@ Under transposition, the \(i\)-th face of \(L(p)\) is the restriction of
 	\id^{\ot i} \ot \omega \ot \id^{\ot(n-i)} \colon \susp^{-np}(A^{p-1})^{\ot(n+1)} \longrightarrow \susp^{-(n-1)p}(A^{p-1})^{\ot n},
 \end{equation}
 with the Koszul sign supplied by the transposition and suspensions.
-This follows from the definition of the simplicial structure on \(A^\circ\) as the Alexander adjoint of the cosimplicial structure on \(N\).
+This follows from the definition of the simplicial structure on \(\pN\) as the Alexander adjoint of the cosimplicial structure on \(N\).
 The degeneracies of \(L(p)\) are also transported by \cref{eq:L-p-transposition}.
 We retain this intrinsic definition.
 In particular, they are not to be identified without proof with insertion of the top generator of \(A^{p-1}\).
@@ -68,7 +70,7 @@ The top trace fits into a short exact sequence
 \end{equation}
 Thus \(C\) is the subcomplex of \(A^{p-1}\) with its top-degree generator removed, and
 \[
-(A^\circ)_{p-1} = \susp^{-d} C.
+(\pN)_{p-1} = \susp^{-d} C.
 \]
 Under the identification of the \(p\) vertices with \(G\), this is the augmented chain complex of the boundary of the simplex on \(G\), hence of the representation sphere.
 Let \(t \in A^{p-1}_p\) be the top generator, normalized by \(\omega(t) = 1\), and put
