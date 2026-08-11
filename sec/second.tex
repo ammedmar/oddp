@@ -3,90 +3,26 @@
 \providecommand{\Na}{N_a}
 \providecommand{\pN}{\mathring{N}}
 
-\section{Tensor transposition and the projection defect}
+\section{TBD}
 
 Fix an odd prime \(p\) and write \(G\) for the cyclic group of order \(p\) with \(d \defeq p - 1\).
 %We identify the \(p\) tensor factors with the elements of \(G\), so that the action of \(G\) is the restriction of the signed permutation action.
 
-\subsection{Tensor transposition}
-
-Write
-\[
-V \defeq \Na \overline 1.
-\]
-The strong symmetric monoidal structure of augmented chains gives canonical isomorphisms
-\[
-N_a\overline{n+1} \cong V^{\ot(n+1)}
-\qquad\text{and}\qquad
-N_a\overline p \cong V^{\ot p}.
-\]
-Associativity and symmetry therefore give a canonical transposition
-\begin{equation}\label{eq:tensor-transposition}
-	\tau_n^a \colon
-	(N_a\overline{n+1})^{\ot p}
-	\xrightarrow{\ \cong\ }
-	(N_a\overline p)^{\ot(n+1)}.
-\end{equation}
-It is the coherence isomorphism which changes the order of the two finite indexing sets in
-\[
-\bigotimes_{g \in G} \bigotimes_{i=0}^n V \qquad\text{and}\qquad \bigotimes_{i=0}^n \bigotimes_{g \in G} V.
-\]
-Recall that
-\[
-\pN_n =
-\susp^{-n}\ker(\omega_{n+1}^a)
-\subseteq
-\susp^{-n}N_a\overline{n+1}.
-\]
-After the corresponding suspension of \cref{eq:tensor-transposition}, define
-\begin{equation}\label{eq:def-L-p}
-	L(p)_n
-	\defeq
-	\tau_n^a\bigl(\pN_n^{\ot p}\bigr)
-	\subseteq
-	\susp^{-np}(N_a\overline p)^{\ot(n+1)}.
-\end{equation}
-We give \(L(p)\) the simplicial structure transported from \(\pN^{\ot p}\).
-Thus transposition gives an isomorphism of simplicial chain complexes
-\begin{equation}\label{eq:L-p-transposition}
-	\tau \colon \pN^{\ot p} \xrightarrow{\ \cong\ } L(p),
-	\qquad
-	\pNat_N(p) \cong N \ot_\simplex L(p).
-\end{equation}
-Definition \cref{eq:def-L-p} is intrinsic: no choice of bases and no description in terms of intersections of subsets is involved.
-Let
-\[
-\omega \defeq \omega_p^a \colon N_a\overline p \longrightarrow \susp^p \k
-\]
-be the top trace.
-Under transposition, the \(i\)-th face of \(L(p)\) is the restriction of
-\begin{equation}\label{eq:L-p-faces}
-	\id^{\ot i} \ot \omega \ot \id^{\ot(n-i)}
-	\colon
-	\susp^{-np}(N_a\overline p)^{\ot(n+1)}
-	\longrightarrow
-	\susp^{-(n-1)p}(N_a\overline p)^{\ot n},
-\end{equation}
-with the Koszul sign supplied by the transposition and suspensions.
-This follows from the definition of the simplicial structure on \(\pN\) as the Alexander adjoint of the cosimplicial structure on \(N\).
-The degeneracies of \(L(p)\) are also transported by \cref{eq:L-p-transposition}.
-We retain this intrinsic definition.
-In particular, they are not to be identified without proof with insertion of the top generator of \(N_a\overline p\).
 
 \subsection{The representation sphere}
 
 The top trace fits into a short exact sequence
 \begin{equation}\label{eq:top-trace-sequence}
-	0 \longrightarrow C \longrightarrow N_a\overline p \xrightarrow{\ \omega\ } \susp^p \k \longrightarrow 0,
+	0 \longrightarrow C \longrightarrow N_a\overline p \xrightarrow{\ \omega_a\overline p\ } \susp^p \k \longrightarrow 0,
 	\qquad
-	C \defeq \ker(\omega).
+	C \defeq \ker(\omega_a\overline p).
 \end{equation}
 Thus \(C\) is the subcomplex of \(N_a\overline p\) with its top-degree generator removed, and
 \[
-\pN_{p-1} = \susp^{-d} C.
+\pN[p-1] = \susp^{-d} C.
 \]
 Under the identification of the \(p\) vertices with \(G\), this is the augmented chain complex of the boundary of the simplex on \(G\), hence of the representation sphere.
-Let \(t \in (N_a\overline p)_p\) be the top generator, normalized by \(\omega(t) = 1\), and put
+Let \(t \in (N_a\overline p)_p\) be the top generator, normalized by \((\omega_a\overline p)(t) = 1\), and put
 \[
 z \defeq \partial t \in C_d.
 \]
@@ -102,9 +38,9 @@ Let
 be the associated graded projection.
 Its failure to commute with the differential is the rank-one operator
 \begin{equation}\label{eq:pi-defect}
-	\pi \partial - \partial \pi = z \omega,
+	\pi \partial - \partial \pi = z\,(\omega_a\overline p),
 \end{equation}
-where \(z \omega\) sends \(t\) to \(z\) and vanishes on \(C\).
+where \(z\,(\omega_a\overline p)\) sends \(t\) to \(z\) and vanishes on \(C\).
 
 \subsection{The Maurer--Cartan equation}
 
@@ -117,9 +53,17 @@ Insertion of \(z\) in the \(i\)-th position defines a coface
 \mathcal J_{\mathrm{inj}}(\delta_i) \colon \mathcal J_{\mathrm{inj}}^{n-1} \longrightarrow \mathcal J_{\mathrm{inj}}^n.
 \]
 Since \(z\) is an invariant cycle of even degree, these maps make \(\mathcal J_{\mathrm{inj}}\) a cosemisimplicial \(G\)-complex.
+Using \(\pN_a\overline p = \susp^{-p}N_a\overline p\), the comparison defining \(L(p)\) realizes
+\[
+L(p)[n]
+\subseteq
+\susp^p L_a(p)\overline{n+1}
+=
+\susp^{-np}(N_a\overline p)^{\ot(n+1)}.
+\]
 Applying \(\pi\) to every factor defines a graded \(G\)-equivariant map
 \begin{equation}\label{eq:kappa-components}
-	\kappa_n \colon \susp^n L(p)_n \longrightarrow \mathcal J_{\mathrm{inj}}^n.
+	\kappa_n \colon \susp^n L(p)[n] \longrightarrow \mathcal J_{\mathrm{inj}}^n.
 \end{equation}
 The suspension in the source changes the shift \(-np\) into \(-n(p-1) = -nd\), as required.
 The projection defect \cref{eq:pi-defect} gives
@@ -127,15 +71,15 @@ The projection defect \cref{eq:pi-defect} gives
 	\partial \kappa_n - \kappa_n \partial = \sum_{i=0}^n \mathcal J_{\mathrm{inj}}(\delta_i) \kappa_{n-1} \partial_i^{L(p)}.
 	\tag{MC}
 \end{equation}
-Indeed, the occurrence of \(\omega\) in the \(i\)-th summand of \cref{eq:pi-defect} is the face \cref{eq:L-p-faces}, while the occurrence of \(z\) is the corresponding coface of \(\mathcal J_{\mathrm{inj}}\).
+Indeed, under the preceding component realization, the occurrence of \(\omega_a\overline p\) in the \(i\)-th summand of \cref{eq:pi-defect} is the face \cref{eq:L-p-faces}, while the occurrence of \(z\) is the corresponding coface of \(\mathcal J_{\mathrm{inj}}\).
 Equation \cref{eq:kappa-MC} is the structural content of the projection calculation.
 It regards \(\kappa = (\kappa_n)_{n \geq 0}\) as a twisting pairing between the simplicial object \(L(p)\) and the cosemisimplicial object \(\mathcal J_{\mathrm{inj}}\).
-In particular, the correction term is forced by the symmetric monoidal transposition; it is not an additional differential introduced by a choice of totalization.
+In particular, the correction term is forced by the symmetric monoidal identification; it is not an additional differential introduced by a choice of totalization.
 
 \subsection{The unresolved degeneracy problem}
 
 The object \(L(p)\) is simplicial, whereas \(\mathcal J_{\mathrm{inj}}\) has so far only been defined on injections.
-Consequently, \cref{eq:kappa-MC} settles the compatibility with faces but does not by itself show that a cocone under \(\mathcal J_{\mathrm{inj}}\) produces a map out of the full coend \cref{eq:L-p-transposition}.
+Consequently, \cref{eq:kappa-MC} settles the compatibility with faces but does not by itself show that a cocone under \(\mathcal J_{\mathrm{inj}}\) produces a map out of the full coend \cref{eq:transposed-universal-maps}.
 One must still verify the relations arising from the degeneracies of \(L(p)\).
 There is a concrete obstruction to the most immediate extension of \(\mathcal J_{\mathrm{inj}}\).
 A codegeneracy which simply deletes a tensor factor would require a \(G\)-equivariant map
