@@ -53,34 +53,34 @@ Insertion of \(z\) in the \(i\)-th position defines a coface
 \mathcal J_{\mathrm{inj}}(\delta_i) \colon \mathcal J_{\mathrm{inj}}^{n-1} \longrightarrow \mathcal J_{\mathrm{inj}}^n.
 \]
 Since \(z\) is an invariant cycle of even degree, these maps make \(\mathcal J_{\mathrm{inj}}\) a cosemisimplicial \(G\)-complex.
-Using \(\pN_a\overline p = \susp^{-p}N_a\overline p\), the comparison defining \(L(p)\) realizes
+Using \(\pN_a\overline p = \susp^{-p}N_a\overline p\), the comparison defining \(L\) realizes
 \[
-L(p)[n]
+L[n]
 \subseteq
-\susp^p L_a(p)\overline{n+1}
+\susp^p L_a\overline{n+1}
 =
 \susp^{-np}(N_a\overline p)^{\ot(n+1)}.
 \]
 Applying \(\pi\) to every factor defines a graded \(G\)-equivariant map
 \begin{equation}\label{eq:kappa-components}
-	\kappa_n \colon \susp^n L(p)[n] \longrightarrow \mathcal J_{\mathrm{inj}}^n.
+	\kappa_n \colon \susp^n L[n] \longrightarrow \mathcal J_{\mathrm{inj}}^n.
 \end{equation}
 The suspension in the source changes the shift \(-np\) into \(-n(p-1) = -nd\), as required.
 The projection defect \cref{eq:pi-defect} gives
 \begin{equation}\label{eq:kappa-MC}
-	\partial \kappa_n - \kappa_n \partial = \sum_{i=0}^n \mathcal J_{\mathrm{inj}}(\delta_i) \kappa_{n-1} \partial_i^{L(p)}.
+	\partial \kappa_n - \kappa_n \partial = \sum_{i=0}^n \mathcal J_{\mathrm{inj}}(\delta_i) \kappa_{n-1} \face_i^L.
 	\tag{MC}
 \end{equation}
-Indeed, under the preceding component realization, the occurrence of \(\omega_a\overline p\) in the \(i\)-th summand of \cref{eq:pi-defect} is the face \cref{eq:L-p-faces}, while the occurrence of \(z\) is the corresponding coface of \(\mathcal J_{\mathrm{inj}}\).
+Indeed, under the preceding component realization, the occurrence of \(\omega_a\overline p\) in the \(i\)-th summand of \cref{eq:pi-defect} gives the induced face \(\face_i^L\), while the occurrence of \(z\) gives the corresponding coface of \(\mathcal J_{\mathrm{inj}}\).
 Equation \cref{eq:kappa-MC} is the structural content of the projection calculation.
-It regards \(\kappa = (\kappa_n)_{n \geq 0}\) as a twisting pairing between the simplicial object \(L(p)\) and the cosemisimplicial object \(\mathcal J_{\mathrm{inj}}\).
+It regards \(\kappa = (\kappa_n)_{n \geq 0}\) as a twisting pairing between the simplicial object \(L\) and the cosemisimplicial object \(\mathcal J_{\mathrm{inj}}\).
 In particular, the correction term is forced by the symmetric monoidal identification; it is not an additional differential introduced by a choice of totalization.
 
 \subsection{The unresolved degeneracy problem}
 
-The object \(L(p)\) is simplicial, whereas \(\mathcal J_{\mathrm{inj}}\) has so far only been defined on injections.
+The object \(L\) is simplicial, whereas \(\mathcal J_{\mathrm{inj}}\) has so far only been defined on injections.
 Consequently, \cref{eq:kappa-MC} settles the compatibility with faces but does not by itself show that a cocone under \(\mathcal J_{\mathrm{inj}}\) produces a map out of the full coend \cref{eq:transposed-universal-maps}.
-One must still verify the relations arising from the degeneracies of \(L(p)\).
+One must still verify the relations arising from the degeneracies of \(L\).
 There is a concrete obstruction to the most immediate extension of \(\mathcal J_{\mathrm{inj}}\).
 A codegeneracy which simply deletes a tensor factor would require a \(G\)-equivariant map
 \[
@@ -92,6 +92,6 @@ No such map exists.
 The codimension-one faces form a \(G\)-orbit, and an invariant functional takes the same value on each translated oriented face.
 It therefore evaluates their invariant orbit sum \(z\) as \(p\) times that value, which is zero in \(\k = \mathbb F_p\).
 This only rules out the deletion model for the codegeneracies; it does not rule out a corrected cosimplicial replacement of \(\mathcal J_{\mathrm{inj}}\).
-The next question is therefore whether the degeneracy relations transported to \(L(p)\) are killed after composition with the intended cocone under \(\mathcal J_{\mathrm{inj}}\).
+The next question is therefore whether the degeneracy relations induced on \(L\) are killed after composition with the intended cocone under \(\mathcal J_{\mathrm{inj}}\).
 If they are, the cosemisimplicial object already suffices.
-If they are not, the same calculation should identify the smallest correction of \(\mathcal J_{\mathrm{inj}}\) for which \cref{eq:kappa-MC} descends through \(N \ot_\simplex L(p)\).
+If they are not, the same calculation should identify the smallest correction of \(\mathcal J_{\mathrm{inj}}\) for which \cref{eq:kappa-MC} descends through \(N \ot_\simplex L\).

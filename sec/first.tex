@@ -7,19 +7,62 @@
 
 \section{Universal \(p\)-fold maps}
 
-\subsection{Dold--Kan correspondence}
+\subsection{Augmented simplices and chains}
 
-For any abelian category \(\cA\), the Dold--Kan isomorphisms are functors
+The augmented simplex category \(\simplex_a\) has objects the sets \(\overline n \defeq \set{1,\dots,n}\) for \(n \geq 0\) and morphisms the strictly order-preserving maps between them.
+It is equipped with an initial object \(\overline 0 = \emptyset\) and receives a fully faithful functor from the simplex category:
 \[
-N_\cA \colon \Fun(\simplex^\op,\cA) \xrightarrow{\ \simeq\ } \Ch_{\geq 0}(\cA) \qquad\text{and}\qquad N^\cA \colon \Fun(\simplex,\cA) \xrightarrow{\ \simeq\ } \Ch^{\geq 0}(\cA)
+j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n+1}.
 \]
-defined, for example, in \cref{???}
-For this work we consider \(\cA\) to be either \(\Mod\) or \(\Ch\), both over a field \(\k\).
-The composition
+It carries a monoidal structure \(\overline n \ast \overline m = \overline{n+m}\) whose unit is \(\overline 0\).
+
+It is universal in the sense that the category of strong monoidal functors to a monoidal category is equivalent to the full subcategory of monoids in the target.
+We are interested in the category of chain complexes over a field \(\k\) with tensor product and on the strong monoidal functor \(N_a\) determined by the chain complex \(\k\set{\varnothing \to \overline 1} \leftarrow \k\set{1}\)
+
+The canonical augmented cosimplicial chain complex \(N_a \colon \simplex_a \to \Ch\) is the strong monoidal functor determined by
 \[
-N \colon \simplex \xra{\cY} \Fun(\simplex^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex^\op,\Mod) \xrightarrow{\ N_\Mod\ } \Ch
+N_a\,\overline 1 = (\k \xla{1} \k).
 \]
-is the usual cosimplicial chain complex.
+
+
+Day convolution endows \(\Fun(\simplex_a, \Set)\) with a monoidal structure for which the Yoneda embedding is strong monoidal.
+
+denoting \(\eta\defeq j^*\eta_a\) we can identify \(\susp N\) with \(\coker(\eta)\).
+More precisely, we have a short exact sequence of cosimplicial chain complexes
+\begin{equation}\label{eq:augmented-ordinary-chains}
+	0 \longrightarrow \underline{\k} \xrightarrow{\ \eta\ } j^*N_a \xrightarrow{\ q\ } \susp N \longrightarrow 0
+\end{equation}
+where, on positive degrees, \(q\) is the graded identification
+\[
+(j^*N_a)[n]_r \cong N[n]_{r-1}
+\]
+multiplied by \((-1)^{r-1}\) to account for the suspension differential.
+
+We have a symmetric monoid structure on the cosimplicial chain complex \(N_a\)
+\[
+\mu \colon N_a \ot N_a \longrightarrow N_a
+\]
+with unit
+\[
+\eta_a \colon \underline\k \longrightarrow N_a
+\]
+defined by the assignement \(1 \mapsto [\varnothing]\).
+
+\subsection{Functor Hom and tensor product}
+
+\subsection{Bicomplexes}
+
+For any abelian category \(\cA\), the Dold--Kan correspondance constructs natural isomoprhism
+\[
+N_\cA \colon \Fun(\simplex^\op,\cA) \xrightarrow{\ \simeq\ } \Ch_{\geq 0}(\cA) \qquad\text{and}\qquad N^\cA \colon \Fun(\simplex,\cA) \xrightarrow{\ \simeq\ } \Ch^{\geq 0}(\cA).
+\]
+%For the comparison we seak we consider \(\cA = \Ch\).
+%The composition
+%\[
+%N \colon \simplex \xra{\cY} \Fun(\simplex^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex^\op,\Mod) \xrightarrow{\ N_\Mod\ } \Ch
+%\]
+%is the usual cosimplicial chain complex.
+
 For a simplicial chain complex \(Y\), the bicomplex \(N_\Ch Y\) has horizontal differential lowering simplicial degree, and there is a natural isomorphism between the coend
 \[
 N \ot_\simplex Y
@@ -37,37 +80,30 @@ is isomorphic to the product totalization
 \Tot^\Pi(N^\Ch X)_m = \prod_{n \geq 0} (N^\Ch X)^n_{m+n}.
 \]
 
-\subsection{Augmented simplices and chains}
 
-The augmented simplex category \(\simplex_a\) whose objects are \(\overline n \defeq \set{1,\dots,n}\) for \(n \geq 0\) is equipped with the monoidal structure \(\overline n \ast \overline m = \overline{n+m}\) whose unit is \(\overline 0 = \emptyset\).
-Day convolution endows the category of augmented simplicial sets with the join product, for which the Yoneda embedding is strong monoidal.
-The augmented Dold--Kan correspondence gives equivalences
-\[
-N_{\cA,a} \colon \Fun(\simplex_a^\op,\cA) \xrightarrow{\ \simeq\ } \Ch_{\geq 0}(\cA)
-\qquad\text{and}\qquad
-N_a^\cA \colon \Fun(\simplex_a,\cA) \xrightarrow{\ \simeq\ } \Ch^{\geq 0}(\cA).
-\]
-For \(\cA = \Mod\), the first equivalence is strong monoidal \cite[Theorem~4.2.14]{mertens2022templicial}.
-The composition
-\[
-N_a \colon \simplex_a \xra{\cY} \Fun(\simplex_a^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex_a^\op,\Mod) \xrightarrow{\ N_{\Mod,a}\ } \Ch
-\]
-is the usual functor of augmented simplicial chains.
-More explicitly, \(N_a\overline n\) is determined by \(N_a\overline 1\) since \(N_a \overline n \cong (N_a \overline 1)^{\ot n}\) and \(N_a \overline 1\) is isomorphic to \(\k \xla{1} \k\) concentrated in degrees \(0\) and \(1\).
+
+%The augmented Dold--Kan correspondence gives equivalences
+%\[
+%N_{\cA,a} \colon \Fun(\simplex_a^\op,\cA) \xrightarrow{\ \simeq\ } \Ch_{\geq 0}(\cA)
+%\qquad\text{and}\qquad
+%N_a^\cA \colon \Fun(\simplex_a,\cA) \xrightarrow{\ \simeq\ } \Ch^{\geq 0}(\cA).
+%\]
+%For \(\cA = \Mod\), the first equivalence is strong monoidal \cite[Theorem~4.2.14]{mertens2022templicial}.
+%The composition
+%\[
+%N_a \colon \simplex_a \xra{\cY} \Fun(\simplex_a^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex_a^\op,\Mod) \xrightarrow{\ N_{\Mod,a}\ } \Ch
+%\]
+%is the usual functor of augmented simplicial chains.
+%More explicitly, \(N_a\overline n\) is determined by \(N_a\overline 1\) since \(N_a \overline n \cong (N_a \overline 1)^{\ot n}\) and \(N_a \overline 1\) is isomorphic to \(\k \xla{1} \k\) concentrated in degrees \(0\) and \(1\).
 
 \subsection{Alexander duality}
 
-Using characteristic maps, Day convolution defines an associative and graded commutative chain level product
-\[
-* \colon N_a\overline n \ot N_a\overline n \longrightarrow N_a\overline n
-\]
-for every \(n \geq 0\).
-Let
+For every \(n \geq 0\), let
 \[
 \omega_a\overline n \colon N_a\overline n \longrightarrow \susp^n\k
 \]
 be the trace determined by the top-dimensional generator.
-The join and the trace define a non-degenerate pairing
+It defines a non-degenerate pairing
 \[
 \angles{x,y}_a \defeq (\omega_a\overline n)(x*y)
 \]
@@ -82,22 +118,36 @@ Define
 \[
 \pN_a\overline n \defeq \susp^{-n}N_a\overline n.
 \]
-and promote these into an augmented simplicial chain complex \(N_a\) by the requirement that the maps \(\rD_a \overline n\) assemble into an isomorphism of cosimplicial chain complexes
+Promote these into an augmented simplicial chain complex \(\pN_a\) by the requirement that the maps \(\rD_a \overline n\) assemble into an isomorphism of cosimplicial chain complexes
 \begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
 	\rD_a \colon N_a \xrightarrow{\ \cong\ } \pN_a^\vee.
 \end{equation}
 We refer to \(\mathring N_a\) as the predual of \(N_a\).
+
+Define the Alexander predual of the join to be the unique morphism of augmented simplicial chain complexes
+\begin{equation}\label{eq:augmented-predual-coproduct}
+	\mathring\Delta_a \colon \pN_a \longrightarrow \pN_a \ot \pN_a
+\end{equation}
+for which the diagram
+\[
+\begin{tikzcd}
+N_a \ot N_a \ar[r,"*"] \ar[d,"\rD_a^{\ot 2}"'] &
+N_a \ar[d,"\rD_a"]
+\\
+(\pN_a \ot \pN_a)^\vee \ar[r,"\mathring\Delta_a^\vee"'] &
+\pN_a^\vee
+\end{tikzcd}
+\]
+commutes, where the left vertical map includes the canonical tensor--dual identification in \(\Ch\).
+In particular, its Koszul signs are part of the symmetric monoidal structure, and \(\mathring\Delta_a\) is coassociative and graded cocommutative.
 
 \medskip
 The shifted traces assemble into a morphism of augmented simplicial chain complexes
 \begin{equation}\label{eq:augmented-predual-trace}
 	\mathring\omega_a \colon \pN_a \longrightarrow \underline\k
 \end{equation}
-and, if
-\[
-\eta_a \colon \underline\k \longrightarrow N_a
-\]
-denotes the morphism of cosimplicial chain complexes defined by the assignement \(1 \mapsto [\varnothing]\), we have the following commuting diagram of augmented cosimplicial chain complexes
+...
+we have the following commuting diagram of augmented cosimplicial chain complexes
 \[
 \begin{tikzcd}
 \underline\k \ar[r,"\eta_a"] \ar[d] &
@@ -108,25 +158,10 @@ N_a \ar[d,"\rD_a"]
 \end{tikzcd}
 \]
 whose vertical arrows are isomorphisms.
+The morphism \(\mathring\omega_a\) is the counit of \(\mathring\Delta_a\), Alexander dual to the unit \(\eta_a\) of the join product.
 
-\subsection{Comparison}
+\subsection{Predual comparison}
 
-There is a fully faithful functor
-\[
-j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n+1}.
-\]
-denoting \(\eta\defeq j^*\eta_a\) we can identify \(\susp N\) with \(\coker(\eta)\).
-More precisely, we have a short exact sequence of cosimplicial chain complexes
-\begin{equation}\label{eq:augmented-ordinary-chains}
-	0 \longrightarrow \underline{\k} \xrightarrow{\ \eta\ } j^*N_a \xrightarrow{\ q\ } \susp N \longrightarrow 0
-\end{equation}
-where, on positive degrees, \(q\) is the graded identification
-\[
-(j^*N_a)[n]_r \cong N[n]_{r-1}
-\]
-multiplied by \((-1)^{r-1}\) to account for the suspension differential.
-
-\medskip
 We now construct a predual of \cref{eq:augmented-ordinary-chains}.
 Applying \(j^*\) to \cref{eq:augmented-predual-trace} gives a map of simplicial chain complexes
 \[
@@ -227,26 +262,19 @@ Promote the complexes \(L_a\overline n\) into an augmented simplicial chain comp
 \begin{equation}\label{eq:augmented-transposed-predual}
 	\mathring\tau_a \colon \pN_a^{\ot p} \xrightarrow{\ \cong\ } L_a.
 \end{equation}
-Explicitly,
+Naturality of the symmetric monoidal identifications, together with \cref{eq:augmented-predual-coproduct,eq:augmented-predual-trace}, identifies the transported structure maps as follows. For \(1 \leq i \leq n\),
 \begin{equation}\label{eq:L-a-p-faces}
 	\face_i = \id^{\ot(i-1)} \ot \mathring\omega_a\overline p \ot \id^{\ot(n-i)} \colon L_a\overline n \longrightarrow L_a\overline{n-1}.
-\end{equation}\anibal{What are degeneracy maps? \(\dege_i\)}
+\end{equation}
+and
+\begin{equation}\label{eq:L-a-p-degeneracies}
+	\dege_i = \id^{\ot(i-1)} \ot \mathring\Delta_a\overline p \ot \id^{\ot(n-i)} \colon L_a\overline n \longrightarrow L_a\overline{n+1}.
+\end{equation}
 Consequently, \(\mathring\tau_a\) induces an isomorphism
 \[
 \pNat_{N_a}(p) \cong N_a \ot_{\simplex_a} L_a.
 \]
 
-%Applying the same symmetric monoidal identification to \(N_a^{\ot p}\), and using Alexander duality, gives an isomorphism of augmented cosimplicial chain complexes
-%\begin{equation}\label{eq:augmented-transposed-chains}
-%	\tau_a \colon N_a^{\ot p}
-%	\xrightarrow{\ \cong\ }
-%	L_a^\vee.
-%\end{equation}
-%Under this isomorphism, the cofaces of \(L_a^\vee\) are obtained by inserting \(\eta_a\overline p\) in one tensor factor, dual to \cref{eq:L-a-p-faces}.
-\anibal{I wonder if we need this commented out notion.}
-
-%Let's us consider the non-augmented case.
-%The morphism \(\mathring q\) and \cref{eq:augmented-transposed-predual} give a
 Define \(\susp^{-p}L\) to be the image of the simplicial monomorphism
 \[
 \susp^{-p}\mathring\tau \colon (\susp^{-1}\pN)^{\ot p} \xrightarrow{\ \mathring q^{\ot p}\ } (j^*\pN_a)^{\ot p} \xrightarrow{\ j^*\mathring\tau_a\ }
@@ -265,4 +293,4 @@ Consequently,
 	\pNat_N(p) \cong N \ot_\simplex L.
 \end{equation}
 
-The transposed model for \(N_a^{\ot p}\) and \(N^{\ot p}\) are obtained by applying linear duality to \(L_a\) and \(L\) respectively.
+The transposed models for \(N_a^{\ot p}\) and \(N^{\ot p}\) are obtained by applying linear duality to \(L_a\) and \(L\), respectively.
