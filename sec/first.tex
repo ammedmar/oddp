@@ -92,7 +92,7 @@ Given \(L, M \colon \cC \to \Ch\) and \(R \colon \cC^\op \to \Ch\), we write \(L
 R \ot_\cC M \defeq \int^{c \in \cC} R_c \ot M^c, \qquad \Hom_\cC(L, M) \defeq \int_{c \in \cC} \Hom(L^c,M^c),
 \]
 where the first expression is a coend and the second an end.
-Their derived versions \(R \ot_\cC^{\mathbb L} L\) and \(\mathbb R\Hom_\cC(L,M)\) define functor homology and cohomology; see, for example, \cite{Pirashvili-introduction-functor-homology}.
+Their derived versions \(R \ot_\cC^{\mathbb L} M\) and \(\mathbb R\Hom_\cC(L, M)\) give rise to functor homology and cohomology; see, for example, \cite{Pirashvili-introduction-functor-homology}.
 
 \subsubsection{Tensor--Hom adjunction}
 
@@ -126,57 +126,84 @@ Thus coends against \(N\) realize direct-sum totalization, whereas ends out of \
 
 \subsection{Operadic structures}
 
-Given \(V\) a chain complex ...
+\subsubsection{Endomorphism and coendomorphism operads}
 
-\subsection{(Co)evaluation (co)operad}
+For a chain complex \(V\), define symmetric sequences
+\[
+\End_V(r) \defeq \Hom(V^{\ot r},V), \qquad \coEnd_V(r) \defeq \Hom(V,V^{\ot r}),
+\]
+with the natural \(\Sym_r\)-actions induced by permutation of the \(r\) tensor factors, including the Koszul signs.
+Both symmetric sequences carry natural operad structures.
+The endomorphism operad \(\End_V\) has composition induced by
+\[
+\Hom(V^{\ot r},V) \ot \bigotimes_{i=1}^r \Hom(V^{\ot k_i},V) \longrightarrow \Hom(V^{\ot(k_1+\cdots+k_r)},V),
+\]
+while the coendomorphism operad \(\coEnd_V\) has composition induced by
+\[
+\Hom(V,V^{\ot r}) \ot \bigotimes_{i=1}^r \Hom(V,V^{\ot k_i}) \longrightarrow \Hom(V,V^{\ot(k_1+\cdots+k_r)}).
+\]
+Explicitly, the latter sends \(f \colon V \to V^{\ot r}\) and \(g_i \colon V \to V^{\ot k_i}\) to the composite
+\[
+V \xrightarrow{f} V^{\ot r} \xrightarrow{g_1 \ot \cdots \ot g_r} V^{\ot(k_1+\cdots+k_r)}.
+\]
+Thus both \(\End_V\) and \(\coEnd_V\) are operads for an arbitrary chain complex \(V\).
 
-Every object \(C\) of \(\Ch^\pf\) is dualizable, with dual \(C^\vee\), evaluation \(C^\vee\ot C\to\Z\), and coevaluation \(\Z\to C^\vee\ot C\).
-The triangle identities imply the natural identifications \(C \cong C^{\vee\vee}\) and \((C \ot D)^\vee \cong C^\vee \ot D^\vee\) for \(C,D \in \Ch^\pf\).
+\subsubsection{Dual cooperad structures}
 
-Let \(M \colon \cC\to\Ch^\pf\) be a left \(\cC\)-module.
-For \(r \geq 1\), define
+Suppose that \(V\) is dualizable, which agrees with being an object in \(\Ch^\pf\).
+There are then natural isomorphisms of symmetric sequences
 \[
-P_M(r) \defeq (M^\vee)^{\ot r} \ot_\cC M.
+\End_V(r) \cong V \ot (V^\vee)^{\ot r}, \qquad \coEnd_V(r) \cong V^\vee \ot V^{\ot r},
 \]
-The pointwise tensor--dual isomorphism and \cref{eq:coend-hom-duality} give
-\begin{equation}\label{eq:predual-coendomorphism}
-	P_M(r)^\vee \cong \Hom_\cC(M,M^{\ot r}).
-\end{equation}
-The \defn{canonical pairing} is defined by
+and consequently
 \[
-\angles{f,[\phi \ot x]} = \angles{\phi,f_c(x)}
+\End_V^\vee \cong \coEnd_V, \qquad \coEnd_V^\vee \cong \End_V.
 \]
-for \(f \colon M \to M^{\ot r}\), \(x \in M(c)\), and \(\phi \in M(c)^{\vee\ot r}\).
+Dualizing the operad structure of \(\End_V\) therefore equips \(\coEnd_V\) with a cooperad structure, and dualizing the operad structure of \(\coEnd_V\) equips \(\End_V\) with a cooperad structure.
+In the tensor descriptions above, the operadic compositions are obtained by contraction using the evaluation \(V^\vee \ot V \to \Z\), whereas the corresponding cooperadic decompositions are obtained by inserting the coevaluation \(\Z \to V \ot V^\vee\).
+Hence, for dualizable \(V\), each of the symmetric sequences \(\End_V\) and \(\coEnd_V\) carries both an operad and a cooperad structure, with the cooperad structure on either one dual to the operad structure on the other.
 
-Signed permutation of the factors of \((M^\vee)^{\ot r}\) defines the symmetric group action on \(P_M(r)\).
-For \(s=s_1+\dots+s_r\), define
-\[
-\Delta_{r;s_1,\dots,s_r} \colon P_M(s) \longrightarrow P_M(r) \ot P_M(s_1) \ot \dots \ot P_M(s_r)
-\]
-by inserting, for each of the \(r\) internal edges, one copy of the coevaluation
-\[
-\coev_{M(c)} \colon \Z \longrightarrow M(c)^\vee \ot M(c)
-\]
-and regrouping the tensor factors with the Koszul signs of the symmetric monoidal structure on \(\Ch\).
-The counit is
-\[
-\epsilon \colon P_M(1) \longrightarrow \Z, \qquad \epsilon[\phi\ot x]=\angles{\phi,x}.
-\]
+\subsubsection{For functors from a small category}
 
-\begin{proposition}\label{st:predual-coendomorphism-cooperad}
-	The preceding maps make \(P_M = \set{P_M(r)}_{r \geq 1}\) a canonical dg cooperad whose linear dual is the coendomorphism operad \(\coEnd_\cC(M) = \set[\big]{\Hom_\cC(M,M^{\ot r})}_{r \geq 1}\).
-\end{proposition}
+For any \(M \colon \cC \to \Ch\), the symmetric sequences
+\[
+\End_\cC(M)(r) \defeq \Hom_\cC(M^{\ot r},M), \qquad \coEnd_\cC(M)(r) \defeq \Hom_\cC(M,M^{\ot r})
+\]
+carry the endomorphism and coendomorphism operad structures induced by objectwise composition.
+\anibal{Quick explanation of why these descend.}
+
+Suppose now that \(M\) takes values in \(\Ch^\pf\).
+Consider the symmetric sequences\anibal{We do not need notation for these.}
+\[
+P_M(r) \defeq M^\vee \ot_\cC M^{\ot r}, \qquad Q_M(r) \defeq (M^\vee)^{\ot r} \ot_\cC M.
+\]
+For each \(c \in \cC\), the chain complexes
+\[
+(M^c)^\vee \ot (M^c)^{\ot r}, \qquad ((M^c)^\vee)^{\ot r} \ot M^c
+\]
+are the tensor-coordinate descriptions of \(\coEnd_{M^c}(r)\) and \(\End_{M^c}(r)\), respectively.
+By the preceding construction, they carry cooperad structures dual to the operad structures on \(\End_{M^c}\) and \(\coEnd_{M^c}\), respectively, with cocomposition controlled by coevaluation.
+
+\begin{proposition}\label{st:predual-endomorphism-cooperads}
+	Let \(M \colon \cC \to \Ch^\pf\).
+	The objectwise cooperad structures above descend to the coends and make \(P_M\) and \(Q_M\) into cooperads in \(\Ch\).
+	Moreover, there are natural isomorphisms of operads
+	\[
+	P_M^\vee \cong \End_\cC(M), \qquad Q_M^\vee \cong \coEnd_\cC(M).
+	\]
+\end{proposition}\anibal{We do not need the proposition. just the content. I see this subsubsection having 3 parts, one for general M (operads) and one for dualizable M (cooperads). Both with verbal explanations. escentially saying that the objectwise structures descend to the correpsonding end./coend. Finally a comment about the linear dual of the cooperad}
 
 \begin{proof}
-	Dinaturality of coevaluation implies that these maps respect the coend relations.
-	The triangle identities for evaluation and coevaluation imply the cooperad identities and identify the counit with the identity natural transformation of \(M\).
-	For \(f \in \Hom_\cC(M,M^{\ot r})\), \(g_i \in \Hom_\cC(M,M^{\ot s_i})\), and \(x \in P_M(s)\), the defining contraction gives
+	Dinaturality of evaluation and coevaluation implies that the objectwise decomposition maps and counits descend to the coends.
+	The cooperad identities follow from the corresponding objectwise identities.
+	Finally, tensor--Hom duality gives aritywise isomorphisms
 	\[
-	\angles{f \ot g_1 \ot \dots \ot g_r,\Delta_{r;s_1,\dots,s_r}(x)} = \angles{(g_1 \ot \dots \ot g_r) \circ f,x}.
+	P_M(r)^\vee \cong \Hom_\cC(M^{\ot r},M), \qquad Q_M(r)^\vee \cong \Hom_\cC(M,M^{\ot r}),
 	\]
-	Thus, under \cref{eq:predual-coendomorphism}, the transpose of the cooperad structure is precisely the usual coendomorphism operad composition.
+	and, since the objectwise cocompositions are dual to the corresponding operadic compositions, these assemble into the stated isomorphisms of operads.
 \end{proof}
 
+\anibal{review up to here only, below is not in scope right now}
 
 \subsection{Augmented Alexander duality}
 
@@ -294,7 +321,7 @@ For \(r \geq 1\), define the chain complexes of ordinary and augmented natural \
 \[
 \Nat_N(r) \defeq \Hom_\simplex(N,N^{\ot r}), \qquad \Nat_{N_a}(r) \defeq \Hom_{\simplex_a}(N_a,N_a^{\ot r}).
 \]
-The symmetric group \(\Sigma_r\) acts by signed permutation of the target factors.
+The symmetric group \(\Sym_r\) acts by signed permutation of the target factors.
 For \(s=s_1+\dots+s_r\), operadic composition is given by
 \[
 f(g_1,\dots,g_r) \defeq (g_1 \ot \dots \ot g_r) \circ f
@@ -307,7 +334,7 @@ Define their preduals by
 	\pNat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad \pNat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a.
 \end{equation}
 Since all the complexes involved are objectwise perfect, \cref{eq:augmented-cosimplicial-alexander-duality,eq:cosimplicial-alexander-duality} identify \(\pN_a\) and \(\pN\) with the pointwise linear duals of \(N_a\) and \(N\).
-The coend--Hom isomorphism therefore gives natural \(\Sigma_r\)-equivariant chain isomorphisms
+The coend--Hom isomorphism therefore gives natural \(\Sym_r\)-equivariant chain isomorphisms
 \begin{equation}\label{eq:predual-natural-maps-duality}
 	\rD_{a,r} \colon \Nat_{N_a}(r) \xrightarrow{\ \cong\ } \pNat_{N_a}(r)^\vee, \qquad \rD_r \colon \Nat_N(r) \xrightarrow{\ \cong\ } \pNat_N(r)^\vee.
 \end{equation}
@@ -388,7 +415,7 @@ The cooperadic coproduct can therefore be viewed as placing this complementary-s
 \subsection{Augmented and ordinary comparison}
 
 Restriction along \(j\) and reduction by \cref{eq:augmented-ordinary-chains} compare the augmented and ordinary Eilenberg--Zilber operads.
-Let \(\sgn_r\) denote the rank-one sign representation of \(\Sigma_r\).
+Let \(\sgn_r\) denote the rank-one sign representation of \(\Sym_r\).
 We use the standard operadic suspension conventions
 \[
 (\mathfrak s\pNat_N)(r) \defeq \susp^{1-r}\sgn_r \ot \pNat_N(r),
