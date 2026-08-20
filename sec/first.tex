@@ -4,6 +4,7 @@
 \providecommand{\pN}{\mathring{N}}
 \providecommand{\Tot}{\operatorname{Tot}}
 \providecommand{\coev}{\mathrm{coev}}
+\providecommand{\ev}{\mathrm{ev}}
 \providecommand{\pf}{\mathrm{pf}}
 
 \section{Alexander--Eilenberg--Zilber cooperad}
@@ -45,12 +46,13 @@ The product
 \[
 * \colon \Na \ot \Na \longrightarrow \Na
 \]
+\anibal{I would call this \(\mu\) not \(\ast\).}
 is determined on the basis by
 \[
 e_I * e_J =
 \begin{cases}
 	\pm \, e_{I \cup J} & I \cap J = \emptyset,\\
-	0 & I \cap J \neq \emptyset,
+	\hfil 0 & I \cap J \neq \emptyset,
 \end{cases}
 \]
 where the sign is that of the shuffle ordering \(I\) followed by \(J\) into \(I \cup J\).
@@ -78,7 +80,8 @@ where \([i_0,\dots,i_d]\) is the basis element of \(N^{[n]}\) indexed by the dis
 \subsection{Modules over a small category}
 
 Let \(\cC\) be a small category, for us either \(\simplex_a\) or \(\simplex\).
-Following \cite{Mitchell-rings-several-objects}, its linearization \(\Z[\cC]\) is a preadditive category, or ring with several objects, and functors \(\cC \to \Mod\) are precisely left \(\Z[\cC]\)-modules.
+Following \cite{Mitchell-rings-several-objects}, its linearization \(\Z[\cC]\) is a preadditive category, or ring with several objects.
+Every functor \(\cC \to \Mod\) extends uniquely to an additive functor \(\Z[\cC] \to \Mod\), that is, to a left \(\Z[\cC]\)-module.
 Moreover, there is a natural identification
 \[
 \Ch\bigl(\Fun(\cC,\Mod)\bigr) \cong \Fun(\cC,\Ch).
@@ -92,11 +95,11 @@ Given \(L, M \colon \cC \to \Ch\) and \(R \colon \cC^\op \to \Ch\), we write \(L
 R \ot_\cC M \defeq \int^{c \in \cC} R_c \ot M^c, \qquad \Hom_\cC(L, M) \defeq \int_{c \in \cC} \Hom(L^c,M^c),
 \]
 where the first expression is a coend and the second an end.
-Their derived versions \(R \ot_\cC^{\mathbb L} M\) and \(\mathbb R\Hom_\cC(L, M)\) give rise to functor homology and cohomology; see, for example, \cite{Pirashvili-introduction-functor-homology}.
+The homology and cohomology of their derived versions \(R \ot_\cC^{\mathbb L} M\) and \(\mathbb R\Hom_\cC(L, M)\) are the corresponding functor homology and cohomology; see, for example, \cite{Pirashvili-introduction-functor-homology}.
 
 \subsubsection{Tensor--Hom adjunction}
 
-Since \(\Ch\) is closed symmetric monoidal, for \(V \in \Ch\) the objectwise Hom defines functors
+Since \(\Ch\) is closed symmetric monoidal, for \(V \in \Ch\) the objectwise Hom defines functors\anibal{Below we need to use the underline for V to realise it as the constant functor}
 \[
 \Hom(R,V) \colon \cC \to \Ch, \qquad \Hom(L,V) \colon \cC^\op \to \Ch.
 \]
@@ -128,12 +131,12 @@ Thus coends against \(N\) realize direct-sum totalization, whereas ends out of \
 
 \subsubsection{Endomorphism and coendomorphism operads}
 
-For a chain complex \(V\), define symmetric sequences
+For a chain complex \(V\) and \(r \geq 1\), define
 \[
 \End_V(r) \defeq \Hom(V^{\ot r},V), \qquad \coEnd_V(r) \defeq \Hom(V,V^{\ot r}),
 \]
-with the natural \(\Sym_r\)-actions induced by permutation of the \(r\) tensor factors, including the Koszul signs.
-Both symmetric sequences carry natural operad structures.
+with their standard right \(\Sym_r\)-actions: on \(\End_V(r)\) by precomposition with signed permutations of the inputs, and on \(\coEnd_V(r)\) by signed permutations of the outputs.
+These symmetric sequences carry natural operad structures, both with unit \(\id_V\) in arity one.
 The endomorphism operad \(\End_V\) has composition induced by
 \[
 \Hom(V^{\ot r},V) \ot \bigotimes_{i=1}^r \Hom(V^{\ot k_i},V) \longrightarrow \Hom(V^{\ot(k_1+\cdots+k_r)},V),
@@ -142,15 +145,15 @@ while the coendomorphism operad \(\coEnd_V\) has composition induced by
 \[
 \Hom(V,V^{\ot r}) \ot \bigotimes_{i=1}^r \Hom(V,V^{\ot k_i}) \longrightarrow \Hom(V,V^{\ot(k_1+\cdots+k_r)}).
 \]
-Explicitly, the latter sends \(f \colon V \to V^{\ot r}\) and \(g_i \colon V \to V^{\ot k_i}\) to the composite
-\[
-V \xrightarrow{f} V^{\ot r} \xrightarrow{g_1 \ot \cdots \ot g_r} V^{\ot(k_1+\cdots+k_r)}.
-\]
+%Explicitly, the latter sends \(f \colon V \to V^{\ot r}\) and \(g_i \colon V \to V^{\ot k_i}\) to the composite
+%\[
+%V \xrightarrow{f} V^{\ot r} \xrightarrow{g_1 \ot \cdots \ot g_r} V^{\ot(k_1+\cdots+k_r)}.
+%\]
 Thus both \(\End_V\) and \(\coEnd_V\) are operads for an arbitrary chain complex \(V\).
 
 \subsubsection{Dual cooperad structures}
 
-Suppose that \(V\) is dualizable, which agrees with being an object in \(\Ch^\pf\).
+Suppose that \(V\) is an object in \(\Ch^\pf\).
 There are then natural isomorphisms of symmetric sequences
 \[
 \End_V(r) \cong V \ot (V^\vee)^{\ot r}, \qquad \coEnd_V(r) \cong V^\vee \ot V^{\ot r},
@@ -160,87 +163,64 @@ and consequently
 \End_V^\vee \cong \coEnd_V, \qquad \coEnd_V^\vee \cong \End_V.
 \]
 Dualizing the operad structure of \(\End_V\) therefore equips \(\coEnd_V\) with a cooperad structure, and dualizing the operad structure of \(\coEnd_V\) equips \(\End_V\) with a cooperad structure.
-In the tensor descriptions above, the operadic compositions are obtained by contraction using the evaluation \(V^\vee \ot V \to \Z\), whereas the corresponding cooperadic decompositions are obtained by inserting the coevaluation \(\Z \to V \ot V^\vee\).
-Hence, for dualizable \(V\), each of the symmetric sequences \(\End_V\) and \(\coEnd_V\) carries both an operad and a cooperad structure, with the cooperad structure on either one dual to the operad structure on the other.
 
-\subsubsection{For functors from a small category}
+In the tensor descriptions above, the operadic compositions are obtained by contraction using the evaluation \(V^\vee \ot V \to \Z\), whereas the corresponding cooperadic decompositions are obtained by inserting the coevaluation \(\Z \to V \ot V^\vee\).
+Hence, for \(V \in \Ch^\pf\), each of the symmetric sequences \(\End_V\) and \(\coEnd_V\) carries both an operad and a cooperad structure, with the cooperad structure on either one dual to the operad structure on the other.
+
+\subsubsection{For functors from a small category}\label{ss:functor-operadic-structures}
 
 For any \(M \colon \cC \to \Ch\), the symmetric sequences
 \[
 \End_\cC(M)(r) \defeq \Hom_\cC(M^{\ot r},M), \qquad \coEnd_\cC(M)(r) \defeq \Hom_\cC(M,M^{\ot r})
 \]
 carry the endomorphism and coendomorphism operad structures induced by objectwise composition.
-\anibal{Quick explanation of why these descend.}
+Indeed, tensor products of natural transformations are natural, and their objectwise composites are again natural, so the pointwise operadic compositions preserve the end relations.
 
 Suppose now that \(M\) takes values in \(\Ch^\pf\).
-Consider the symmetric sequences\anibal{We do not need notation for these.}
+The objectwise cooperad structures described above induce cooperad structures on the coends
 \[
-P_M(r) \defeq M^\vee \ot_\cC M^{\ot r}, \qquad Q_M(r) \defeq (M^\vee)^{\ot r} \ot_\cC M.
+M^\vee \ot_\cC M^{\ot r}, \qquad (M^\vee)^{\ot r} \ot_\cC M,
 \]
-For each \(c \in \cC\), the chain complexes
+and operad isomorphisms
 \[
-(M^c)^\vee \ot (M^c)^{\ot r}, \qquad ((M^c)^\vee)^{\ot r} \ot M^c
+\bigl(M^\vee \ot_\cC M^{\ot r}\bigr)^\vee
+\cong \End_\cC(M)(r),
+\qquad
+\bigl((M^\vee)^{\ot r} \ot_\cC M\bigr)^\vee
+\cong \coEnd_\cC(M)(r).
 \]
-are the tensor-coordinate descriptions of \(\coEnd_{M^c}(r)\) and \(\End_{M^c}(r)\), respectively.
-By the preceding construction, they carry cooperad structures dual to the operad structures on \(\End_{M^c}\) and \(\coEnd_{M^c}\), respectively, with cocomposition controlled by coevaluation.
 
-\begin{proposition}\label{st:predual-endomorphism-cooperads}
-	Let \(M \colon \cC \to \Ch^\pf\).
-	The objectwise cooperad structures above descend to the coends and make \(P_M\) and \(Q_M\) into cooperads in \(\Ch\).
-	Moreover, there are natural isomorphisms of operads
-	\[
-	P_M^\vee \cong \End_\cC(M), \qquad Q_M^\vee \cong \coEnd_\cC(M).
-	\]
-\end{proposition}\anibal{We do not need the proposition. just the content. I see this subsubsection having 3 parts, one for general M (operads) and one for dualizable M (cooperads). Both with verbal explanations. escentially saying that the objectwise structures descend to the correpsonding end./coend. Finally a comment about the linear dual of the cooperad}
+\subsection{Alexander duality}
 
-\begin{proof}
-	Dinaturality of evaluation and coevaluation implies that the objectwise decomposition maps and counits descend to the coends.
-	The cooperad identities follow from the corresponding objectwise identities.
-	Finally, tensor--Hom duality gives aritywise isomorphisms
-	\[
-	P_M(r)^\vee \cong \Hom_\cC(M^{\ot r},M), \qquad Q_M(r)^\vee \cong \Hom_\cC(M,M^{\ot r}),
-	\]
-	and, since the objectwise cocompositions are dual to the corresponding operadic compositions, these assemble into the stated isomorphisms of operads.
-\end{proof}
+\subsubsection{Shifted Frobenius structures}
 
-\anibal{review up to here only, below is not in scope right now}
-
-\subsection{Augmented Alexander duality}
-
-For every \(n \geq 0\), let
+Consider \(\Na \colon \simplex_a \to \Ch\).
+For every \(n \geq 0\), the commutative algebra \((\Na^{\overline n}, \ast, \Z)\) carries an \(n\)-shifted Frobenius structure with trace map
 \[
 \omega_a^{\overline n} \colon \Na^{\overline n} \longrightarrow \susp^n \Z
 \]
-be the functional determined by the top-dimensional generator \(e_{\overline n}\).
-The join product defines a pairing
+determined by the top-dimensional generator.
+It defines a chain isomorphism
 \[
-\angles{x,y}_a \defeq (\omega_a^{\overline n})(x*y)
+\rD_a^{\overline n} \colon \Na^{\overline n} \xrightarrow{\ \cong\ } \susp^n(\Na^{\overline n})^\vee, \qquad x \longmapsto \omega_a^{\overline n}(x \ast -).
 \]
-and hence a chain map
-\[
-\rD_a^{\overline n} \colon \Na^{\overline n} \longrightarrow \susp^n(\Na^{\overline n})^\vee, \qquad x \longmapsto \angles{x,-}_a.
-\]
-In the subset-indexed basis,
-\[
-\angles{e_I,e_J}_a =
-\begin{cases}
-	\epsilon(I,J) & J = I^c,\\
-	0 & J \neq I^c.
-\end{cases}
-\]
-Consequently, \(\rD_a^{\overline n}\) is represented by a signed permutation matrix and is an isomorphism over \(\Z\).
 
-Define
-\[
-(\pN_a)_{\overline n} \defeq \susp^{-n}\Na^{\overline n}.
-\]
-There is a unique augmented simplicial structure on \(\pN_a\) for which the maps \(\rD_a^{\overline n}\) assemble into an isomorphism of augmented cosimplicial chain complexes
+\subsubsection{Alexander predual}
+
+Define \(\pN_a \colon \simplex_a^\op \to \Ch^\pf\) to be the unique functor for which the maps \(\rD_a^{\overline n}\) assemble into an isomorphism of augmented cosimplicial chain complexes
 \begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
 	\rD_a \colon \Na \xrightarrow{\ \cong\ } \pN_a^\vee.
 \end{equation}
 We call \(\pN_a\) the \defn{Alexander predual} of \(\Na\).
+Explicitly,
+\[
+(\pN_a)_{\overline n} \defeq \susp^{-n}\Na^{\overline n} \quad\text{and}\quad
+...
+\]
 
-The join product has a unique Alexander predual
+\subsubsection{Comonoid structure}
+
+The product on \(\Na\) has a unique Alexander predual
 \begin{equation}\label{eq:augmented-predual-coproduct}
 	\mathring\Delta_a \colon \pN_a \longrightarrow \pN_a \ot \pN_a
 \end{equation}
@@ -254,27 +234,23 @@ characterized by the commutative diagram
 	\pN_a^\vee.
 \end{tikzcd}
 \]
-The Koszul signs in \(\mathring\Delta_a\) are therefore those of the symmetric monoidal structure on \(\Ch\), and \(\mathring\Delta_a\) is coassociative and graded cocommutative.
-
-The shifted traces assemble into a morphism of augmented simplicial chain complexes
+Likewise, the unit of the join product has a unique Alexander predual
 \begin{equation}\label{eq:augmented-predual-trace}
-\mathring\omega_a \colon \pN_a \longrightarrow \underline{\Z}.
+	\mathring\omega_a \colon \pN_a \longrightarrow \underline{\Z}
 \end{equation}
-It is Alexander dual to the unit \(\eta_a\), equivalently the diagram
+characterized by the commutative diagram
 \[
 \begin{tikzcd}
 	\underline{\Z} \ar[r,"\eta_a"] \ar[d,"\cong"'] &
 	\Na \ar[d,"\rD_a"]
 	\\
 	\underline{\Z}^\vee \ar[r,"\mathring\omega_a^\vee"'] &
-	\pN_a^\vee
+	\pN_a^\vee.
 \end{tikzcd}
 \]
-commutes.
-Thus \(\mathring\omega_a\) is the counit of \(\mathring\Delta_a\).
+Consequently, \((\pN_a,\mathring\Delta_a,\mathring\omega_a)\) is a cocommutative comonoid in augmented simplicial chain complexes, and \(\rD_a\) identifies the commutative monoid structure on \(\Na\) with its linear dual.
 
-
-\subsection{Ordinary Alexander duality}
+\subsubsection{Non-augmented version}
 
 Restricting \cref{eq:augmented-predual-trace} along \(j\) gives a morphism of simplicial chain complexes
 \[
@@ -292,8 +268,8 @@ Since \(\mathring\omega\) is objectwise surjective, there is a short exact seque
 \begin{equation}\label{eq:augmented-ordinary-preduals}
 	0 \longrightarrow \susp^{-1}\pN \xrightarrow{\ \mathring q\ } j^*\pN_a \xrightarrow{\ \mathring\omega\ } \underline{\Z} \longrightarrow 0.
 \end{equation}
-
-Objectwise linear duality and \cref{eq:augmented-cosimplicial-alexander-duality} identify the dual of \cref{eq:augmented-ordinary-preduals} with \cref{eq:augmented-ordinary-chains}.
+Linear duality and \cref{eq:augmented-cosimplicial-alexander-duality}\anibal{This is not transparent. I would say something like: combining linear and alexander duality  or use the symbols (-)vee or Da, etc}
+identify the dual of \cref{eq:augmented-ordinary-preduals} with \cref{eq:augmented-ordinary-chains}.
 There is therefore a unique isomorphism of cosimplicial chain complexes
 \[
 \susp\rD \colon \susp N \xrightarrow{\ \cong\ } \susp\pN^\vee
@@ -307,7 +283,7 @@ Desuspending defines the Alexander duality isomorphism
 	\rD \colon N \xrightarrow{\ \cong\ } \pN^\vee.
 \end{equation}
 We call \(\pN\) the \defn{Alexander predual} of \(N\).
-
+Explicitly, ... \anibal{Below should be expressed better}
 In cosimplicial degree \(n\), the definition is equivalently
 \begin{equation}\label{eq:ordinary-predual}
 	\pN_{[n]} = \susp^{-n}\ker(\omega_a^{\overline{n+1}}).
@@ -315,43 +291,77 @@ In cosimplicial degree \(n\), the definition is equivalently
 Thus \(N^{[n]}\) is generated by the nonempty subsets of \(\overline{n+1}\), while \(\pN_{[n]}\) is the shifted span of its proper subsets, and \(\rD^{[n]}\) pairs the generators indexed by complementary subsets.
 In particular, the ordinary Alexander pairing is perfect over \(\Z\).
 
+%\subsection{Predual Eilenberg--Zilber cooperads}
+%
+%For \(r \geq 1\), define the chain complexes of ordinary and augmented natural \(r\)-fold maps by
+%\[
+%\Nat_N(r) \defeq \Hom_\simplex(N,N^{\ot r}), \qquad \Nat_{N_a}(r) \defeq \Hom_{\simplex_a}(N_a,N_a^{\ot r}).
+%\]
+%The symmetric group \(\Sym_r\) acts by signed permutation of the target factors.
+%For \(s=s_1+\dots+s_r\), operadic composition is given by
+%\[
+%f(g_1,\dots,g_r) \defeq (g_1 \ot \dots \ot g_r) \circ f
+%\]
+%with the Koszul signs prescribed by the symmetric monoidal structure on \(\Ch\).
+%We refer to \(\Nat_N\) as the \defn{Eilenberg--Zilber operad} and to \(\Nat_{N_a}\) as its \defn{augmented Eilenberg--Zilber operad}.
+%
+%Define their preduals by
+%\begin{equation}\label{eq:predual-natural-maps}
+%	\pNat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad \pNat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a.
+%\end{equation}
+%Since all the complexes involved are objectwise perfect, \cref{eq:augmented-cosimplicial-alexander-duality,eq:cosimplicial-alexander-duality} identify \(\pN_a\) and \(\pN\) with the pointwise linear duals of \(N_a\) and \(N\).
+%The coend--Hom isomorphism therefore gives natural \(\Sym_r\)-equivariant chain isomorphisms
+%\begin{equation}\label{eq:predual-natural-maps-duality}
+%	\rD_{a,r} \colon \Nat_{N_a}(r) \xrightarrow{\ \cong\ } \pNat_{N_a}(r)^\vee, \qquad \rD_r \colon \Nat_N(r) \xrightarrow{\ \cong\ } \pNat_N(r)^\vee.
+%\end{equation}
+%
+%\begin{theorem}\label{st:predual-eilenberg-zilber}
+%	The collections \(\pNat_{N_a} = \set{\pNat_{N_a}(r)}_{r \geq 1}\) and \(\pNat_N = \set{\pNat_N(r)}_{r \geq 1}\) carry canonical dg cooperad structures.
+%	The isomorphisms in \cref{eq:predual-natural-maps-duality} assemble into isomorphisms of dg operads
+%	\[
+%	\Nat_{N_a} \xrightarrow{\ \cong\ } \pNat_{N_a}^\vee, \qquad \Nat_N \xrightarrow{\ \cong\ } \pNat_N^\vee.
+%	\]
+%\end{theorem}
+%
+%\begin{proof}
+%	Apply the construction of \cref{ss:functor-operadic-structures} to the functors \(N_a \colon \simplex_a \to \Ch\) and \(N \colon \simplex \to \Ch\), using Alexander duality to identify their pointwise duals with \(\pN_a\) and \(\pN\).
+%	Under these identifications, the cooperadic coproduct is obtained by inserting coevaluations, and its transpose is the coendomorphism operad composition defining \(\Nat_{N_a}\) and \(\Nat_N\).
+%\end{proof}
+
+
 \subsection{Predual Eilenberg--Zilber cooperads}
 
-For \(r \geq 1\), define the chain complexes of ordinary and augmented natural \(r\)-fold maps by
+For \(r \geq 1\), define
 \[
 \Nat_N(r) \defeq \Hom_\simplex(N,N^{\ot r}), \qquad \Nat_{N_a}(r) \defeq \Hom_{\simplex_a}(N_a,N_a^{\ot r}).
 \]
-The symmetric group \(\Sym_r\) acts by signed permutation of the target factors.
-For \(s=s_1+\dots+s_r\), operadic composition is given by
+Thus
 \[
-f(g_1,\dots,g_r) \defeq (g_1 \ot \dots \ot g_r) \circ f
+\Nat_N = \coEnd_\simplex(N), \qquad \Nat_{N_a} = \coEnd_{\simplex_a}(N_a),
 \]
-with the Koszul signs prescribed by the symmetric monoidal structure on \(\Ch\).
-We refer to \(\Nat_N\) as the \defn{Eilenberg--Zilber operad} and to \(\Nat_{N_a}\) as its \defn{augmented Eilenberg--Zilber operad}.
+with the coendomorphism operad structures of \cref{ss:functor-operadic-structures}.
+We call \(\Nat_N\) the \defn{Eilenberg--Zilber operad} and \(\Nat_{N_a}\) the \defn{augmented Eilenberg--Zilber operad}.
 
-Define their preduals by
+Since \(N\) and \(N_a\) take values in \(\Ch^\pf\), the construction of \cref{ss:functor-operadic-structures} gives predual cooperads with arity-\(r\) terms
+\[
+(N^\vee)^{\ot r} \ot_\simplex N, \qquad (N_a^\vee)^{\ot r} \ot_{\simplex_a} N_a.
+\]
+Using the Alexander dualities of \cref{eq:augmented-cosimplicial-alexander-duality,eq:cosimplicial-alexander-duality}, define
 \begin{equation}\label{eq:predual-natural-maps}
 	\pNat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad \pNat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a.
 \end{equation}
-Since all the complexes involved are objectwise perfect, \cref{eq:augmented-cosimplicial-alexander-duality,eq:cosimplicial-alexander-duality} identify \(\pN_a\) and \(\pN\) with the pointwise linear duals of \(N_a\) and \(N\).
-The coend--Hom isomorphism therefore gives natural \(\Sym_r\)-equivariant chain isomorphisms
-\begin{equation}\label{eq:predual-natural-maps-duality}
-	\rD_{a,r} \colon \Nat_{N_a}(r) \xrightarrow{\ \cong\ } \pNat_{N_a}(r)^\vee, \qquad \rD_r \colon \Nat_N(r) \xrightarrow{\ \cong\ } \pNat_N(r)^\vee.
-\end{equation}
 
 \begin{theorem}\label{st:predual-eilenberg-zilber}
-	The collections \(\pNat_{N_a} = \set{\pNat_{N_a}(r)}_{r \geq 1}\) and \(\pNat_N = \set{\pNat_N(r)}_{r \geq 1}\) carry canonical dg cooperad structures.
-	The isomorphisms in \cref{eq:predual-natural-maps-duality} assemble into isomorphisms of dg operads
-	\[
-	\Nat_{N_a} \xrightarrow{\ \cong\ } \pNat_{N_a}^\vee, \qquad \Nat_N \xrightarrow{\ \cong\ } \pNat_N^\vee.
-	\]
+	The symmetric sequences \(\pNat_N\) and \(\pNat_{N_a}\) carry canonical dg cooperad structures.
+	Moreover, Alexander duality and the coend--Hom isomorphism induce natural isomorphisms of dg operads
+	\begin{equation}\label{eq:predual-natural-maps-duality}
+		\pNat_N^\vee \xrightarrow{\ \cong\ } \Nat_N, \qquad \pNat_{N_a}^\vee \xrightarrow{\ \cong\ } \Nat_{N_a}.
+	\end{equation}
 \end{theorem}
 
 \begin{proof}
-	Apply \cref{st:predual-coendomorphism-cooperad} to the functors \(N_a \colon \simplex_a \to \Ch\) and \(N \colon \simplex \to \Ch\), using Alexander duality to identify their pointwise duals with \(\pN_a\) and \(\pN\).
-	Under these identifications, the cooperadic coproduct is obtained by inserting coevaluations, and its transpose is the coendomorphism operad composition defining \(\Nat_{N_a}\) and \(\Nat_N\).
+	Apply \cref{ss:functor-operadic-structures} to \(N \colon \simplex \to \Ch^\pf\) and \(N_a \colon \simplex_a \to \Ch^\pf\), and use Alexander duality to identify their pointwise duals with \(\pN\) and \(\pN_a\), respectively.
 \end{proof}
-
 
 \subsection{Complementary-subset formula}
 
@@ -391,7 +401,7 @@ We use \(\phi_{B_i}\) for the ordered tensor \(\phi_{b_{i-1}+1} \ot \dots \ot \p
 
 \begin{proof}
 	Insert \(r\) copies of \cref{eq:augmented-alexander-coevaluation} into the representative \(\phi_1 \ot \dots \ot \phi_s\ot x\) and regroup the tensor factors according to the partition \(s=s_1+\dots+s_r\).
-	This is the coevaluation construction of \cref{st:predual-coendomorphism-cooperad}.
+	This is the coevaluation construction of \cref{ss:functor-operadic-structures}.
 \end{proof}
 
 For ordinary chains, index the standard basis of \(N^{[n]}\) by the nonempty subsets \(I \subseteq \overline{n+1}\), and denote by \(e_I^\circ \in \pN_{[n]}\) the Alexander dual basis.
@@ -814,4 +824,3 @@ The transposed models for \(N_a^{\ot p}\) and \(N^{\ot p}\) are obtained by appl
 %\pNat_N(p) \defeq N \ot_\simplex \pN^{\ot p}.
 %\]
 %
-
