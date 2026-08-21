@@ -13,7 +13,7 @@ Throughout this section, \((\Ch, \ot, \Z)\) denotes the closed symmetric monoida
 
 \subsection{Augmented simplices and chains}
 
-\subsubsection{The category \(\simplex_a\)}
+\subsubsection{The category \(\simplex_a\)}\label{ss:augmented simplex category}
 
 The augmented simplex category \(\simplex_a\) has objects the ordered sets \(\overline n \defeq \set{1, \dots, n}\), for \(n \geq 0\), and order-preserving maps.
 It contains the initial object \(\overline 0 = \emptyset\) and receives the fully faithful functor
@@ -118,118 +118,205 @@ The classifying property of \(\simplex_a\) therefore extends it uniquely to an i
 	\rD_a \colon \Na \xrightarrow{\ \cong\ } \pN_a^\vee.
 \end{equation}
 
-\subsubsection{A supergeometric interpretation}\anibal{Needs improvements}
+\subsubsection{A supergeometric interpretation}\anibal{revisit this to improve clarity and add a reference.}
 
-As a graded commutative algebra, \(A\) is the algebra of functions on the odd affine line, and its boundary is differentiation with respect to the odd coordinate \(a\).
-The trace \(\omega_A\) corresponds to Berezin integration, so \(A\) is self-dual up to suspension.
-Through this self-duality, multiplication becomes the shifted coproduct
+The algebra \(A=\Lambda_\Z(a)\) is the algebra of functions on the odd affine line \(\mathbb A^{0|1}_\Z\).
+We interpret an element \(m+na\) as the Taylor expansion at the origin of a function satisfying
 \[
-A \longrightarrow \susp^{-1}(A \ot A),
+f(0)=m,
+\qquad
+\partial_a f(0)=n.
 \]
-and transposing its unit gives the corresponding shifted counit.
-Thus \(\Na\) and \(\pN_a\) are the algebraic and coalgebraic presentations of the same shifted Frobenius object.
+The boundary of \(A\) is the odd derivative
+\[
+\partial=\partial_a,
+\]
+so the differential graded algebra \(A\) describes the odd affine line equipped with its translation-invariant odd vector field.
+
+Since the underlying reduced space consists only of the origin, the linear dual \(A^\vee\) is naturally the space of distributions supported there.
+It is spanned by the evaluation and odd derivative distributions
+\[
+\delta_0(f)=f(0),
+\qquad
+\delta_1(f)=\partial_a f(0).
+\]
+The coalgebra structure on \(A^\vee\) is the transpose of multiplication of functions, or geometrically the pushforward of distributions along the diagonal.
+
+The trace \(\omega_A\) is Berezin integration,
+\[
+\omega_A(f)=\int f(a)\,\mathrm da=\partial_a f(0),
+\]
+and the associated pairing
+\[
+(f,g)\longmapsto\int f(a)g(a)\,\mathrm da
+\]
+is nondegenerate.
+Consequently, Berezin integration identifies functions with suspended distributions,
+\[
+\rD_A\colon A\xrightarrow{\ \cong\ }\susp A^\vee.
+\]
+Explicitly, the constant function corresponds to the odd derivative distribution, while the odd coordinate corresponds to evaluation at the origin.
 
 \subsubsection{Explicit descriptions}
 
-For every \(n\) we have \(\Na^{\overline n} = A^{\ot n} \cong \Lambda(e_1, \dots, e_n)\), where
+For every \(n \geq 0\), one has
 \[
-e_i \defeq 1^{\ot(i - 1)} \ot a \ot 1^{\ot(n - i)}.
+\Na^{\overline n} = A^{\ot n} \cong \Lambda(e_1,\dots,e_n),
+\qquad
+e_i \defeq 1^{\ot(i-1)} \ot a \ot 1^{\ot(n-i)}.
 \]
 It has basis
 \[
-e_I \defeq e_{i_1} \wedge \dots \wedge e_{i_m},
+e_I \defeq e_{i_1}\wedge\dots\wedge e_{i_m},
 \qquad
-I = \set{i_1 < \dots < i_m} \subseteq \overline n,
+I=\set{i_1<\dots<i_m}\subseteq\overline n,
 \]
-with \(e_I\) in degree \(\lvert I\rvert\).
-Its boundary is
+with \(\lvert e_I\rvert=\lvert I\rvert\), boundary
 \[
-\partial e_I = \sum_{r = 1}^m (-1)^{r - 1} e_{I \setminus \set{i_r}}
+\partial e_I = \sum_{r=1}^m(-1)^{r-1}e_{I\setminus\set{i_r}},
 \]
-whereas its product and unit are
+and algebra structure
 \[
-\mu_{A^{\ot n}}(e_I, e_J) = e_I \wedge e_J,
+e_Ie_J=e_I\wedge e_J,
 \qquad
-1_{A^{\ot n}} = e_\emptyset.
+1_{A^{\ot n}}=e_\emptyset.
 \]
 
-The component of \(\rD_a\) at \(\overline n\) is
+Write
 \[
-\rD_a^{\overline n} \colon A^{\ot n} \xrightarrow{\rD_A^{\ot n}} (C^\vee)^{\ot n} \cong (C^{\ot n})^\vee.
-\]
-Let \(e_I^\circ \in (\pN_a)_{\overline n}\) be the basis characterized by
-\[
-\rD_a^{\overline n}(e_J)(e_I^\circ) = \delta_{I, J}.
-\]
-Then \(\lvert e_I^\circ \rvert = -\lvert I \rvert\), and under \((\pN_a)_{\overline n} \cong \susp^{-n} \Na^{\overline n}\), one has
-\[
-e_I^\circ = \pm \susp^{-n} e_{I^c}.
-\]
-Writing \(e_I \wedge e_J = \epsilon(I, J)e_{I \sqcup J}\) for disjoint \(I\) and \(J\), the coproduct and counit are
-\[
-\mathring\Delta_a(e_K^\circ) = \sum_{I \sqcup J = K} (-1)^{\lvert I \rvert \lvert J \rvert} \epsilon(I, J)e_I^\circ \ot e_J^\circ,
+u\defeq\susp^{-1}a,
 \qquad
-\mathring\epsilon_a(e_K^\circ) = \delta_{K,\emptyset}.
+v\defeq\susp^{-1}1
 \]
-\anibal{The coalgebra can be improved. I think we just need to use C and its tensors and linear duals. not the functor. It is a very simple manipulation using that the product of coalgebras is a coalgebra}
+for the basis of \(C=\susp^{-1}A\).
+Then
+\[
+\lvert u\rvert=0,
+\qquad
+\lvert v\rvert=-1,
+\qquad
+\partial u=-v,
+\qquad
+\partial v=0,
+\]
+and the coalgebra structure transported from \(A^\vee\) is
+\[
+\Delta_C(u)=u\ot u,
+\qquad
+\Delta_C(v)=u\ot v+v\ot u,
+\qquad
+\epsilon_C(u)=1,
+\qquad
+\epsilon_C(v)=0.
+\]
+Consequently,
+\[
+(\pN_a)_{\overline n}=C^{\ot n}
+\]
+with the tensor-product coalgebra structure.
+
+For \(I\subseteq\overline n\), let
+\[
+e_I^\circ \defeq c_1\ot\dots\ot c_n,
+\qquad
+c_i=\begin{cases}v,&i\in I,\\u,&i\notin I.\end{cases}
+\]
+Then \(\lvert e_I^\circ\rvert=-\lvert I\rvert\), and the component of Alexander duality satisfies
+\[
+\rD_a^{\overline n}(e_J)(e_I^\circ)=\delta_{I,J}.
+\]
+Under the canonical identification \(C^{\ot n}\cong\susp^{-n}A^{\ot n}\), one has
+\[
+e_I^\circ=\pm\susp^{-n}e_{I^c},
+\]
+where the sign is the Koszul sign determined by the suspension convention.
 
 \subsection{Ordinary chains}
 
-Consider the usual cosimplicial chain complex \(N \colon \simplex \to \Ch\).
-There is a short exact sequence
+Recall the full and faithful functor \(j \colon \simplex \to \simplex_a\) from \cref{ss:augmented simplex category}.
+
+\subsubsection{The functor \(N\)}
+
+The usual cosimplicial chain complex \(N \colon \simplex \to \Ch\) is obtained by moding out the unit in \(j^*\Na\).
+More precisely, \(\susp N \cong \coker(\eta)\), where \(\eta \defeq j^*\eta_a\).
+Consequently, there is a short exact sequence
 \begin{equation}\label{eq:augmented-ordinary-chains}
-	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp N \longrightarrow 0
+	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp N \longrightarrow 0.
 \end{equation}
-where \(\eta \defeq j^*\eta_a\).
-Explicitly, if \(I = \set{i_0 + 1 < \dots < i_d + 1}\) is a nonempty subset of \(\overline{n + 1}\), then
-\[
-q(e_I) = (-1)^d \susp [i_0, \dots, i_d],
-\qquad q(e_\emptyset) = 0.
-\]
 
 \subsubsection{The functor \(\pN\)}
 
-Restricting the counit in \cref{eq:augmented-predual-comonoid} along \(j\) gives a morphism of simplicial chain complexes
+Restricting the counit \(\mathring\epsilon_a \colon \pN_a \longrightarrow \underline{\Z}\) along \(j\) gives a morphism of simplicial chain complexes
 \[
 \mathring\epsilon \defeq j^*\mathring\epsilon_a \colon j^*\pN_a \longrightarrow \underline{\Z}.
 \]
-Define \(\pN\) and \(\mathring q\) by
+Define \(\pN\) by
 \[
 \susp^{-1} \pN \defeq \ker(\mathring\epsilon),
-\qquad
-\mathring q \colon \susp^{-1} \pN \longrightarrow j^*\pN_a.
 \]
+and denote the kernel inclusion by \(\mathring q\).
 Since \(\mathring\epsilon\) is objectwise surjective, there is a short exact sequence of simplicial chain complexes
 \begin{equation}\label{eq:augmented-ordinary-preduals}
-	0 \longrightarrow \susp^{-1}\pN \xrightarrow{\ \mathring q\ } j^*\pN_a \xrightarrow{\ \mathring\epsilon\ } \underline{\Z} \longrightarrow 0.
+	0 \longrightarrow \susp^{-1} \pN \xrightarrow{\ \mathring q\ } j^*\pN_a \xrightarrow{\ \mathring\epsilon\ } \underline{\Z} \longrightarrow 0.
 \end{equation}
-Combining linear duality with \(j^*\rD_a\) identifies its dual with \cref{eq:augmented-ordinary-chains}:
+
+\subsubsection{The natural equivalence \(\rD\)}
+
+All terms in \cref{eq:augmented-ordinary-preduals} are degreewise finite free, so its dual is exact.
+The natural equivalence \(j^*\rD_a\) identifies this dual sequence with \cref{eq:augmented-ordinary-chains} on the first two terms:
 \[
 \begin{tikzcd}
 	0 \ar[r] &
 	\underline{\Z} \ar[r,"\eta"] \ar[d,"\cong"'] &
 	j^*\Na \ar[r,"q"] \ar[d,"j^*\rD_a"'] &
 	\susp N \ar[r] \ar[d,"\susp\rD", dashed] &
-	0
+	0\phantom{.}
 	\\
 	0 \ar[r] &
 	\underline{\Z}^\vee \ar[r,"\mathring\epsilon^\vee"'] &
 	j^*\pN_a^\vee \ar[r,"\mathring q^\vee"'] &
 	\susp \pN^\vee \ar[r] &
-	0
+	0.
 \end{tikzcd}
 \]
-The unique right vertical map is an isomorphism; desuspending it defines
+The induced right vertical map is therefore an isomorphism.
+Desuspending it defines the natural equivalence
 \begin{equation}\label{eq:cosimplicial-alexander-duality}
 	\rD \colon N \xrightarrow{\ \cong\ } \pN^\vee.
 \end{equation}
-In degree \(n\),
+
+\subsubsection{Explicit descriptions}
+
+Let \(I = \set{i_0 + 1 < \dots < i_d + 1}\) be a nonempty subset of \(\overline{n + 1}\).
+Write \([I] \defeq [i_0, \dots, i_d]\).
+Then
+\[
+q(e_I) = (-1)^d \susp [I],
+\qquad
+q(e_\emptyset) = 0.
+\]
+In cosimplicial degree \(n\),
 \begin{equation}\label{eq:ordinary-predual}
 	\pN_{[n]}
 	= \susp^{-n} \angles{e_J \mid J \subsetneq \overline{n + 1}}.
 \end{equation}
-The basis element of \(N^{[n]}\) indexed by a nonempty \(I \subseteq \overline{n + 1}\) is dual, up to the suspension sign, to \(\susp^{-n} e_{I^c}\).
-Hence the ordinary Alexander pairing is perfect over \(\Z\).
+\anibal{This notation suggest ideal or coideal, not great.}
+Let \(e_I^\circ \in \pN_{[n]}\) be the basis characterized by
+\[
+\rD^{[n]}([I])(e_J^\circ) = \delta_{I, J}.
+\]
+Then
+\[
+e_I^\circ = \pm \susp^{-n} e_{I^c}.
+\]
+\anibal{Explicit sign?}
+
+\subsubsection{Interpretation}
+
+The quotient removes the empty-subset generator from \(j^*\Na\).
+The dual kernel removes \(e_\emptyset^\circ\), which corresponds under suspension to the full-subset generator.
+Complementation therefore pairs the nonempty subsets indexing \(N^{[n]}\) with the proper subsets indexing \(\pN_{[n]}\).
+This is ordinary combinatorial Alexander duality.\anibal{this can be moved to the previous ss}
 
 \subsection{Modules over a small category}
 
@@ -288,21 +375,28 @@ Thus coends against \(N\) realize direct-sum totalization, whereas ends out of \
 
 \subsection{Operadic structures}
 
-\subsubsection{Endomorphism and coendomorphism operads}
+\subsubsection{Endomorphism and coendomorphism operads}\anibal{This holds for any symm monoidal cat\((\cV, \otimes, \bI)\))}
 
 For a chain complex \(V\) and \(r \geq 1\), define
 \[
 \End_V(r) \defeq \Hom(V^{\ot r}, V), \qquad \coEnd_V(r) \defeq \Hom(V, V^{\ot r}),
 \]
-with their standard right \(\Sym_r\)-actions: on \(\End_V(r)\) by precomposition with signed permutations of the inputs, and on \(\coEnd_V(r)\) by signed permutations of the outputs.
+with their standard right \(\Sym_r\)-actions.\anibal{I wonder if we want a left action for the coendomorphism?}
 These symmetric sequences carry natural operad structures, both with unit \(\id_V\) in arity one.
 The endomorphism operad \(\End_V\) has composition induced by
 \[
-\Hom(V^{\ot r}, V) \ot \bigotimes_{i = 1}^r \Hom(V^{\ot k_i}, V) \longrightarrow \Hom(V^{\ot(k_1 + \dots + k_r)}, V),
+V \xrightarrow{f} V^{\ot r} \xrightarrow{g_1 \ot \cdots \ot g_r} V^{\ot(k_1+\cdots+k_r)}.
 \]
+\anibal{Write the correct one, this is for the coendomophism}
+%\[
+%\Hom(V^{\ot r}, V) \ot \bigotimes_{i = 1}^r \Hom(V^{\ot k_i}, V) \longrightarrow \Hom(V^{\ot(k_1 + \dots + k_r)}, V),
+%\]
 while the coendomorphism operad \(\coEnd_V\) has composition induced by
+%\[
+%\Hom(V, V^{\ot r}) \ot \bigotimes_{i = 1}^r \Hom(V, V^{\ot k_i}) \longrightarrow \Hom(V, V^{\ot(k_1 + \dots + k_r)}).
+%\]
 \[
-\Hom(V, V^{\ot r}) \ot \bigotimes_{i = 1}^r \Hom(V, V^{\ot k_i}) \longrightarrow \Hom(V, V^{\ot(k_1 + \dots + k_r)}).
+V \xrightarrow{f} V^{\ot r} \xrightarrow{g_1 \ot \cdots \ot g_r} V^{\ot(k_1+\cdots+k_r)}.
 \]
 %Explicitly, the latter sends \(f \colon V \to V^{\ot r}\) and \(g_i \colon V \to V^{\ot k_i}\) to the composite
 %\[
@@ -310,7 +404,7 @@ while the coendomorphism operad \(\coEnd_V\) has composition induced by
 %\]
 Thus both \(\End_V\) and \(\coEnd_V\) are operads for an arbitrary chain complex \(V\).
 
-\subsubsection{Dual cooperad structures}
+\subsubsection{Dual cooperad structures}\anibal{I think this holds for any dualizable object in \(\cV\). Remind the reader what a dualizable object is.}
 
 Suppose that \(V\) is an object in \(\Ch^\pf\).
 There are then natural isomorphisms of symmetric sequences
