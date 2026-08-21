@@ -318,47 +318,81 @@ The dual kernel removes \(e_\emptyset^\circ\), which corresponds under suspensio
 Complementation therefore pairs the nonempty subsets indexing \(N^{[n]}\) with the proper subsets indexing \(\pN_{[n]}\).
 This is ordinary combinatorial Alexander duality.\anibal{this can be moved to the previous ss}
 
-\subsection{Modules over a small category}
+\subsection{Enriched functor categories}
 
-Let \(\cC\) be a small category, for us either \(\simplex_a\) or \(\simplex\).
-Following \cite{Mitchell-rings-several-objects}, its linearization \(\Z[\cC]\) is a preadditive category, or ring with several objects.
+Let \(\cC\) be a small category, for us either \(\simplex_a\), \(\simplex\), or their opposites.
+
+\subsubsection{Chain complexes of \(\cC\)-modules}
+
+Following \cite{Mitchell-rings-several-objects}, the linearization \(\Z[\cC]\) is a preadditive category, or ring with several objects.
 Every functor \(\cC \to \Mod\) extends uniquely to an additive functor \(\Z[\cC] \to \Mod\), that is, to a left \(\Z[\cC]\)-module.
 Moreover, there is a natural identification
 \[
 \Ch\bigl(\Fun(\cC,\Mod)\bigr) \cong \Fun(\cC,\Ch).
 \]
-We therefore regard functors \(L \colon \cC \to \Ch\) and \(R \colon \cC^\op \to \Ch\) as chain complexes of left and right \(\cC\)-modules respectively.
-
-\subsubsection{Functor (co)homology}
-
-Given \(L, M \colon \cC \to \Ch\) and \(R \colon \cC^\op \to \Ch\), we write \(L^c\) and \(R_c\) for their values at \(c \in \cC\), and define
+We therefore write
 \[
-R \ot_\cC M \defeq \int^{c \in \cC} R_c \ot M^c, \qquad \Hom_\cC(L, M) \defeq \int_{c \in \cC} \Hom(L^c, M^c),
+\Ch(\cC) \defeq \Fun(\cC,\Ch)
 \]
-where the first expression is a coend and the second an end.
-The homology and cohomology of their derived versions \(R \ot_\cC^{\mathbb L} M\) and \(\mathbb R\Hom_\cC(L, M)\) are the corresponding functor homology and cohomology; see, for example, \cite{Pirashvili-introduction-functor-homology}.
+and regard its objects as chain complexes of left \(\cC\)-modules; right \(\cC\)-modules are objects of \(\Ch(\cC^\op)\).
 
-\subsubsection{Tensor--Hom adjunction}
+\subsubsection{Enrichment}
 
-For \(V \in \Ch\), let \(\underline V\) denote the constant \(\cC\)-module.
-The objectwise Hom defines functors
+Since \(\Ch\) is enriched over itself and \(\cC\) is enriched over \(\Ch\) via its linearization \(\Z[\cC]\), the functor category \(\Ch(\cC)\) inherits a canonical \(\Ch\)-enrichment.
+For \(L, M \in \Ch(\cC)\), use the end construction to define the chain complex
 \[
-\Hom(R,\underline V) \colon \cC \to \Ch,
-\qquad
-\Hom(L,\underline V) \colon \cC^\op \to \Ch.
+\Hom_\cC(L,M) \defeq \int_{c\in\cC}\Hom(L^c,M^c).
 \]
-Closedness of \(\Ch\) gives natural isomorphisms
+
+\subsubsection{Symmetric monoidal structure}
+
+The objectwise tensor product
 \[
-\Hom(R \ot_\cC L, V)
-\cong \Hom_\cC\bigl(L,\Hom(R,\underline V)\bigr)
-\cong \Hom_{\cC^\op}\bigl(R,\Hom(L,\underline V)\bigr).
+(L \ot M)^c \defeq L^c \ot M^c
 \]
-In particular, taking \(V = \Z\) gives
+with unit the constant functor \(\underline{\Z}\) makes \(\Ch(\cC)\) into a symmetric monoidal \(\Ch\)-enriched category.
+The symmetry, associativity, and unit maps are inherited objectwise from \(\Ch\).
+
+\subsubsection{Balanced tensor product}
+
+For \(R \in \Ch(\cC^\op)\) and \(L \in \Ch(\cC)\), define their balanced tensor product by the coend
+\[
+R \ot_\cC L \defeq \int^{c\in\cC} R_c \ot L^c.
+\]
+This is the categorical analogue of the tensor product of a right and a left module over a ring.
+
+\subsubsection{Linear duality}
+
+For any \(M \in \Ch(\cC)\) we write \(M^\vee\) for the composition of \((-)^\vee \circ M\), which, since linear duality is contravariant, exchanges left and right \(\cC\)-modules.
+
+For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), the Hom-tensor adjuntion in \(\Ch\) induces isomorphisms
 \begin{equation}\label{eq:coend-hom-duality}
-	(R \ot_\cC L)^\vee \cong \Hom_\cC(L, R^\vee).
+	\Hom_\cC(L,R^\vee) \cong (R \ot_\cC L)^\vee \cong \Hom_{\cC^\op}(R,L^\vee).
 \end{equation}
 
-\subsubsection{Totalizations}
+
+
+%\begin{remark*}
+%	The derived constructions \(R \ot_\cC^{\mathbb L} L\) and \(\mathbb R\Hom_\cC(L,M)\) define functor homology and cohomology; see, for example, \cite{Pirashvili-introduction-functor-homology}.
+%\end{remark*}
+
+%\subsubsection{Tensor--Hom adjunction}
+%
+%For \(V \in \Ch\), let \(\underline V\) denote the constant functor.
+%The objectwise Hom defines functors
+%\[
+%\Hom(R,\underline V) \colon \cC \to \Ch, \qquad \Hom(L,\underline V) \colon \cC^\op \to \Ch.
+%\]
+%The closed structure of \(\Ch\) and the end--coend formulas give natural isomorphisms
+%\[
+%\Hom(R \ot_\cC L,V) \cong \Hom_\cC\bigl(L,\Hom(R,\underline V)\bigr) \cong \Hom_{\cC^\op}\bigl(R,\Hom(L,\underline V)\bigr).
+%\]
+%In particular, taking \(V=\Z\) gives
+%\begin{equation}\label{eq:coend-hom-duality}
+%	(R \ot_\cC L)^\vee \cong \Hom_\cC(L,R^\vee).
+%\end{equation}
+
+\subsubsection{A remark on totalizations}
 
 We situate the above constructions in perhaps a more familiar language when \(\cC = \simplex\).
 For \(R \colon \simplex^\op \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(N_\Ch R\) whose horizontal differential lowers simplicial degree.
@@ -383,8 +417,6 @@ For \(r \geq 1\), define the internal Hom objects
 \End_V(r) \defeq \Hom(V^{\ot r}, V), \qquad \coEnd_V(r) \defeq \Hom(V, V^{\ot r}),
 \]
 with right \(\Sym_r\)-actions.
-%The action on \(\End_V(r)\) permutes inputs.
-%Output permutations act naturally on the left of \(\coEnd_V(r)\); we use the inverse permutation to obtain a right action.
 For \(f \colon V^{\ot r} \to V\) and \(g_i \colon V^{\ot k_i} \to V\) their composition is
 \[
 V^{\ot(k_1 + \dots + k_r)}
@@ -401,62 +433,84 @@ With unit \(\id_V\) in arity one, these compositions make \(\End_V\) and \(\coEn
 
 \subsubsection{Dual cooperad structures}
 
-An object \(V \in \cV\) is dualizable if there is an object \(V^\vee\) and morphisms
+An object \(V\) in \(\cV\) is dualizable if there is an object \(V^\vee\) and morphisms
 \[
 \ev \colon V^\vee \ot V \longrightarrow \bI,
 \qquad
 \coev \colon \bI \longrightarrow V \ot V^\vee
 \]
 whose two triangle composites are the identities of \(V\) and \(V^\vee\).
-For dualizable \(V\), there are natural \(\Sym_r\)-equivariant isomorphisms
+For a dualizable \(V\), there are natural \(\Sym_r\)-equivariant isomorphisms
 \[
 \End_V(r) \cong V \ot (V^\vee)^{\ot r},
 \qquad
 \coEnd_V(r) \cong V^\vee \ot V^{\ot r},
 \]
-and hence isomorphisms of symmetric sequences
+defining isomorphisms of symmetric sequences
 \[
-\End_V^\vee \cong \coEnd_V,
+\coEnd_V \cong \End_V^\vee,
 \qquad
-\coEnd_V^\vee \cong \End_V.
+\End_V \cong \coEnd_V^\vee.
 \]
-Aritywise dualization therefore gives \(\coEnd_V\) the cooperad structure dual to the operad \(\End_V\), and conversely.
-In tensor form, operadic compositions contract evaluation pairs, while cooperadic decompositions insert coevaluations.
-Thus each symmetric sequence carries both structures.\anibal{This is not clear. I suspect that you want to transfer the cooperad structure. Put the duals on the right, and remind the reader that the dual of an operad is a cooperad. Also, do it for both, not just one}
-\anibal{I would also introduce the notation \(\End_V^{\mathrm c}\) and similar for the cooperad}
+The aritywise dual of an operad is a cooperad.
+Transfer the cooperad structures on the right across these isomorphisms, and denote the resulting cooperads by \(\coEnd_V^{\mathrm c}\) and \(\End_V^{\mathrm c}\), respectively.
+Their decompositions insert coevaluations in place of the evaluation contractions defining the operadic compositions.
 
 In \(\Ch\), the dualizable objects are precisely those in \(\Ch^\pf\).
 
-\subsubsection{For functors from a small category}\label{ss:functor-operadic-structures}
+\subsubsection{For chain complexes of \(\cC\)-modules}
 
-For any \(M \colon \cC \to \Ch\), the symmetric sequences
+For \(M \colon \cC \to \Ch\) define
 \[
-\End_\cC(M)(r) \defeq \Hom_\cC(M^{\ot r}, M), \qquad \coEnd_\cC(M)(r) \defeq \Hom_\cC(M, M^{\ot r})
-\]
-carry the endomorphism and coendomorphism operad structures induced by objectwise composition.
-Indeed, tensor products of natural transformations are natural, and their objectwise composites are again natural, so the pointwise operadic compositions preserve the end relations.
-
-Suppose now that \(M\) takes values in \(\Ch^\pf\).
-The objectwise cooperad structures described above induce cooperad structures on the coends
-\[
-M^\vee \ot_\cC M^{\ot r}, \qquad (M^\vee)^{\ot r} \ot_\cC M,
-\]
-and we have operad isomorphisms based on
-\[
-\bigl(M^\vee \ot_\cC M^{\ot r}\bigr)^\vee
-\cong \End_\cC(M)(r),
+\End_\cC(M)(r)
+\defeq \Hom_\cC(M^{\ot r}, M)
+= \int_c \End_{M^c}(r),
 \qquad
-\bigl((M^\vee)^{\ot r} \ot_\cC M\bigr)^\vee
-\cong \coEnd_\cC(M)(r).
+\coEnd_\cC(M)(r)
+\defeq \Hom_\cC(M, M^{\ot r})
+= \int_c \coEnd_{M^c}(r)
 \]
+form dg operads.
+
+\begin{proposition}\label{st:functor-operadic-structures}
+
+	Define symmetric sequences
+	\[
+	\coEnd_\cC^{\mathrm c}(M)(r)
+	\defeq M^\vee \ot_\cC M^{\ot r},
+	\qquad
+	\End_\cC^{\mathrm c}(M)(r)
+	\defeq (M^\vee)^{\ot r} \ot_\cC M.
+	\]
+	They form dg cooperads, and the coend--Hom isomorphism gives isomorphisms of dg operads
+	\[
+	\coEnd_\cC^{\mathrm c}(M)^\vee
+	\cong \End_\cC(M),
+	\qquad
+	\End_\cC^{\mathrm c}(M)^\vee
+	\cong \coEnd_\cC(M).
+	\]
+\end{proposition}
+
+\begin{proof}
+	The operad structures are the restrictions of the objectwise compositions to the ends.
+	Using the tensor descriptions for the dualizable complexes \(M^c\), define the cooperadic decompositions by inserting copies of
+	\[
+	\coev_c \colon \Z \longrightarrow M^c \ot (M^c)^\vee.
+	\]
+	Dinaturality of coevaluation makes these maps compatible with the coend relations.
+	Under the coend--Hom isomorphism, their duals are the objectwise operadic compositions.
+\end{proof}
 
 \subsubsection{Eilenberg--Zilber operads}
 
-The Eilenberg--Zilber operad and its augmented version are the operads
+Define the Eilenberg--Zilber operad and its augmented version by
 \[
-\coEnd_\simplex(N), \qquad \coEnd_\simplex(N_a)
+\Nat_N \defeq \coEnd_\simplex(N),
+\qquad
+\Nat_{N_a} \defeq \coEnd_{\simplex_a}(N_a).
 \]
-Since \(N\) and \(N_a\) take values in \(\Ch^\pf\), the construction of \cref{ss:functor-operadic-structures} give cooperads with arity-\(r\) terms
+Since \(N\) and \(N_a\) take values in \(\Ch^\pf\), \cref{st:functor-operadic-structures} gives the predual cooperads \(\End_\simplex^{\mathrm c}(N)\) and \(\End_{\simplex_a}^{\mathrm c}(N_a)\), with arity-\(r\) terms
 \[
 (N^\vee)^{\ot r} \ot_\simplex N, \qquad (N_a^\vee)^{\ot r} \ot_{\simplex_a} N_a.
 \]
@@ -477,7 +531,7 @@ Using the Alexander dualities of \cref{eq:augmented-cosimplicial-alexander-duali
 \end{theorem}
 
 \begin{proof}
-	Apply \cref{ss:functor-operadic-structures} to \(N \colon \simplex \to \Ch^\pf\) and \(N_a \colon \simplex_a \to \Ch^\pf\), and use Alexander duality to identify their pointwise duals with \(\pN\) and \(\pN_a\), respectively.
+	Apply \cref{st:functor-operadic-structures} to \(N \colon \simplex \to \Ch^\pf\) and \(N_a \colon \simplex_a \to \Ch^\pf\), and use Alexander duality to identify their pointwise duals with \(\pN\) and \(\pN_a\), respectively.
 \end{proof}
 
 \subsection{Complementary-subset formula}
@@ -518,7 +572,7 @@ We use \(\phi_{B_i}\) for the ordered tensor \(\phi_{b_{i - 1} + 1} \ot \dots \o
 
 \begin{proof}
 	Insert \(r\) copies of \cref{eq:augmented-alexander-coevaluation} into the representative \(\phi_1 \ot \dots \ot \phi_s \ot x\) and regroup the tensor factors according to the partition \(s = s_1 + \dots + s_r\).
-	This is the coevaluation construction of \cref{ss:functor-operadic-structures}.
+	This is the coevaluation construction of \cref{st:functor-operadic-structures}.
 \end{proof}
 
 For ordinary chains, index the standard basis of \(N^{[n]}\) by the nonempty subsets \(I \subseteq \overline{n + 1}\), and denote by \(e_I^\circ \in \pN_{[n]}\) the Alexander dual basis.
