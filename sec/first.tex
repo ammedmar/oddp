@@ -55,7 +55,7 @@ The dual claim holds for \(C\).
 %	Their structure maps are precisely the universal formulas above; see \cite[Chapter~4]{Riehl-categorical-homotopy-theory} for bar and cobar constructions.
 %\end{remark*}
 
-\subsubsection{The functor \(\Na\)}
+\subsubsection{The functor \(\Na\)}\anibal{the letter a is overuse as it is doing augmented in many functors and categories, so it should not be used for the generator of the fundamental algebra A, call that one x. Propagate correctly.}
 
 Consider the exterior algebra
 \[
@@ -375,50 +375,57 @@ Thus coends against \(N\) realize direct-sum totalization, whereas ends out of \
 
 \subsection{Operadic structures}
 
-\subsubsection{Endomorphism and coendomorphism operads}\anibal{This holds for any symm monoidal cat\((\cV, \otimes, \bI)\))}
+\subsubsection{Endomorphism and coendomorphism operads}
 
-For a chain complex \(V\) and \(r \geq 1\), define
+Let \((\cV, \ot, \bI)\) be a closed symmetric monoidal category and let \(V \in \cV\).
+For \(r \geq 1\), define the internal Hom objects
 \[
 \End_V(r) \defeq \Hom(V^{\ot r}, V), \qquad \coEnd_V(r) \defeq \Hom(V, V^{\ot r}),
 \]
-with their standard right \(\Sym_r\)-actions.\anibal{I wonder if we want a left action for the coendomorphism?}
-These symmetric sequences carry natural operad structures, both with unit \(\id_V\) in arity one.
-The endomorphism operad \(\End_V\) has composition induced by
+with right \(\Sym_r\)-actions.
+%The action on \(\End_V(r)\) permutes inputs.
+%Output permutations act naturally on the left of \(\coEnd_V(r)\); we use the inverse permutation to obtain a right action.
+For \(f \colon V^{\ot r} \to V\) and \(g_i \colon V^{\ot k_i} \to V\) their composition is
 \[
-V \xrightarrow{f} V^{\ot r} \xrightarrow{g_1 \ot \cdots \ot g_r} V^{\ot(k_1+\cdots+k_r)}.
+V^{\ot(k_1 + \dots + k_r)}
+\xrightarrow{\ g_1 \ot \dotsb \ot g_r\ } V^{\ot r}
+\xrightarrow{\ f\ } V.
 \]
-\anibal{Write the correct one, this is for the coendomophism}
-%\[
-%\Hom(V^{\ot r}, V) \ot \bigotimes_{i = 1}^r \Hom(V^{\ot k_i}, V) \longrightarrow \Hom(V^{\ot(k_1 + \dots + k_r)}, V),
-%\]
-while the coendomorphism operad \(\coEnd_V\) has composition induced by
-%\[
-%\Hom(V, V^{\ot r}) \ot \bigotimes_{i = 1}^r \Hom(V, V^{\ot k_i}) \longrightarrow \Hom(V, V^{\ot(k_1 + \dots + k_r)}).
-%\]
+For \(f \colon V \to V^{\ot r}\) and \(g_i \colon V \to V^{\ot k_i}\) their composition is
 \[
-V \xrightarrow{f} V^{\ot r} \xrightarrow{g_1 \ot \cdots \ot g_r} V^{\ot(k_1+\cdots+k_r)}.
+V \xrightarrow{\ f\ } V^{\ot r}
+\xrightarrow{\ g_1 \ot \dotsb \ot g_r\ }
+V^{\ot(k_1 + \dots + k_r)}.
 \]
-%Explicitly, the latter sends \(f \colon V \to V^{\ot r}\) and \(g_i \colon V \to V^{\ot k_i}\) to the composite
-%\[
-%V \xrightarrow{f} V^{\ot r} \xrightarrow{g_1 \ot \cdots \ot g_r} V^{\ot(k_1+\cdots+k_r)}.
-%\]
-Thus both \(\End_V\) and \(\coEnd_V\) are operads for an arbitrary chain complex \(V\).
+With unit \(\id_V\) in arity one, these compositions make \(\End_V\) and \(\coEnd_V\) into operads in \(\cV\).
 
-\subsubsection{Dual cooperad structures}\anibal{I think this holds for any dualizable object in \(\cV\). Remind the reader what a dualizable object is.}
+\subsubsection{Dual cooperad structures}
 
-Suppose that \(V\) is an object in \(\Ch^\pf\).
-There are then natural isomorphisms of symmetric sequences
+An object \(V \in \cV\) is dualizable if there is an object \(V^\vee\) and morphisms
 \[
-\End_V(r) \cong V \ot (V^\vee)^{\ot r}, \qquad \coEnd_V(r) \cong V^\vee \ot V^{\ot r},
+\ev \colon V^\vee \ot V \longrightarrow \bI,
+\qquad
+\coev \colon \bI \longrightarrow V \ot V^\vee
 \]
-and consequently
+whose two triangle composites are the identities of \(V\) and \(V^\vee\).
+For dualizable \(V\), there are natural \(\Sym_r\)-equivariant isomorphisms
 \[
-\End_V^\vee \cong \coEnd_V, \qquad \coEnd_V^\vee \cong \End_V.
+\End_V(r) \cong V \ot (V^\vee)^{\ot r},
+\qquad
+\coEnd_V(r) \cong V^\vee \ot V^{\ot r},
 \]
-Dualizing the operad structure of \(\End_V\) therefore equips \(\coEnd_V\) with a cooperad structure, and dualizing the operad structure of \(\coEnd_V\) equips \(\End_V\) with a cooperad structure.
+and hence isomorphisms of symmetric sequences
+\[
+\End_V^\vee \cong \coEnd_V,
+\qquad
+\coEnd_V^\vee \cong \End_V.
+\]
+Aritywise dualization therefore gives \(\coEnd_V\) the cooperad structure dual to the operad \(\End_V\), and conversely.
+In tensor form, operadic compositions contract evaluation pairs, while cooperadic decompositions insert coevaluations.
+Thus each symmetric sequence carries both structures.\anibal{This is not clear. I suspect that you want to transfer the cooperad structure. Put the duals on the right, and remind the reader that the dual of an operad is a cooperad. Also, do it for both, not just one}
+\anibal{I would also introduce the notation \(\End_V^{\mathrm c}\) and similar for the cooperad}
 
-In the tensor descriptions above, the operadic compositions are obtained by contraction using the evaluation \(V^\vee \ot V \to \Z\), whereas the corresponding cooperadic decompositions are obtained by inserting the coevaluation \(\Z \to V \ot V^\vee\).
-Hence, for \(V \in \Ch^\pf\), each of the symmetric sequences \(\End_V\) and \(\coEnd_V\) carries both an operad and a cooperad structure, with the cooperad structure on either one dual to the operad structure on the other.
+In \(\Ch\), the dualizable objects are precisely those in \(\Ch^\pf\).
 
 \subsubsection{For functors from a small category}\label{ss:functor-operadic-structures}
 
@@ -434,7 +441,7 @@ The objectwise cooperad structures described above induce cooperad structures on
 \[
 M^\vee \ot_\cC M^{\ot r}, \qquad (M^\vee)^{\ot r} \ot_\cC M,
 \]
-and operad isomorphisms
+and we have operad isomorphisms based on
 \[
 \bigl(M^\vee \ot_\cC M^{\ot r}\bigr)^\vee
 \cong \End_\cC(M)(r),
@@ -443,60 +450,19 @@ and operad isomorphisms
 \cong \coEnd_\cC(M)(r).
 \]
 
-%\subsection{Predual Eilenberg--Zilber cooperads}
-%
-%For \(r \geq 1\), define the chain complexes of ordinary and augmented natural \(r\)-fold maps by
-%\[
-%\Nat_N(r) \defeq \Hom_\simplex(N,N^{\ot r}), \qquad \Nat_{N_a}(r) \defeq \Hom_{\simplex_a}(N_a,N_a^{\ot r}).
-%\]
-%The symmetric group \(\Sym_r\) acts by signed permutation of the target factors.
-%For \(s=s_1+\dots+s_r\), operadic composition is given by
-%\[
-%f(g_1,\dots,g_r) \defeq (g_1 \ot \dots \ot g_r) \circ f
-%\]
-%with the Koszul signs prescribed by the symmetric monoidal structure on \(\Ch\).
-%We refer to \(\Nat_N\) as the \defn{Eilenberg--Zilber operad} and to \(\Nat_{N_a}\) as its \defn{augmented Eilenberg--Zilber operad}.
-%
-%Define their preduals by
-%\begin{equation}\label{eq:predual-natural-maps}
-%	\pNat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad \pNat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a.
-%\end{equation}
-%Since all the complexes involved are objectwise perfect, \cref{eq:augmented-cosimplicial-alexander-duality,eq:cosimplicial-alexander-duality} identify \(\pN_a\) and \(\pN\) with the pointwise linear duals of \(N_a\) and \(N\).
-%The coend--Hom isomorphism therefore gives natural \(\Sym_r\)-equivariant chain isomorphisms
-%\begin{equation}\label{eq:predual-natural-maps-duality}
-%	\rD_{a,r} \colon \Nat_{N_a}(r) \xrightarrow{\ \cong\ } \pNat_{N_a}(r)^\vee, \qquad \rD_r \colon \Nat_N(r) \xrightarrow{\ \cong\ } \pNat_N(r)^\vee.
-%\end{equation}
-%
-%\begin{theorem}\label{st:predual-eilenberg-zilber}
-%	The collections \(\pNat_{N_a} = \set{\pNat_{N_a}(r)}_{r \geq 1}\) and \(\pNat_N = \set{\pNat_N(r)}_{r \geq 1}\) carry canonical dg cooperad structures.
-%	The isomorphisms in \cref{eq:predual-natural-maps-duality} assemble into isomorphisms of dg operads
-%	\[
-%	\Nat_{N_a} \xrightarrow{\ \cong\ } \pNat_{N_a}^\vee, \qquad \Nat_N \xrightarrow{\ \cong\ } \pNat_N^\vee.
-%	\]
-%\end{theorem}
-%
-%\begin{proof}
-%	Apply the construction of \cref{ss:functor-operadic-structures} to the functors \(N_a \colon \simplex_a \to \Ch\) and \(N \colon \simplex \to \Ch\), using Alexander duality to identify their pointwise duals with \(\pN_a\) and \(\pN\).
-%	Under these identifications, the cooperadic coproduct is obtained by inserting coevaluations, and its transpose is the coendomorphism operad composition defining \(\Nat_{N_a}\) and \(\Nat_N\).
-%\end{proof}
+\subsubsection{Eilenberg--Zilber operads}
 
-\subsection{Predual Eilenberg--Zilber cooperads}
-
-For \(r \geq 1\), define
+The Eilenberg--Zilber operad and its augmented version are the operads
 \[
-\Nat_N(r) \defeq \Hom_\simplex(N, N^{\ot r}), \qquad \Nat_{N_a}(r) \defeq \Hom_{\simplex_a}(N_a, N_a^{\ot r}).
+\coEnd_\simplex(N), \qquad \coEnd_\simplex(N_a)
 \]
-Thus
-\[
-\Nat_N = \coEnd_\simplex(N), \qquad \Nat_{N_a} = \coEnd_{\simplex_a}(N_a),
-\]
-with the coendomorphism operad structures of \cref{ss:functor-operadic-structures}.
-We call \(\Nat_N\) the \defn{Eilenberg--Zilber operad} and \(\Nat_{N_a}\) the \defn{augmented Eilenberg--Zilber operad}.
-
-Since \(N\) and \(N_a\) take values in \(\Ch^\pf\), the construction of \cref{ss:functor-operadic-structures} gives predual cooperads with arity-\(r\) terms
+Since \(N\) and \(N_a\) take values in \(\Ch^\pf\), the construction of \cref{ss:functor-operadic-structures} give cooperads with arity-\(r\) terms
 \[
 (N^\vee)^{\ot r} \ot_\simplex N, \qquad (N_a^\vee)^{\ot r} \ot_{\simplex_a} N_a.
 \]
+
+\subsubsection{Alexander--Eilenberg--Zilber cooperads}
+
 Using the Alexander dualities of \cref{eq:augmented-cosimplicial-alexander-duality,eq:cosimplicial-alexander-duality}, define
 \begin{equation}\label{eq:predual-natural-maps}
 	\pNat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad \pNat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a.
