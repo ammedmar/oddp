@@ -13,16 +13,16 @@ Fix an odd prime \(p\) and write \(G\) for the cyclic group of order \(p\) with 
 
 The top trace fits into a short exact sequence
 \begin{equation}\label{eq:top-trace-sequence}
-	0 \longrightarrow C \longrightarrow N_a\overline p \xrightarrow{\ \omega_a\overline p\ } \susp^p \k \longrightarrow 0,
+	0 \longrightarrow C \longrightarrow N_a\overline p \xrightarrow{\ \tr_a\overline p\ } \susp^p \k \longrightarrow 0,
 	\qquad
-	C \defeq \ker(\omega_a\overline p).
+	C \defeq \ker(\tr_a\overline p).
 \end{equation}
 Thus \(C\) is the subcomplex of \(N_a\overline p\) with its top-degree generator removed, and
 \[
 \pN[p-1] = \susp^{-d} C.
 \]
 Under the identification of the \(p\) vertices with \(G\), this is the augmented chain complex of the boundary of the simplex on \(G\), hence of the representation sphere.
-Let \(t \in (N_a\overline p)_p\) be the top generator, normalized by \((\omega_a\overline p)(t) = 1\), and put
+Let \(t \in (N_a\overline p)_p\) be the top generator, normalized by \((\tr_a\overline p)(t) = 1\), and put
 \[
 z \defeq \partial t \in C_d.
 \]
@@ -38,9 +38,9 @@ Let
 be the associated graded projection.
 Its failure to commute with the differential is the rank-one operator
 \begin{equation}\label{eq:pi-defect}
-	\pi \partial - \partial \pi = z\,(\omega_a\overline p),
+	\pi \partial - \partial \pi = z\,(\tr_a\overline p),
 \end{equation}
-where \(z\,(\omega_a\overline p)\) sends \(t\) to \(z\) and vanishes on \(C\).
+where \(z\,(\tr_a\overline p)\) sends \(t\) to \(z\) and vanishes on \(C\).
 
 \subsection{The Maurer--Cartan equation}
 
@@ -71,7 +71,7 @@ The projection defect \cref{eq:pi-defect} gives
 	\partial \kappa_n - \kappa_n \partial = \sum_{i=0}^n \mathcal J_{\mathrm{inj}}(\delta_i) \kappa_{n-1} \face_i^L.
 	\tag{MC}
 \end{equation}
-Indeed, under the preceding component realization, the occurrence of \(\omega_a\overline p\) in the \(i\)-th summand of \cref{eq:pi-defect} gives the induced face \(\face_i^L\), while the occurrence of \(z\) gives the corresponding coface of \(\mathcal J_{\mathrm{inj}}\).
+Indeed, under the preceding component realization, the occurrence of \(\tr_a\overline p\) in the \(i\)-th summand of \cref{eq:pi-defect} gives the induced face \(\face_i^L\), while the occurrence of \(z\) gives the corresponding coface of \(\mathcal J_{\mathrm{inj}}\).
 Equation \cref{eq:kappa-MC} is the structural content of the projection calculation.
 It regards \(\kappa = (\kappa_n)_{n \geq 0}\) as a twisting pairing between the simplicial object \(L\) and the cosemisimplicial object \(\mathcal J_{\mathrm{inj}}\).
 In particular, the correction term is forced by the symmetric monoidal identification; it is not an additional differential introduced by a choice of totalization.

@@ -6,6 +6,7 @@
 \providecommand{\coev}{\mathrm{coev}}
 \providecommand{\ev}{\mathrm{ev}}
 \providecommand{\pf}{\mathrm{pf}}
+\providecommand{\tr}{\operatorname{tr}}
 
 \section{Alexander--Eilenberg--Zilber cooperad}
 
@@ -25,7 +26,7 @@ Ordinal sum, \(\overline n \ast \overline m = \overline{n + m}\), makes it into 
 Given a monoidal category \((\cV, \ot, \bI)\), evaluation at \(\overline 1\) identifies strong monoidal functors \(\simplex_a \to \cV\) with monoids in~\(\cV\).
 Furthermore, if the target is symmetric monoidal, this assignment induces an equivalence between the full subcategories of commutative monoids in \(\cV\) and in \(\Fun(\simplex_a, \cV)\).
 Dually, cocommutative comonoids in \(\cV\) and in \(\Fun(\simplex_a^\op, \cV)\) correspond.
-An explicit description of these correspondences is presented in \cref{ss:classifying-functors}.
+%An explicit description of these correspondences is presented in \cref{ss:classifying-functors}.
 
 \subsubsection{The functor \(\Na\)}
 
@@ -49,17 +50,17 @@ We denote its structure maps by
 
 The algebra \(A\) has the \(1\)-shifted Frobenius trace
 \[
-\omega_A \colon A \longrightarrow \susp \Z,
+\tr_A \colon A \longrightarrow \susp \Z,
 \qquad
-\omega_A(1) = 0,
+\tr_A(1) = 0,
 \qquad
-\omega_A(x) = 1,
+\tr_A(x) = 1,
 \]
 whose pairing induces
 \[
 \rD_A \colon A \xrightarrow{\ \cong\ } \susp A^\vee,
 \qquad
-b \longmapsto \omega_A(b \wedge -).
+b \longmapsto \tr_A(b \wedge -).
 \]
 The desuspended Frobenius isomorphism transfers to \(C \defeq \susp^{-1} A\) the cocommutative coalgebra structure on \(A^\vee\).
 
@@ -93,9 +94,9 @@ The classifying property of \(\simplex_a\) therefore extends it uniquely to an i
 
 The graded algebra \(A = \Lambda_\Z(x)\) is the coordinate algebra of the odd affine line \(\mathbb A^{0|1}_\Z\).
 The translation-invariant odd vector field \(\partial_x\) defines the boundary of \(A\) as a chain complex.
-Thus the algebra sitting at the base of this subsection is the algebra of functions of the \(Q\)-manifold \((\mathbb A^{0|1}_\Z, \partial_x)\), with the trace \(\omega_A\) corresponding to Berezin integration
+Thus the algebra sitting at the base of this subsection is the algebra of functions of the \(Q\)-manifold \((\mathbb A^{0|1}_\Z, \partial_x)\), with the trace \(\tr_A\) corresponding to Berezin integration
 \[
-\omega_A(f)=\int f(x)\,\mathrm dx = (\partial_x f)(0).
+\tr_A(f) = \int f(x)\,\mathrm dx = (\partial_x f)(0).
 \]
 
 \subsection{Ordinary chains}
