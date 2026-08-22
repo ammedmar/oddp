@@ -20,9 +20,9 @@ It contains the initial object \(\overline 0 = \emptyset\) and receives the full
 \[
 j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n + 1}.
 \]
-Ordinal sum, \(\overline n \ast \overline m = \overline{n + m}\), makes it a strict monoidal category with unit \(\overline 0\).
+Ordinal sum, \(\overline n \ast \overline m = \overline{n + m}\), makes it into a strict monoidal category with unit \(\overline 0\).
 
-Given a monoidal category \((\cV, \ot, \bI)\), evaluation at \(\overline 1\) identifies strong monoidal functors \(\simplex_a \to \cV\) with monoids in \(\cV\).
+Given a monoidal category \((\cV, \ot, \bI)\), evaluation at \(\overline 1\) identifies strong monoidal functors \(\simplex_a \to \cV\) with monoids in~\(\cV\).
 Dually, strong monoidal functors \(\simplex_a^\op \to \cV\) correspond to comonoids.
 Denoting the corresponding functors again by \(A\) and \(C\), respectively, one has explicitly that
 \[
@@ -41,7 +41,7 @@ C(\sigma_i) = \id^{\ot(i - 1)} \ot \Delta_C \ot \id^{\ot(n - i)},
 where \(\delta_i \colon \overline{n - 1} \to \overline n\) omits \(i\), and \(\sigma_i \colon \overline{n + 1} \to \overline n\) identifies \(i\) and \(i + 1\).
 
 If the target is symmetric monoidal, objectwise tensor makes \(\Fun(\simplex_a, \cV)\) into a symmetric monoidal category.
-The functor classified by \(A\) is a commutative monoid in this category precisely when \(A\) is one in \(\cV\); its product and unit are the tensor powers of \(\mu_A\) and \(\eta_A\).
+The functor classified by \(A\) is a commutative monoid in this category precisely when \(A\) is one in \(\cV\).
 The dual claim holds for \(C\).
 
 %\begin{remark*}
@@ -59,8 +59,7 @@ The dual claim holds for \(C\).
 
 Consider the exterior algebra
 \[
-A \defeq \bigl(\Lambda(x), dx = 1\bigr),
-\qquad \lvert x \rvert = 1.
+A \defeq \bigl(\Lambda_\Z(x), dx = 1\bigr), \qquad \lvert x \rvert = 1.
 \]
 The augmented cosimplicial algebra
 \[
@@ -90,7 +89,7 @@ whose pairing induces
 \qquad
 b \longmapsto \omega_A(b \wedge -).
 \]
-The desuspended Frobenius isomorphism transfers to \(C \defeq \susp^{-1} A\) the coalgebra structure on \(A^\vee\).
+The desuspended Frobenius isomorphism transfers to \(C \defeq \susp^{-1} A\) the cocommutative coalgebra structure on \(A^\vee\).
 
 \subsubsection{The functor \(\pN_a\)}
 
@@ -113,49 +112,53 @@ By construction, \(\rD_A\) is an isomorphism of commutative algebras
 \rD_A \colon A \xrightarrow{\ \cong\ } C^\vee
 \cong \susp A^\vee.
 \]
-The classifying property of \(\simplex_a\) therefore extends it uniquely to an isomorphism of monoids
+The classifying property of \(\simplex_a\) therefore extends it uniquely to an isomorphism of commutative monoids
 \begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
 	\rD_a \colon \Na \xrightarrow{\ \cong\ } \pN_a^\vee.
 \end{equation}
 
 \subsubsection{A supergeometric interpretation}
 
-The underlying graded algebra \(A=\Lambda_\Z(x)\) is the coordinate algebra of the odd affine line \(\mathbb A^{0|1}_\Z\); see, for example, \cite[Chapters~2--4]{Varadarajan-supersymmetry} for the basic supergeometric language and Berezin integration.
-Since the coordinate \(x\) is odd, every function has a unique expansion \(m+nx\), determined by
+The graded algebra \(A=\Lambda_\Z(x)\) is the coordinate algebra of the odd affine line \(\mathbb A^{0|1}_\Z\).
+Since \(x\) is odd, every function has a unique expansion \(f=m+nx\), with \(f(0)=m\) and \((\partial_x f)(0)=n\).
+The differential on \(A\) is the translation-invariant odd vector field \(\partial_x\), which squares to \(0\).
+Thus \(A\) is the algebra of functions on the \(Q\)-manifold \((\mathbb A^{0|1}_\Z,Q)\), and the trace \(\omega_A\) is Berezin integration,
 \[
-f(0)=m,
-\qquad
-\partial_x f(0)=n.
+\omega_A(f)=\int f(x)\,\mathrm dx=(\partial_x f)(0).
 \]
-The chain differential on \(A\) is the translation-invariant odd vector field
-\[
-\partial_x,
-\]
-so the differential graded algebra remembers the odd affine line together with this vector field.
+%and determines the nondegenerate pairing
+%\[
+%\langle f,g\rangle=\int f(x)g(x)\,\mathrm dx.
+%\]
+%This pairing is compatible with \(Q\), since
+%\[
+%\omega_A\bigl(Q(fg)\bigr)=0.
+%\]
+%Equivalently, the dg module \(A\), equipped with this shifted nondegenerate pairing, is the corresponding linear \(QP\)-space in the Schwarz--Kontsevich formalism.
 
-The odd direction has only its zero section as reduced part, and the linear dual \(A^\vee\) may be viewed as the distributions in that direction supported on the zero section.
-It is spanned by the evaluation and odd derivative distributions
-\[
-\delta_0(f)=f(0),
-\qquad
-\delta_1(f)=\partial_x f(0).
-\]
-The coalgebra structure on \(A^\vee\) is the transpose of multiplication of functions, or geometrically the pushforward of distributions along the diagonal.
-
-The trace \(\omega_A\) is Berezin integration,
-\[
-\omega_A(f)=\int f(x)\,\mathrm dx=\partial_x f(0),
-\]
-and the associated pairing
-\[
-(f,g)\longmapsto\int f(x)g(x)\,\mathrm dx
-\]
-is nondegenerate.
-Consequently, Berezin integration identifies functions with suspended distributions,
-\[
-\rD_A\colon A\xrightarrow{\ \cong\ }\susp A^\vee.
-\]
-Explicitly, the constant function corresponds to the odd derivative distribution, while the odd coordinate corresponds to evaluation at the origin.
+%The odd direction has only its zero section as reduced part, and the linear dual \(A^\vee\) may be viewed as the distributions in that direction supported on the zero section.
+%It is spanned by the evaluation and odd derivative distributions
+%\[
+%\delta_0(f)=f(0),
+%\qquad
+%\delta_1(f)=\partial_x f(0).
+%\]
+%The coalgebra structure on \(A^\vee\) is the transpose of multiplication of functions, or geometrically the pushforward of distributions along the diagonal.
+%
+%The trace \(\omega_A\) is Berezin integration,
+%\[
+%\omega_A(f)=\int f(x)\,\mathrm dx=\partial_x f(0),
+%\]
+%and the associated pairing
+%\[
+%(f,g)\longmapsto\int f(x)g(x)\,\mathrm dx
+%\]
+%is nondegenerate.
+%Consequently, Berezin integration identifies functions with suspended distributions,
+%\[
+%\rD_A\colon A\xrightarrow{\ \cong\ }\susp A^\vee.
+%\]
+%Explicitly, the constant function corresponds to the odd derivative distribution, while the odd coordinate corresponds to evaluation at the origin.
 
 \subsection{Ordinary chains}
 
@@ -441,11 +444,11 @@ Inserting coevaluation defines partial coproducts
 for \(1 \leq i \leq r\), and evaluation, after symmetry, defines a counit.
 These maps make \(\coEnd_V^{\mathrm c}\) a cooperad whose dual operad is canonically isomorphic to \(\coEnd_V\).
 \anibal{The formula is ``make ... into a ...'' don't drop ``into''}
+\anibal{Worth showing how evaluation can be used to describe the composition structure. This will make the equivalence transparent and help understand the cooperad structure.}
 
 \subsubsection{The coendomorphism cooperad of a functor}\label{st:functor-operadic-structures}
 
-Let \(M \colon \cC \to \Ch^\pf\).
-Although \(M\) need not be dualizable in \(\Ch(\cC)\), its pointwise dual defines a functor \(M^\vee \colon \cC^\op \to \Ch^\pf\).
+Let \(M \colon \cC \to \Ch^\pf\), which needs not be dualizable in \(\Ch(\cC)\), since its objectwise dual \(M^\vee \colon \cC^\op \to \Ch^\pf\) is contravariant.
 For \(r \geq 1\), define
 \begin{equation}\label{eq:functor-coendomorphism-cooperad}
 	\coEnd_\cC^{\mathrm c}(M)(r) \defeq (M^\vee)^{\ot r} \ot_\cC M.
@@ -456,6 +459,7 @@ Pointwise coevaluation induces partial coproducts
 \circ_i^{\mathrm c} \colon \coEnd_\cC^{\mathrm c}(M)(r+s-1) \longrightarrow \coEnd_\cC^{\mathrm c}(M)(r) \ot \coEnd_\cC^{\mathrm c}(M)(s)
 \]
 for \(1 \leq i \leq r\), and pointwise evaluation, after symmetry, induces a counit.
+\anibal{No pointwise, use objectwise. I think there must be a definition using elements before and here I would just talk about the objectwise compositions already defined. You seem to be repeating something from the previous subsubsection}
 
 \begin{proposition*}
 	These maps make \(\coEnd_\cC^{\mathrm c}(M)\) a cooperad in \(\Ch\) whose linear dual is naturally isomorphic to \(\coEnd_\cC(M)\).
@@ -475,140 +479,14 @@ for \(1 \leq i \leq r\), and pointwise evaluation, after symmetry, induces a cou
 	Under these isomorphisms, the duals of the partial coproducts \(\circ_i^{\mathrm c}\) are the partial compositions \(\circ_i\) of \(\coEnd_\cC(M)\).
 \end{proof}
 
-%\subsection{Operadic structures}
-%
-%\subsubsection{The coendomorphism operad}
-%
-%Let \((\cV, \ot, \bI)\) be a closed symmetric monoidal category and let \(V \in \cV\).
-%For \(r \geq 1\), define the internal Hom objects
-%\[
-%%\End_V(r) \defeq \Hom(V^{\ot r}, V), \qquad
-%\coEnd_V(r) \defeq \Hom(V, V^{\ot r}),
-%\]
-%with the right \(\Sym_r\)-action.
-%%For \(f \colon V^{\ot r} \to V\) and \(g_i \colon V^{\ot k_i} \to V\) their composition is
-%%\[
-%%V^{\ot(k_1 + \dots + k_r)}
-%%\xrightarrow{\ g_1 \ot \dotsb \ot g_r\ } V^{\ot r}
-%%\xrightarrow{\ f\ } V.
-%%\]
-%For \(f \colon V \to V^{\ot r}\) and \(g_i \colon V \to V^{\ot k_i}\) their composition is
-%\[
-%V \xrightarrow{\ f\ } V^{\ot r}
-%\xrightarrow{\ g_1 \ot \dotsb \ot g_r\ }
-%V^{\ot(k_1 + \dots + k_r)}.
-%\]
-%\anibal{This will change as explained below. Use only partial composition.}
-%With unit \(\id_V\) in arity one, these compositions make
-%% \(\End_V\) and
-%\(\coEnd_V\) into operads in \(\cV\).
-%
-%\subsubsection{The coendomorphism cooperad}
-%
-%Suppose that \(V\) is dualizable, with dual \(V^\vee\) and structure maps
-%\[
-%\ev \colon V^\vee \ot V \longrightarrow \bI,
-%\qquad
-%\coev \colon \bI \longrightarrow V \ot V^\vee.
-%\]
-%%whose two triangle composites are the identities of \(V\) and \(V^\vee\).
-%Define
-%\[
-%\coEnd_V^{\mathrm c}(r) \defeq (V^\vee)^{\ot r} \ot V
-%%\cong \coEnd_V(r)^\vee.
-%\]
-%with the right \(\Sym_r\)-action.
-%Inserting coevaluations defines a cooperad structure on \(\coEnd_V^{\mathrm c}\), whose dual operad is canonically isomorphic to \(\coEnd_V\).
-%
-%\subsubsection{The coendomorphism cooperad of a functor}\label{st:functor-operadic-structures}
-%
-%Let \(M \colon \cC \to \Ch^\pf\) and notice that \(M\) need not be dualizable in \(\Ch(\cC)\) since \(M^\vee \colon \cC^\op \to \Ch^\pf\) has the opposive variance.
-%For \(r \geq 1\), define
-%\begin{equation}\label{eq:functor-coendomorphism-cooperad}
-%	\coEnd_\cC^{\mathrm c}(M)(r) \defeq (M^\vee)^{\ot r} \ot_\cC M
-%\end{equation}
-%with the right \(\Sym_r\)-action.
-%% permutes the factors of \((M^\vee)^{\ot r}\).
-%Pointwise coevaluation induces partial coproducts
-%\[
-%\Delta_i \colon \coEnd_\cC^{\mathrm c}(M)(r+s-1) \longrightarrow \coEnd_\cC^{\mathrm c}(M)(r) \ot \coEnd_\cC^{\mathrm c}(M)(s)
-%\]
-%for \(1 \leq i \leq r\), and pointwise evaluation induces a counit.
-%\anibal{backpropagate this to the previous subsection. Use \(\circ_i\) and \(\circ_i^{\mathrm c}\).}
-%
-%\begin{proposition*}
-%	These maps make \(\coEnd_\cC^{\mathrm c}(M)\) a into cooperad in \(\Ch\) whose linear dual is isomorphic to \(\coEnd_\cC(M)\).
-%%	\[
-%%	\coEnd_\cC^{\mathrm c}(M)^\vee \cong \coEnd_\cC(M).
-%%	\]
-%\end{proposition*}
-%
-%\begin{proof}
-%	For a morphism \(u \colon c \to d\), dinaturality of coevaluation gives
-%	\[
-%	(u^\vee \ot \id)\widetilde{\coev}_d = (\id \ot u)\widetilde{\coev}_c \colon \bI \longrightarrow (M^c)^\vee \ot M^d.
-%	\]
-%	\anibal{Why there is a tilde over coev?}
-%	Hence the partial coproducts are compatible with the coend relations and are therefore well defined.
-%	The cooperad identities follow by inserting two coevaluations in either order, and the counit identities are the triangle identities.
-%	Finally, \cref{eq:coend-hom-duality} and pointwise dualizability give
-%	\[
-%	\coEnd_\cC^{\mathrm c}(M)(r)^\vee \cong \Hom_\cC\bigl(M, ((M^\vee)^{\ot r})^\vee\bigr) \cong \Hom_\cC(M, M^{\ot r}) = \coEnd_\cC(M)(r).
-%	\]
-%	Under these isomorphisms, the duals of the partial coproducts are the partial compositions of \(\coEnd_\cC(M)\).
-%\end{proof}
-
-%\subsubsection{Objectwise dualizable functors}
-%
-%In \(\Ch\), the dualizable objects are precisely those in \(\Ch^\pf\) but, in \(\Ch(\cC)\), objectwise dualizable functors \(X \colon \cC \to \Ch^\pf\) are not dualizable in general \anibal{Use M not X}.
-%Define for \(r \geq 1\)
-%\begin{equation}\label{eq:functor-coendomorphism-cooperad}
-%	\coEnd_\cC^{\mathrm c}(X)(r) \defeq (X^\vee)^{\ot r} \ot_\cC X,
-%\end{equation}
-%with right \(\Sym_r\)-action.
-%% permutes the factors of \((X^\vee)^{\ot r}\), and the construction recovers \(\coEnd_V^{\mathrm c}\) when \(\cC\) is terminal.
-%Write
-%\[
-%	\widetilde{\coev}_c \colon \bI \longrightarrow (X^c)^\vee \ot X^c
-%\]
-%for the pointwise coevaluation followed by symmetry.
-%For \(r, s \geq 1\), \(x \in X^c\), and \(\phi_1, \dots, \phi_{r+s-1} \in (X^c)^\vee\), denote the associated coend class by
-%\[
-%	[x; \phi_1, \dots, \phi_{r+s-1}]_c.
-%\]
-%Choose a homogeneous basis \(\set{e_\alpha}\) of \(X^c\) with dual basis \(\set{e^\alpha}\), so that \(\widetilde{\coev}_c(1) = \sum_\alpha e^\alpha \ot e_\alpha\).
-%For \(1 \leq i \leq r\), define
-%\begin{equation}\label{eq:functor-coendomorphism-coproduct}
-%	\Delta_i[x; \phi_1, \dots, \phi_{r+s-1}]_c = \sum_\alpha \epsilon [x; \phi_1, \dots, \phi_{i-1}, e^\alpha, \phi_{i+s}, \dots, \phi_{r+s-1}]_c \ot [e_\alpha; \phi_i, \dots, \phi_{i+s-1}]_c,
-%\end{equation}
-%where \(\epsilon\) is the Koszul sign of the displayed reordering.
-%
-%\begin{proposition}\label{st:functor-operadic-structures}
-%	The maps \(\Delta_i\), together with the counit induced by evaluation, make \(\coEnd_\cC^{\mathrm c}(X)\) a dg cooperad.
-%	There is a natural isomorphism of dg operads
-%	\[
-%		\coEnd_\cC^{\mathrm c}(X)^\vee \cong \coEnd_\cC(X).
-%	\]
-%\end{proposition}
-%
-%\begin{proof}
-%	For a morphism \(u \colon c \to d\), dinaturality of coevaluation gives
-%	\[
-%		(u^\vee \ot \id)\widetilde{\coev}_d = (\id \ot u)\widetilde{\coev}_c \colon \bI \longrightarrow (X^c)^\vee \ot X^d.
-%	\]
-%	Together with the coend relations, this shows that \cref{eq:functor-coendomorphism-coproduct} is well defined.
-%	The cooperad identities follow by inserting two coevaluations in either order, and the counit identities are the triangle identities.
-%	Finally, \cref{eq:coend-hom-duality} and pointwise dualizability give
-%	\[
-%		\coEnd_\cC^{\mathrm c}(X)(r)^\vee \cong \Hom_\cC\bigl(X, ((X^\vee)^{\ot r})^\vee\bigr) \cong \Hom_\cC(X, X^{\ot r}) = \coEnd_\cC(X)(r).
-%	\]
-%	Under these isomorphisms, the duals of the maps \(\Delta_i\) are the partial compositions of \(\coEnd_\cC(X)\).
-%\end{proof}
+\anibal{Below should use more the previous work done.}
 
 \subsubsection{Eilenberg--Zilber operads}
 
 The Eilenberg--Zilber operad, denoted \(\Nat_N\), is the coendomorphism operad of \(N\) in \(\Ch(\simplex)\).
 Similarly, its augmented version \(\Nat_{N_a}\) is \(\coEnd_{\simplex_a}(N_a)\).
+
+\anibal{I would image we can give another coevaluation description of the cooperad structure?}
 
 \subsubsection{Alexander--Eilenberg--Zilber cooperads}
 
@@ -635,7 +513,7 @@ Using the Alexander dualities of \cref{eq:augmented-cosimplicial-alexander-duali
 	The construction above does not require these morphisms to be isomorphisms.
 \end{remark}
 
-\anibal{This below is ignored at this pass}
+\anibal{everything below is ignored at this pass}
 \subsection{Complementary-subset formula}
 
 We describe the cooperad structure of \cref{st:predual-eilenberg-zilber} on the standard subset-indexed bases.
