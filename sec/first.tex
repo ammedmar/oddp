@@ -23,37 +23,9 @@ j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n + 1}.
 Ordinal sum, \(\overline n \ast \overline m = \overline{n + m}\), makes it into a strict monoidal category with unit \(\overline 0\).
 
 Given a monoidal category \((\cV, \ot, \bI)\), evaluation at \(\overline 1\) identifies strong monoidal functors \(\simplex_a \to \cV\) with monoids in~\(\cV\).
-Dually, strong monoidal functors \(\simplex_a^\op \to \cV\) correspond to comonoids.
-Denoting the corresponding functors again by \(A\) and \(C\), respectively, one has explicitly that
-\[
-A^{\overline 0} = \bI,\qquad
-A^{\overline n} = A^{\ot n}, \qquad
-A(\delta_i) = \id^{\ot(i - 1)} \ot \eta_A \ot \id^{\ot(n - i)}, \qquad
-A(\sigma_i) = \id^{\ot(i - 1)} \ot \mu_A \ot \id^{\ot(n - i)},
-\]
-and
-\[
-C_{\overline 0} = \bI,\qquad
-C_{\overline n} = C^{\ot n}, \qquad
-C(\delta_i) = \id^{\ot(i - 1)} \ot \epsilon_C \ot \id^{\ot(n - i)}, \qquad
-C(\sigma_i) = \id^{\ot(i - 1)} \ot \Delta_C \ot \id^{\ot(n - i)},
-\]
-where \(\delta_i \colon \overline{n - 1} \to \overline n\) omits \(i\), and \(\sigma_i \colon \overline{n + 1} \to \overline n\) identifies \(i\) and \(i + 1\).
-
-If the target is symmetric monoidal, objectwise tensor makes \(\Fun(\simplex_a, \cV)\) into a symmetric monoidal category.
-The functor classified by \(A\) is a commutative monoid in this category precisely when \(A\) is one in \(\cV\).
-The dual claim holds for \(C\).
-
-%\begin{remark*}
-%	For a monoid \(A\) and a comonoid \(C\), tensoring defines a monad \(T = A \ot -\) and a comonad \(G = C \ot -\).
-%	Their augmented cobar and bar diagrams have terms
-%	\[
-%	T^n(\bI) = A^{\ot n},
-%	\qquad
-%	G^n(\bI) = C^{\ot n}.
-%	\]
-%	Their structure maps are precisely the universal formulas above; see \cite[Chapter~4]{Riehl-categorical-homotopy-theory} for bar and cobar constructions.
-%\end{remark*}
+Furthermore, if the target is symmetric monoidal, this assignment induces an equivalence between the full subcategories of commutative monoids in \(\cV\) and in \(\Fun(\simplex_a, \cV)\).
+Dually, cocommutative comonoids in \(\cV\) and in \(\Fun(\simplex_a^\op, \cV)\) correspond.
+An explicit description of these correspondences is presented in \cref{ss:classifying-functors}.
 
 \subsubsection{The functor \(\Na\)}
 
@@ -73,7 +45,7 @@ We denote its structure maps by
 \eta_a \colon \underline{\Z} \longrightarrow \Na.
 \]
 
-\subsubsection{Frobenius structure}
+\subsubsection{The Frobenius structure}
 
 The algebra \(A\) has the \(1\)-shifted Frobenius trace
 \[
@@ -99,7 +71,7 @@ The augmented simplicial coalgebra
 \]
 is the strong monoidal functor classified by \(C\).
 We denote its structure maps by
-\begin{equation}\label{eq:augmented-predual-comonoid}
+\begin{equation}\label{eq:augmented-predual-coalgebra object}
 	\mathring\Delta_a \colon \pN_a \longrightarrow \pN_a \ot \pN_a,
 	\qquad
 	\mathring\epsilon_a \colon \pN_a \longrightarrow \underline{\Z}.
@@ -112,7 +84,7 @@ By construction, \(\rD_A\) is an isomorphism of commutative algebras
 \rD_A \colon A \xrightarrow{\ \cong\ } C^\vee
 \cong \susp A^\vee.
 \]
-The classifying property of \(\simplex_a\) therefore extends it uniquely to an isomorphism of commutative monoids
+The classifying property of \(\simplex_a\) therefore extends it uniquely to an isomorphism of commutative algebras
 \begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
 	\rD_a \colon \Na \xrightarrow{\ \cong\ } \pN_a^\vee.
 \end{equation}
@@ -125,39 +97,6 @@ Thus the algebra sitting at the base of this subsection is the algebra of functi
 \[
 \omega_A(f)=\int f(x)\,\mathrm dx = (\partial_x f)(0).
 \]
-%and determines the nondegenerate pairing
-%\[
-%\langle f,g\rangle=\int f(x)g(x)\,\mathrm dx.
-%\]
-%This pairing is compatible with \(Q\), since
-%\[
-%\omega_A\bigl(Q(fg)\bigr)=0.
-%\]
-%Equivalently, the dg module \(A\), equipped with this shifted nondegenerate pairing, is the corresponding linear \(QP\)-space in the Schwarz--Kontsevich formalism.
-
-%The odd direction has only its zero section as reduced part, and the linear dual \(A^\vee\) may be viewed as the distributions in that direction supported on the zero section.
-%It is spanned by the evaluation and odd derivative distributions
-%\[
-%\delta_0(f)=f(0),
-%\qquad
-%\delta_1(f)=\partial_x f(0).
-%\]
-%The coalgebra structure on \(A^\vee\) is the transpose of multiplication of functions, or geometrically the pushforward of distributions along the diagonal.
-%
-%The trace \(\omega_A\) is Berezin integration,
-%\[
-%\omega_A(f)=\int f(x)\,\mathrm dx=\partial_x f(0),
-%\]
-%and the associated pairing
-%\[
-%(f,g)\longmapsto\int f(x)g(x)\,\mathrm dx
-%\]
-%is nondegenerate.
-%Consequently, Berezin integration identifies functions with suspended distributions,
-%\[
-%\rD_A\colon A\xrightarrow{\ \cong\ }\susp A^\vee.
-%\]
-%Explicitly, the constant function corresponds to the odd derivative distribution, while the odd coordinate corresponds to evaluation at the origin.
 
 \subsection{Ordinary chains}
 
@@ -213,142 +152,10 @@ Desuspending it defines the natural equivalence
 	\rD \colon N \xrightarrow{\ \cong\ } \pN^\vee.
 \end{equation}
 
-\subsection{A coordinate description}
-
-\subsubsection{Augmented coordinates}
-
-For every \(n \geq 0\), one has
-\[
-\Na^{\overline n} = A^{\ot n} \cong \Lambda(e_1,\dots,e_n),
-\qquad
-e_i \defeq 1^{\ot(i-1)} \ot x \ot 1^{\ot(n-i)}.
-\]
-It has basis
-\[
-e_I \defeq e_{i_1}\wedge\dots\wedge e_{i_m},
-\qquad
-I=\set{i_1<\dots<i_m}\subseteq\overline n,
-\]
-with \(\lvert e_I\rvert=\lvert I\rvert\), boundary
-\[
-\partial e_I = \sum_{r=1}^m(-1)^{r-1}e_{I\setminus\set{i_r}},
-\]
-and algebra structure
-\[
-e_Ie_J=e_I\wedge e_J,
-\qquad
-1_{A^{\ot n}}=e_\emptyset.
-\]
-
-Write
-\[
-u\defeq\susp^{-1}x,
-\qquad
-v\defeq\susp^{-1}1
-\]
-for the basis of \(C=\susp^{-1}A\).
-Then
-\[
-\lvert u\rvert=0,
-\qquad
-\lvert v\rvert=-1,
-\qquad
-\partial u=-v,
-\qquad
-\partial v=0,
-\]
-and the coalgebra structure transported from \(A^\vee\) is
-\[
-\Delta_C(u)=u\ot u,
-\qquad
-\Delta_C(v)=u\ot v+v\ot u,
-\qquad
-\epsilon_C(u)=1,
-\qquad
-\epsilon_C(v)=0.
-\]
-Consequently,
-\[
-(\pN_a)_{\overline n}=C^{\ot n}
-\]
-with the tensor-product coalgebra structure.
-
-\subsubsection{Alexander dual bases}
-
-We use the suspension identifications
-\[
-(\susp^p y)\ot(\susp^q z)
-\longmapsto
-(-1)^{q\lvert y\rvert}\susp^{p+q}(y\ot z),
-\qquad
-(\susp f)(\susp^{-1}y)=(-1)^{\lvert f\rvert}f(y).
-\]
-For \(I\subseteq\overline n\), set
-\[
-\kappa_n(I)\defeq\sum_{j\in I^c}(n-j)
-\]
-and define
-\[
-e_I^\circ
-\defeq
-(-1)^{n-\lvert I\rvert+\binom{\lvert I\rvert}{2}}
-c_1\ot\dots\ot c_n,
-\qquad
-c_i=\begin{cases}v,&i\in I,\\u,&i\notin I.\end{cases}
-\]
-Then \(\lvert e_I^\circ\rvert=-\lvert I\rvert\), and the component of Alexander duality satisfies
-\[
-\rD_a^{\overline n}(e_J)(e_I^\circ)=\delta_{I,J}.
-\]
-Under the displayed identification \(C^{\ot n}\cong\susp^{-n}A^{\ot n}\), one has
-\[
-e_I^\circ
-=
-(-1)^{n-\lvert I\rvert+\binom{\lvert I\rvert}{2}+\kappa_n(I)}
-\susp^{-n}e_{I^c}.
-\]
-
-\subsubsection{Ordinary coordinates}
-
-Let \(I = \set{i_0 + 1 < \dots < i_d + 1}\) be a nonempty subset of \(\overline{n + 1}\).
-Write \([I] \defeq [i_0, \dots, i_d]\).
-Then
-\[
-q(e_I) = (-1)^d \susp [I],
-\qquad
-q(e_\emptyset) = 0.
-\]
-In simplicial degree \(n\),
-\begin{equation}\label{eq:ordinary-predual}
-	\pN_{[n]}
-	=
-	\susp^{-n}
-	\bigoplus_{J\subsetneq\overline{n+1}}\Z e_J
-	\subseteq
-	\susp^{-n}\Na^{\overline{n+1}}.
-\end{equation}
-For each nonempty \(I\subseteq\overline{n+1}\), let \(e_I^\circ \in \pN_{[n]}\) be the basis element characterized by
-\[
-\rD^{[n]}([I])(e_J^\circ) = \delta_{I, J}.
-\]
-Then
-\[
-e_I^\circ
-=
-(-1)^{n+1-\lvert I\rvert+\binom{\lvert I\rvert}{2}+\kappa_{n+1}(I)}
-\susp^{-n}e_{I^c}.
-\]
-
-The quotient removes the empty-subset generator from \(j^*\Na\).
-The dual kernel removes \(e_\emptyset^\circ\), which corresponds under suspension to the full-subset generator.
-Complementation therefore pairs the nonempty subsets indexing \(N^{[n]}\) with the proper subsets indexing \(\pN_{[n]}\).
-This is ordinary combinatorial Alexander duality.
-
 \subsection{Enriched functor categories}
 
-We work over \(\Ch\) and use \(\Z\)-linear module language.
-The end, coend, tensor, and duality constructions below are available in any complete and cocomplete closed symmetric monoidal category, whereas the totalization interpretation in \cref{ss:totalizations} is specific to \(\Ch\).
 Let \(\cC\) be a small category, for us either \(\simplex_a\), \(\simplex\), or their opposites.
+We work over \(\Ch\) but most construction below are available in any complete and cocomplete closed symmetric monoidal category
 
 \subsubsection{Chain complexes of \(\cC\)-modules}
 
@@ -402,11 +209,13 @@ For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), the Hom--tensor adjunction in
 \subsubsection{A remark on totalizations}\label{ss:totalizations}
 
 We situate the above constructions in perhaps a more familiar language when \(\cC = \simplex\).
+
 For \(R \colon \simplex^\op \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(N_\Ch R\) whose horizontal differential lowers simplicial degree.
 There is a natural isomorphism
 \begin{equation}\label{eq:coend-direct-sum-totalization}
 	R \ot_\simplex N \cong \Tot^\oplus(N_\Ch R) \quad\text{where}\quad \Tot^\oplus(N_\Ch R)_m = \bigoplus_{n \geq 0} (N_\Ch R)_{n, m - n}.
 \end{equation}
+
 For \(L \colon \simplex \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(N^\Ch L\) whose horizontal differential raises cosimplicial degree.
 There is similarly a natural isomorphism
 \begin{equation}\label{eq:end-product-totalization}
@@ -418,13 +227,12 @@ Thus coends against \(N\) realize direct-sum totalization, whereas ends out of \
 
 \subsubsection{The coendomorphism operad}
 
-Let \((\cV, \ot, \bI)\) be a closed symmetric monoidal category and let \(V\) be one of its objects.
-For us, the relevant choices are \((\Ch, \otimes, \Z)\) and \((\Ch(\cC), \otimes_\cC, \underline{\Z})\).
-For \(r \geq 1\), define
+Let \(\cV\) be a closed symmetric monoidal category and \(V\) one of its objects.
+For \(r \geq 1\), let
 \[
 \coEnd_V(r) \defeq \Hom(V, V^{\ot r})
 \]
-with the right \(\Sym_r\)-action.
+with the canonical right \(\Sym_r\)-action.
 The partial compositions
 \[
 f \circ_i g = \bigl(\mathrm{id}^{\otimes(i-1)} \otimes g \otimes \mathrm{id}^{\otimes(r-i)}\bigr) \circ f
@@ -433,627 +241,50 @@ together with the unit \(\id_V\) make \(\coEnd_V\) into an operad in \(\cV\).
 
 \subsubsection{The coendomorphism cooperad}
 
-Suppose that \(V\) is dualizable, with dual \(V^\vee\) and structure maps
+For \(V\) an object in \(\Ch^\pf\) and \(r \geq 1\), let
 \[
-\ev \colon V \ot V^\vee \longrightarrow \bI,
-\qquad
-\coev \colon \bI \longrightarrow V^\vee \ot V.
+\coEnd^{\mathrm c}_V(r) \defeq  (V^\vee)^{\ot r} \ot V
 \]
-Under the canonical identification
+with the canonical right \(\Sym_r\)-action.
+There is a canonical isomorphism
 \[
-\coEnd_V(r) \xra{\cong} V^\vee \ot V^{\ot r}, \quad
-f  \mapsto (\id_{V^\vee} \ot f) \circ \coev,
+\coEnd^{\mathrm c}_V \cong \coEnd^\vee_V
 \]
-the partial compositions in \(\coEnd_V\) are given by
+making it into a cooperad in \(\Ch\).
+
+\medskip
+For \(M \colon \cC \to \Ch^\pf\) and \(r \geq 1\), let
 \[
-(v^\vee \ot v_{1\dotsb r}) \circ_i (w^\vee \ot w_{1\dotsb s}) = \ev(v_i \ot w^\vee) \cdot (v^\vee \ot v_{1\dotsb i-1} \ot w_{1\dotsb s} \ot v_{i+1\dotsb r})
+\coEnd^{\mathrm c}_M(r) \defeq  (M^\vee)^{\ot r} \ot_\cC M
 \]
-where \(u_1 \otimes\dots\otimes u_t\) is denoted \(u_{1 \dotsb t}\).
-
-Define
+with the canonical right \(\Sym_r\)-action.
+The cooperad structure on \(\coEnd^{\mathrm c}_{M^{c}}\) for every \(c \in \cC\) makes \(\coEnd_M^{\mathrm c}\) into a cooperad in \(\Ch\) satisfying
 \[
-\coEnd_V^{\mathrm c}(r) \defeq (V^\vee)^{\ot r} \ot V
-\cong \coEnd_V(r)^\vee
+(\coEnd_M^{\mathrm c})^\vee \cong \coEnd_M.
 \]
-with the right \(\Sym_r\)-action.
-The operad structure on \(\coEnd_V\) dualizes to a cooperad structure on \(\coEnd_V^{\mathrm c}\).
-%Explicitly,
-%\[
-%\begin{aligned}
-%	\circ_i^{\mathrm c}(v^\vee_{1\dotsb r+s-1} \ot v) &= \bigl(v^\vee_{1\dotsb i-1} \ot w^\vee \ot v^\vee_{i+s\dotsb r+s-1} \ot v\bigr) \ot \bigl(v^\vee_{i\dotsb i+s-1} \ot w\bigr),
-%\end{aligned}
-%\]
-%where \(w^\vee \ot w\) denotes the components of \(\coev(\bI) \in V^\vee \ot V\), and the counit is defined by the evaluation map.
-
-%Equivalently, taking duals induces an isomorphism of operads
-%\[
-%\coEnd_V \;\cong\; \End_{V^\vee}, \qquad f \mapsto f^\vee,
-%\]
-%identifying the coendomorphism operad of \(V\) with the endomorphism operad of its dual \(V^\vee\).
-
-\subsubsection{The coendomorphism cooperad of a functor}\label{st:functor-operadic-structures}\anibal{This stays here.}
-
-Consider \(M \colon \cC \to \Ch^\pf\).
-Although every \(M^c\) is dualizable, \(M\) need not be dualizable in \(\Ch(\cC)\): objectwise linear duality produces a functor \(M^\vee \colon \cC^\op \to \Ch^\pf\) of the opposite variance.
-For \(r \geq 1\), define the chain complex
-\begin{equation}\label{eq:functor-coendomorphism-cooperad}
-	\coEnd_\cC^{\mathrm c}(M)(r) \defeq (M^\vee)^{\ot r} \ot_\cC M
-\end{equation}
-with the right \(\Sym_r\)-action.
-
-\begin{proposition*}
-	The objectwise cooperad structures make \(\coEnd_\cC^{\mathrm c}(M)\) into a cooperad in \(\Ch\).
-	Furthermore, its linear dual is isomorphic to \(\coEnd_\cC(M)\).
-\end{proposition*}
-
-\begin{proof}\anibal{This is a very long proof, for something that should be easy.}
-	For a morphism \(u \colon c \to d\), write \(u\) also for \(M(u)\).
-	Dinaturality of coevaluation gives
-	\[
-	(u^\vee \ot \id)\coev_d = (\id \ot u)\coev_c \colon \bI \longrightarrow (M^c)^\vee \ot M^d.
-	\]
-	Hence the partial coproducts are compatible with the coend relations and are therefore well defined.
-	The cooperad identities hold objectwise, and the counit identities are the triangle identities.
-	Finally, \cref{eq:coend-hom-duality} and the objectwise double-dual identifications give
-	\[
-	\coEnd_\cC^{\mathrm c}(M)(r)^\vee \cong \Hom_\cC\bigl(M, ((M^\vee)^{\ot r})^\vee\bigr) \cong \Hom_\cC(M, M^{\ot r}) = \coEnd_\cC(M)(r).
-	\]
-	Under these isomorphisms, the duals of the partial coproducts \(\circ_i^{\mathrm c}\) are the partial compositions \(\circ_i\) of \(\coEnd_\cC(M)\).
-\end{proof}
-
-\subsubsection{Eilenberg--Zilber}
-
-The Eilenberg--Zilber operad and its augmented version are the coendomorphism operads
-\[
-\Nat_N \defeq \coEnd_\simplex(N),
-\qquad
-\Nat_{N_a} \defeq \coEnd_{\simplex_a}(N_a),
-\]
-formed in \(\Ch(\simplex)\) and \(\Ch(\simplex_a)\), respectively.
-Similarly, the Eilenberg--Zilber cooperads are
-\[
-\Nat^{\mathrm c}_N \defeq \coEnd^{\mathrm c}_\simplex(N),
-\qquad
-\Nat^{\mathrm c}_{N_a} \defeq \coEnd^{\mathrm c}_{\simplex_a}(N_a).
-\]
-
-%\subsubsection{Alexander--Eilenberg--Zilber cooperads}
-%
-%After the canonical double-dual identifications, dualizing the Alexander equivalences of \cref{eq:augmented-cosimplicial-alexander-duality,eq:cosimplicial-alexander-duality} gives
-%\[
-%\pN \xrightarrow{\ \cong\ } N^\vee,
-%\qquad
-%\pN_a \xrightarrow{\ \cong\ } N_a^\vee.
-%\]
-%The corresponding instances of \cref{eq:functor-coendomorphism-cooperad} are therefore
-%\begin{equation}\label{eq:predual-natural-maps}
-%	\pNat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad \pNat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a.
-%\end{equation}
-%Under these identifications, the objectwise coevaluations used in their partial coproducts are the Alexander coevaluations
-%\[
-%\coev^{\rD}_{[n]} \colon \Z \longrightarrow \pN_{[n]} \ot N^{[n]},
-%\qquad
-%\coev^{\rD_a}_{\overline n} \colon \Z \longrightarrow (\pN_a)_{\overline n} \ot N_a^{\overline n}.
-%\]
-%Thus the cooperad structures are obtained by inserting these maps objectwise and then passing to the respective coends.
-%
-%\begin{theorem}\label{st:predual-eilenberg-zilber}
-%	The symmetric sequences \(\pNat_N\) and \(\pNat_{N_a}\) carry canonical dg cooperad structures.
-%	Moreover, Alexander duality and the coend--Hom isomorphism induce natural isomorphisms of dg operads
-%	\begin{equation}\label{eq:predual-natural-maps-duality}
-%		\pNat_N^\vee \xrightarrow{\ \cong\ } \Nat_N, \qquad \pNat_{N_a}^\vee \xrightarrow{\ \cong\ } \Nat_{N_a}.
-%	\end{equation}
-%\end{theorem}
-%
-%\begin{proof}
-%	Apply \cref{st:functor-operadic-structures} to \(N \colon \simplex \to \Ch^\pf\) and \(N_a \colon \simplex_a \to \Ch^\pf\).
-%	The dual Alexander equivalences identify the resulting coendomorphism cooperads with those of \cref{eq:predual-natural-maps}, and the operad isomorphisms are those of the proposition.
-%\end{proof}
-%
-%\begin{remark}
-%	After extension of scalars to a field of characteristic zero, the adjunction defining the Sweedler dual gives canonical morphisms from these cooperads to the Sweedler duals of their Eilenberg--Zilber operads \cite[Definition~8.2]{Roca-curved-operadic-calculus}.
-%	The construction above does not require these morphisms to be isomorphisms.
-%\end{remark}
 
 \subsubsection{Alexander--Eilenberg--Zilber cooperads}
 
-Alexander duality identifies
-%Dual Alexander duality gives natural isomorphisms
-%\[
-%\pN \xrightarrow{\ \cong\ } N^\vee,
-%\qquad
-%\pN_a \xrightarrow{\ \cong\ } N_a^\vee.
-%\]
-%Consequently, the symmetric sequences
-\begin{equation}\label{eq:predual-natural-maps}
-	\pNat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad
-	\pNat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a
-\end{equation}
-are naturally isomorphic to
+The Eilenberg--Zilber operad and its augmented version are the coendomorphism operads
 \[
-\coEnd_\simplex^{\mathrm c}(N),
-\qquad
-\coEnd_{\simplex_a}^{\mathrm c}(N_a),
+\coEnd_N \qquad\text{and}\qquad
+\coEnd_{N_a}.
 \]
-respectively.
-We transport their cooperad structures across these isomorphisms.
-Equivalently, their partial coproducts are obtained by inserting the Alexander coevaluations objectwise and passing to the coends.
-
-\begin{theorem}\label{st:predual-eilenberg-zilber}
-	The symmetric sequences \(\pNat_N\) and \(\pNat_{N_a}\) are dg cooperads, and their linear duals are naturally isomorphic to the Eilenberg--Zilber operads:
-	\begin{equation}\label{eq:predual-natural-maps-duality}
-		\pNat_N^\vee \xrightarrow{\ \cong\ } \Nat_N, \qquad
-		\pNat_{N_a}^\vee \xrightarrow{\ \cong\ } \Nat_{N_a}.
-	\end{equation}
-\end{theorem}
-
-\begin{proof}
-	Transport the cooperad structures of
-	\(\coEnd_\simplex^{\mathrm c}(N)\) and
-	\(\coEnd_{\simplex_a}^{\mathrm c}(N_a)\)
-	across the Alexander isomorphisms above.
-	The duality statements follow from
-	\cref{st:functor-operadic-structures}.
-\end{proof}
-
-\anibal{everything below is ignored at this pass}
-\subsection{Complementary-subset formula}
-
-We describe the cooperad structure of \cref{st:predual-eilenberg-zilber} on the standard subset-indexed bases.
-For \(I \subseteq \overline n\), let
+Similarly, the Eilenberg--Zilber cooperads are
 \[
-e_I^\circ \in (\pN_a)_{\overline n}
-\]
-be the element Alexander dual to \(e_I\), characterized by
-\[
-\rD_a^{\overline n}(e_J)(e_I^\circ) = \delta_{I, J}.
-\]
-Equivalently, \(e_I^\circ\) is, up to the sign determined by \(\rD_a\), the suspension of the generator \(e_{I^c}\) indexed by the complementary subset.
-The coevaluation associated to Alexander duality is therefore
-\begin{equation}\label{eq:augmented-alexander-coevaluation}
-	\coev_{\overline n}(1) = \sum_{I \subseteq \overline n} e_I^\circ \ot e_I.
-\end{equation}
-
-For \(x \in N_a^{\overline n}\) and \(\phi_1, \dots, \phi_s \in (\pN_a)_{\overline n}\), write
-\[
-[x; \phi_1, \dots, \phi_s]_a \in \pNat_{N_a}(s)
-\]
-for the coend class represented by \(\phi_1 \ot \dots \ot \phi_s \ot x\).
-Let \(s = s_1 + \dots + s_r\), put \(b_i = s_1 + \dots + s_i\) with \(b_0 = 0\), and let
-\[
-B_i \defeq \set{b_{i - 1} + 1, \dots, b_i}.
-\]
-We use \(\phi_{B_i}\) for the ordered tensor \(\phi_{b_{i - 1} + 1} \ot \dots \ot \phi_{b_i}\).
-
-\begin{proposition}\label{st:complementary-subset-coproduct}
-	The augmented cooperadic coproduct is given by
-	\[
-	\Delta^a_{r; s_1, \dots, s_r}[x; \phi_1, \dots, \phi_s]_a = \sum_{I_1, \dots, I_r \subseteq \overline n} \epsilon [x; e_{I_1}^\circ, \dots, e_{I_r}^\circ]_a \ot \bigotimes_{i = 1}^r [e_{I_i}; \phi_{B_i}]_a
-	\]
-	where \(\epsilon\) is the Koszul sign of the permutation of homogeneous tensor factors needed to obtain the displayed order.
-\end{proposition}
-
-\begin{proof}
-	Insert \(r\) copies of \cref{eq:augmented-alexander-coevaluation} into the representative \(\phi_1 \ot \dots \ot \phi_s \ot x\) and regroup the tensor factors according to the partition \(s = s_1 + \dots + s_r\).
-	This is the coevaluation construction of \cref{st:functor-operadic-structures}.
-\end{proof}
-
-For ordinary chains, index the standard basis of \(N^{[n]}\) by the nonempty subsets \(I \subseteq \overline{n + 1}\), and denote by \(e_I^\circ \in \pN_{[n]}\) the Alexander dual basis.
-For a representative
-\[
-[x; \phi_1, \dots, \phi_s] \in \pNat_N(s)
-\]
-for the coend class represented by \(\phi_1 \ot \dots \ot \phi_s \ot x\), the coproduct is
-\begin{equation}\label{eq:ordinary-complementary-subset-coproduct}
-	\Delta_{r; s_1, \dots, s_r}[x; \phi_1, \dots, \phi_s] = \sum_{\emptyset \neq I_1, \dots, I_r \subseteq \overline{n + 1}} \epsilon [x; e_{I_1}^\circ, \dots, e_{I_r}^\circ] \ot \bigotimes_{i = 1}^r [e_{I_i}; \phi_{B_i}].
-\end{equation}
-Thus the ordinary formula is obtained from the augmented one by excluding the empty intermediate subsets.
-
-Under the identification \(N_a^{\overline n} \cong \Lambda(e_1, \dots, e_n)\), the coevaluation in \cref{eq:augmented-alexander-coevaluation} is, up to the suspension convention, the exterior coalgebra coproduct of the top monomial:
-\[
-\Delta_\Lambda(e_1 \dots e_n) = \sum_{I \subseteq \overline n} \epsilon(I^c, I)e_{I^c} \ot e_I.
-\]
-The cooperadic coproduct can therefore be viewed as placing this complementary-subset decomposition on every internal edge of an operadic tree.
-
-\subsection{Augmented and ordinary comparison}
-
-Restriction along \(j\) and reduction by \cref{eq:augmented-ordinary-chains} compare the augmented and ordinary Eilenberg--Zilber operads.
-Let \(\sgn_r\) denote the rank-one sign representation of \(\Sym_r\).
-We use the standard operadic suspension conventions
-\[
-(\mathfrak s\pNat_N)(r) \defeq \susp^{1 - r} \sgn_r \ot \pNat_N(r),
-\qquad
-(\mathfrak s^{-1}\Nat_N)(r) \defeq \susp^{r - 1} \sgn_r \ot \Nat_N(r).
+\coEnd^{\mathrm c}_N \qquad\text{and}\qquad
+\coEnd^{\mathrm c}_{N_a}.
 \]
 
-For each \(r \geq 1\), define a map
-\begin{equation}\label{eq:predual-augmented-ordinary-comparison}
-	\mathring\Phi_r \colon (\mathfrak s\pNat_N)(r) \longrightarrow \pNat_{N_a}(r)
-\end{equation}
-as follows.
-For a coend representative \([x; \phi_1, \dots, \phi_r]\) in simplicial degree \(n\), choose \(\widetilde x \in (j^*N_a)^{[n]}\) such that \(q(\widetilde x) = \susp x\), and let \(\overline\phi_i\) be the image of the corresponding desuspension of \(\phi_i\) under
+For \(r \geq 1\), let
 \[
-\mathring q \colon \susp^{-1}\pN \longrightarrow j^*\pN_a.
+\Nat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad
+\Nat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a
 \]
-Suppressing the canonical suspension and sign-representation symbols, set
-\[
-\mathring\Phi_r[x; \phi_1, \dots, \phi_r]
-= [\widetilde x; \overline\phi_1, \dots, \overline\phi_r]_a.
-\]
+with the canonical right \(\Sym_r\)-action.
+Alexander duality identifies \(\pN\) with \(N^\vee\) and \(\pN_a\) with \(N_a^\vee\).
+The Alexander--Eilenberg--Zilber cooperads are obtained by transferring the cooperad structure from the Eilenberg--Zilber cooperads through the induced isomorphism.
 
-\begin{proposition}\label{st:augmented-ordinary-natural-maps}
-	The maps \(\mathring\Phi_r\) form a morphism of dg cooperads
-	\[
-	\mathring\Phi \colon \mathfrak s\pNat_N \longrightarrow \pNat_{N_a}.
-	\]
-	Under the duality of \cref{eq:predual-natural-maps-duality}, its linear dual is a morphism of dg operads
-	\[
-	\Phi \colon \Nat_{N_a} \longrightarrow \mathfrak s^{-1}\Nat_N.
-	\]
-\end{proposition}
+\subsection{Universal cochain operations - TBW}
 
-\begin{proof}
-	The formula for \(\mathring\Phi_r\) respects the coend relations.
-	Two choices of \(\widetilde x\) differ by an element of \(\eta(\underline{\Z})\).
-	The resulting difference in the augmented coend is zero: the coend relation associated to the unique map \(\overline 0 \to \overline{n + 1}\) evaluates each \(\overline\phi_i\) by \(\mathring\epsilon\), and these evaluations vanish because \(\overline\phi_i\) lies in the image of \(\mathring q\).
-	Thus \(\mathring\Phi_r\) is well defined; the same argument, together with the fact that \(q\) and \(\mathring q\) are chain maps, shows that it commutes with the differential.
-
-	The ordinary complementary-subset coproduct is obtained from the augmented coproduct by omitting the empty intermediate subsets.
-	The additional augmented summands vanish by the same coend relation, so the maps \(\mathring\Phi_r\) commute with the symmetric group actions, cooperad coproducts, and counits.
-
-	For \(f \colon N_a \to N_a^{\ot r}\), the dual map is represented by the unique factorization
-	\[
-	\begin{tikzcd}[column sep=large]
-		j^*N_a \ar[r,"j^*f"] \ar[d,"q"'] &
-		(j^*N_a)^{\ot r} \ar[d,"q^{\ot r}"]
-		\\
-		\susp N \ar[r,"\widetilde\Phi_r(f)"'] &
-		(\susp N)^{\ot r}
-	\end{tikzcd}
-	\]
-	Indeed, naturality at the empty simplex shows that the top composite vanishes on \(\eta(\underline{\Z})\).
-	The canonical suspension isomorphism
-	\[
-	\Hom_\simplex(\susp N, (\susp N)^{\ot r}) \cong \susp^{r - 1} \sgn_r \ot \Hom_\simplex(N, N^{\ot r})
-	\]
-	identifies \(\widetilde\Phi_r(f)\) with \(\Phi_r(f)\), proving the claim.
-\end{proof}
-
-The two comparisons are characterized by
-\[
-\angles{\Phi_r(f), x} = \angles{f, \mathring\Phi_r(x)}.
-\]
-
-The comparison is not an isomorphism for \(r \geq 2\).
-For example, the augmented natural maps
-\[
-x \longmapsto e_\emptyset^{\ot(i - 1)} \ot x \ot e_\emptyset^{\ot(r - i)}
-\]
-are nonzero and are sent to zero by \(\Phi_r\).
-Thus the augmented theory contains operations with output factors indexed by the empty subset, which disappear after reduction.
-
-\subsection{Totalization models}
-
-Applying \cref{eq:coend-direct-sum-totalization,eq:end-product-totalization} gives
-\begin{equation}\label{eq:predual-ez-totalizations}
-	\pNat_N(r) \cong \Tot^\oplus\bigl(N_\Ch(\pN^{\ot r})\bigr), \qquad \Nat_N(r) \cong \Tot^\Pi\bigl(N^\Ch(N^{\ot r})\bigr).
-\end{equation}
-Alexander duality identifies the corresponding normalized bidegrees as finite perfect duals.
-Thus \(\pNat_N(r)\) is the continuous linear dual of \(\Nat_N(r)\) for the product topology in cosimplicial degree, and the direct-sum/product distinction in \cref{eq:predual-ez-totalizations} is precisely the predual distinction.
-For these topologies, the operad morphism \(\Phi\) of \cref{st:augmented-ordinary-natural-maps} is continuous and \(\mathring\Phi\) is its continuous transpose.
-
-For later use, we record an equivalent transposed model of the simplicial object \(\pN^{\ot r}\).
-Strong monoidality of \(N_a\) and tensor transposition give natural isomorphisms
-\[
-\tau_n^a \colon (\susp^{-n} N_a^{\overline{n + 1}})^{\ot r} \xrightarrow{\ \cong\ } \susp^{-nr} (N_a^{\overline r})^{\ot(n + 1)}.
-\]
-Define
-\begin{equation}\label{eq:def-L-r}
-	L(r)_{[n]} \defeq \tau_n^a\bigl(\pN_{[n]}^{\ot r}\bigr) \subseteq \susp^{-nr} (N_a^{\overline r})^{\ot(n + 1)}.
-\end{equation}
-Give \(L(r)\) the simplicial structure transported from \(\pN^{\ot r}\).
-Tensor transposition then assembles into an isomorphism of simplicial chain complexes
-\begin{equation}\label{eq:L-r-transposition}
-	\tau \colon \pN^{\ot r} \xrightarrow{\ \cong\ } L(r).
-\end{equation}
-Consequently,
-\begin{equation}\label{eq:predual-ez-L-r}
-	\pNat_N(r) \cong L(r) \ot_\simplex N \cong \Tot^\oplus(N_\Ch L(r)).
-\end{equation}
-This model makes the finite simplicial-degree pieces of the predual explicit and is compatible with the complementary-subset coproduct of \cref{st:complementary-subset-coproduct}.
-
-\section{Transposed models}
-
-For a fixed and omitted \(p \geq 1\), define
-\[
-L_a\overline n \defeq (\pN_a\overline p)^{\ot n}.
-\]
-The identifications \(\pN_a\overline n \cong (\pN_a\overline 1)^{\ot n}\), together with associativity and symmetry of the tensor product, give chain isomorphisms
-\[
-\mathring\tau_a\overline n \colon (\pN_a\overline n)^{\ot p}
-\xrightarrow{\ \cong\ } L_a\overline n
-\]
-for every \(n \geq 0\).
-Promote the complexes \(L_a\overline n\) into an augmented simplicial chain complex by the requirement that these maps assemble into an isomorphism
-\begin{equation}\label{eq:augmented-transposed-predual}
-	\mathring\tau_a \colon \pN_a^{\ot p} \xrightarrow{\ \cong\ } L_a.
-\end{equation}
-Naturality of the symmetric monoidal identifications, together with \cref{eq:augmented-predual-comonoid}, identifies the transported structure maps as follows.
-For \(1 \leq i \leq n\), the faces are
-\begin{equation}\label{eq:L-a-p-faces}
-	\face_i = \id^{\ot(i - 1)} \ot \mathring\epsilon_a\overline p \ot \id^{\ot(n - i)} \colon L_a\overline n \longrightarrow L_a\overline{n - 1}.
-\end{equation}
-The degeneracies are
-\begin{equation}\label{eq:L-a-p-degeneracies}
-	\dege_i = \id^{\ot(i - 1)} \ot \mathring\Delta_a\overline p \ot \id^{\ot(n - i)} \colon L_a\overline n \longrightarrow L_a\overline{n + 1}.
-\end{equation}
-Consequently, \(\mathring\tau_a\) induces an isomorphism
-\[
-\pNat_{N_a}(p) \cong N_a \ot_{\simplex_a} L_a.
-\]
-
-Define \(\susp^{-p}L\) to be the image of the simplicial monomorphism
-\[
-\susp^{-p}\mathring\tau \colon (\susp^{-1}\pN)^{\ot p} \xrightarrow{\ \mathring q^{\ot p}\ } (j^*\pN_a)^{\ot p} \xrightarrow{\ j^*\mathring\tau_a\ }
-j^*L_a.
-\]
-By construction, these fit a commuting diagram of simplicial chain complexes
-\begin{equation}\label{eq:transposed-predual-comparison}
-	\begin{tikzcd}
-		\susp^{-p} \pN^{\ot p} \ar[r,"\mathring q^{\ot p}"] \ar[d,"\susp^{-p}\mathring\tau"'] & j^*\pN_a^{\ot p} \ar[d,"j^*\mathring\tau_a"] \\
-		\susp^{-p} L \ar[r, hook] & j^*L_a
-	\end{tikzcd}
-\end{equation}
-whose vertical arrows are isomorphisms.
-Consequently,
-\begin{equation}\label{eq:transposed-universal-maps}
-	\pNat_N(p) \cong N \ot_\simplex L.
-\end{equation}
-
-The transposed models for \(N_a^{\ot p}\) and \(N^{\ot p}\) are obtained by applying linear duality to \(L_a\) and \(L\), respectively.
-
-%OLD BELOW, NO NEED TO ENGAGE CLOSELY
-%
-%\section{Predual Eilenberg--Zilber cooperad}
-%
-%\subsection{Augmented simplices and chains}
-%
-%The augmented simplex category \(\simplex_a\) has objects the sets \(\overline n \defeq \set{1,\dots,n}\) for \(n \geq 0\) and morphisms the strictly order-preserving maps between them.
-%It is equipped with an initial object \(\overline 0 = \emptyset\) and receives a fully faithful functor from the simplex category:
-%\[
-%j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n+1}.
-%\]
-%It carries a monoidal structure \(\overline n \ast \overline m = \overline{n+m}\) whose unit is \(\overline 0\).
-%
-%It is universal in the sense that the category of strong monoidal functors to a monoidal category is equivalent to the full subcategory of monoids in the target.
-%We are interested in the category of chain complexes over a field \(\k\) with tensor product and on the strong monoidal functor \(N_a\) determined by the chain complex \(\k\set{\varnothing \to \overline 1} \leftarrow \k\set{1}\)
-%
-%The canonical augmented cosimplicial chain complex \(N_a \colon \simplex_a \to \Ch\) is the strong monoidal functor determined by
-%\[
-%N_a\,\overline 1 = (\k \xla{1} \k).
-%\]
-%
-%
-%Day convolution endows \(\Fun(\simplex_a, \Set)\) with a monoidal structure for which the Yoneda embedding is strong monoidal.
-%
-%denoting \(\eta\defeq j^*\eta_a\) we can identify \(\susp N\) with \(\coker(\eta)\).
-%More precisely, we have a short exact sequence of cosimplicial chain complexes
-%\begin{equation}\label{eq:augmented-ordinary-chains}
-%	0 \longrightarrow \underline{\k} \xrightarrow{\ \eta\ } j^*N_a \xrightarrow{\ q\ } \susp N \longrightarrow 0
-%\end{equation}
-%where, on positive degrees, \(q\) is the graded identification
-%\[
-%(j^*N_a)[n]_r \cong N[n]_{r-1}
-%\]
-%multiplied by \((-1)^{r-1}\) to account for the suspension differential.
-%
-%We have a symmetric monoid structure on the cosimplicial chain complex \(N_a\)
-%\[
-%\mu \colon N_a \ot N_a \longrightarrow N_a
-%\]
-%with unit
-%\[
-%\eta_a \colon \underline\k \longrightarrow N_a
-%\]
-%defined by the assignement \(1 \mapsto [\varnothing]\).
-%
-%\subsection{Functor Hom and tensor product}
-%
-%A little of categorical presheaves
-%
-%\subsection{Bicomplexes}
-%
-%For any abelian category \(\cA\), the Dold--Kan correspondance constructs natural isomoprhism
-%\[
-%N_\cA \colon \Fun(\simplex^\op,\cA) \xrightarrow{\ \simeq\ } \Ch_{\geq 0}(\cA) \qquad\text{and}\qquad N^\cA \colon \Fun(\simplex,\cA) \xrightarrow{\ \simeq\ } \Ch^{\geq 0}(\cA).
-%\]
-%%For the comparison we seak we consider \(\cA = \Ch\).
-%%The composition
-%%\[
-%%N \colon \simplex \xra{\cY} \Fun(\simplex^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex^\op,\Mod) \xrightarrow{\ N_\Mod\ } \Ch
-%%\]
-%%is the usual cosimplicial chain complex.
-%
-%For a simplicial chain complex \(Y\), the bicomplex \(N_\Ch Y\) has horizontal differential lowering simplicial degree, and there is a natural isomorphism between the coend
-%\[
-%N \ot_\simplex Y
-%\]
-%and the direct-sum totalization
-%\[
-%\Tot^\oplus(N_\Ch Y)_m = \bigoplus_{n \geq 0} (N_\Ch Y)_{n,m-n}.
-%\]
-%Similarly, for a cosimplicial chain complex \(X\), the bicomplex \(N^\Ch X\) has horizontal differential raising cosimplicial degree, and the end
-%\[
-%\Hom_\simplex(N,X)
-%\]
-%is isomorphic to the product totalization
-%\[
-%\Tot^\Pi(N^\Ch X)_m = \prod_{n \geq 0} (N^\Ch X)^n_{m+n}.
-%\]
-%
-%
-%
-%%The augmented Dold--Kan correspondence gives equivalences
-%%\[
-%%N_{\cA,a} \colon \Fun(\simplex_a^\op,\cA) \xrightarrow{\ \simeq\ } \Ch_{\geq 0}(\cA)
-%%\qquad\text{and}\qquad
-%%N_a^\cA \colon \Fun(\simplex_a,\cA) \xrightarrow{\ \simeq\ } \Ch^{\geq 0}(\cA).
-%%\]
-%%For \(\cA = \Mod\), the first equivalence is strong monoidal \cite[Theorem~4.2.14]{mertens2022templicial}.
-%%The composition
-%%\[
-%%N_a \colon \simplex_a \xra{\cY} \Fun(\simplex_a^\op,\sSet) \xrightarrow{\ \k\set{-}\ } \Fun(\simplex_a^\op,\Mod) \xrightarrow{\ N_{\Mod,a}\ } \Ch
-%%\]
-%%is the usual functor of augmented simplicial chains.
-%%More explicitly, \(N_a\overline n\) is determined by \(N_a\overline 1\) since \(N_a \overline n \cong (N_a \overline 1)^{\ot n}\) and \(N_a \overline 1\) is isomorphic to \(\k \xla{1} \k\) concentrated in degrees \(0\) and \(1\).
-%
-%\subsection{Alexander duality}
-%
-%For every \(n \geq 0\), let
-%\[
-%\omega_a\overline n \colon N_a\overline n \longrightarrow \susp^n\k
-%\]
-%be the trace determined by the top-dimensional generator.
-%It defines a non-degenerate pairing
-%\[
-%\angles{x,y}_a \defeq (\omega_a\overline n)(x*y)
-%\]
-%and hence a chain isomorphism
-%\[
-%\rD_a\overline n \colon N_a\overline n \xrightarrow{\ \cong\ } \susp^n(N_a\overline n)^\vee,
-%\qquad
-%x \longmapsto \angles{x,-}_a.
-%\]
-%
-%Define
-%\[
-%\pN_a\overline n \defeq \susp^{-n}N_a\overline n.
-%\]
-%Promote these into an augmented simplicial chain complex \(\pN_a\) by the requirement that the maps \(\rD_a \overline n\) assemble into an isomorphism of cosimplicial chain complexes
-%\begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
-%	\rD_a \colon N_a \xrightarrow{\ \cong\ } \pN_a^\vee.
-%\end{equation}
-%We refer to \(\mathring N_a\) as the predual of \(N_a\).
-%
-%Define the Alexander predual of the join to be the unique morphism of augmented simplicial chain complexes
-%\begin{equation}\label{eq:augmented-predual-coproduct}
-%	\mathring\Delta_a \colon \pN_a \longrightarrow \pN_a \ot \pN_a
-%\end{equation}
-%for which the diagram
-%\[
-%\begin{tikzcd}
-%N_a \ot N_a \ar[r,"*"] \ar[d,"\rD_a^{\ot 2}"'] &
-%N_a \ar[d,"\rD_a"]
-%\\
-%(\pN_a \ot \pN_a)^\vee \ar[r,"\mathring\Delta_a^\vee"'] &
-%\pN_a^\vee
-%\end{tikzcd}
-%\]
-%commutes, where the left vertical map includes the canonical tensor--dual identification in \(\Ch\).
-%In particular, its Koszul signs are part of the symmetric monoidal structure, and \(\mathring\Delta_a\) is coassociative and graded cocommutative.
-%
-%\medskip
-%The shifted traces assemble into a morphism of augmented simplicial chain complexes
-%\begin{equation}\label{eq:augmented-predual-trace}
-%	\mathring\omega_a \colon \pN_a \longrightarrow \underline\k
-%\end{equation}
-%...
-%we have the following commuting diagram of augmented cosimplicial chain complexes
-%\[
-%\begin{tikzcd}
-%\underline\k \ar[r,"\eta_a"] \ar[d] &
-%N_a \ar[d,"\rD_a"]
-%\\
-%\underline\k^\vee \ar[r,"\mathring\omega_a^\vee"'] &
-%\pN_a^\vee
-%\end{tikzcd}
-%\]
-%whose vertical arrows are isomorphisms.
-%The morphism \(\mathring\omega_a\) is the counit of \(\mathring\Delta_a\), Alexander dual to the unit \(\eta_a\) of the join product.
-%
-%\subsection{Predual comparison}
-%
-%We now construct a predual of \cref{eq:augmented-ordinary-chains}.
-%Applying \(j^*\) to \cref{eq:augmented-predual-trace} gives a map of simplicial chain complexes
-%\[
-%\mathring\omega \defeq j^*\mathring\omega_a \colon j^*\pN_a \longrightarrow \underline\k.
-%\]
-%Under \(j^*\rD_a\), the morphism \(\eta\) corresponds to \(\mathring\omega^\vee\).
-%Define
-%\[
-%\susp^{-1}\pN \defeq \ker(\mathring\omega),
-%\]
-%and denote the kernel inclusion by \(\mathring q\).
-%Since \(\mathring\omega\) is objectwise surjective, this construction gives a natural short exact sequence of simplicial chain complexes
-%\begin{equation}\label{eq:augmented-ordinary-preduals}
-%	0 \longrightarrow \susp^{-1}\pN \xrightarrow{\ \mathring q\ } j^*\pN_a
-%	\xrightarrow{\ \mathring\omega\ } \underline\k \longrightarrow 0.
-%\end{equation}
-%Linear duality and \cref{eq:augmented-cosimplicial-alexander-duality} identify the dual of this sequence with \cref{eq:augmented-ordinary-chains}; equivalently, there is a unique right vertical isomorphism, denoted \(\susp\rD\), making the diagram
-%\[
-%\begin{tikzcd}
-%0 \ar[r] &
-%\underline\k \ar[r,"\eta"] \ar[d] &
-%j^*N_a \ar[r,"q"] \ar[d,"j^*\rD_a"] &
-%\susp N \ar[r] \ar[d,"\susp\rD"] &
-%0
-%\\
-%0 \ar[r] &
-%\underline\k^\vee \ar[r,"\mathring\omega^\vee"'] &
-%j^*\pN_a^\vee \ar[r,"\mathring q^\vee"'] &
-%\susp\pN^\vee \ar[r] &
-%0
-%\end{tikzcd}
-%\]
-%commute.
-%Desuspending the right vertical map defines an isomorphism of cosimplicial chain complexes
-%\begin{equation}\label{eq:cosimplicial-alexander-duality}
-%	\rD \colon N \xrightarrow{\ \cong\ } \pN^\vee.
-%\end{equation}
-%We refer to \(\rD\) also as Alexander duality and to \(\pN\) as the predual of \(N\).
-%%Its component in cosimplicial degree \(n\) is
-%%\begin{equation}\label{eq:alexander-duality}
-%%	\rD[n] \colon N[n]
-%%	\xrightarrow{\ \cong\ }
-%%	\susp^n\ker(\omega_a\overline{n+1})^\vee.
-%%\end{equation}
-%
-%\subsection{Universal \(p\)-fold maps}
-%
-%For \(p \geq 1\), consider
-%\[
-%N^{\ot p} \colon \simplex \xra{\mathrm{diag}} \simplex^{\times p} \xra{\ N^{\times p}\ } \Ch^{\times p} \xra{\ \ot\ } \Ch.
-%\]
-%The chain complex of natural \(p\)-fold maps is
-%\[
-%\Nat_N(p) \defeq \Hom_\simplex(N,N^{\ot p}).
-%\]
-%The symmetric group \(\Sigma_p\) acts on \(\Nat_N(p)\) by signed permutation of the target factors.
-%Similarly, define
-%\[
-%\Nat_{N_a}(p) \defeq \Hom_{\simplex_a}(N_a,N_a^{\ot p}).
-%\]
-%
-%\begin{lemma}\label{l:augmented-ordinary-natural-maps}
-%	For every \(p \geq 1\), restriction along \(j\) and reduction by \(\eta\) define a natural \(\Sigma_p\)-equivariant chain map
-%	\[
-%	\Phi_p \colon \Nat_{N_a}(p) \longrightarrow \susp^{p-1}\Nat_N(p).
-%	\]
-%%	Thus a degree \(d\) augmented natural map induces an ordinary natural map of degree \(d-p+1\).
-%\end{lemma}
-%
-%\begin{proof}
-%	For \(f \colon N_a \to N_a^{\ot p}\), the composite
-%	\[
-%	j^*N_a \xrightarrow{\ j^*f\ } (j^*N_a)^{\ot p} \xrightarrow{\ q^{\ot p}\ } (\susp N)^{\ot p}
-%	\]
-%	vanishes on \(\eta(\underline\k)\), so it factors uniquely through \(q\).
-%	By \cref{eq:augmented-ordinary-chains}, the resulting map has the form \(\susp N \to (\susp N)^{\ot p}\), and the canonical suspension isomorphisms give \(\Phi_p\).
-%\end{proof}
-%
-%Define the augmented and ordinary preduals of natural maps by
-%\[
-%\pNat_{N_a}(p) \defeq N_a \ot_{\simplex_a} \pN_a^{\ot p}, \qquad
-%\pNat_N(p) \defeq N \ot_\simplex \pN^{\ot p}.
-%\]
-%
+\subsection{Explicit coordinates - TBW}
