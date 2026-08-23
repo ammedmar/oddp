@@ -2,13 +2,13 @@
 
 \section{The stable dual of the minimal resolution}
 
-Fix an odd prime \(p\), write \(G = \angles{\rho \mid \rho^p = 1}\), and put \(d = p - 1\).
+Fix an odd prime \(p\), write \(G = \angles{\rho \mid \rho^p = 1}\), and put \(d = p - 1\).\anibal{Use only p no d introduced}
 We work over \(\Fp\).
 Retain the splice complexes \(R_r\) and the degree-\(d\) maps \(s_{\mathcal R} \colon R_r \to R_{r + 1}\) from the preceding section.
 
 \subsection{Minimal resolutions}
 
-\subsubsection{The connective resolution}
+\subsubsection{The connective resolution}\anibal{good, no changes here}
 
 Put
 \[
@@ -35,9 +35,9 @@ Define its \defn{complementary dual} by
 \[
 D_r \defeq \susp^{rd}\overline W(r)^\vee,
 \qquad
-(D_r)_q = \Hom_{\Fp}\bigl(\overline W(r)_{rd - q}, \Fp\bigr).
+(D_r)_q = \Hom_{\Fp}\bigl(\overline W(r)_{rd - q}, \Fp\bigr).\anibal{This second display is just explanaition of the first? if nothing is happening, then remove it. I don't like redundancy. The first definition seems complete.}
 \]
-
+\anibal{I don't think we need a new letter D for the shifted dual of W the terminally completed truncation}
 The projection \(\overline W(r + 1) \to \overline W(r)\) is the identity below degree \(rd\), is the augmentation \(W_{rd} \to \Fp\) in degree \(rd\), and vanishes above it.
 Complementary duality turns it into a degree-\(d\) chain map
 \[
@@ -51,6 +51,7 @@ The \defn{stable dual} of \(W\) is
 \begin{equation}\label{eq:stable-minimal-dual}
 	W_{\mathrm{st}}^\vee \defeq \operatorname*{colim}_{r \geq 1}\susp^{-(r - 1)d}D_r.
 \end{equation}
+\anibal{There is no content here, this is just the linear dual of the projection define in the previous ss.}
 
 \begin{proposition}\label{st:stable-minimal-dual}
 	There is a canonical equivariant isomorphism
