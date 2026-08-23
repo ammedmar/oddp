@@ -16,7 +16,7 @@ This project uses the package biblatex to handle the bibliography, therefore it 
 	   \sum_{i=1}^n = \frac{n(n+1)}{2}.
 	\end{equation}
 	```
-
+	
 4. No punctuation inside math mode. Use `$a+b$,` instead of `$a+b,$`.
 
 5. No line breaks in the middle of sentences.
@@ -50,8 +50,13 @@ which is not considered an environment, so it is not tabbed.
 
 13. Unless a there is a good reason not to, use `\dots` instead of either `\ldots` or `\cdots` or others. The `amsmath` package uses nearby operators to choose the right type of dots for `\dots`.
 
-14. Line breaks inside display equations should be minimized. When breaking keep a binary operator on the top row.
+14. Line breaks inside display equations should be minimized. When breaking, keep binary operators (e.g. `+`) and spacing command (e.g. `\quad`) on the top row.
 
+	```latex
+	\[
+	Shortleft hand side = short right hand side
+	\]
+	```
 	```latex
 	\[
 	Long left hand side =
@@ -71,4 +76,6 @@ which is not considered an environment, so it is not tabbed.
 	* `st:` for statements (theorems, lemmas, propositions, corollaries).
 	* `d:` for definitions.
 	* `eq:` for equations and display math environments.
-	* `ex` for examples.
+	* `ex:` for examples.
+	* `s:` for sections.
+	* `ss:` for subsections and subsubsections.

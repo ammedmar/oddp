@@ -1,0 +1,155 @@
+% !TEX root = ../main.tex
+
+\section{The stable dual of the minimal resolution}
+
+Fix an odd prime \(p\), write \(G = \angles{\rho \mid \rho^p = 1}\), and put \(d = p - 1\).
+We work over \(\Fp\).
+Retain the splice complexes \(R_r\) and the degree-\(d\) maps \(s_{\mathcal R} \colon R_r \to R_{r + 1}\) from the preceding section.
+
+\subsection{Minimal resolutions}
+
+\subsubsection{The connective resolution}
+
+Put
+\[
+T \defeq \rho - 1,
+\qquad
+N \defeq 1 + \rho + \dots + \rho^{p - 1}.
+\]
+The connective minimal resolution of \(\Fp\) is
+\[
+\Fp \xla{\varepsilon} W_0 \xla{T} W_1 \xla{N} W_2 \xla{T} \dots,
+\qquad
+W_q \defeq \Fp[G]\set{e_q},
+\]
+where \(\varepsilon(e_0) = 1\).
+
+\subsubsection{Finite complementary duals}
+
+For \(r \geq 1\), let \(\overline W(r)\) be the terminally completed truncation
+\[
+W_0 \longleftarrow \dots \longleftarrow W_{rd - 1} \xleftarrow{N} \Fp,
+\]
+where the terminal map sends \(1\) to \(Ne_{rd - 1}\).
+Define its \defn{complementary dual} by
+\[
+D_r \defeq \susp^{rd}\overline W(r)^\vee,
+\qquad
+(D_r)_q = \Hom_{\Fp}\bigl(\overline W(r)_{rd - q}, \Fp\bigr).
+\]
+
+The projection \(\overline W(r + 1) \to \overline W(r)\) is the identity below degree \(rd\), is the augmentation \(W_{rd} \to \Fp\) in degree \(rd\), and vanishes above it.
+Complementary duality turns it into a degree-\(d\) chain map
+\[
+\iota_r \colon D_r \longrightarrow D_{r + 1}.
+\]
+
+\subsubsection{The stable dual}
+
+After regrading, the maps \(\iota_r\) have degree zero.
+The \defn{stable dual} of \(W\) is
+\begin{equation}\label{eq:stable-minimal-dual}
+	W_{\mathrm{st}}^\vee \defeq \operatorname*{colim}_{r \geq 1}\susp^{-(r - 1)d}D_r.
+\end{equation}
+
+\begin{proposition}\label{st:stable-minimal-dual}
+	There is a canonical equivariant isomorphism
+	\[
+	W_{\mathrm{st}}^\vee \cong \susp^dW^\vee.
+	\]
+\end{proposition}
+
+\begin{proof}
+	The copy of \(W_q^\vee\) in \(D_r\) has complementary degree \(rd - q\), hence degree \(d - q\) after regrading.
+	The maps \(\iota_r\) identify these copies as soon as \(q < rd\).
+\end{proof}
+
+\subsubsection{The complete resolution}
+
+Let \(\widehat W\) be the complete minimal resolution
+\[
+\widehat W_q = \Fp[G]\set{e_q}
+\qquad
+q \in \Z,
+\]
+with differential given by \(T\) from odd degrees and by \(N\) from even degrees.
+Its quotient by the negative-degree generators is \(W\).
+Since \(d\) is even, translation by one block defines a chain isomorphism
+\[
+\widehat W \xrightarrow{\ \cong\ } \susp^{-d}\widehat W,
+\qquad
+e_q \longmapsto e_{q + d}.
+\]
+Dualizing this isomorphism and the quotient \(\widehat W \to W\) gives a canonical equivariant chain map
+\begin{equation}\label{eq:stable-dual-to-complete-dual}
+	W_{\mathrm{st}}^\vee \cong \susp^dW^\vee \longrightarrow \susp^d\widehat W^\vee \xrightarrow{\ \cong\ } \widehat W^\vee.
+\end{equation}
+
+\subsection{Comparison with the splice complex}
+
+\subsubsection{The first block}
+
+Recall that \(R_1 = N_a\mathrm S(G)\), and let
+\[
+z = \partial[1, \rho, \dots, \rho^{p - 1}] \in (R_1)_d.
+\]
+Choose an equivariant chain map
+\[
+\gamma_1 \colon R_1 \longrightarrow D_1
+\]
+which is the identity in degree zero.
+Such a map exists by the comparison theorem for free extensions.
+Let \(z_W \in (D_1)_d = W_0^\vee\) be the cycle defined by the augmentation of \(W\).
+The invariant top cycles are one-dimensional, so there is a unique scalar \(a \in \Fp\) such that
+\begin{equation}\label{eq:euler-scalar}
+	\gamma_1(z) = a z_W.
+\end{equation}
+
+\begin{lemma}\label{st:euler-scalar-nonzero}
+	The scalar \(a\) is nonzero.
+\end{lemma}
+
+\begin{proof}
+	The cellular extension of \(\mathrm S(G)\) represents the Euler class of the reduced regular representation.
+	Writing \(m = (p - 1)/2\), this class is
+	\[
+	e(\bar\rho_p) = m!u^m \neq 0
+	\]
+	for a generator \(u \in H^2(BG; \Fp)\).
+	The minimal \(d\)-extension represents \(u^m\), so \cref{eq:euler-scalar} has \(a \in \Fp^\times\).
+\end{proof}
+
+\subsubsection{Iterated comparisons}
+
+Using \((E \circ F)^\vee \cong F^\vee \circ E^\vee\), splicing \(\gamma_1\) defines equivariant chain maps
+\[
+\gamma_r \colon R_r \longrightarrow D_r
+\qquad
+r \geq 1.
+\]
+The terminal scalar of the \(r\)-fold comparison is \(a^r\).
+Equivalently, the maps satisfy
+\begin{equation}\label{eq:splice-minimal-compatibility}
+	\gamma_{r + 1}s_{\mathcal R} = a\iota_r\gamma_r.
+\end{equation}
+
+Define
+\[
+\overline\gamma_r \defeq a^{-r}\gamma_r.
+\]
+By \cref{eq:splice-minimal-compatibility}, the regraded maps
+\[
+\susp^{-(r - 1)d}R_r \longrightarrow \susp^{-(r - 1)d}D_r
+\]
+commute with the stabilization maps.
+
+\subsubsection{Stabilization}
+
+Passing to colimits gives an equivariant chain map
+\begin{equation}\label{eq:splice-to-stable-minimal-dual}
+	\Gamma \colon \operatorname{St}_{\mathrm{sp}}(G) \longrightarrow W_{\mathrm{st}}^\vee.
+\end{equation}
+Composing with \cref{eq:stable-dual-to-complete-dual} gives the required map
+\begin{equation}\label{eq:splice-to-complete-minimal-dual}
+	\operatorname{St}_{\mathrm{sp}}(G) \xrightarrow{\ \Gamma\ } W_{\mathrm{st}}^\vee \longrightarrow \widehat W^\vee.
+\end{equation}

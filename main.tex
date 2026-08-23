@@ -1,10 +1,11 @@
 % Current manuscript.
 \documentclass{amsart}
-\input{auxy/style}
-\input{auxy/usualcmds}
-\input{auxy/commands}
-\input{auxy/packages}
-\addbibresource{auxy/bibliography.bib}
+\input{aux/packages}
+\input{aux/style}
+\input{aux/usualcmds}
+\input{aux/commands}
+\addbibresource{aux/usualpapers.bib}
+\addbibresource{aux/bibliography.bib}
 
 \title[]{New formulas for cup-\((p,i)\) products and fast computation of Steenrod operations with \texttt{fastop}}
 \author{Federico Cantero-Mor\'an}
@@ -19,9 +20,12 @@
 %	\maketitle
 	\tableofcontents
 
-	\input{sec/first}
+%	\input{sec/first} % This is very stable
+%	\input{sec/first_claude} % this bad ingnore
 %	\input{sec/explicit}
 %	\input{sec/second}
+	\input{sec/third}
+
 %		\input{sec/aug5.tex}
 %	\input{sec/aug7.tex}
 

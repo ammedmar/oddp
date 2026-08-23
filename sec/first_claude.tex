@@ -1,0 +1,545 @@
+\section{Alexander--Eilenberg--Zilber cooperads}
+
+Throughout this section, \((\Ch, \ot, \Z)\) denotes the closed symmetric monoidal category of chain complexes of abelian groups, \(\Ch^\pf\) its full monoidal subcategory of bounded complexes of finitely generated projective abelian groups, and \((-)^\vee\) the linear duality functor \(\Hom_\Z(-, \Z)\).
+
+\claude{%
+	\subsection{Conventions}\label{ss:conventions}
+
+	Every sign in this section is calibrated against the following three choices, which we therefore record explicitly.
+
+	\begin{enumerate}
+		\item
+		\emph{Grading.}
+		All complexes are homologically graded, so that differentials lower degree by one.
+		For a graded module \(V\), the dual \(V^\vee\) is graded by \((V^\vee)_{-n} \defeq (V_n)^\vee\), and the canonical isomorphism \((V \ot W)^\vee \cong V^\vee \ot W^\vee\) valid in \(\Ch^\pf\) is normalized by
+		\[
+		\langle f \ot g,\, v \ot w \rangle = (-1)^{\lvert g \rvert \lvert v \rvert} f(v)\, g(w).
+		\]
+
+		\item
+		\emph{Suspension.}
+		We set \((\susp V)_n \defeq V_{n-1}\), writing \(\susp v\) for the element of \(\susp V\) corresponding to \(v \in V\), and
+		\[
+		d_{\susp V}(\susp v) \defeq -\susp(dv).
+		\]
+		Equivalently \(\susp = \Z[1] \ot -\), where \(\Z[1]\) is concentrated in degree \(1\) with zero differential.
+		The desuspension \(\susp^{-1}\) is normalized so that \(\susp\susp^{-1} = \id\).
+
+		\item
+		\emph{Duality of maps.}
+		For a homogeneous map \(f\) we set \(f^\vee(\phi) \defeq (-1)^{\lvert f \rvert \lvert \phi \rvert} \phi \circ f\), so that \((-)^\vee\) is a chain map and \(d_{V^\vee} = (d_V)^\vee\).
+	\end{enumerate}
+
+	We reserve the decoration \(\mathring{(-)}\) for \emph{preduals}: an object \(\mathring X\) is always accompanied by a natural isomorphism \(X \cong \mathring X^\vee\), never by one in the opposite direction.
+	The distinction is not cosmetic.
+	The functors \(N\) and \(\pN\) are objectwise finite free, so \(\pN \cong N^\vee\) as well; but the operadic objects built from them are coends, and there the two directions genuinely differ, as recorded in \cref{rem:dual-not-invertible}.
+}
+
+\subsection{Augmented simplices and chains}
+
+\subsubsection{The category \(\simplex_a\)}\label{ss:augmented simplex category}
+
+The augmented simplex category \(\simplex_a\) has objects the ordered sets \(\overline n \defeq \set{1, \dots, n}\), for \(n \geq 0\), and order-preserving maps.
+It contains the initial object \(\overline 0 = \emptyset\) and receives the fully faithful functor
+\[
+j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n + 1}.
+\]
+Ordinal sum, \(\overline n \ast \overline m = \overline{n + m}\), makes it into a strict monoidal category with unit \(\overline 0\).
+
+Given a monoidal category \((\cV, \ot, \bI)\), evaluation at \(\overline 1\) induces an equivalence between the category of strong monoidal functors \(\simplex_a \to \cV\) and monoidal natural transformations, and the category of monoids in~\(\cV\).
+This is the statement that \(\simplex_a\) is the free monoidal category on a monoid; see \cite[VII.5]{MacLane-CWM}.
+\claude{%
+	This is the statement that \(\simplex_a\) is the free monoidal category on a monoid; see \cite[VII.5]{MacLane-CWM}.
+	We stress that both the objects and the morphisms of the source category must be taken monoidal: it is only for monoidal natural transformations that the value at \(\overline 1\) determines the transformation, by the coherence isomorphisms \(F(\overline n) \cong F(\overline 1)^{\ot n}\).
+
+	The commutative refinement requires a corresponding care.
+	It is \emph{not} true that commutative monoids in \(\cV\) correspond to commutative monoids in \(\Fun(\simplex_a, \cV)\) for the objectwise tensor product: the latter category is simply \(\Fun(\simplex_a, \mathrm{CMon}(\cV))\), which is much larger.
+	Nor does the Day convolution repair this, since \(\simplex_a\) is not symmetric monoidal.
+	The correct statement is the following.
+
+	\begin{lemma}\label{lem:commutative-classification}
+		Let \(\cV\) be symmetric monoidal.
+		Evaluation at \(\overline 1\) restricts to an equivalence between the category of strong monoidal functors \(\simplex_a \to \cV\) whose classifying monoid is commutative, and the category of commutative monoids in \(\cV\).
+	\end{lemma}
+
+	\begin{proof}
+		Commutativity is a condition, not a structure, so this is immediate from the classification of strong monoidal functors together with the observation that the multiplication of \(F\) at \(\overline 1\) is \(F(\overline 2 \to \overline 1)\), and that the symmetry \(\overline 1 \ast \overline 1 \cong \overline 1 \ast \overline 1\) of \(\cV\) is carried to it by the coherence isomorphisms.
+	\end{proof}
+
+	Dually, cocommutative comonoids in \(\cV\) correspond to strong monoidal functors \(\simplex_a^\op \to \cV\) with cocommutative classifying comonoid.
+}
+
+\subsubsection{The functor \(\Na\)}
+
+Consider the exterior algebra
+\[
+A \defeq \bigl(\Lambda_\Z(x), dx = 1\bigr), \qquad \lvert x \rvert = 1.
+\]
+The augmented cosimplicial algebra
+\[
+\Na \colon \simplex_a \longrightarrow \Ch^\pf
+\]
+is the strong monoidal functor classified by \(A\).
+We denote its structure maps by
+\[
+\mu_a \colon \Na \ot \Na \longrightarrow \Na,
+\qquad
+\eta_a \colon \underline{\Z} \longrightarrow \Na.
+\]
+
+\claude{%
+	\begin{remark}\label{rem:orientation-Na}
+		It is useful to keep in mind what \(\Na\) is on the image of \(j\).
+		Write \(\wN[n]\) for the augmented simplicial chain complex of the standard simplex \(\Delta^n\), so that \(\wN[n]_{-1} = \Z\) is generated by the empty face.
+		Then
+		\[
+		\Phi \colon \susp \wN \xrightarrow{\ \cong\ } j^*\Na,
+		\qquad
+		\Phi\bigl(\susp[v_0 \dots v_{k-1}]\bigr) = (-1)^k\, x_{v_0 + 1} \wedge \dots \wedge x_{v_{k-1} + 1},
+		\]
+		is an isomorphism of cosimplicial chain complexes, where \(x_i \defeq 1^{\ot (i-1)} \ot x \ot 1^{\ot(n + 1 - i)}\).
+		The sign is forced by the suspension convention of \cref{ss:conventions}: since \(d(x_1 \wedge \dots \wedge x_k) = \sum_{j} (-1)^{j-1} x_1 \wedge \dots \widehat{x_j} \dots \wedge x_k\) reproduces the simplicial boundary without sign, the factor \((-1)^k\) is needed to absorb the sign in \(d_{\susp}\).
+		Under \(\Phi\) the product \(\mu_a\) is the union of faces with disjoint vertex sets, and \(0\) otherwise.
+	\end{remark}
+}
+
+\subsubsection{The Frobenius structure}
+
+The algebra \(A\) has the \(1\)-shifted Frobenius trace
+\[
+\tr_A \colon A \longrightarrow \susp \Z,
+\qquad
+\tr_A(1) = 0,
+\qquad
+\tr_A(x) = 1,
+\]
+\claude{the first value being forced by degree,}
+whose pairing induces
+\[
+\rD_A \colon A \xrightarrow{\ \cong\ } \susp A^\vee,
+\qquad
+b \longmapsto \tr_A(b \wedge -).
+\]
+The desuspended Frobenius isomorphism transfers to \(C \defeq \susp^{-1} A\) the cocommutative coalgebra structure on \(A^\vee\).
+
+\claude{%
+	Explicitly, writing \(\hat 1 \defeq \susp^{-1} 1\) and \(\hat x \defeq \susp^{-1} x\), the map
+	\[
+	\theta \defeq \susp^{-1}\rD_A \colon C \xrightarrow{\ \cong\ } A^\vee,
+	\qquad
+	\theta(\hat 1) = x^\vee,
+	\qquad
+	\theta(\hat x) = 1^\vee,
+	\]
+	has degree \(0\), so no Koszul sign intervenes in the transfer.
+	The resulting structure on \(C\) is
+	\begin{equation}\label{eq:C-structure}
+		d\hat x = -\hat 1,
+		\qquad
+		d\hat 1 = 0,
+		\qquad
+		\Delta_C(\hat x) = \hat x \ot \hat x,
+		\qquad
+		\Delta_C(\hat 1) = \hat 1 \ot \hat x + \hat x \ot \hat 1,
+		\qquad
+		\epsilon_C(\hat x) = 1,
+		\qquad
+		\epsilon_C(\hat 1) = 0,
+	\end{equation}
+	with \(\lvert \hat x \rvert = 0\) and \(\lvert \hat 1 \rvert = -1\).
+	We record for later use that these formulas are compatible: \(\Delta_C(d\hat x) = d\Delta_C(\hat x)\) holds on the nose.
+}
+
+\subsubsection{The functor \(\pN_a\)}
+
+The augmented simplicial coalgebra
+\[
+\pN_a \colon \simplex_a^\op \longrightarrow \Ch^\pf
+\]
+is the strong monoidal functor classified by \(C\).
+We denote its structure maps by
+\begin{equation}\label{eq:augmented-predual-coalgebra-object}
+	\mathring\Delta_a \colon \pN_a \longrightarrow \pN_a \ot \pN_a,
+	\qquad
+	\mathring\epsilon_a \colon \pN_a \longrightarrow \underline{\Z}.
+\end{equation}
+
+\claude{%
+	\begin{remark}\label{rem:word-model-augmented}
+		By \cref{eq:C-structure}, \(\pN_a(\overline n) = C^{\ot n}\) has basis the words \(w \in \set{\hat 1, \hat x}^n\), placed in degree \(-\lvert w \rvert_{\hat 1}\), where \(\lvert w \rvert_{\hat 1}\) counts the letters equal to \(\hat 1\).
+		The monoidal structure is concatenation of words.
+		The differential and coproduct are letterwise:
+		\[
+		d(w) = -\sum_{j \colon w_j = \hat x} (-1)^{\lvert w_{<j} \rvert_{\hat 1}}\, w[j \mapsto \hat 1],
+		\qquad
+		\mathring\Delta_a(w) = \sum_{S} \pm\, w' \ot w'',
+		\]
+		the second sum running over subsets \(S\) of the \(\hat 1\)-support of \(w\), with \(w'\) the word whose \(\hat 1\)-support is \(S\) and \(w''\) the word whose \(\hat 1\)-support is its complement in that support, and with the Koszul sign of the unshuffle.
+		Thus a word is a subset of \(\set{1, \dots, n}\), the coproduct is the splitting of that subset into two disjoint pieces, and \(\mathring\epsilon_a\) picks out the empty subset.
+		This is precisely the combinatorics dualizing the union-of-disjoint-faces product of \cref{rem:orientation-Na}.
+	\end{remark}
+}
+
+\subsubsection{The natural equivalence \(\rD_a\)}
+
+\claude{%
+	The isomorphism \(\rD_A\) intertwines the algebra structures of \(A\) and \(C^\vee\) exactly when the Frobenius pairing is graded symmetric, that is, when \(\tr_A(a \wedge b) = (-1)^{\lvert a \rvert \lvert b \rvert} \tr_A(b \wedge a)\).
+	This is not automatic from the definition of \(\rD_A\), and it is the only place where the specific form of \(\tr_A\) is used; here it holds because the sole nonvanishing pairing is \(\tr_A(1 \wedge x) = \tr_A(x \wedge 1) = 1\).
+}
+Consequently \(\rD_A\) is an isomorphism of commutative algebras
+\[
+\rD_A \colon A \xrightarrow{\ \cong\ } C^\vee
+\cong \susp A^\vee.
+\]
+\claude{%
+	To extend it we use the two-dimensional part of the classifying property of \cref{ss:augmented simplex category}: monoidal natural transformations between strong monoidal functors out of \(\simplex_a\) correspond to morphisms of the classifying monoids.
+	Concretely, the extension is \(\rD_a|_{\overline n} = \rD_A^{\ot n}\), and naturality need only be checked on the generating morphisms of \(\simplex_a\), where it is the multiplicativity and unitality of \(\rD_A\).
+}
+We thus obtain a natural isomorphism of commutative algebras
+\begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
+	\rD_a \colon \Na \xrightarrow{\ \cong\ } \pN_a^\vee.
+\end{equation}
+
+\subsubsection{A supergeometric remark}
+
+The graded algebra \(A = \Lambda_\Z(x)\) is the coordinate algebra of the odd affine line \(\mathbb A^{0|1}_\Z\).
+The translation-invariant odd vector field \(\partial_x\) defines the boundary of \(A\) as a chain complex.
+Thus the algebra sitting at the base of this subsection is the algebra of functions of the \(Q\)-manifold \((\mathbb A^{0|1}_\Z, \partial_x)\), with the trace \(\tr_A\) corresponding to Berezin integration
+\[
+\tr_A(f) = \int f(x)\, \delta x = (\partial_x f)(0),
+\]
+\claude{where \(\delta x\) denotes the Berezin measure, written so as not to collide with the differential \(dx = 1\).
+	In this language the \(1\)-shifted Frobenius structure of \(A\) is an odd Calabi--Yau, or \(\mathrm{P}_0\)-type, structure; this is the standard setting of the AKSZ construction \cite{AKSZ, Cattaneo-Schatz-supergeometry}, and it is what will eventually make cyclic refinements of the constructions below available.}
+
+\subsection{Ordinary chains}
+
+Recall the fully faithful functor \(j \colon \simplex \to \simplex_a\) from \cref{ss:augmented simplex category}.
+
+\subsubsection{The functor \(N\)}
+
+The usual cosimplicial chain complex \(N \colon \simplex \to \Ch^\pf\) is obtained by quotienting \(j^*\Na\) by its unit.
+More precisely, \(\susp N \cong \coker(\eta)\), where \(\eta \defeq j^*\eta_a\).
+Consequently, there is a short exact sequence
+\begin{equation}\label{eq:augmented-ordinary-chains}
+	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp N \longrightarrow 0.
+\end{equation}
+\claude{%
+	Under the isomorphism \(\Phi\) of \cref{rem:orientation-Na} this is the suspension of the short exact sequence relating augmented and unaugmented simplicial chains, and the identification \(\coker(\eta) \cong \susp N\) is given on the face \([v_0 \dots v_{k-1}]\) with \(k \geq 1\) by \(\susp[v_0 \dots v_{k-1}] \mapsto (-1)^k x_{v_0+1} \wedge \dots \wedge x_{v_{k-1}+1}\).
+	We note that \(N\) takes values in \(\Ch^\pf\), which is required for the constructions of \cref{ss:coendomorphism-cooperad}.
+}
+
+\subsubsection{The functor \(\pN\)}
+
+Restricting the counit \(\mathring\epsilon_a \colon \pN_a \longrightarrow \underline{\Z}\) along \(j\) gives a morphism of simplicial chain complexes
+\[
+\mathring\epsilon \defeq j^*\mathring\epsilon_a \colon j^*\pN_a \longrightarrow \underline{\Z}.
+\]
+Define \(\pN\) by
+\[
+\susp^{-1} \pN \defeq \ker(\mathring\epsilon),
+\]
+and denote the kernel inclusion by \(\mathring q\).
+Since \(\mathring\epsilon\) is objectwise surjective, there is a short exact sequence of simplicial chain complexes
+\begin{equation}\label{eq:augmented-ordinary-preduals}
+	0 \longrightarrow \susp^{-1} \pN \xrightarrow{\ \mathring q\ } j^*\pN_a \xrightarrow{\ \mathring\epsilon\ } \underline{\Z} \longrightarrow 0.
+\end{equation}
+
+\claude{%
+	\begin{remark}\label{rem:word-model-pN}
+		Combining with \cref{rem:word-model-augmented}, the complex \(\pN[n]\) has basis the words \(w \in \set{\hat 1, \hat x}^{n+1}\) with \(\lvert w \rvert_{\hat 1} \geq 1\), the word \(w\) sitting in degree \(1 - \lvert w \rvert_{\hat 1}\).
+		Equivalently, \(\pN[n]\) has basis the nonempty faces of \(\Delta^n\), a face with \(k\) vertices sitting in degree \(1 - k\), which is the expected description of \(N[n]^\vee\).
+		This word model is the reason for constructing \(\pN\) rather than dualizing \(N\): the ordinal sum of \(\simplex_a\) is visible as concatenation of words, whereas it is invisible on \(N^\vee\).
+	\end{remark}
+}
+
+\subsubsection{The natural equivalence \(\rD\)}
+
+All terms in \cref{eq:augmented-ordinary-preduals} are degreewise finite free, so its dual is exact.
+The natural isomorphism \(j^*\rD_a\) identifies this dual sequence with \cref{eq:augmented-ordinary-chains} on the first two terms:
+\[
+\begin{tikzcd}
+	0 \ar[r] &
+	\underline{\Z} \ar[r,"\eta"] \ar[d,"\cong"'] &
+	j^*\Na \ar[r,"q"] \ar[d,"j^*\rD_a"'] &
+	\susp N \ar[r] \ar[d,"\susp\rD", dashed] &
+	0\phantom{.}
+	\\
+	0 \ar[r] &
+	\underline{\Z}^\vee \ar[r,"\mathring\epsilon^\vee"'] &
+	j^*\pN_a^\vee \ar[r,"\mathring q^\vee"'] &
+	\susp \pN^\vee \ar[r] &
+	0.
+\end{tikzcd}
+\]
+The induced right vertical map is therefore an isomorphism.
+Desuspending it defines the natural isomorphism
+\begin{equation}\label{eq:cosimplicial-alexander-duality}
+	\rD \colon N \xrightarrow{\ \cong\ } \pN^\vee.
+\end{equation}
+
+\claude{%
+	\begin{remark}[Why ``Alexander'']\label{rem:alexander}
+		The pairing underlying \cref{eq:cosimplicial-alexander-duality} is the Frobenius pairing of \(A\), extended along ordinal sum.
+		This is exactly the mechanism of combinatorial Alexander duality.
+		Indeed, for a simplicial complex \(K\) on \(n+1\) vertices with Alexander dual \(K^\ast = \set{\sigma \subseteq \overline{n+1} \mid \overline{n+1} \setminus \sigma \notin K}\), the pairing \(\sigma \ot \tau \mapsto \tr_A(x_\sigma \wedge x_\tau)\) is perfect on complementary faces and induces
+		\[
+		\widetilde H_i(K^\ast) \cong \widetilde H^{\,n - i - 2}(K),
+		\]
+		see \cite{Eagon-Reiner, Miller-Sturmfels, Bjorner-Tancer}.
+		The functor \(\pN\) is the ``dual complex'' side of this correspondence made functorial in \(\simplex\), which is the reason for the name attached to the cooperads of \cref{ss:AEZ}.
+		It would be worth recording a precise statement recovering the displayed isomorphism from \cref{eq:augmented-cosimplicial-alexander-duality}; we do not need it below.
+	\end{remark}
+}
+
+\subsection{Enriched functor categories}
+
+Let \(\cC\) be a small category, for us either \(\simplex_a\), \(\simplex\), or their opposites.
+We work over \(\Ch\), but most constructions below are available in any complete and cocomplete closed symmetric monoidal category.
+
+\subsubsection{Chain complexes of \(\cC\)-modules}
+
+Following \cite{Mitchell-rings-several-objects}, the linearization \(\Z[\cC]\) is a preadditive category, or ring with several objects.
+Every functor \(\cC \to \Mod\) extends uniquely to an additive functor \(\Z[\cC] \to \Mod\), that is, to a left \(\Z[\cC]\)-module.
+Moreover, there is a natural identification
+\[
+\Ch\bigl(\Fun(\cC,\Mod)\bigr) \cong \Fun(\cC,\Ch).
+\]
+We therefore write
+\[
+\Ch(\cC) \defeq \Fun(\cC,\Ch)
+\]
+and regard its objects as chain complexes of left \(\cC\)-modules; right \(\cC\)-modules are objects of \(\Ch(\cC^\op)\).
+
+\subsubsection{Enrichment}
+
+Since \(\Ch\) is enriched over itself and \(\cC\) is enriched over \(\Ch\) via its linearization \(\Z[\cC]\), the functor category \(\Ch(\cC)\) inherits a canonical \(\Ch\)-enrichment.
+For \(L, M \in \Ch(\cC)\), use the end construction to define the chain complex
+\[
+\Hom_\cC(L,M) \defeq \int_{c\in\cC}\Hom(L^c,M^c).
+\]
+
+\subsubsection{Symmetric monoidal structure}
+
+The objectwise tensor product
+\[
+(L \ot M)^c \defeq L^c \ot M^c
+\]
+with unit the constant functor \(\underline{\Z}\) makes \(\Ch(\cC)\) into a symmetric monoidal \(\Ch\)-enriched category.
+The symmetry, associativity, and unit maps are inherited objectwise from \(\Ch\).
+
+\subsubsection{Balanced tensor product}
+
+For \(R \in \Ch(\cC^\op)\) and \(L \in \Ch(\cC)\), define their balanced tensor product by the coend
+\[
+R \ot_\cC L \defeq \int^{c\in\cC} R_c \ot L^c.
+\]
+This is the categorical analogue of the tensor product of a right and a left module over a ring.
+
+\subsubsection{Linear duality}
+
+For any \(M \in \Ch(\cC)\), objectwise linear duality defines \(M^\vee \in \Ch(\cC^\op)\).
+Thus linear duality exchanges left and right \(\cC\)-modules.
+
+For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), the Hom--tensor adjunction in \(\Ch\) induces natural isomorphisms
+\begin{equation}\label{eq:coend-hom-duality}
+	\Hom_\cC(L,R^\vee) \cong (R \ot_\cC L)^\vee \cong \Hom_{\cC^\op}(R,L^\vee).
+\end{equation}
+
+\claude{%
+	\begin{remark}\label{rem:dual-not-invertible}
+		The isomorphisms \cref{eq:coend-hom-duality} run in one direction only.
+		Even when \(L\) and \(R\) are objectwise finite free, the coend \(R \ot_\cC L\) is typically a countable direct sum, so \((R \ot_\cC L)^{\vee\vee} \not\cong R \ot_\cC L\) and the end \(\Hom_\cC(L, R^\vee)\) has no predual reason to be dualizable.
+		Consequently one may pass from cooperads to operads by dualizing, but not conversely, which is why the objects of \cref{ss:AEZ} are constructed as coends from the outset.
+	\end{remark}
+}
+
+\subsubsection{A remark on totalizations}\label{ss:totalizations}
+
+We situate the above constructions in perhaps a more familiar language when \(\cC = \simplex\).
+
+For \(R \colon \simplex^\op \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(N_\Ch R\) whose horizontal differential lowers simplicial degree.
+There is a natural isomorphism
+\begin{equation}\label{eq:coend-direct-sum-totalization}
+	R \ot_\simplex N \cong \Tot^\oplus(N_\Ch R) \quad\text{where}\quad \Tot^\oplus(N_\Ch R)_m = \bigoplus_{n \geq 0} (N_\Ch R)_{n, m - n}.
+\end{equation}
+
+For \(L \colon \simplex \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(N^\Ch L\) whose horizontal differential raises cosimplicial degree.
+There is similarly a natural isomorphism
+\begin{equation}\label{eq:end-product-totalization}
+	\Hom_\simplex(N, L) \cong \Tot^\Pi(N^\Ch L) \quad\text{where}\quad \Tot^\Pi(N^\Ch L)_m = \prod_{n \geq 0} (N^\Ch L)^n_{m + n}.
+\end{equation}
+Thus coends against \(N\) realize direct-sum totalization, whereas ends out of \(N\) realize product totalization.
+\claude{Compare \cite[Ch.~8]{Weibel-homological-algebra} for the Dold--Kan comparison of bicomplexes, \cite[X.6]{Bousfield-Kan} for \(\Tot^\Pi\), and \cite[IX.6]{MacLane-CWM} for the coend paradigm of which \cref{eq:coend-direct-sum-totalization} is an instance.}
+
+\subsection{Operadic structures}
+
+\subsubsection{The coendomorphism operad}
+
+Let \(\cV\) be a closed symmetric monoidal category and \(V\) one of its objects.
+For \(r \geq 1\), let
+\[
+\coEnd_V(r) \defeq \Hom(V, V^{\ot r})
+\]
+with the canonical right \(\Sym_r\)-action.
+The partial compositions
+\[
+f \circ_i g = \bigl(\mathrm{id}^{\otimes(i-1)} \otimes g \otimes \mathrm{id}^{\otimes(r-i)}\bigr) \circ f
+\]
+together with the unit \(\id_V\) make \(\coEnd_V\) into an operad in \(\cV\); see \cite{Markl-Shnider-Stasheff, Loday-Vallette}.
+
+\claude{%
+	We work throughout with operads and cooperads concentrated in arities \(r \geq 1\), that is, with reduced (co)operads.
+	One may include arity \(0\), where \(\coEnd_V(0) = \Hom(V, \bI)\) is the augmentation in the cases of interest, at the cost of extra bookkeeping that plays no role below.
+
+	\begin{definition}\label{def:coend-operad-functor}
+		For \(M \in \Ch(\cC)\) and \(r \geq 1\), let
+		\[
+		\coEnd_M(r) \defeq \Hom_\cC(M, M^{\ot r}) = \int_{c \in \cC}\Hom(M^c, (M^c)^{\ot r}).
+		\]
+	\end{definition}
+
+	This is an operad in \(\Ch\), not in \(\Ch(\cC)\), and it is not an instance of the previous definition, since \(\Ch(\cC)\) with the objectwise tensor product is not closed in general.
+	That the formula for \(\circ_i\) makes sense is the observation that if \(g\) is a natural transformation then so is \(\id^{\ot(i-1)} \ot g \ot \id^{\ot(r-i)}\), the tensor product in \(\Ch(\cC)\) being objectwise; the operad axioms are then inherited objectwise.
+}
+
+\subsubsection{The coendomorphism cooperad}\label{ss:coendomorphism-cooperad}
+
+For \(V\) an object in \(\Ch^\pf\) and \(r \geq 1\), let
+\[
+\coEnd^{\mathrm c}_V(r) \defeq  (V^\vee)^{\ot r} \ot V
+\]
+with the \claude{right \(\Sym_r\)-action obtained from the left action on \((V^\vee)^{\ot r}\) dual to the right action on \(V^{\ot r}\), by the usual conversion \(\sigma \cdot - \mapsto - \cdot \sigma^{-1}\)}.
+There is a canonical isomorphism
+\[
+\coEnd^{\mathrm c}_V \cong \coEnd^\vee_V
+\]
+making it into a cooperad in \(\Ch\).
+
+\medskip
+For \(M \colon \cC \to \Ch^\pf\) and \(r \geq 1\), let
+\[
+\coEnd^{\mathrm c}_M(r) \defeq  (M^\vee)^{\ot r} \ot_\cC M
+\]
+with the canonical right \(\Sym_r\)-action.
+\claude{%
+	We write \(\iota_c \colon (M^\vee_c)^{\ot r} \ot M^c \to \coEnd^{\mathrm c}_M(r)\) for the structure maps of the coend and \(\coev_c \colon \Z \to M^c \ot M^\vee_c\) for the coevaluation of the dualizable object \(M^c\).
+
+	\begin{lemma}\label{lem:cooperad-structure}
+		For \(r, s \geq 1\) and \(1 \leq i \leq r\), the assignment
+		\[
+		\Delta_i\bigl(\iota_c(\phi_1 \ot \dots \ot \phi_{r+s-1} \ot m)\bigr)
+		= \sum_\alpha \pm\, \iota_c\bigl(\phi_1 \ot \dots \ot \phi_{i-1} \ot e^\alpha_c \ot \phi_{i+s} \ot \dots \ot \phi_{r+s-1} \ot m\bigr)
+		\ot \iota_c\bigl(\phi_i \ot \dots \ot \phi_{i+s-1} \ot e_{c,\alpha}\bigr),
+		\]
+		where \(\coev_c = \sum_\alpha e_{c,\alpha} \ot e^\alpha_c\) and the sign is the Koszul sign of the rearrangement of the graded factors, is well defined and makes \(\coEnd^{\mathrm c}_M\) into a cooperad in \(\Ch\) with
+		\[
+		(\coEnd^{\mathrm c}_M)^\vee \cong \coEnd_M.
+		\]
+	\end{lemma}
+
+	\begin{proof}
+		Only well-definedness requires argument; the counital, coassociativity, and equivariance axioms then hold because they hold objectwise and \(\iota_c\) is epimorphic in the relevant sense.
+		The point is that the coevaluation is \emph{not} natural in \(c\), so the objectwise structure does not by itself descend to the coend.
+		What does hold is the dinaturality statement: for \(f \colon c \to c'\) in \(\cC\),
+		\begin{equation}\label{eq:coev-dinatural}
+			(M^f \ot \id) \circ \coev_c = (\id \ot M^\vee_f) \circ \coev_{c'} \colon \Z \longrightarrow M^{c'} \ot M^\vee_c,
+		\end{equation}
+		as one checks by expanding both sides in bases and comparing with the matrix of \(M^f\).
+
+		Now let \(f \colon c \to c'\), let \(\psi_1, \dots, \psi_{r+s-1} \in M^\vee_{c'}\), and let \(m \in M^c\).
+		The coend relation reads \(\iota_{c'}(\psi_1 \ot \dots \ot \psi_{r+s-1} \ot M^f m) = \iota_c(M^\vee_f \psi_1 \ot \dots \ot M^\vee_f \psi_{r+s-1} \ot m)\).
+		Apply the displayed formula at \(c'\) to the left-hand side.
+		Using the coend relation along \(f\) in the first tensor factor and \cref{eq:coev-dinatural} to move \(M^f\) from the second factor onto the covector produced by the coevaluation in the first, one obtains the formula at \(c\) applied to the right-hand side.
+		The two occurrences of the index \(c\), one in each output factor, are what makes this cancellation possible; the argument fails for a coevaluation inserted into a single factor.
+
+		The final isomorphism is \cref{eq:coend-hom-duality} applied to \(L = M\) and \(R = (M^\vee)^{\ot r}\).
+	\end{proof}
+
+	By \cref{rem:dual-not-invertible}, the isomorphism \((\coEnd^{\mathrm c}_M)^\vee \cong \coEnd_M\) has no converse: for \(\cC = \simplex\) the coend is a countable direct sum and \(\coEnd_M\) is not dualizable.
+}
+
+\subsubsection{Eilenberg--Zilber operads and cooperads}
+
+The Eilenberg--Zilber operad and its augmented version are the coendomorphism operads
+\[
+\coEnd_N \qquad\text{and}\qquad
+\coEnd_{N_a}
+\]
+\claude{in the sense of \cref{def:coend-operad-functor}}.
+Similarly, the Eilenberg--Zilber cooperads are
+\[
+\coEnd^{\mathrm c}_N \qquad\text{and}\qquad
+\coEnd^{\mathrm c}_{N_a}.
+\]
+
+\claude{%
+	\begin{remark}[The name]\label{rem:EZ-name}
+		The name is justified by density.
+		Since \(N_*\) is the left Kan extension of \(N \colon \simplex \to \Ch\) along the Yoneda embedding, restriction to representables is an isomorphism
+		\[
+		\mathrm{Nat}\bigl(N_*(-), N_*(-)^{\ot r}\bigr) \cong \Hom_\simplex(N, N^{\ot r}) = \coEnd_N(r),
+		\]
+		between natural operations on the chains of simplicial sets and the end above.
+		In particular \(\coEnd_N\) is the operad governing the Eilenberg--Zilber and Alexander--Whitney maps, and it acts on the chains of every simplicial set; it is the operad shown to be \(E_\infty\) in \cite{McClure-Smith, Berger-Fresse}.
+	\end{remark}
+
+	\begin{remark}[Augmented versus unaugmented]\label{rem:augmented-vs-not}
+		The two versions are related, but not by an isomorphism, and the comparison is worth stating.
+		Restriction along \(j\) gives a monomorphism of operads
+		\[
+		j^* \colon \coEnd_{N_a} \lhook\joinrel\longrightarrow \coEnd_{j^*\Na},
+		\]
+		injective because a natural transformation is determined at \(\overline 0\) by naturality along \(\overline 0 \to \overline 1\) together with the injectivity of \(\eta^{\ot r}\).
+		Its image consists of the ``unital'' operations, those compatible with the augmentation.
+		By contrast, \(\coEnd_{j^*\Na}\) and \(\coEnd_N\) are \emph{not} isomorphic, since \(j^*\Na \cong \susp\wN\) rather than \(\susp N\); the comparison between them is induced by the short exact sequence \cref{eq:augmented-ordinary-chains} and is not itself a morphism of operads in any evident way.
+		We use the augmented version only as a bookkeeping device for the monoidal structure and will not need this comparison.
+	\end{remark}
+}
+
+\subsubsection{Alexander--Eilenberg--Zilber cooperads}\label{ss:AEZ}
+
+For \(r \geq 1\), let
+\[
+\pNat(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad
+\pNat_a(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a
+\]
+with the canonical right \(\Sym_r\)-action.
+\claude{%
+	Alexander duality identifies \(\pN\) with \(N^\vee\) and \(\pN_a\) with \(N_a^\vee\); indeed \cref{eq:cosimplicial-alexander-duality} gives \(N \cong \pN^\vee\), and since \(\pN\) is objectwise finite free this dualizes back to \(\pN \cong N^\vee\), and likewise in the augmented case.
+	Applying \(- \ot_\simplex N\) we obtain isomorphisms of \(\Sym_r\)-modules
+	\begin{equation}\label{eq:AEZ-transfer}
+		\rD^{\ot r} \ot_\simplex \id_N \colon \pNat(r) \xrightarrow{\ \cong\ } \coEnd^{\mathrm c}_N(r),
+		\qquad
+		\rD_a^{\ot r} \ot_{\simplex_a} \id_{N_a} \colon \pNat_a(r) \xrightarrow{\ \cong\ } \coEnd^{\mathrm c}_{N_a}(r).
+	\end{equation}
+
+	\begin{definition}\label{def:AEZ}
+		The \emph{Alexander--Eilenberg--Zilber cooperad} \(\pNat\), and its augmented version \(\pNat_a\), are the collections above equipped with the cooperad structure transported from \cref{lem:cooperad-structure} along \cref{eq:AEZ-transfer}.
+	\end{definition}
+
+	Dualizing and using \cref{lem:cooperad-structure} we obtain the following, which is the form in which the construction will be used.
+
+	\begin{proposition}\label{prop:AEZ-dual}
+		There is an isomorphism of operads \(\pNat^\vee \cong \coEnd_N\), and similarly in the augmented case.
+	\end{proposition}
+
+	At the level of underlying objects, \cref{def:AEZ} produces nothing new.
+	Its content is that \(\pNat\) admits a description in which the simplicial and monoidal structures are manifest, which we now record; the passage through \(\coEnd^{\mathrm c}_N\) is what identifies this description with the Eilenberg--Zilber operations.
+
+	\begin{proposition}\label{prop:AEZ-combinatorial}
+		Let \(r \geq 1\).
+		Under \cref{eq:coend-direct-sum-totalization}, the complex \(\pNat(r)\) is the direct-sum totalization of the bicomplex whose \(n\)-th column is spanned by the \(r \times (n+1)\) matrices with entries in \(\set{\hat 1, \hat x}\) no row of which is constantly \(\hat x\), the matrix \(W\) contributing in internal degree \(r - \lvert W \rvert_{\hat 1}\), modulo the normalization by degenerate elements.
+		The codecomposition \(\Delta_i\) is given by row insertion: the coevaluation of \cref{lem:cooperad-structure} inserts a new row in position \(i\) of the first factor, and the rows \(i, \dots, i+s-1\) of \(W\) become the second factor, the column index \(n\) being shared between the two factors.
+	\end{proposition}
+
+	\begin{proof}
+		The description of the columns is \cref{rem:word-model-pN} applied \(r\) times, together with \cref{eq:coend-direct-sum-totalization}; the shared column index is the coend variable.
+		The description of \(\Delta_i\) is \cref{lem:cooperad-structure} rewritten in this basis, the sign being the Koszul sign of the rearrangement.
+	\end{proof}
+
+	\begin{remark}\label{rem:matrix-model}
+		\cref{prop:AEZ-combinatorial} is the point of contact with the incidence-matrix models of \(E_\infty\)-structures: an \(r \times (n+1)\) binary matrix is a family of \(r\) faces of \(\Delta^n\), and the cooperadic codecomposition is the operation of splitting such a family along a row block.
+		The comparison with the surjection and Barratt--Eccles presentations of \cite{McClure-Smith, Berger-Fresse} passes through this model.
+		We do not develop the comparison here.
+	\end{remark}
+}
