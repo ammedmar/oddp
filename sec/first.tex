@@ -56,18 +56,18 @@ b \longmapsto \tr_A(b \wedge -).
 \]
 The desuspended Frobenius isomorphism transfers to \(C \defeq \susp^{-1} A\) the cocommutative coalgebra structure on \(A^\vee\).
 
-\subsubsection{The functor \(\pN_a\)}
+\subsubsection{The functor \(\pNa\)}
 
 The augmented simplicial coalgebra
 \[
-\pN_a \colon \simplex_a^\op \longrightarrow \Ch^\pf
+\pNa \colon \simplex_a^\op \longrightarrow \Ch^\pf
 \]
 is the strong monoidal functor classified by \(C\).
 We denote its structure maps by
 \begin{equation}\label{eq:augmented-predual-coalgebra object}
-	\mathring\Delta_a \colon \pN_a \longrightarrow \pN_a \ot \pN_a,
+	\mathring\Delta_a \colon \pNa \longrightarrow \pNa \ot \pNa,
 	\qquad
-	\mathring\epsilon_a \colon \pN_a \longrightarrow \underline{\Z}.
+	\mathring\epsilon_a \colon \pNa \longrightarrow \underline{\Z}.
 \end{equation}
 
 \subsubsection{The natural equivalence \(\rD_a\)}
@@ -79,7 +79,7 @@ By construction, \(\rD_A\) is an isomorphism of commutative algebras
 \]
 The classifying property of \(\simplex_a\) therefore extends it uniquely to an isomorphism of commutative algebras
 \begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
-	\rD_a \colon \Na \xrightarrow{\ \cong\ } \pN_a^\vee.
+	\rD_a \colon \Na \xrightarrow{\ \cong\ } \pNa^\vee.
 \end{equation}
 
 \subsubsection{A supergeometric remark}
@@ -95,20 +95,20 @@ Thus the algebra sitting at the base of this subsection is the algebra of functi
 
 Recall the fully faithful functor \(j \colon \simplex \to \simplex_a\) from \cref{ss:augmented simplex category}.
 
-\subsubsection{The functor \(N\)}
+\subsubsection{The functor \(\N\)}
 
-The usual cosimplicial chain complex \(N \colon \simplex \to \Ch\) is obtained by quotienting \(j^*\Na\) by its unit.
-More precisely, \(\susp N \cong \coker(\eta)\), where \(\eta \defeq j^*\eta_a\).
+The usual cosimplicial chain complex \(\N \colon \simplex \to \Ch\) is obtained by quotienting \(j^*\Na\) by its unit.
+More precisely, \(\susp \N \cong \coker(\eta)\), where \(\eta \defeq j^*\eta_a\).
 Consequently, there is a short exact sequence
 \begin{equation}\label{eq:augmented-ordinary-chains}
-	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp N \longrightarrow 0.
+	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp \N \longrightarrow 0.
 \end{equation}
 
 \subsubsection{The functor \(\pN\)}
 
-Restricting the counit \(\mathring\epsilon_a \colon \pN_a \longrightarrow \underline{\Z}\) along \(j\) gives a morphism of simplicial chain complexes
+Restricting the counit \(\mathring\epsilon_a \colon \pNa \longrightarrow \underline{\Z}\) along \(j\) gives a morphism of simplicial chain complexes
 \[
-\mathring\epsilon \defeq j^*\mathring\epsilon_a \colon j^*\pN_a \longrightarrow \underline{\Z}.
+\mathring\epsilon \defeq j^*\mathring\epsilon_a \colon j^*\pNa \longrightarrow \underline{\Z}.
 \]
 Define \(\pN\) by
 \[
@@ -117,7 +117,7 @@ Define \(\pN\) by
 and denote the kernel inclusion by \(\mathring q\).
 Since \(\mathring\epsilon\) is objectwise surjective, there is a short exact sequence of simplicial chain complexes
 \begin{equation}\label{eq:augmented-ordinary-preduals}
-	0 \longrightarrow \susp^{-1} \pN \xrightarrow{\ \mathring q\ } j^*\pN_a \xrightarrow{\ \mathring\epsilon\ } \underline{\Z} \longrightarrow 0.
+	0 \longrightarrow \susp^{-1} \pN \xrightarrow{\ \mathring q\ } j^*\pNa \xrightarrow{\ \mathring\epsilon\ } \underline{\Z} \longrightarrow 0.
 \end{equation}
 
 \subsubsection{The natural equivalence \(\rD\)}
@@ -129,12 +129,12 @@ The natural equivalence \(j^*\rD_a\) identifies this dual sequence with \cref{eq
 	0 \ar[r] &
 	\underline{\Z} \ar[r,"\eta"] \ar[d,"\cong"'] &
 	j^*\Na \ar[r,"q"] \ar[d,"j^*\rD_a"'] &
-	\susp N \ar[r] \ar[d,"\susp\rD", dashed] &
+	\susp \N \ar[r] \ar[d,"\susp\rD", dashed] &
 	0\phantom{.}
 	\\
 	0 \ar[r] &
 	\underline{\Z}^\vee \ar[r,"\mathring\epsilon^\vee"'] &
-	j^*\pN_a^\vee \ar[r,"\mathring q^\vee"'] &
+	j^*\pNa^\vee \ar[r,"\mathring q^\vee"'] &
 	\susp \pN^\vee \ar[r] &
 	0.
 \end{tikzcd}
@@ -142,7 +142,7 @@ The natural equivalence \(j^*\rD_a\) identifies this dual sequence with \cref{eq
 The induced right vertical map is therefore an isomorphism.
 Desuspending it defines the natural equivalence
 \begin{equation}\label{eq:cosimplicial-alexander-duality}
-	\rD \colon N \xrightarrow{\ \cong\ } \pN^\vee.
+	\rD \colon \N \xrightarrow{\ \cong\ } \pN^\vee.
 \end{equation}
 
 \subsection{Enriched functor categories}
@@ -203,18 +203,18 @@ For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), the Hom--tensor adjunction in
 
 We situate the above constructions in perhaps a more familiar language when \(\cC = \simplex\).
 
-For \(R \colon \simplex^\op \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(N_\Ch R\) whose horizontal differential lowers simplicial degree.
+For \(R \colon \simplex^\op \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(\N_\Ch R\) whose horizontal differential lowers simplicial degree.
 There is a natural isomorphism
 \begin{equation}\label{eq:coend-direct-sum-totalization}
-	R \ot_\simplex N \cong \Tot^\oplus(N_\Ch R) \quad\text{where}\quad \Tot^\oplus(N_\Ch R)_m = \bigoplus_{n \geq 0} (N_\Ch R)_{n, m - n}.
+	R \ot_\simplex \N \cong \Tot^\oplus(\N_\Ch R) \quad\text{where}\quad \Tot^\oplus(\N_\Ch R)_m = \bigoplus_{n \geq 0} (\N_\Ch R)_{n, m - n}.
 \end{equation}
 
-For \(L \colon \simplex \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(N^\Ch L\) whose horizontal differential raises cosimplicial degree.
+For \(L \colon \simplex \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(\N^\Ch L\) whose horizontal differential raises cosimplicial degree.
 There is similarly a natural isomorphism
 \begin{equation}\label{eq:end-product-totalization}
-	\Hom_\simplex(N, L) \cong \Tot^\Pi(N^\Ch L) \quad\text{where}\quad \Tot^\Pi(N^\Ch L)_m = \prod_{n \geq 0} (N^\Ch L)^n_{m + n}.
+	\Hom_\simplex(\N, L) \cong \Tot^\Pi(\N^\Ch L) \quad\text{where}\quad \Tot^\Pi(\N^\Ch L)_m = \prod_{n \geq 0} (\N^\Ch L)^n_{m + n}.
 \end{equation}
-Thus coends against \(N\) realize direct-sum totalization, whereas ends out of \(N\) realize product totalization.
+Thus coends against \(\N\) realize direct-sum totalization, whereas ends out of \(\N\) realize product totalization.
 
 \subsection{Operadic structures}
 
@@ -236,52 +236,97 @@ together with the unit \(\id_V\) make \(\coEnd_V\) into an operad in \(\cV\).
 
 For \(V\) an object in \(\Ch^\pf\) and \(r \geq 1\), let
 \[
-\coEnd^{\mathrm c}_V(r) \defeq  (V^\vee)^{\ot r} \ot V
+\coEnd^\co_V(r) \defeq  (V^\vee)^{\ot r} \ot V
 \]
 with the canonical right \(\Sym_r\)-action.
 There is a canonical isomorphism
 \[
-\coEnd^{\mathrm c}_V \cong \coEnd^\vee_V
+\coEnd^\co_V \cong \coEnd^\vee_V
 \]
 making it into a cooperad in \(\Ch\).
 
 \medskip
 For \(M \colon \cC \to \Ch^\pf\) and \(r \geq 1\), let
 \[
-\coEnd^{\mathrm c}_M(r) \defeq  (M^\vee)^{\ot r} \ot_\cC M
+\coEnd^\co_M(r) \defeq  (M^\vee)^{\ot r} \ot_\cC M
 \]
 with the canonical right \(\Sym_r\)-action.
-The cooperad structure on \(\coEnd^{\mathrm c}_{M^{c}}\) for every \(c \in \cC\) makes \(\coEnd_M^{\mathrm c}\) into a cooperad in \(\Ch\) satisfying
+The cooperad structure on \(\coEnd^\co_{M^{c}}\) for every \(c \in \cC\) makes \(\coEnd_M^\co\) into a cooperad in \(\Ch\) satisfying
 \[
-(\coEnd_M^{\mathrm c})^\vee \cong \coEnd_M.
+(\coEnd_M^\co)^\vee \cong \coEnd_M.
 \]
 
 \subsubsection{Alexander--Eilenberg--Zilber cooperads}
 
 The Eilenberg--Zilber operad and its augmented version are the coendomorphism operads
 \[
-\coEnd_N \qquad\text{and}\qquad
-\coEnd_{N_a}.
+\Nat_\simplex \defeq \coEnd_\N \qquad\text{and}\qquad
+\Nat_{\simplex_a} \defeq \coEnd_{\Na}.
 \]
-Similarly, the Eilenberg--Zilber cooperads are
-\[
-\coEnd^{\mathrm c}_N \qquad\text{and}\qquad
-\coEnd^{\mathrm c}_{N_a}.
-\]
-
+The Eilenberg--Zilber cooperads are defined similarly.
+%\[
+%\coEnd^\co_\N \qquad\text{and}\qquad
+%\coEnd^\co_{\Na}.
+%\]
 For \(r \geq 1\), let
 \[
-\Nat_N(r) \defeq \pN^{\ot r} \ot_\simplex N, \qquad
-\Nat_{N_a}(r) \defeq \pN_a^{\ot r} \ot_{\simplex_a} N_a
+\pNat_\simplex(r) \defeq \pN^{\ot r} \ot_\simplex \N, \qquad
+\pNat_{\simplex_a}(r) \defeq \pNa^{\ot r} \ot_{\simplex_a} \Na
 \]
 with the canonical right \(\Sym_r\)-action.
-Alexander duality identifies \(\pN\) with \(N^\vee\) and \(\pN_a\) with \(N_a^\vee\).
+Alexander duality identifies \(\pN\) with \(\N^\vee\) and \(\pNa\) with \(\Na^\vee\).
 The Alexander--Eilenberg--Zilber cooperads are obtained by transferring the cooperad structure from the Eilenberg--Zilber cooperads through the induced isomorphism.
+
+\subsection{Transposed models}\label{ss:transposed-models}
+
+Fix \(r \geq 1\).
+
+\subsubsection{The functor \(L^r_a\)}
+
+Let \(L_a^r\) be the augmented simplicial coalgebra classified by \(C^{\ot r}\).
+Thus
+\[
+(L_a^r)_{\overline n} = (C^{\ot r})^{\ot n}.
+\]
+Since \(\pNa^{\ot r}\) is classified by the same coalgebra, the identity of \(C^{\ot r}\) extends uniquely to an isomorphism
+\begin{equation}\label{eq:augmented-grid-transposition}
+	\tau_a^r \colon \pNa^{\ot r} \xrightarrow{\ \cong\ } L_a^r
+\end{equation}
+of augmented simplicial coalgebras.
+
+\subsubsection{The functor \(L^r\)}
+
+Tensoring the inclusion \(\mathring q \colon \susp^{-1}\pN \to j^*\pNa\) and applying \(j^*\tau_a^r\) gives a simplicial monomorphism
+\[
+\susp^{-r}\pN^{\ot r} \longrightarrow j^*L_a^r.
+\]
+Define \(\susp^{-r}L^r\) to be its image.
+The induced grid transposition is an isomorphism of simplicial chain complexes
+\begin{equation}\label{eq:ordinary-grid-transposition}
+	\tau^r \colon \pN^{\ot r} \xrightarrow{\ \cong\ } L^r
+\end{equation}
+
+\subsubsection{Transposed AEZ-cooperads}
+
+Applying the balanced tensor product to \cref{eq:augmented-grid-transposition,eq:ordinary-grid-transposition} gives canonical \(\Sym_r\)-equivariant isomorphisms
+\begin{equation}\label{eq:transposed-predual-models}
+	\tau_a^r \ot_{\simplex_a}\id_{\Na} \colon \pNat_{\simplex_a}(r) \xrightarrow{\ \cong\ } L_a^r \ot_{\simplex_a}\Na
+	\qquad
+	\tau^r \ot_\simplex\id_\N \colon \pNat_\simplex(r) \xrightarrow{\ \cong\ } L^r \ot_\simplex \N
+\end{equation}
+We denote the associated cooperads respectively by
+\[
+\pNat_\simplex^\tau \quad\text{and}\quad \pNat_{\simplex_a}^\tau.
+\]
+
+%By \cref{eq:coend-direct-sum-totalization}, the ordinary model also satisfies
+%\[
+%\pNat_\simplex(r) \cong \Tot^\oplus(\N_\Ch L^r)
+%\]
 
 \subsection{Universal cochain operations - TBW}
 
-An arity-\(r\) universal cochain operation is a chain map \(\Z \to \Hom_\simplex\big((N^\vee)^{\ot r}, N^\vee\big)\).
+An arity-\(r\) universal cochain operation is a chain map \(\Z \to \Hom_\simplex\big((\N^\vee)^{\ot r}, \N^\vee\big)\).
 Up to homotopy, these are generated by the iteration of the cup product.
-
 
 \subsection{Explicit coordinates - TBW}

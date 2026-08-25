@@ -2,171 +2,247 @@
 
 \subsection{Extensions}
 
-\subsubsection{Extension categories}
+\subsubsection{The extension bicategory}
 
-Let \(R\) be a ring, let \(M\) and \(N\) be left \(R\)-modules, and let \(n \geq 1\).
-We denote by
+Fix a prime \(p\), let
 \[
-\mathcal E_R^n(M, N)
+\k = \Fp,
+\qquad
+G = C_p,
+\qquad
+R = \k[G].
 \]
-the category whose objects are exact sequences
+For \(R\)-modules \(M\) and \(N\) and \(n \geq 1\), let
 \[
-E = \bigl(0 \longleftarrow M \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n - 1} \xleftarrow{\ \eta_E\ } N \longleftarrow 0\bigr)
+\mathcal E_R^n(M,N)
 \]
-and whose morphisms are maps of exact sequences restricting to the identity on \(M\) and \(N\).
-An object is \defn{projective}, respectively \defn{free}, if every middle module \(E_i\) is projective, respectively free.
+be the category of exact sequences
+\[
+E = \bigl(0 \longleftarrow M \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } N \longleftarrow 0\bigr),
+\]
+with morphisms the maps of exact sequences restricting to the identity on \(M\) and \(N\).
+Let \(\mathcal E_R^0(M,N)\) be the discrete category on \(\Hom_R(M,N)\), and set
+\[
+\mathcal E_R(M,N) \defeq \coprod_{n \geq 0}\mathcal E_R^n(M,N).
+\]
 
-The connected components of the extension category are
+These categories form the hom-categories of an \(\NN\)-graded bicategory \(\mathcal E_R\).
+For positive degrees, composition is splicing
 \[
-\pi_0\mathcal E_R^n(M, N) = \operatorname{Ext}_R^n(M, N).
+\mathcal E_R^n(M,N) \times \mathcal E_R^m(N,P) \longrightarrow \mathcal E_R^{n+m}(M,P).
 \]
-Thus two extensions represent the same class precisely when they are connected by a zigzag of morphisms of extensions.
-We write \([E]\) for the component of \(E\).
+Composition with a degree-zero map is given by pullback at the left endpoint and pushout at the right endpoint.
+The identity map of \(M\) is the degree-zero unit.
 
-\subsubsection{Splicing}
+The associativity and unit constraints are the canonical isomorphisms supplied by splicing, pullback, and pushout.
+Thus one may equivalently work with a strictification of \(\mathcal E_R\).
 
-Let \(E\) be an \(n\)-extension of \(M\) by \(N\), and let \(F\) be an \(m\)-extension of \(N\) by \(P\).
-Their \defn{splice} is the \((n + m)\)-extension
+\subsubsection{The Ext category}
+
+Passing to connected components gives
 \[
-\begin{aligned}
-	E \circ F = \bigl(&0 \longleftarrow M \longleftarrow E_0 \longleftarrow \dots \longleftarrow E_{n - 1} \\
-	&\xleftarrow{\ \eta_E\epsilon_F\ } F_0 \longleftarrow \dots \longleftarrow F_{m - 1} \longleftarrow P \longleftarrow 0\bigr).
-\end{aligned}
+\pi_0\mathcal E_R^n(M,N) = \operatorname{Ext}_R^n(M,N),
 \]
-Splicing is functorial and gives bifunctors
+where in degree zero
 \[
-\mathcal E_R^n(M, N) \times \mathcal E_R^m(N, P) \longrightarrow \mathcal E_R^{n + m}(M, P).
+\operatorname{Ext}_R^0(M,N) = \Hom_R(M,N).
 \]
-It is associative and preserves projective and free extensions.
-
-Taken over all modules and all degrees, the categories \(\mathcal E_R^n(M,N)\) form the positive-degree part of a graded bicategory.
-Degree zero is given by \(R\)-linear maps, with their actions on extensions defined by pullback and pushout.
-The identity maps supply the units.
-
-Passing to connected components gives the graded category
+Composition in the extension bicategory induces the pairings
 \[
-\operatorname{Ext}_R^*(M, N) \defeq \bigoplus_{n \geq 0}\operatorname{Ext}_R^n(M, N),
+\operatorname{Ext}_R^n(M,N) \times \operatorname{Ext}_R^m(N,P) \longrightarrow \operatorname{Ext}_R^{n+m}(M,P).
 \]
-whose composition is induced by splicing.
+
+Hence
+\[
+\operatorname{Ext}_R^*(M,N) \defeq \bigoplus_{n \geq 0}\operatorname{Ext}_R^n(M,N)
+\]
+are the morphisms of a graded \(\k\)-linear category.
 In particular,
 \[
-\operatorname{Ext}_R^*(M, M)
+\operatorname{Ext}_R^*(M,M)
 \]
-is a graded ring.
+is the graded endomorphism algebra of \(M\).
+
+\subsubsection{Self-extensions}
+
+For the trivial \(R\)-module \(\k\), the endomorphism category
+\[
+\mathcal E_R(\k,\k)
+\]
+is a graded monoidal category.
+Its product is bicategorical composition, hence splicing in positive degrees, and its unit is
+\[
+\id_\k \in \mathcal E_R^0(\k,\k).
+\]
+
+Its monoid of connected components is the graded algebra
+\[
+\pi_0\mathcal E_R(\k,\k) = \operatorname{Ext}_R^*(\k,\k).
+\]
+Thus the multiplication in the Ext algebra is the decategorification of the monoidal structure on the category of self-extensions.
 
 \subsubsection{Additive structure}
 
-For fixed \(M\), \(N\), and \(n\), direct sum followed by pullback along the diagonal of \(M\) and pushout along the codiagonal of \(N\) defines the Baer sum
+For fixed \(M\), \(N\), and \(n\), direct sum followed by pullback along
+\[
+\Delta \colon M \longrightarrow M \oplus M
+\]
+and pushout along
+\[
+\nabla \colon N \oplus N \longrightarrow N
+\]
+defines a symmetric monoidal operation
 \[
 \boxplus \colon \mathcal E_R^n(M,N) \times \mathcal E_R^n(M,N) \longrightarrow \mathcal E_R^n(M,N).
 \]
-Up to the canonical pullback and pushout isomorphisms, this makes \(\mathcal E_R^n(M,N)\) symmetric monoidal.
-On connected components it gives the abelian group structure of
+Its unit is the split extension.
+
+On connected components, \(\boxplus\) is the additive structure of
 \[
 \operatorname{Ext}_R^n(M,N).
 \]
+Since \(R\) is a \(\k\)-algebra, pullback or pushout along scalar maps gives the natural \(\k\)-vector space structure.
 
-If \(R\) is an algebra over a field \(\k\), scalar multiplication is induced by pullback or pushout along scalar maps.
-Hence \(\operatorname{Ext}_R^n(M,N)\) is a \(\k\)-vector space and
-\[
-\operatorname{Ext}_R^*
-\]
-is a graded \(\k\)-linear category.
-The extension categories themselves are not, in general, \(\k\)-linear.
+The extension categories themselves are not \(\k\)-linear in general; the linear structure appears after passage to connected components.
 
 \subsubsection{Anchored morphisms}
 
-Let \(E\) be an \(n\)-extension of \(M\) by \(N\), and let \(F\) be an \(n\)-extension of \(M'\) by \(N'\).
+Let \(E \in \mathcal E_R^n(M,N)\) and \(F \in \mathcal E_R^n(M',N')\).
 An \defn{anchored morphism}
 \[
-f = (u, f_0, \dots, f_{n - 1}, v) \colon E \longrightarrow F
+f = (u,f_0,\dots,f_{n-1},v) \colon E \longrightarrow F
 \]
-is a morphism of the underlying exact sequences.
-The maps
+is a map of the underlying exact sequences, with endpoint maps
 \[
 u \colon M \longrightarrow M',
 \qquad
-v \colon N \longrightarrow N'
+v \colon N \longrightarrow N'.
 \]
-are its \defn{left anchor} and \defn{right anchor}.
 
-\begin{proposition}\label{st:extension-anchor-relation}
-	If \(f \colon E \to F\) has anchors \(u\) and \(v\), then
-	\[
+Categorically, such a map induces a morphism
+\[
+v_*E \longrightarrow u^*F
+\]
+in \(\mathcal E_R^n(M,N')\).
+Consequently,
+\begin{equation}\label{eq:extension-anchor-relation}
 	v_*[E] = u^*[F]
-	\]
-	in \(\operatorname{Ext}_R^n(M, N')\).
-\end{proposition}
+\end{equation}
+in \(\operatorname{Ext}_R^n(M,N')\).
 
-\begin{proof}
-	The pushout of \(E\) along \(v\) and the pullback of \(F\) along \(u\) are connected by the identity-anchored morphism induced by \(f\).
-\end{proof}
-
-In particular, suppose that \(\k\) is a field and all four endpoints are the module \(\k\), with \(\operatorname{End}_R(\k) = \k\).
-The anchors are then scalars.
-If the left anchor is the identity, \cref{st:extension-anchor-relation} gives
+Since
+\[
+\operatorname{End}_R(\k) = \k,
+\]
+the anchors of a map between self-extensions of \(\k\) are scalars.
+If its left anchor is the identity, then
 \[
 [F] = v[E].
 \]
-If both classes are nonzero, then \(v \in \k^\times\).
+In particular, if both classes are nonzero, then \(v \in \k^\times\).
 
-\subsubsection{Projective comparison}
+\subsubsection{Projective extensions}
 
-Projectivity produces anchored morphisms directly.
+An extension is \defn{projective}, respectively \defn{free}, if every middle module is projective, respectively free.
+
+Projective extensions admit comparison maps.
 
 \begin{proposition}\label{st:projective-extension-comparison}
-	Let \(E\) and \(F\) be as above, and assume that \(E\) is projective.
-	Every \(R\)-linear map \(u \colon M \to M'\) extends to an anchored morphism
+	Let \(E \in \mathcal E_R^n(M,N)\) be projective and let \(F \in \mathcal E_R^n(M',N')\).
+	Every map \(u \colon M \to M'\) is the left anchor of an anchored morphism
 	\[
-	(u, f_0, \dots, f_{n - 1}, v) \colon E \longrightarrow F
+	(u,f_0,\dots,f_{n-1},v) \colon E \longrightarrow F
 	\]
-	for some map \(v \colon N \to N'\).
+	for some \(v \colon N \to N'\).
 \end{proposition}
 
 \begin{proof}
-	Lift \(u\epsilon_E\) through \(\epsilon_F\) using the projectivity of \(E_0\), and continue inductively through the middle terms.
-	Exactness of \(F\) implies that \(f_{n - 1}\eta_E\) factors uniquely through \(\eta_F\), defining \(v\).
+	Lift \(u\epsilon_E\) through \(\epsilon_F\) using the projectivity of \(E_0\), and continue inductively.
+	Exactness of \(F\) then determines \(v\).
 \end{proof}
 
-If \(E_i = R\set{e_i}\) is free of rank one, then \(f_i\) is determined by
+If \(E_i = R\set{e_i}\) is free of rank one, the map \(f_i\) is determined by
 \[
-x_i \defeq f_i(e_i) \in F_i.
+x_i \defeq f_i(e_i) \in F_i,
 \]
-The comparison problem is therefore the system
+and the comparison problem reduces to
 \[
 \epsilon_F(x_0) = u\epsilon_E(e_0),
 \qquad
-\partial x_i = f_{i - 1}(\partial e_i),
+\partial x_i = f_{i-1}(\partial e_i),
 \qquad
-f_{n - 1}\eta_E = \eta_Fv.
+f_{n-1}\eta_E = \eta_Fv.
 \]
+
+\subsubsection{Tensor product of self-extensions}
+
+The Hopf algebra structure
+\[
+\Delta(\rho) = \rho \otimes \rho
+\]
+makes the category of \(R\)-modules symmetric monoidal under \(\otimes_\k\), with unit \(\k\).
+Since \(\k\) is a field, this tensor product is exact.
+
+Tensoring two extensions and taking the truncated total complex defines a second product
+\[
+\boxtimes \colon \mathcal E_R^n(\k,\k) \times \mathcal E_R^m(\k,\k) \longrightarrow \mathcal E_R^{n+m}(\k,\k).
+\]
+Thus self-extensions of \(\k\) carry two multiplicative constructions: splicing and tensor product.
+
+They need not agree as extensions.
+There are, however, comparison zigzags showing that they determine the same connected component:
+\[
+[E \circ F] = [E \boxtimes F].
+\]
+The symmetry of \(\otimes_\k\), together with the Koszul sign in totalization, gives
+\[
+[E \boxtimes F] = (-1)^{nm}[F \boxtimes E].
+\]
+Consequently,
+\[
+[E \circ F] = (-1)^{nm}[F \circ E].
+\]
+
+Hence
+\[
+\operatorname{Ext}_R^*(\k,\k)
+\]
+is graded commutative.
 
 \subsubsection{Linear duality}
 
-Let \(R\) be an algebra over a field \(\k\) with an anti-involution \(a \mapsto \bar a\).
-For a left \(R\)-module \(V\), its linear dual is the left \(R\)-module
+The anti-involution
 \[
-V^\vee \defeq \Hom_\k(V, \k),
+\bar\rho = \rho^{-1}
+\]
+defines, for every finite-dimensional \(R\)-module \(V\), a left \(R\)-module
+\[
+V^\vee \defeq \Hom_\k(V,\k),
 \qquad
 (a\varphi)(x) \defeq \varphi(\bar a x).
 \]
-Duality gives contravariant functors
+Duality induces contravariant functors
 \[
-(-)^\vee \colon \mathcal E_R^n(M,N) \longrightarrow \mathcal E_R^n(N^\vee,M^\vee)
+(-)^\vee \colon \mathcal E_R^n(M,N)^\op \longrightarrow \mathcal E_R^n(N^\vee,M^\vee)
 \]
-by
-\[
-E^\vee = \bigl(0 \longleftarrow N^\vee \longleftarrow E_{n - 1}^\vee \longleftarrow \dots \longleftarrow E_0^\vee \longleftarrow M^\vee \longleftarrow 0\bigr).
-\]
-For finite group algebras, the dual of a finite free module is again free.
-There is a canonical identification
+by reversing exact sequences.
+
+It reverses splicing:
 \[
 (E \circ F)^\vee \cong F^\vee \circ E^\vee.
 \]
-
-It is often useful to keep the left endpoint external and dualize the terminal completion
+Since \(\k^\vee \cong \k\), it restricts to an anti-monoidal involution of
 \[
-\overline E = \bigl(E_0 \longleftarrow \dots \longleftarrow E_{n - 1} \longleftarrow N\bigr).
+\mathcal E_R(\k,\k).
+\]
+
+For an extension
+\[
+E = \bigl(0 \longleftarrow M \longleftarrow E_0 \longleftarrow \dots \longleftarrow E_{n-1} \longleftarrow N \longleftarrow 0\bigr),
+\]
+let
+\[
+\overline E = \bigl(E_0 \longleftarrow \dots \longleftarrow E_{n-1} \longleftarrow N\bigr).
 \]
 Its \defn{complementary dual} is
 \[
@@ -174,66 +250,32 @@ D(E) \defeq \susp^n\overline E^\vee,
 \qquad
 D(E)_0 = N^\vee,
 \qquad
-D(E)_q = E_{n - q}^\vee
+D(E)_q = E_{n-q}^\vee
 \]
 for \(1 \leq q \leq n\).
-The remaining endpoint \(M^\vee\) is external on the right.
 
-\subsubsection{Cyclic group algebras}
+\subsubsection{The cyclic group algebra}
 
-Let
+Writing
 \[
-G = \angles{\rho \mid \rho^p = 1},
-\qquad
-\k = \Fp,
-\qquad
-R = \k[G].
+T = \rho - 1,
 \]
-For the anti-involution we use \(\bar\rho = \rho^{-1}\).
-Writing \(T = \rho - 1\), one has
+one has
 \[
 R \cong \k[T]/(T^p),
 \qquad
-N \defeq 1 + \rho + \dots + \rho^{p - 1} = T^{p - 1},
+1+\rho+\dots+\rho^{p-1} = T^{p-1},
 \qquad
 \k = R/(T).
 \]
-In particular,
-\[
-\operatorname{End}_R(\k) = \k.
-\]
 
-The category of \(R\)-modules is symmetric monoidal under \(\otimes_\k\), with diagonal \(G\)-action and unit \(\k\).
-Since \(\k\) is a field, this tensor product is exact.
-
-For self-extensions of \(\k\), the endomorphism category
+The standard periodic projective resolution of \(\k\) has alternating differentials
 \[
-\mathcal E_R(\k,\k) \defeq \coprod_{n \geq 0}\mathcal E_R^n(\k,\k)
+T
+\qquad\text{and}\qquad
+T^{p-1}.
 \]
-is therefore a graded monoidal category under splicing.
-Its connected components form the graded \(\k\)-algebra
-\[
-\operatorname{Ext}_R^*(\k,\k).
-\]
-
-Tensoring extensions and taking the truncated total complex gives a second construction
-\[
-\boxtimes \colon \mathcal E_R^n(\k,\k) \times \mathcal E_R^m(\k,\k) \longrightarrow \mathcal E_R^{n+m}(\k,\k).
-\]
-There are natural comparison morphisms
-\[
-E \circ F \longleftarrow E \boxtimes F \longrightarrow (-1)^{nm}F \circ E.
-\]
-Consequently,
-\[
-[E \circ F] = [E \boxtimes F] = (-1)^{nm}[F \circ E],
-\]
-so splicing induces a graded-commutative multiplication on
-\[
-\operatorname{Ext}_R^*(\k,\k).
-\]
-
-For \(R=\Fp[C_p]\), one has
+It follows that
 \[
 \operatorname{Ext}_R^n(\k,\k) \cong \k
 \]
@@ -241,185 +283,24 @@ for every \(n \geq 0\), and
 \[
 \operatorname{Ext}_R^*(\k,\k) \cong
 \begin{cases}
-	\k[u], & p = 2,\quad |u| = 1,\\
-	\Lambda_\k(u) \otimes \k[v], & p \text{ odd},\quad |u| = 1,\quad |v| = 2.
+	\k[u], & p=2,\quad |u|=1,\\
+	\Lambda_\k(u) \otimes \k[v], & p \text{ odd},\quad |u|=1,\quad |v|=2.
 \end{cases}
 \]
 
 If \(p\) is prime, the action of \(G\) on its nonempty proper subsets is free.
-The corresponding permutation modules are therefore free \(R\)-modules.
+Hence the associated permutation modules are free \(R\)-modules.
 
-%% !TEX root = ../main.tex
-%
-%\subsection{Extensions}
-%
-%\subsubsection{Basic definitions}
-%
-%Let \(R\) be a ring, let \(M\) and \(N\) be left \(R\)-modules, and let \(n \geq 1\).
-%An \defn{\(n\)-extension of \(M\) by \(N\)} is an exact sequence
-%\[
-%E = \bigl(0 \longleftarrow M \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n - 1} \xleftarrow{\ \eta_E\ } N \longleftarrow 0\bigr).
-%\]
-%It is \defn{projective}, respectively \defn{free}, if every middle module \(E_i\) is projective, respectively free.
-%
-%The maps \(\epsilon_E\) and \(\eta_E\) are the left and right structure maps of \(E\).
-%
-%\subsubsection{Morphisms and anchors}
-%
-%Let \(E\) be an \(n\)-extension of \(M\) by \(N\), and let \(F\) be an \(n\)-extension of \(M'\) by \(N'\).
-%An \defn{anchored morphism} from \(E\) to \(F\) is a tuple of \(R\)-linear maps
-%\[
-%f = (u, f_0, \dots, f_{n - 1}, v)
-%\]
-%which defines a morphism of the two exact sequences.
-%The maps
-%\[
-%u \colon M \longrightarrow M',
-%\qquad
-%v \colon N \longrightarrow N'
-%\]
-%are its \defn{left anchor} and \defn{right anchor}.
-%When the endpoints agree and both anchors are identities, we call \(f\) a \defn{morphism of extensions}.
-%
-%Two extensions of \(M\) by \(N\) are equivalent if they are connected by a zigzag of morphisms of extensions.
-%The equivalence classes form the group
-%\[
-%\operatorname{Ext}_R^n(M, N).
-%\]
-%We write \([E]\) for the class of \(E\).
-%
-%An anchored morphism satisfies the following functoriality relation.
-%
-%\begin{proposition}\label{st:extension-anchor-relation}
-%	If \(f \colon E \to F\) has anchors \(u\) and \(v\), then
-%	\[
-%	v_*[E] = u^*[F]
-%	\]
-%	in \(\operatorname{Ext}_R^n(M, N')\).
-%\end{proposition}
-%
-%\begin{proof}
-%	The pushout of \(E\) along \(v\) and the pullback of \(F\) along \(u\) are connected by the identity-anchored morphism induced by \(f\).
-%\end{proof}
-%
-%In particular, suppose that \(\k\) is a field and all four endpoints are the module \(\k\), with \(\operatorname{End}_R(\k) = \k\).
-%The anchors are then multiplication by scalars in \(\k\).
-%If the left anchor is the identity, \cref{st:extension-anchor-relation} becomes
-%\[
-%[F] = v[E].
-%\]
-%If both classes are nonzero, then \(v \in \k^\times\).
-%
-%\subsubsection{Comparison maps}
-%
-%Projectivity produces anchored morphisms directly.
-%
-%\begin{proposition}\label{st:projective-extension-comparison}
-%	Let \(E\) and \(F\) be as above, and assume that \(E\) is projective.
-%	Every \(R\)-linear map \(u \colon M \to M'\) extends to an anchored morphism
-%	\[
-%	(u, f_0, \dots, f_{n - 1}, v) \colon E \longrightarrow F
-%	\]
-%	for some map \(v \colon N \to N'\).
-%\end{proposition}
-%
-%\begin{proof}
-%	Lift \(u\epsilon_E\) through \(\epsilon_F\) using the projectivity of \(E_0\), and continue inductively through the middle terms.
-%	Exactness of \(F\) implies that \(f_{n - 1}\eta_E\) factors uniquely through the injection \(\eta_F\), defining \(v\).
-%\end{proof}
-%
-%If \(E_i = R\set{e_i}\) is free of rank one, then \(f_i\) is determined by the element
-%\[
-%x_i \defeq f_i(e_i) \in F_i.
-%\]
-%The comparison problem is therefore the system of equations
-%\[
-%\epsilon_F(x_0) = u\epsilon_E(e_0),
-%\qquad
-%\partial x_i = f_{i - 1}(\partial e_i),
-%\qquad
-%f_{n - 1}\eta_E = \eta_Fv.
-%\]
-%
-%\subsubsection{Splicing}
-%
-%Let \(E\) be an \(n\)-extension of \(M\) by \(N\), and let \(F\) be an \(m\)-extension of \(N\) by \(P\).
-%Their \defn{splice} is the \((n + m)\)-extension
-%\[
-%\begin{aligned}
-%	E \circ F = \bigl(&0 \longleftarrow M \longleftarrow E_0 \longleftarrow \dots \longleftarrow E_{n - 1} \\
-%	&\xleftarrow{\ \eta_E\epsilon_F\ } F_0 \longleftarrow \dots \longleftarrow F_{m - 1} \longleftarrow P \longleftarrow 0\bigr).
-%\end{aligned}
-%\]
-%Splicing is associative and preserves projective and free extensions.
-%It induces pairings
-%\[
-%\operatorname{Ext}_R^n(M, N) \times \operatorname{Ext}_R^m(N, P) \longrightarrow \operatorname{Ext}_R^{n + m}(M, P),
-%\qquad
-%([E], [F]) \longmapsto [E \circ F].
-%\]
-%
-%\subsubsection{Linear duality}
-%
-%Let \(R\) be an algebra over a field \(\k\) with an anti-involution \(a \mapsto \bar a\).
-%For a left \(R\)-module \(V\), its linear dual is the left \(R\)-module
-%\[
-%V^\vee \defeq \Hom_\k(V, \k),
-%\qquad
-%(a\varphi)(x) \defeq \varphi(\bar a x).
-%\]
-%Linear duality reverses an extension:
-%\[
-%E^\vee = \bigl(0 \longleftarrow N^\vee \longleftarrow E_{n - 1}^\vee \longleftarrow \dots \longleftarrow E_0^\vee \longleftarrow M^\vee \longleftarrow 0\bigr).
-%\]
-%For finite group algebras, the dual of a finite free module is again free.
-%There is a canonical identification
-%\[
-%(E \circ F)^\vee \cong F^\vee \circ E^\vee.
-%\]
-%
-%It is often useful to keep the left endpoint external and dualize the terminal completion
-%\[
-%\overline E = \bigl(E_0 \longleftarrow \dots \longleftarrow E_{n - 1} \longleftarrow N\bigr).
-%\]
-%Its \defn{complementary dual} is
-%\[
-%D(E) \defeq \susp^n\overline E^\vee,
-%\qquad
-%D(E)_0 = N^\vee,
-%\qquad
-%D(E)_q = E_{n - q}^\vee
-%\]
-%for \(1 \leq q \leq n\).
-%The remaining endpoint \(M^\vee\) is external on the right.
-%
-%\subsubsection{Cyclic group algebras}
-%
-%Let \(G = \angles{\rho \mid \rho^p = 1}\), let \(\k = \Fp\), and put \(R = \k[G]\).
-%For the anti-involution we use \(\bar\rho = \rho^{-1}\).
-%Writing \(T = \rho - 1\), one has
-%\[
-%R \cong \k[T]/(T^p),
-%\qquad
-%N \defeq 1 + \rho + \dots + \rho^{p - 1} = T^{p - 1},
-%\qquad
-%\k = A/(T).
-%\]
-%In particular,
-%\[
-%\operatorname{End}_R(\k) = \k.
-%\]
-%Hence the anchors of a self-extension of \(\k\) are scalars, and a nonzero anchor is automatically invertible.
-%
-%If \(p\) is prime, the action of \(G\) on its nonempty proper subsets is free.
-%The corresponding permutation modules are therefore free \(R\)-modules.
-%
-%\subsubsection{A derived interpretation}
-%
-%\begin{remark}
-%	There is a natural identification
-%	\[
-%\operatorname{Ext}_R^n(M, N) \cong H^n\operatorname{RHom}_R(M, N).
-%	\]
-%	Under this identification, splicing corresponds to composition in derived Hom.
-%\end{remark}
+\subsubsection{Higher structure of extension categories}
+
+The extension category contains more information than its set of components.
+For \(1 \leq i \leq n\), the classifying space of \(\mathcal E_R^n(M,N)\) satisfies
+\[
+\pi_i B\mathcal E_R^n(M,N) \cong \operatorname{Ext}_R^{n-i}(M,N),
+\]
+after choosing a base extension, while
+\[
+\pi_0 B\mathcal E_R^n(M,N) = \operatorname{Ext}_R^n(M,N).
+\]
+
+Thus the category of \(n\)-extensions simultaneously encodes the Ext groups in degrees \(0,\dots,n\).
