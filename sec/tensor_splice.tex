@@ -1,0 +1,67 @@
+\subsubsection{Tensor and splice powers of \(\Na^{\overline G}\)}
+
+Recall that tensor product and splicing represent the same product in \(\Ext_R^\bullet(\k,\k)\).
+We construct an explicit comparison between these representatives for the simplex extension.
+Put \(d = p-1\) and \(E = \Na^{\overline G}\).
+There is a canonical identification
+\[
+E_\rL \cong \susp^{-d}\Na\rS(G)
+\]
+under which \(z\) has degree zero.
+We seek a morphism of coaugmented chain complexes
+\[
+\begin{tikzcd}
+	\k \arrow[r, "\eta_E \ot \eta_E"] \arrow[d, equal] & E_\rL \ot E_\rL \arrow[d, dashed, "\xi_1"] \\
+	\k \arrow[r, "\eta_{E^{\circ 2}}"'] & (E^{\circ 2})_\rL
+\end{tikzcd}
+\]
+
+Choose a \(G\)-equivariant simplicial map
+\[
+g \colon \sd\rS(G) \longrightarrow \rS(G)
+\]
+whose induced chain map is a left inverse to subdivision.
+
+For \(\varnothing \neq B \subseteq A \subsetneq G\), let \([A:B]\) be the interval cell from \(B\) to \(A\), and let \(s_{\mathrm{pair}}[A:B]\) be the oriented sum of the flags from \(B\) to \(A\).
+For proper faces \(A,C \subsetneq G\), define
+\[
+\xi_1(A \ot C) =
+\begin{cases}
+	\epsilon(A,C)[A \cup C]_0 & \lvert A\rvert + \lvert C\rvert \leq d \text{ and } A \cap C = \varnothing \\
+	\epsilon_{\mathrm{pair}}(A,C)\bigl[\N(g)s_{\mathrm{pair}}[A:G \setminus C]\bigr]_1 & \lvert A\rvert + \lvert C\rvert > d \text{ and } A \cup C = G \\
+	0 & \text{otherwise}
+\end{cases}
+\]
+where the subscripts indicate the two simplex summands of \((E^{\circ 2})_\rL\), and the signs are fixed by the simplicial and cellular Alexander orientations.
+The pair-cell boundary supplies the missing join-boundary terms at the transition between the two summands.
+Hence this formula defines a \(G\)-equivariant chain map
+\[
+\xi_1 \colon E_\rL \ot E_\rL \longrightarrow (E^{\circ 2})_\rL.
+\]
+
+For \(r \geq 1\), define
+\[
+\xi_r \colon E_\rL \ot (E^{\circ r})_\rL \longrightarrow (E^{\circ(r + 1)})_\rL
+\]
+by applying the same formula to each simplex summand of the second factor and translating the two output summands accordingly.
+The definition and the identity \(\N(g)\sd_* = \id\) give
+\[
+\xi_1(x \ot z) = \iota_1^\circ(x), \qquad \xi_{r + 1}(x \ot \iota_r^\circ y) = \iota_{r + 1}^\circ\xi_r(x \ot y).
+\]
+
+\subsubsection{Stabilization}
+
+Set \(c_0 = \id_\k\), \(c_1 = \id_{E_\rL}\), and, for \(r \geq 1\), define recursively
+\[
+c_{r + 1} \defeq \xi_r(\id \ot c_r) \colon E_\rL^{\ot(r + 1)} \longrightarrow (E^{\circ(r + 1)})_\rL.
+\]
+No associativity of the maps \(\xi_r\) is required.
+The preceding identities imply inductively that
+\[
+c_{r + 1}\iota_r^\ot = \iota_r^\circ c_r
+\]
+for \(r \geq 0\).
+Consequently, the maps \(c_r\) induce an equivariant chain map
+\[
+c \colon \St_\rL^\ot\bigl(\Na^{\overline G}\bigr) \longrightarrow \St_\rL^\circ\bigl(\Na^{\overline G}\bigr).
+\]

@@ -1,0 +1,119 @@
+% !TEX root = ../main.tex
+
+%\newcommand{\k}{\Bbbk}
+%\newcommand{\Na}{N}
+%\DeclareMathOperator{\im}{im}
+%\DeclareMathOperator{\Ext}{Ext}
+%\DeclareMathOperator{\Hom}{Hom}
+
+
+
+\section*{Conventions}
+
+Fix an odd prime $p$, set $\k = \mathbb{F}_p$, $G = \mathbb{Z}/p = \langle T \rangle$, $R = \k[G]$, $N = \sum_{i=0}^{p-1} T^i$, and
+\[
+m = \frac{p-1}{2}.
+\]
+
+\subsection*{The minimal resolution}
+
+We take $W_i = R \cdot w_i$ with
+\[
+d(w_{2i+1}) = (T-1) w_{2i}, \qquad d(w_{2i}) = N w_{2i-1}, \qquad \epsilon(w_0) = 1.
+\]
+Since $p-2$ is odd, $\ker \bigl( W_{p-2} \xrightarrow{\ T-1\ } W_{p-3} \bigr) = \k \cdot N w_{p-2}$, and the top row of the comparison is the truncation of $W_\bullet$ together with $N \colon \k \to W_{p-2}$, $1 \mapsto N w_{p-2}$.
+
+\subsection*{The simplex}
+
+Identify the vertices with $\mathbb{Z}/p$ and use \emph{alternating} (oriented) chains: symbols $[v_0, \dots, v_k]$ with $v_j \in \mathbb{Z}/p$, antisymmetric in the $v_j$ and zero on repetitions.
+Then $T[v_0, \dots, v_k] = [v_0+1, \dots, v_k+1]$ with \emph{no} intervening sign, and $\partial [v_0, \dots, v_k] = \sum_j (-1)^j [v_0, \dots, \widehat{v_j}, \dots, v_k]$.
+Writing $C_k$ for the $k$-chains, one has $(\Na^{\overline G})_j = C_{j-1}$ for $1 \le j \le p-1$, the modules $C_0, \dots, C_{p-2}$ are $R$-free, since the $G$-action on proper nonempty subsets of $G$ is free, and $C_{p-1} = \k \cdot \sigma$ with
+\[
+\sigma = [0, 1, 2, \dots, p-1], \qquad T\sigma = \sigma, \qquad z = \partial \sigma,
+\]
+the middle identity holding because a $p$-cycle is an even permutation.
+
+\subsection*{The contracting homotopy}
+
+Let $h \colon C_k \to C_{k+1}$ be the cone on the vertex $0$, that is $h(c) = [0] * c$, with $h(1) = [0]$ on $C_{-1} = \k$.
+Then $\partial h + h \partial = \mathrm{id}$.
+
+\section*{1. The comparison maps}
+
+Since $\gamma_i \colon W_i \to (\Na^{\overline G})_{i+1} = C_i$ is $R$-linear, it is determined by $g_i := \gamma_i(w_i)$.
+Define
+\[
+g_0 = h(1) = [0], \qquad g_i = h \bigl( \gamma_{i-1}(d w_i) \bigr) \quad (i \ge 1),
+\]
+that is, $g_{2i+1} = h \bigl( (T-1) g_{2i} \bigr)$ and $g_{2i} = h \bigl( N g_{2i-1} \bigr)$.
+That this is a comparison is immediate: $\partial g_i = \gamma_{i-1}(d w_i) - h \partial \gamma_{i-1}(d w_i) = \gamma_{i-1}(d w_i) - h \gamma_{i-2}(d^2 w_i) = \gamma_{i-1}(d w_i)$, and $\epsilon \gamma_0 = \epsilon$.
+
+For $m' \ge 0$ let
+\[
+\mathcal{S}_{m'} = \{ (t_1, \dots, t_{m'}) \mid 1 \le t_1, \ t_{j+1} \ge t_j + 2, \ t_{m'} \le p-2 \}, \qquad \mathcal{S}'_{m'} = \{ \text{the same with } t_1 \ge 2 \},
+\]
+and for $t = (t_1, \dots, t_{m'})$ put $B(t) = [t_1, t_1+1, t_2, t_2+1, \dots, t_{m'}, t_{m'}+1]$.
+Thus $\mathcal{S}_{m'}$ indexes the ways of packing $m'$ disjoint dominoes $\{t, t+1\}$ into $\{1, \dots, p-1\}$, and $|\mathcal{S}_{m'}| = \binom{p-1-m'}{m'}$.
+
+\begin{proposition}
+	For all $m' \ge 0$,
+	\[
+	\gamma_{2m'}(w_{2m'}) = m'! \sum_{t \in \mathcal{S}_{m'}} [0] * B(t), \qquad \gamma_{2m'+1}(w_{2m'+1}) = m'! \sum_{t \in \mathcal{S}'_{m'}} [0,1] * B(t).
+	\]
+\end{proposition}
+
+\begin{proof}
+	We induct on the degree; the case $m' = 0$ is $g_0 = [0]$ and $g_1 = [0,1]$.
+
+	\emph{Even to odd.}
+	We have $(T-1) g_{2m'} = m'! \sum_t \bigl( [1] * B(t+1) - [0] * B(t) \bigr)$, where $t+1 = (t_1+1, \dots, t_{m'}+1)$.
+	Coning on $0$ annihilates every term containing the vertex $0$: the terms $[0] * B(t)$ die, and $[1] * B(t+1)$ dies exactly when $t_{m'} = p-2$.
+	Reindexing by $t'_j = t_j + 1$ gives $g_{2m'+1} = m'! \sum_{t' \in \mathcal{S}'_{m'}} [0,1] * B(t')$.
+
+	\emph{Odd to even.}
+	Write $[0,1] * B(t) = B(0, t_1, \dots, t_{m'})$, so that $g_{2m'+1} = m'! \sum_u B(u)$, the sum being over domino packings $u$ of size $m'+1$ whose first domino is $\{0,1\}$.
+	Hence
+	\[
+	N g_{2m'+1} = m'! \sum_{c \in \mathbb{Z}/p} \sum_u B(c+u),
+	\]
+	and $h$ retains precisely those terms whose $m'+1$ dominoes avoid $0$, namely those indexed by a packing $s = (s_1 < \dots < s_{m'+1}) \in \mathcal{S}_{m'+1}$ of $\{1, \dots, p-1\}$.
+	A given $s$ arises from exactly $m'+1$ pairs $(c, u)$, namely $c = s_k$ for $k = 1, \dots, m'+1$, the corresponding tuple being the cyclic rotation of $B(s)$ beginning at the $k$-th domino.
+	Rotating blocks of size $2$ past blocks of even total size is sign-free, so all $m'+1$ contributions equal $[0] * B(s)$.
+	Therefore $g_{2m'+2} = (m'+1)! \sum_{s \in \mathcal{S}_{m'+1}} [0] * B(s)$.
+\end{proof}
+
+Equivalently, in words: $\gamma_k(w_k)$ is $\lfloor k/2 \rfloor!$ times the sum of all $k$-simplices $[0, v_1, \dots, v_k]$ with $v_1 < \dots < v_k$ in $\{1, \dots, p-1\}$ such that $\{v_1, \dots, v_k\}$ is a disjoint union of pairs of consecutive integers, with the proviso that for $k$ odd one requires $v_1 = 1$ and the remaining $v_j$ to pair up.
+
+\section*{2. The constant}
+
+Since $p-2$ is odd, $d(N w_{p-2}) = N(T-1) w_{p-3} = 0$, so $N g_{p-2}$ is a cycle in $C_{p-2}$.
+As $\partial$ is injective on $C_{p-1} = \k \sigma$ and $z = \partial \sigma$, the scalar $a$ is characterised by
+\[
+N \gamma_{p-2}(w_{p-2}) = a z, \qquad \text{equivalently} \qquad h \bigl( N g_{p-2} \bigr) = g_{p-1} = a \sigma.
+\]
+Apply the Proposition with $2m' = p-1$, that is $m' = m = \frac{p-1}{2}$.
+An element of $\mathcal{S}_m$ packs $m$ disjoint dominoes into the $(p-1)$-element set $\{1, \dots, p-1\}$, hence exhausts it; so $\mathcal{S}_m = \{ (1, 3, 5, \dots, p-2) \}$ is a singleton and $[0] * B(1, 3, \dots, p-2) = [0, 1, 2, \dots, p-1] = \sigma$.
+Therefore $g_{p-1} = m! \, \sigma$ and
+\[
+a = m! = \left( \frac{p-1}{2} \right)!.
+\]
+
+\subsection*{Checks}
+
+For $p = 3$ we have $N g_1 = [0,1] + [1,2] + [2,0]$ and $h(N g_1) = [0,1,2]$, so $a = 1 = 1!$.
+For $p = 5$ we have $g_3 = [0,1,2,3] + [0,1,3,4]$, and of the ten translates occurring in $N g_3$ only $[1,2,3,4]$ and $[3,4,1,2]$ avoid $0$; both cone to $+[0,1,2,3,4]$, so $a = 2 = 2!$.
+
+\section*{3. Well-definedness and dependence on conventions}
+
+The extension $\gamma_{p-1} \colon \k \to C_{p-1}$, $1 \mapsto a \sigma$, is a cocycle in $\Hom_R(W_\bullet, \k)$; two comparisons differ by a chain homotopy, hence $a$ changes by a coboundary.
+But the differential of $\Hom_R(W_\bullet, \k)$ vanishes identically, since $(T-1)^* = 0$ and $N^* = p = 0$, so $a$ is independent of the choice of $\gamma$.
+This is as it must be, $a$ being the image of the Yoneda class $[\Na^{\overline G}]$ under $\Ext^{p-1}_R(\k, \k) \cong \k \cdot w_{p-1}^*$.
+
+It does depend on the four normalisations fixed above.
+Two remarks are in order.
+
+If one uses $d(w_{2i+1}) = (1-T) w_{2i}$ instead, each odd step acquires a sign and $g_{2m'}$ is multiplied by $(-1)^{m'}$; the constant becomes $a = (-1)^m m!$, which is Steenrod's $\vartheta$, the normalising factor in the definition of $P^s$.
+
+Reversing the orientation of $\sigma$, that is, replacing the ordering $0 < 1 < \dots < p-1$ by its opposite, multiplies $a$ by $(-1)^{p(p-1)/2} = (-1)^m$.
+
+Finally, by Wilson's theorem $(m!)^2 = (-1)^{m+1}$ in $\mathbb{F}_p$, so $a \in \k^\times$ in every convention; the simplicial extension is thus a generator of $\Ext^{p-1}_R(\k, \k)$, and $a^{-1} = (-1)^{m+1} m!$.

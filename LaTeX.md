@@ -13,7 +13,7 @@ This project uses the package biblatex to handle the bibliography, therefore it 
 
 	```latex
 	\begin{equation}
-	   \sum_{i=1}^n = \frac{n(n+1)}{2}.
+	   \sum_{i=1}^n i = \frac{n(n+1)}{2}.
 	\end{equation}
 	```
 	
@@ -46,17 +46,18 @@ which is not considered an environment, so it is not tabbed.
 
 11. Leave a blank line before and after most environments. Possible exceptions are AMS display equation family.
 
-12. Leave a blank line before and after sections and subsections.
+12. Leave a blank line before and after sections and subsections. Double blank lines are not welcome.
 
-13. Unless a there is a good reason not to, use `\dots` instead of either `\ldots` or `\cdots` or others. The `amsmath` package uses nearby operators to choose the right type of dots for `\dots`.
+13. Use `\defn{...}` for definitions of new concepts, even inside a definition environment, instead of `\textbf{...}`, `\textit{...}`, or `\emph{...}`.
 
-14. Line breaks inside display equations should be minimized. When breaking, keep binary operators (e.g. `+`) and spacing command (e.g. `\quad`) on the top row.
+14. Line breaks inside display equations should be avoided. When breaking, keep binary operators (e.g. `+`) and spacing command (e.g. `\quad`) on the top row.
 
 	```latex
 	\[
-	Shortleft hand side = short right hand side
+	Short left hand side = short right hand side
 	\]
 	```
+	
 	```latex
 	\[
 	Long left hand side =
@@ -66,13 +67,11 @@ which is not considered an environment, so it is not tabbed.
 
 15. Use `\set{...}` instead of `\{...\}`. Recall that parenthesis can be increased in size using `\set[\big]{...}` and similar variations.
 
-16. Use `\defn{...}` for definitions of new concepts, even inside a definition environment, instead of `\textbf{...}`, `\textit{...}`, or `\emph{...}`.
+16. Use `\cref{...}` for all cross-references instead of `\ref{...}` or `\autoref{...}`.
 
-17. Use `\cref{...}` for all cross-references instead of `\ref{...}` or `\autoref{...}`.
+17. Place `\label{...}` immediately following the environment declaration on the same line with no intervening space, e.g., `\begin{theorem}\label{st:main}`.
 
-18. Place `\label{...}` immediately following the environment declaration on the same line with no intervening space, e.g., `\begin{theorem}\label{st:main}`.
-
-19. Standardize label prefixes using the following taxonomy:
+18. Standardize label prefixes using the following taxonomy:
 	* `st:` for statements (theorems, lemmas, propositions, corollaries).
 	* `d:` for definitions.
 	* `eq:` for equations and display math environments.

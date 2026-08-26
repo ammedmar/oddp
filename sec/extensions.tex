@@ -6,28 +6,39 @@ Let \(\k\) be a field, let \(G\) be a finite group, and put \(R = \k[G]\).
 Regard \(\k\) as the trivial \(R\)-module.
 For \(n \geq 1\), let \(\mathcal{E}_R^n(\k)\) be the category whose objects are exact sequences of left \(R\)-modules of the form
 \[
-E = \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } \k \longleftarrow 0\bigr),
+E = \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } \k \longleftarrow 0\bigr)
 \]
-and whose morphisms \(\phi \colon E \to E'\) are commutative diagrams of \(R\)-module homomorphisms
+and whose morphisms \(\phi \colon E \to E'\) are commutative diagrams of \(R\)-module maps restricting to the identity at both endpoints
 \[
 \begin{tikzcd}
-	0 & \k \arrow[l] \arrow[d, equal] & E_0 \arrow[l, "\epsilon_E"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta_E"'] \arrow[d, equal] & 0 \arrow[l] \\
-	0 & \k \arrow[l] & E'_0 \arrow[l, "\epsilon_{E'}"'] & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta_{E'}"'] & 0 \arrow[l]
+	0 & \k \arrow[l] \arrow[d, equal] & E_0 \arrow[l, "\epsilon_E"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta_E"'] \arrow[d, equal] & 0\phantom{.} \arrow[l] \\
+	0 & \k \arrow[l] & E'_0 \arrow[l, "\epsilon_{E'}"'] & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta_{E'}"'] & 0. \arrow[l]
 \end{tikzcd}
 \]
-restricting to the identity at both endpoints.
-Define the category of all self-extensions by
+Define the category of extensions by
 \[
-\mathcal{E}_R(\k) \defeq \coprod_{n \geq 0} \mathcal{E}_R^n(\k),
+\mathcal{E}_R(\k) \defeq \coprod_{n \geq 0} \mathcal{E}_R^n(\k)
 \]
 where \(\mathcal{E}_R^0(\k) \defeq \operatorname{End}_R(\k)\) as a discrete category.
 
 \subsubsection{\(\Ext\) groups}
 
-Connected components classify extension classes:
+The set of connected components of the category \(\mathcal E_R^n(\k)\) is the underlying set of
 \[
-\pi_0\mathcal E_R^n(\k) \cong \Ext_R^n(\k,\k).
+\Ext_R^n(\k, \k) \cong \rH^n(G, \k).
 \]
+Given \(\lambda \colon \k \to \k\) and an extension \(E\), functoriality in the second variable of \(\Ext_R(\k, \k)\) gives
+\[
+\lambda_* [E] = \lambda [E].
+\]
+The class \(\lambda_* [E]\) is represented by any extension \(E'\) fitting into a diagram
+\[
+\begin{tikzcd}
+	0 & \k \arrow[l] \arrow[d, equal] & E_0 \arrow[l, "\epsilon_E"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta_E"'] \arrow[d, "\lambda"] & 0 \arrow[l] \\
+	0 & \k \arrow[l] & E'_0 \arrow[l, "\epsilon_{E'}"'] & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta_{E'}"'] & 0 \arrow[l].
+\end{tikzcd}
+\]
+Similarly, functoriallity in the first variable is represented similarly.
 
 \subsubsection{To chain complexes}
 
@@ -65,9 +76,8 @@ defined on objects by
 \[
 E \circ F = \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\epsilon_F\ } F_0 \longleftarrow \dots \longleftarrow F_{m-1} \xleftarrow{\ \eta_F\ } \k \longleftarrow 0\bigr).
 \]
-It makes \(\mathcal E_R(\k)\) into a graded monoidal category with identity \(\id_\k\).
-
-On connected components, splicing represents the product on \(\Ext_R^\bullet(\k,\k)\).
+It makes \(\mathcal E_R(\k)\) into a monoidal category with identity \(\id_\k\).
+Furthermore, on connected components, splicing represents the product of \(\Ext_R^\bullet(\k,\k)\).
 
 \subsubsection{Splice stabilization}
 
@@ -84,7 +94,7 @@ The right functor gives an inverse system
 The map \(\pi_r^\circ\) is the identity below degree \(rn\), is \(\epsilon_E\) in degree \(rn\), and is 0 above it.
 \[
 \begin{tikzcd}[row sep=small]
-	(E^{\circ r+1})_\rR \arrow[d, "\pi_r^\circ"'] & \big( \dotsb & E_{n-1} \arrow[l] \arrow[d, equal] &[10pt] E_0 \arrow[l, "\eta_E\epsilon_E"'] \arrow[d, "\epsilon_E"'] & E_1 \arrow[l] \arrow[d] & \dotsb \arrow[l] \big) \\
+	(E^{\circ(r + 1)})_\rR \arrow[d, "\pi_r^\circ"'] & \big( \dotsb & E_{n-1} \arrow[l] \arrow[d, equal] &[10pt] E_0 \arrow[l, "\eta_E\epsilon_E"'] \arrow[d, "\epsilon_E"'] & E_1 \arrow[l] \arrow[d] & \dotsb \arrow[l] \big) \\
 	(E^{\circ r})_\rR & \big( \dotsb & E_{n-1} \arrow[l] & \k \arrow[l, "\eta_E"'] & 0 \arrow[l] & \dotsb \arrow[l] \big)
 \end{tikzcd}
 \]
@@ -96,7 +106,7 @@ The map \(\iota_r^\circ\) is zero below degree \(-rn\), is \(\eta_E\) in degree 
 \[
 \begin{tikzcd}[row sep=small]
 	(E^{\circ r})_\rL \arrow[d, "\iota_r^\circ"'] & \big( \dotsb & 0 \arrow[l] \arrow[d] & \k \arrow[l] \arrow[d, "\eta_E"'] &[10pt] E_0 \arrow[l, "\epsilon_E"'] \arrow[d, equal] & \lar\dotsb \big) \\
-	(E^{\circ r+1})_\rL & \big(\dotsb & E_{n-2} \arrow[l] & E_{n-1} \arrow[l] & E_0 \arrow[l, "\eta_E\epsilon_E"'] & \lar\dotsb\big)
+	(E^{\circ(r + 1)})_\rL & \big(\dotsb & E_{n-2} \arrow[l] & E_{n-1} \arrow[l] & E_0 \arrow[l, "\eta_E\epsilon_E"'] & \lar\dotsb\big)
 \end{tikzcd}
 \]
 Define
@@ -113,20 +123,20 @@ They inherit an augmentation and a coaugmentation, respectively:
 The diagonal of \(G\) makes \(\Mod_R\) monoidal under \(\otimes_\k\), with unit \(\k\).
 Since \(\k\) is a field, tensoring is exact giving rise to a monoidal structure
 \[
-\boxtimes \colon \mathcal E_R^n(\k) \times \mathcal E_R^m(\k) \longrightarrow \mathcal E_R^{n+m}(\k)
+\ot \colon \mathcal E_R^n(\k) \times \mathcal E_R^m(\k) \longrightarrow \mathcal E_R^{n+m}(\k)
 \]
 characterized by
 \[
-(E \boxtimes F)_\rR \cong E_\rR \otimes_\k F_\rR.
+(E \ot F)_\rR \cong E_\rR \otimes_\k F_\rR.
 \]
 It also represents the product in \(\Ext_R^{n + m}(\k,\k)\), i.e.
 \[
-[E \boxtimes F] = [E \circ F] .
+[E \ot F] = [E \circ F].
 \]
 
 \subsubsection{Tensor stabilization}
 
-Put \(E_\rR^{\ot 0}=E_\rL^{\ot 0}=\k\).
+Put \(E_\rR^{\ot 0} = E_\rL^{\ot 0} = \k\).
 The augmentation and coaugmentation define maps
 \[
 \pi_r^\ot \defeq \id^{\ot r}\ot\epsilon_E \colon E_\rR^{\ot(r + 1)} \longrightarrow E_\rR^{\ot r}, \qquad \iota_r^\ot \defeq \id^{\ot r}\ot\eta_E \colon E_\rL^{\ot r} \longrightarrow E_\rL^{\ot(r + 1)}.
@@ -162,21 +172,27 @@ Throughout, let \(p\) be an odd prime, let \(G = \angles{\rho}\) be cyclic of or
 \[
 \k = \Fp, \qquad R = \k[G], \qquad T = \rho - 1, \qquad N = 1 + \rho + \dots + \rho^{p-1}.
 \]
+Recall that \(\Ext_R(\k) \cong \rH^\bullet(G; \k)\) is isomorphic as a ring to \(\Lambda_\k(x) \otimes \k[y]\) with \(\bars{x} = 1\) and \(\bars{y} = 2\).
 
-\subsubsection{The minimal extensions}
+\subsubsection{The basic extensions}
 
-The generating minimal extension is
+The extension
 \[
-W_{\angles{2}} = \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R \xleftarrow{\ T\ } R \xleftarrow{\ N\ } \k \longleftarrow 0\bigr).
+W_{\angles{2}} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R \xleftarrow{\ T\ } R \xleftarrow{\ N\ } \k \longleftarrow 0\bigr)
 \]
-We will focus on
+represents the generator \(y=\beta(x)\), where \(\beta\) is the bockstein and \(x\) is represented by
 \[
-W_{\angles{p-1}} \defeq W_{\angles{2}}^{\circ (p - 1)/2}.
+W_{\angles{1}} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R/(T^2) \xleftarrow{\ T\ } \k \longleftarrow 0\bigr).
 \]
-For both, right stabilization gives the minimal free resolution of \(\k\) as a \(\k[G]\)-module \(\Fp \xla{\epsilon} W\), here
+
+\subsubsection{The minimal extension}
+
+We will focus on the \((p-1)\)-extension
 \[
-W = \bigl(R \xleftarrow{\ T\ } R \xleftarrow{\ N\ } \R \xleftarrow{\ T\ } \dotsb\bigr).
+W_{\angles{p-1}} \defeq W_{\angles{2}}^{\circ m}
 \]
+where \(m = (p-1)/2\).
+As for any iterated splice of \(W_{\angles{2}}\), its right stabilization produces the minimal free resolution of \(\k\) as a \(\k[G]\)-module.
 
 \subsubsection{The simplex extension}
 
@@ -186,96 +202,15 @@ Its augmented chains define the \((p-1)\)-extension
 \Na^{\overline G} \cong \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (\Na^{\overline p})_1 \longleftarrow \dots \longleftarrow (\Na^{\overline p})_{p-1} \xleftarrow{\ z\ } \k \longleftarrow 0\bigr),
 \]
 where \(z\) denotes the boundary of the canonical top degree generator.
-Observe that the middle modules are free \(R\)-modules.
-The stabilization chain maps,
-\[
-((\Na^{\overline G})^{\circ(r + 1)})_\rR \xrightarrow{\ \pi_r^\circ\ } ((\Na^{\overline G})^{\circ r})_\rR, \qquad ((\Na^{\overline G})^{\circ r})_\rL \xrightarrow{\ \iota_r^\circ\ } ((\Na^{\overline G})^{\circ(r + 1)})_\rL,
-\]
-have nontrivial component \(\epsilon\) and \(z\) respectively.
-%These are degree-zero maps with the endpoint conventions above.\anibal{Stop adding this line, it is included in ``chain map''}
+We will next give a constructive proof of the fact that \(\Na^{\overline G}\) represents the class \(m!\, y\).
 
-\subsubsection{From minimal splice to simplex splice}
+\input{sec/factorial}
+\input{sec/tensor_splice}
 
-Freeness of the minimal extension gives a comparison of exact sequences
-\[
-\begin{tikzcd}[column sep=small]
-	0 & \k \arrow[l] \arrow[d, equal] & W_0 \arrow[l, "\epsilon"'] \arrow[d, "\gamma_0"] & \dots \arrow[l] & W_{p-2} \arrow[l] \arrow[d, "\gamma_{p-2}"] & \k \arrow[l, "N"'] \arrow[d, "a"] & 0 \arrow[l] \\
-	0 & \k \arrow[l] & (\Na^{\overline G})_1 \arrow[l, "\epsilon"'] & \dots \arrow[l] & (\Na^{\overline G})_{p-1} \arrow[l] & \k \arrow[l, "z"'] & 0 \arrow[l]
-\end{tikzcd}
-\]
-whose left endpoint can be chosen to be the identity.
-The maps \(\gamma_i\) are obtained successively by lifting through the exact bottom row.
-Since \(\operatorname{End}_R(\k)=\k\), the right endpoint is multiplication by a scalar \(a\in\k\).
-The lifts need not be unique, but their right endpoint scalar is: every such comparison satisfies
-\[
-[\Na[G]] = a[W_{\angles{p - 1}}] \qquad\text{in}\qquad \Ext_R^{p - 1}(\k,\k),
-\]
-and \([W_{\angles{p-1}}]\neq0\).
-Unless \(a=1\), the diagram is not a morphism in \(\mathcal E_R(\k)\).
 
-For \(r \geq 1\), define
-\[
-\gamma^{(r)} \colon W_{\angles{p-1}}^{\circ r} \longrightarrow \Na[G]^{\circ r}
-\]
-by using \(a^j\gamma\) on the \(j\)-th block from the left, for \(0 \leq j < r\).
-Its left endpoint is the identity and its right endpoint is multiplication by \(a^r\).
-Let
-\[
-\gamma_\rR^{(r)} \colon (W_{\angles{p-1}}^{\circ r})_\rR \longrightarrow (\Na[G]^{\circ r})_\rR
-\]
-be the chain map obtained by deleting the left endpoints.
-These maps commute with the projections:
-\[
-\pi_r^{\circ,\Na}\gamma_\rR^{(r+1)} = \gamma_\rR^{(r)}\pi_r^{\circ,W}.
-\]
-They therefore induce a map of right stabilizations
-\[
-\St_\rR^\circ\bigl(W_{\angles{p-1}}\bigr) \longrightarrow \St_\rR^\circ\bigl(\Na[G]\bigr).
-\]
-Dualizing gives
-\[
-\St_\rR^\circ\bigl(\Na[G]\bigr)^\vee \longrightarrow \St_\rR^\circ\bigl(W_{\angles{p-1}}\bigr)^\vee.
-\]
 
-\begin{remark}
-	The minimal extension represents a generator, while the simplex extension represents the Euler class of the reduced regular representation.
-	Thus \(a\in\k^\times\), and compatible standard orientations give
-	\[
-	a = \left(\frac{p - 1}{2}\right)!.
-	\]
-\end{remark}
 
-\subsubsection{Tensor and splice simplex comparison for the simplex}
 
-Put \(E = \Na^{\overline G}\), and identify \(E_\rL\) with the top-anchored augmented chains of \(\rS(G)\).
-Thus \(z = \eta_E(1)\) is its distinguished cycle.
-Choose a \(G\)-equivariant simplicial straightening
-\[
-g \colon \sd\rS(G) \longrightarrow \rS(G)
-\]
-whose chain map is a left inverse to subdivision.
-The signed join and \(g\) determine equivariant chain maps
-\[
-\xi_r \colon E_\rL \ot (E^{\circ r})_\rL \longrightarrow (E^{\circ(r + 1)})_\rL
-\]
-for \(r \geq 1\), satisfying
-\[
-\xi_1(x \ot z) = \iota_1^\circ(x), \qquad \xi_{r + 1}(x \ot \iota_r^\circ y) = \iota_{r + 1}^\circ\xi_r(x \ot y).
-\]
-Set \(c_0 = \id_\k\), \(c_1 = \id_{E_\rL}\), and define recursively
-\[
-c_{r + 1} \defeq \xi_r(\id \ot c_r) \colon E_\rL^{\ot(r + 1)} \longrightarrow (E^{\circ(r + 1)})_\rL.
-\]
-No associativity of the maps \(\xi_r\) is required.
-The two displayed identities give
-\[
-c_{r + 1}\iota_r^\ot = \iota_r^\circ c_r
-\]
-for \(r \geq 0\).
-Consequently, the maps \(c_r\) induce an equivariant chain map
-\[
-c \colon \St_\rL^\ot\bigl(\Na^{\overline G}\bigr) \longrightarrow \St_\rL^\circ\bigl(\Na^{\overline G}\bigr).
-\]
 
 \anibal{Ignore below}
 
@@ -454,18 +389,18 @@ c \colon \St_\rL^\ot\bigl(\Na^{\overline G}\bigr) \longrightarrow \St_\rL^\circ\
 %
 %Tensoring two extensions and taking the truncated total complex defines a second product
 %\[
-%\boxtimes \colon \mathcal E_R^n(\k,\k) \times \mathcal E_R^m(\k,\k) \longrightarrow \mathcal E_R^{n + m}(\k,\k).
+%\ot \colon \mathcal E_R^n(\k,\k) \times \mathcal E_R^m(\k,\k) \longrightarrow \mathcal E_R^{n + m}(\k,\k).
 %\]
 %Thus self-extensions of \(\k\) carry two multiplicative constructions: splicing and tensor product.
 %
 %They need not agree as extensions.
 %There are, however, comparison zigzags showing that they determine the same connected component:
 %\[
-%[E \circ F] = [E \boxtimes F].
+%[E \circ F] = [E \ot F].
 %\]
 %The symmetry of \(\otimes_\k\), together with the Koszul sign in totalization, gives
 %\[
-%[E \boxtimes F] = (-1)^{nm}[F \boxtimes E].
+%[E \ot F] = (-1)^{nm}[F \ot E].
 %\]
 %Consequently,
 %\[

@@ -1,0 +1,77 @@
+\subsubsection{The \((m!)\)-map}
+
+Our goal is to construct a map \(\gamma\) of augmented chain complexes
+\[
+\begin{tikzcd}[column sep=small]
+	0 & \k \arrow[l] \arrow[d, equal] & W_0 \arrow[l, "\epsilon"'] \arrow[d] & \dotsb \arrow[l] & W_{p-2} \arrow[l] \arrow[d] & \k \arrow[l, "N"'] \arrow[d, "a_\gamma"] & 0 \arrow[l] \\
+	0 & \k \arrow[l] & (\Na^{\overline G})_1 \arrow[l, "\epsilon"'] & \dotsb \arrow[l] & (\Na^{\overline G})_{p-1} \arrow[l] & \k \arrow[l, "z"'] & 0 \arrow[l]
+\end{tikzcd}
+\]
+and identify the constant \(a_\gamma\).
+Choose bases \(W_i \cong R\set{e_i}\) and \(\k \cong \k\set{e_{p - 1}}\), with
+\[
+\partial(e_{2q + 1}) = Te_{2q}, \qquad \partial(e_{2q}) = Ne_{2q - 1}, \qquad \varepsilon(e_0) = 1.
+\]
+Define recursively
+\[
+\gamma(e_0) = \overline 1, \qquad \gamma(e_i) = h\bigl(\gamma(\partial e_i)\bigr) \quad (1 \leq i \leq p - 2)
+\]
+where \(h(c) = \overline 1 \ast c\).
+Define \(a_\gamma \in \k\) by
+\[
+\gamma(\partial e_{p - 1}) = a_\gamma z.
+\]
+
+\medskip
+For \(q \geq 1\), let
+\[
+\begin{aligned}
+\mathcal S_q &= \set{(t_1,\dots,t_q) \mid 2 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq p - 1}, \\
+\mathcal S'_q &= \set{(t_1,\dots,t_q) \mid 3 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq p - 1}.
+\end{aligned}
+\]
+Set \(\mathcal S_0 = \mathcal S'_0 = \set{()}\).
+For \(t = (t_1,\dots,t_q)\), let
+\[
+B(t) = \set{t_1,t_1 + 1,\dots,t_q,t_q + 1}
+\]
+with its displayed order, and put \(B(()) = \overline 0\).
+
+\begin{lemma}
+	The comparison \(\gamma\) satisfies
+	\[
+	\begin{aligned}
+		\gamma(e_{2q}) &= q! \sum_{t \in \mathcal S_q} \overline 1 \ast B(t) && (0 \leq q < m), \\
+		\gamma(e_{2q + 1}) &= q! \sum_{t \in \mathcal S'_q} \overline 2 \ast B(t) && (0 \leq q < m), \\
+		a_\gamma &= m! = \left(\frac{p - 1}{2}\right)!.
+	\end{aligned}
+	\]
+\end{lemma}
+
+\begin{proof}
+	The formulas follow together by induction from the recursion defining \(\gamma\).
+	Applying \(T = \rho - 1\) to the even formula and then coning on \(\overline 1\) kills the terms containing the first vertex and shifts the remaining indices, giving the odd formula.
+	Applying \(N\) to the odd formula sums its cyclic translates.
+	After coning, each sequence in \(\mathcal S_{q + 1}\) occurs \(q + 1\) times, according to which of its consecutive pairs is the translate of \(\overline 2\).
+	Permuting these two-element pairs produces no sign, so the coefficient becomes \((q + 1)!\).
+	The only element of \(\mathcal S_m\) is \((2,4,\dots,p - 1)\), and the corresponding consecutive pairs exhaust \(\set{2,\dots,p}\).
+	The final odd-to-even step therefore gives \(h\bigl(\gamma(\partial e_{p - 1})\bigr) = m!\overline p\), proving \(a_\gamma = m!\).
+\end{proof}
+
+\begin{remark}
+	Reduced sphere representation and Euler class of the associated bundle.\anibal{Ignore for now}
+\end{remark}
+
+\subsubsection{The stable \((m!)\)-map}
+
+\anibal{Start explaining why it is not formal. Can the argument be done generally for any ``gamma'' type map, not necessarily for those extensions?}
+
+For \(r \geq 1\), define
+\[
+\gamma^{\circ r} \colon W_{\angles{p - 1}}^{\circ r} \longrightarrow (\Na^{\overline G})^{\circ r}
+\]
+by using \(a_\gamma^j\gamma\) on the \(j\)-th block from the left, for \(0 \leq j < r\).
+The maps \(\gamma^{\circ r}\) commute with the right projections and left inclusions, and therefore induce
+\[
+\gamma_\rR \colon \St_\rR^\circ\bigl(W_{\angles{p - 1}}\bigr) \longrightarrow \St_\rR^\circ\bigl(\Na^{\overline G}\bigr), \qquad \gamma_\rL \colon \St_\rL^\circ\bigl(W_{\angles{p - 1}}\bigr) \longrightarrow \St_\rL^\circ\bigl(\Na^{\overline G}\bigr).
+\]
