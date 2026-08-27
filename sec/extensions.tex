@@ -6,7 +6,7 @@ Let \(\k\) be a field, let \(G\) be a finite group, and put \(R = \k[G]\).
 Regard \(\k\) as the trivial \(R\)-module.
 For \(n \geq 1\), let \(\mathcal{E}_R^n(\k)\) be the category whose objects are exact sequences of left \(R\)-modules of the form
 \[
-E = \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } \k \longleftarrow 0\bigr)
+E = \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta\ } \k \longleftarrow 0\big)
 \]
 and whose morphisms \(\phi \colon E \to E'\) are commutative diagrams of \(R\)-module maps restricting to the identity at both endpoints
 \[
@@ -23,28 +23,16 @@ where \(\mathcal{E}_R^0(\k) \defeq \operatorname{End}_R(\k)\) as a discrete cate
 
 \subsubsection{\(\Ext\) groups}
 
-The set of connected components of the category \(\mathcal E_R^n(\k)\) is the underlying set of
+The set of connected components of \(\mathcal E_R^n(\k)\) is canonically identified with the underlying set of
 \[
-\Ext_R^n(\k, \k) \cong \rH^n(G, \k).
+\Ext_R^n(\k, \k) \cong \rH^n(G; \k).
 \]
-Given \(\lambda \colon \k \to \k\) and an extension \(E\), functoriality in the second variable of \(\Ext_R(\k, \k)\) gives
-\[
-\lambda_* [E] = \lambda [E].
-\]
-The class \(\lambda_* [E]\) is represented by any extension \(E'\) fitting into a diagram
-\[
-\begin{tikzcd}
-	0 & \k \arrow[l] \arrow[d, equal] & E_0 \arrow[l, "\epsilon_E"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta_E"'] \arrow[d, "\lambda"] & 0 \arrow[l] \\
-	0 & \k \arrow[l] & E'_0 \arrow[l, "\epsilon_{E'}"'] & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta_{E'}"'] & 0 \arrow[l].
-\end{tikzcd}
-\]
-Similarly, functoriallity in the first variable is represented similarly.
 
-\subsubsection{To chain complexes}
+\subsubsection{Chain embedding}
 
 For \(E \in \mathcal E_R^n(\k)\), let
 \[
-E_\rR = \bigl(E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } \k\bigr)
+E_\rR = \big(E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } \k\big)
 \]
 be placed in degrees \(0,\dots,n\), with augmentation
 \[
@@ -52,7 +40,7 @@ be placed in degrees \(0,\dots,n\), with augmentation
 \]
 Dually, let
 \[
-E_\rL = \bigl(\k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1}\bigr)
+E_\rL = \big(\k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1}\big)
 \]
 be placed in degrees \(-n,\dots,0\), with coaugmentation
 \[
@@ -60,11 +48,27 @@ be placed in degrees \(-n,\dots,0\), with coaugmentation
 \]
 For \(f \in \mathcal E_R^0(\k)\), set \(f_\rR = f_\rL = \k\), with augmentation and coaugmentation \(f\), respectively.
 
-These define functors
+\medskip
+These resulting functors
 \[
 (-)_\rR \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{aug}}(R), \qquad (-)_\rL \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{coaug}}(R),
 \]
-where morphisms in the respective targets preserve the augmentation and coaugmentation.
+are faithful and injective on objects.
+Furthermore, an augmented chain complex \(E_\rR \to F_\rR\) is induced by a morphism of extensions \(E \to F\) if an only if the \(R\)-linear map at top-degree is the identity.
+A similar statement holds for coaugmented chain maps.
+
+\subsubsection{Bifunctoriality of \(\Ext\)}
+
+Given \(\lambda \colon \k \to \k\) and an extension \(E\), functoriality in the second variable of \(\Ext_R(\k, \k)\) gives \(\lambda_* [E] = \lambda [E]\).
+The class \(\lambda_* [E]\) is represented by any extension \(E'\) admitting an augmented chain map \(E_\rR \to E'_\rR\) of the form
+\[
+\begin{tikzcd}
+	0 & \k \arrow[l] \arrow[d, equal] & E_0 \arrow[l, "\epsilon"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta"'] \arrow[d, "\lambda"] & 0 \arrow[l] \\
+	0 & \k \arrow[l] & E'_0 \arrow[l, "\epsilon'"'] & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta'"'] & 0 \arrow[l].
+\end{tikzcd}
+\]
+
+Functoriality in the first variable is represented similarly.
 
 \subsubsection{Splicing}
 
@@ -74,49 +78,39 @@ Splicing is the bifunctor
 \]
 defined on objects by
 \[
-E \circ F = \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\epsilon_F\ } F_0 \longleftarrow \dots \longleftarrow F_{m-1} \xleftarrow{\ \eta_F\ } \k \longleftarrow 0\bigr).
+E \circ E' = \big(0 \longleftarrow \k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\epsilon'\ } E'_0 \longleftarrow \dots \longleftarrow E'_{m-1} \xleftarrow{\ \eta'\ } \k \longleftarrow 0\big).
 \]
 It makes \(\mathcal E_R(\k)\) into a monoidal category with identity \(\id_\k\).
 Furthermore, on connected components, splicing represents the product of \(\Ext_R^\bullet(\k,\k)\).
 
 \subsubsection{Splice stabilization}
 
-For \(n \geq 1\) and \(E \in \mathcal E_R^n(\k)\), put \(E^{\circ 0} = \id_\k\).
-The splice powers
+Consider \(E \in \mathcal E_R^n(\k)\) with \(n \geq 1\).
+There is a diagram of augmented chain maps
 \[
-E^{\circ r} \in \mathcal E_R^{rn}(\k)
+\dots \longrightarrow (E^{\circ(r + 1)})_\rR \xrightarrow{\ \epsilon_r^\circ\ } (E^{\circ r})_\rR \longrightarrow \dots \longrightarrow E_\rR \xrightarrow{\ \epsilon_0^\circ\ } \k
 \]
-are defined for \(r \geq 0\).
-The right functor gives an inverse system
+where map \(\epsilon_r^\circ\) is \(\epsilon\) in degree \(rn\), the identity below it and zero above it:
 \[
-\dots \longrightarrow (E^{\circ(r + 1)})_\rR \xrightarrow{\ \pi_r^\circ\ } (E^{\circ r})_\rR \longrightarrow \dots \longrightarrow E_\rR \xrightarrow{\ \pi_0^\circ\ } \k.
-\]
-The map \(\pi_r^\circ\) is the identity below degree \(rn\), is \(\epsilon_E\) in degree \(rn\), and is 0 above it.
-\[
-\begin{tikzcd}[row sep=small]
-	(E^{\circ(r + 1)})_\rR \arrow[d, "\pi_r^\circ"'] & \big( \dotsb & E_{n-1} \arrow[l] \arrow[d, equal] &[10pt] E_0 \arrow[l, "\eta_E\epsilon_E"'] \arrow[d, "\epsilon_E"'] & E_1 \arrow[l] \arrow[d] & \dotsb \arrow[l] \big) \\
-	(E^{\circ r})_\rR & \big( \dotsb & E_{n-1} \arrow[l] & \k \arrow[l, "\eta_E"'] & 0 \arrow[l] & \dotsb \arrow[l] \big)
+\begin{tikzcd}[column sep=small]
+	(E^{\circ(r + 1)})_\rR \arrow[d, "\epsilon_r^\circ"'] & \big( \dotsb & E_{n-1} \arrow[l] \arrow[d, "\id"] &[10pt] E_0 \arrow[l, "\eta\epsilon"'] \arrow[d, "\epsilon"] & E_1 \arrow[l] \arrow[d, "0"] & \dotsb \arrow[l] \big)\phantom{.} \\
+	(E^{\circ r})_\rR & \big( \dotsb & E_{n-1} \arrow[l] & \k \arrow[l, "\eta"'] & 0 \arrow[l] & \dotsb \arrow[l] \big).
 \end{tikzcd}
 \]
-The left functor gives a direct system
+We denote the augmented chain complex \(\lim_r (E^{\circ r})_\rR\) by \(\St_\rR^\circ(E)\).
+
+Similarly, there is a diagram of coaugmented chain maps
 \[
-\k \xrightarrow{\ \iota_0^\circ\ } E_\rL \longrightarrow \dots \longrightarrow (E^{\circ r})_\rL \xrightarrow{\ \iota_r^\circ\ } (E^{\circ(r+1)})_\rL \longrightarrow \dotsb.
+\k \xrightarrow{\ \eta_0^\circ\ } E_\rL \longrightarrow \dots \longrightarrow (E^{\circ r})_\rL \xrightarrow{\ \eta_r^\circ\ } (E^{\circ(r + 1)})_\rL \longrightarrow \dotsb
 \]
-The map \(\iota_r^\circ\) is zero below degree \(-rn\), is \(\eta_E\) in degree \(-rn\), and is the identity above it.
+where map \(\eta_r^\circ\) is \(\eta\) in degree \(-rn\), the identity above it and zero below it:
 \[
-\begin{tikzcd}[row sep=small]
-	(E^{\circ r})_\rL \arrow[d, "\iota_r^\circ"'] & \big( \dotsb & 0 \arrow[l] \arrow[d] & \k \arrow[l] \arrow[d, "\eta_E"'] &[10pt] E_0 \arrow[l, "\epsilon_E"'] \arrow[d, equal] & \lar\dotsb \big) \\
-	(E^{\circ(r + 1)})_\rL & \big(\dotsb & E_{n-2} \arrow[l] & E_{n-1} \arrow[l] & E_0 \arrow[l, "\eta_E\epsilon_E"'] & \lar\dotsb\big)
+\begin{tikzcd}[column sep=small]
+	(E^{\circ r})_\rL \arrow[d, "\eta_r^\circ"'] & \big( \dotsb & 0 \arrow[l] \arrow[d, "0"] & \k \arrow[l] \arrow[d, "\eta"] &[10pt] E_0 \arrow[l, "\epsilon"'] \arrow[d, "\id"] & \dotsb \arrow[l] \big)\phantom{.} \\
+	(E^{\circ(r + 1)})_\rL & \big( \dotsb & E_{n-2} \arrow[l] & E_{n-1} \arrow[l] & E_0 \arrow[l, "\eta\epsilon"'] & \dotsb \arrow[l] \big).
 \end{tikzcd}
 \]
-Define
-\[
-\St_\rR^\circ(E) \defeq \lim_r (E^{\circ r})_\rR, \qquad \St_\rL^\circ(E) \defeq \operatorname*{colim}_r (E^{\circ r})_\rL.
-\]
-They inherit an augmentation and a coaugmentation, respectively:
-\[
-\St_\rR^\circ(E) \xrightarrow{\ \epsilon_E\ } \k, \qquad \k \xrightarrow{\ \eta_E\ } \St_\rL^\circ(E).
-\]
+We denote the augmented chain complex \(\operatorname*{colim}_r (E^{\circ r})_\rL\) by \(\St_\rL^\circ(E)\).
 
 \subsubsection{Tensor product}
 
@@ -127,25 +121,28 @@ Since \(\k\) is a field, tensoring is exact giving rise to a monoidal structure
 \]
 characterized by
 \[
-(E \ot F)_\rR \cong E_\rR \otimes_\k F_\rR.
+(E \ot E')_\rR \cong E_\rR \otimes_\k E'_\rR.
 \]
 It also represents the product in \(\Ext_R^{n + m}(\k,\k)\), i.e.
 \[
-[E \ot F] = [E \circ F].
+[E \ot E'] = [E \circ E'].
 \]
 
 \subsubsection{Tensor stabilization}
 
-Put \(E_\rR^{\ot 0} = E_\rL^{\ot 0} = \k\).
-The augmentation and coaugmentation define maps
+There is a diagram of augmented chain maps
 \[
-\pi_r^\ot \defeq \id^{\ot r}\ot\epsilon_E \colon E_\rR^{\ot(r + 1)} \longrightarrow E_\rR^{\ot r}, \qquad \iota_r^\ot \defeq \id^{\ot r}\ot\eta_E \colon E_\rL^{\ot r} \longrightarrow E_\rL^{\ot(r + 1)}.
+\dots \longrightarrow E_\rR^{\ot(r + 1)} \xrightarrow{\ \epsilon_r^\ot\ } E_\rR^{\ot r} \longrightarrow \dots \longrightarrow E_\rR \xrightarrow{\ \epsilon_0^\ot\ } \k
 \]
-Define the tensor stabilizations by
+where \(\epsilon_r^\ot \defeq \id^{\ot r} \ot \epsilon\).
+We denote the augmented chain complex \(\lim_r E_\rR^{\ot r}\) by \(\St_\rR^\ot(E)\).
+
+Similarly, there is a diagram of coaugmented chain maps
 \[
-\St_\rR^\ot(E) \defeq \lim_r E_\rR^{\ot r}, \qquad \St_\rL^\ot(E) \defeq \operatorname*{colim}_r E_\rL^{\ot r}.
+\k \xrightarrow{\ \eta_0^\ot\ } E_\rL \longrightarrow \dots \longrightarrow E_\rL^{\ot r} \xrightarrow{\ \eta_r^\ot\ } E_\rL^{\ot(r + 1)} \longrightarrow \dots
 \]
-The first is augmented and the second is coaugmented over \(\k\).
+where map \(\eta_r^\ot \defeq \id^{\ot r} \ot \eta\).
+We denote the coaugmented chain complex \(\operatorname*{colim}_r E_\rL^{\ot r}\) by \(\St_\rL^\ot(E)\).
 
 \subsubsection{Duality}
 
@@ -168,7 +165,8 @@ Under these isomorphisms, the duals of the augmentation and coaugmentation are
 
 \subsection{Minimal and simplex extensions}
 
-Throughout, let \(p\) be an odd prime, let \(G = \angles{\rho}\) be cyclic of order \(p\), and
+Throughout, let \(p\) be an odd prime and \(d \defeq p-1\).\anibal{Replace p-1 by d everywhere appropriate.}
+Let \(G = \angles{\rho}\) be cyclic of order \(p\), and
 \[
 \k = \Fp, \qquad R = \k[G], \qquad T = \rho - 1, \qquad N = 1 + \rho + \dots + \rho^{p-1}.
 \]
@@ -178,11 +176,11 @@ Recall that \(\Ext_R(\k) \cong \rH^\bullet(G; \k)\) is isomorphic as a ring to \
 
 The extension
 \[
-W_{\angles{2}} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R \xleftarrow{\ T\ } R \xleftarrow{\ N\ } \k \longleftarrow 0\bigr)
+W_{\angles{2}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R \xleftarrow{\ T\ } R \xleftarrow{\ N\ } \k \longleftarrow 0\big)
 \]
-represents the generator \(y=\beta(x)\), where \(\beta\) is the bockstein and \(x\) is represented by
+represents the generator \(y = \beta(x)\), where \(\beta\) is the bockstein and \(x\) is represented by
 \[
-W_{\angles{1}} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R/(T^2) \xleftarrow{\ T\ } \k \longleftarrow 0\bigr).
+W_{\angles{1}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R/(T^2) \xleftarrow{\ T\ } \k \longleftarrow 0\big).
 \]
 
 \subsubsection{The minimal extension}
@@ -199,7 +197,7 @@ As for any iterated splice of \(W_{\angles{2}}\), its right stabilization produc
 Consider the augmented simplex whose vertices are identified with \(G\).
 Its augmented chains define the \((p-1)\)-extension
 \[
-\Na^{\overline G} \cong \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (\Na^{\overline p})_1 \longleftarrow \dots \longleftarrow (\Na^{\overline p})_{p-1} \xleftarrow{\ z\ } \k \longleftarrow 0\bigr),
+\Na^{\overline G} \cong \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (\Na^{\overline p})_1 \longleftarrow \dots \longleftarrow (\Na^{\overline p})_{p-1} \xleftarrow{\ z\ } \k \longleftarrow 0\big),
 \]
 where \(z\) denotes the boundary of the canonical top degree generator.
 We will next give a constructive proof of the fact that \(\Na^{\overline G}\) represents the class \(m!\, y\).
@@ -228,7 +226,7 @@ We will next give a constructive proof of the fact that \(\Na^{\overline G}\) re
 %\]
 %be the category of exact sequences
 %\[
-%E = \bigl(0 \longleftarrow M \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } N \longleftarrow 0\bigr),
+%E = \big(0 \longleftarrow M \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } N \longleftarrow 0\big),
 %\]
 %with morphisms the maps of exact sequences restricting to the identity on \(M\) and \(N\).
 %Let \(\mathcal E_R^0(M,N)\) be the discrete category on \(\Hom_R(M,N)\), and set
@@ -440,11 +438,11 @@ We will next give a constructive proof of the fact that \(\Na^{\overline G}\) re
 %
 %For an extension
 %\[
-%E = \bigl(0 \longleftarrow M \longleftarrow E_0 \longleftarrow \dots \longleftarrow E_{n-1} \longleftarrow N \longleftarrow 0\bigr),
+%E = \big(0 \longleftarrow M \longleftarrow E_0 \longleftarrow \dots \longleftarrow E_{n-1} \longleftarrow N \longleftarrow 0\big),
 %\]
 %let
 %\[
-%\overline E = \bigl(E_0 \longleftarrow \dots \longleftarrow E_{n-1} \longleftarrow N\bigr).
+%\overline E = \big(E_0 \longleftarrow \dots \longleftarrow E_{n-1} \longleftarrow N\big).
 %\]
 %Its \defn{complementary dual} is
 %\[
