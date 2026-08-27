@@ -28,34 +28,28 @@ The set of connected components of \(\mathcal E_R^n(\k)\) is canonically identif
 \Ext_R^n(\k, \k) \cong \rH^n(G; \k).
 \]
 
-\subsubsection{Chain embedding}
+\subsubsection{Realization functors}
 
-For \(E \in \mathcal E_R^n(\k)\), let
+For \(E \in \mathcal E_R^n(\k)\) with \(n > 0\), let
 \[
-E_\rR = \big(E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta_E\ } \k\big)
+E_\rR = \big(E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta\ } \k\big)
 \]
-be placed in degrees \(0,\dots,n\), with augmentation
-\[
-\epsilon_E \colon E_\rR \longrightarrow \k.
-\]
+be placed in degrees \(0,\dots,n\), with augmentation \(\epsilon \colon E_\rR \longrightarrow \k\).
 Dually, let
 \[
-E_\rL = \big(\k \xleftarrow{\ \epsilon_E\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1}\big)
+E_\rL = \big(\k \xleftarrow{\ \epsilon\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1}\big)
 \]
-be placed in degrees \(-n,\dots,0\), with coaugmentation
-\[
-\eta_E \colon \k \longrightarrow E_\rL.
-\]
-For \(f \in \mathcal E_R^0(\k)\), set \(f_\rR = f_\rL = \k\), with augmentation and coaugmentation \(f\), respectively.
-
-\medskip
-These resulting functors
+be placed in degrees \(-n,\dots,0\), with coaugmentation \(\eta \colon \k \longrightarrow E_\rL\).
+For \(f \in \mathcal E_R^0(\k)\) set \(f_\rR = f_\rL = \k\), with augmentation and coaugmentation \(f\), respectively.
+The resulting functors
 \[
 (-)_\rR \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{aug}}(R), \qquad (-)_\rL \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{coaug}}(R),
 \]
 are faithful and injective on objects.
-Furthermore, an augmented chain complex \(E_\rR \to F_\rR\) is induced by a morphism of extensions \(E \to F\) if an only if the \(R\)-linear map at top-degree is the identity.
-A similar statement holds for coaugmented chain maps.
+Furthermore, an augmented chain map \(\phi \colon E_\rR \to F_\rR\) (respectively, a coaugmented chain map \(\phi \colon E_\rL \to F_\rL\)) is induced by a morphism of \(n\)-extensions \(E \to F\) if and only if \(\phi_n = \id_\k\) (respectively, \(\phi_{-n} = \id_\k\)).
+
+The co/kernel of the co/augmentation define functors to \(\Ch\), both denoted \(\overline{(-)}\).
+We observe that \(\overline{E_\rL} \cong \susp^{-n}\overline{E_\rR}\) for an \(n\)-extension \(E\).
 
 \subsubsection{Bifunctoriality of \(\Ext\)}
 
@@ -110,7 +104,7 @@ where map \(\eta_r^\circ\) is \(\eta\) in degree \(-rn\), the identity above it 
 	(E^{\circ(r + 1)})_\rL & \big( \dotsb & E_{n-2} \arrow[l] & E_{n-1} \arrow[l] & E_0 \arrow[l, "\eta\epsilon"'] & \dotsb \arrow[l] \big).
 \end{tikzcd}
 \]
-We denote the augmented chain complex \(\operatorname*{colim}_r (E^{\circ r})_\rL\) by \(\St_\rL^\circ(E)\).
+We denote the coaugmented chain complex \(\operatorname*{colim}_r (E^{\circ r})_\rL\) by \(\St_\rL^\circ(E)\).
 
 \subsubsection{Tensor product}
 
@@ -144,31 +138,46 @@ Similarly, there is a diagram of coaugmented chain maps
 where map \(\eta_r^\ot \defeq \id^{\ot r} \ot \eta\).
 We denote the coaugmented chain complex \(\operatorname*{colim}_r E_\rL^{\ot r}\) by \(\St_\rL^\ot(E)\).
 
-\subsubsection{Duality}
+\subsubsection{Linear duality}
 
-Assume that all modules under consideration are finite dimensional.
-Give \(V^\vee\) the left \(R\)-action defined by \((g\phi)(x) = \phi(g^{-1}x)\).
-Dualizing an extension defines an extension \(E^\vee\) with the endpoints identified through \(\k^\vee \cong \k\).
+Assume here that all left \(R\)-modules are finite dimensional and that their linear duals are given the left \(R\)-action defined using the antipode.
+%give \(M^\vee\) the left \(R\)-action \((g\phi)(x) = \phi(g^{-1}x)\).
 
-Linear duality reverses splicing and exchanges the chain-complex functors:
+Identifying \(\k^\vee \cong \k\), linear duality defines a contravariant functor \((-)^\vee \colon \cE^n_R \to \cE^n_R\) for every \(n\) which satisfies
 \[
-(E \circ F)^\vee \cong F^\vee \circ E^\vee, \qquad (E^{\circ r})_\rR^\vee \cong ((E^\vee)^{\circ r})_\rL.
+(E \circ F)^\vee \cong F^\vee \circ E^\vee, \qquad (E \ot F)^\vee \cong E^\vee \ot F^\vee.
 \]
-Dualizing the two splice stabilization systems gives
+
+Using the functors
 \[
-\St_\rR^\circ(E)^\vee \cong \St_\rL^\circ(E^\vee), \qquad \St_\rL^\circ(E)^\vee \cong \St_\rR^\circ(E^\vee).
+(-)^\vee \colon \Ch_{\mathrm{aug}}(R)^\op \longrightarrow \Ch_{\mathrm{coaug}}(R), \qquad
+(-)^\vee \colon \Ch_{\mathrm{coaug}}(R)^\op \longrightarrow \Ch_{\mathrm{aug}}(R),
 \]
-Under these isomorphisms, the duals of the augmentation and coaugmentation are
+we have commutative diagrams
 \[
-\k \xrightarrow{\ \epsilon_E^\vee\ } \St_\rL^\circ(E^\vee), \qquad \St_\rR^\circ(E^\vee) \xrightarrow{\ \eta_E^\vee\ } \k.
+\begin{tikzcd}[column sep=large]
+	\cE_R^n(\k)^\op \arrow[r, "{(-)^\vee}"] \arrow[d, "{(-)_\rR}"'] & \cE_R^n(\k) \arrow[d, "{(-)_\rL}"] & \cE_R^n(\k)^\op \arrow[r, "{(-)^\vee}"] \arrow[d, "{(-)_\rL}"'] & \cE_R^n(\k) \arrow[d, "{(-)_\rR}"] \\
+	\Ch_{\mathrm{aug}}(R)^\op \arrow[r, "{(-)^\vee}"'] & \Ch_{\mathrm{coaug}}(R) & \Ch_{\mathrm{coaug}}(R)^\op \arrow[r, "{(-)^\vee}"'] & \Ch_{\mathrm{aug}}(R)
+\end{tikzcd}
 \]
+In particular, there are natural isomorphisms in \(\Ch(R)\)
+\[
+\overline{(E_\rR)^\vee} \cong \overline{(E^\vee)_\rL}, \qquad
+\overline{(E_\rL)^\vee} \cong \overline{(E^\vee)_\rR}.
+\]
+
+%Consequently, dualizing the splice stabilization systems gives natural isomorphisms in \(\Ch(R)\)
+%\[
+%\overline{\St_\rR^\circ(E)^\vee} \cong \overline{\St_\rL^\circ(E^\vee)}, \qquad
+%\overline{\St_\rL^\circ(E)^\vee} \cong \overline{\St_\rR^\circ(E^\vee)}.
+%\]\anibal{We don't not need this explicitly yet}
 
 \subsection{Minimal and simplex extensions}
 
-Throughout, let \(p\) be an odd prime and \(d \defeq p-1\).\anibal{Replace p-1 by d everywhere appropriate.}
+Throughout, let \(p\) be an odd prime and \(d \defeq p-1\).
 Let \(G = \angles{\rho}\) be cyclic of order \(p\), and
 \[
-\k = \Fp, \qquad R = \k[G], \qquad T = \rho - 1, \qquad N = 1 + \rho + \dots + \rho^{p-1}.
+\k = \Fp, \qquad R = \k[G], \qquad T = \rho - 1, \qquad N = 1 + \rho + \dots + \rho^d.
 \]
 Recall that \(\Ext_R(\k) \cong \rH^\bullet(G; \k)\) is isomorphic as a ring to \(\Lambda_\k(x) \otimes \k[y]\) with \(\bars{x} = 1\) and \(\bars{y} = 2\).
 
@@ -185,21 +194,23 @@ W_{\angles{1}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R/(T^2)
 
 \subsubsection{The minimal extension}
 
-We will focus on the \((p-1)\)-extension
+We will focus on the \(d\)-extension
 \[
-W_{\angles{p-1}} \defeq W_{\angles{2}}^{\circ m}
+W_{\angles{d}} \defeq W_{\angles{2}}^{\circ m}
 \]
-where \(m = (p-1)/2\).
+where \(m = d/2\).
 As for any iterated splice of \(W_{\angles{2}}\), its right stabilization produces the minimal free resolution of \(\k\) as a \(\k[G]\)-module.
 
 \subsubsection{The simplex extension}
 
-Consider the augmented simplex whose vertices are identified with \(G\).
-Its augmented chains define the \((p-1)\)-extension
+Consider a free \(G\)-set \(\set{x_1, \dots, x_p}\) and define the left \(R\)-module \((A_{\angles p})_m \defeq \Lambda^m_{\k}(x_1,\dots,x_p)\).\anibal{The maps in the exact sequence are missing.}
+Consider the augmented simplex whose vertices are identified with \(G\).\anibal{old}
+Its augmented chains define the \(d\)-extension
 \[
-\Na^{\overline G} \cong \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (\Na^{\overline p})_1 \longleftarrow \dots \longleftarrow (\Na^{\overline p})_{p-1} \xleftarrow{\ z\ } \k \longleftarrow 0\big),
+\Na^{\overline G} \cong \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (\Na^{\overline p})_1 \longleftarrow \dots \longleftarrow (\Na^{\overline p})_d \xleftarrow{\ z\ } \k \longleftarrow 0\big),
 \]
 where \(z\) denotes the boundary of the canonical top degree generator.
+\anibal{I want new notation for this. I will abandon \(\Na^{\overline G}\) in favour for \(A_{\angles p}\). implement carefully in the extension section}
 We will next give a constructive proof of the fact that \(\Na^{\overline G}\) represents the class \(m!\, y\).
 
 \input{sec/factorial}

@@ -1,24 +1,26 @@
 \subsubsection{The \((m!)\)-map}
 
+Choose bases \((W_{\angles p})_i \cong R\set{e_i}\) for \(i = 0,\dots, p-2\).
 Our goal is to construct a map \(\gamma\) of augmented chain complexes
 \[
 \begin{tikzcd}[column sep=small]
-	0 & \k \arrow[l] \arrow[d, equal] & W_0 \arrow[l, "\epsilon"'] \arrow[d] & \dotsb \arrow[l] & W_{p-2} \arrow[l] \arrow[d] & \k \arrow[l, "N"'] \arrow[d, "a_\gamma"] & 0 \arrow[l] \\
-	0 & \k \arrow[l] & (\Na^{\overline G})_1 \arrow[l, "\epsilon"'] & \dotsb \arrow[l] & (\Na^{\overline G})_{p-1} \arrow[l] & \k \arrow[l, "z"'] & 0 \arrow[l]
+	0 & \k \arrow[l] \arrow[d, equal] & W_0 \arrow[l, "\epsilon"'] \arrow[d] & \dotsb \arrow[l] & W_{d-1} \arrow[l] \arrow[d] & \k \arrow[l, "N"'] \arrow[d, "a_\gamma"] & 0 \arrow[l] \\
+	0 & \k \arrow[l] & (\Na^{\overline G})_1 \arrow[l, "\epsilon"'] & \dotsb \arrow[l] & (\Na^{\overline G})_d \arrow[l] & \k \arrow[l, "z"'] & 0 \arrow[l]
 \end{tikzcd}
 \]
+\anibal{Fix the diagram above with the \(R\set{e_i}\) on top and the \(\Lambda\) notation}
 and identify the constant \(a_\gamma\).
-Choose bases \(W_i \cong R\set{e_i}\) and \(\k \cong \k\set{e_{p - 1}}\), with
+Choose bases \(W_i \cong R\set{e_i}\) and \(\k \cong \k\set{e_d}\), with
 \[
 \partial(e_{2q + 1}) = Te_{2q}, \qquad \partial(e_{2q}) = Ne_{2q - 1}, \qquad \varepsilon(e_0) = 1.
 \]
 Define recursively
 \[
-\gamma(e_0) = \overline 1, \qquad \gamma(e_i) = h\bigl(\gamma(\partial e_i)\bigr) \quad (1 \leq i \leq p - 2)
+\gamma(e_0) = \overline 1, \qquad \gamma(e_i) = h\bigl(\gamma(\partial e_i)\bigr) \quad (1 \leq i \leq d - 1)
 \]
 where \(h(c) = \overline 1 \ast c\), and define implicitly \(a_\gamma\) by
 \[
-\gamma(\partial e_{p - 1}) = a_\gamma z.
+\gamma(\partial e_d) = a_\gamma z.
 \]
 
 \begin{lemma}
@@ -30,8 +32,8 @@ where \(h(c) = \overline 1 \ast c\), and define implicitly \(a_\gamma\) by
 	where
 	\[
 	\begin{aligned}
-		\mathcal S_0 &= \set{()}, &\qquad \mathcal S_q &= \set{(t_1,\dots,t_q) \mid 2 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq p - 1}, \\
-		\mathcal S'_0 &= \set{()}, &\qquad \mathcal S'_q &= \set{(t_1,\dots,t_q) \mid 3 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq p - 1},
+		\mathcal S_0 &= \set{()}, &\qquad \mathcal S_q &= \set{(t_1,\dots,t_q) \mid 2 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq d}, \\
+		\mathcal S'_0 &= \set{()}, &\qquad \mathcal S'_q &= \set{(t_1,\dots,t_q) \mid 3 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq d},
 	\end{aligned}
 	\]
 	and
@@ -46,8 +48,8 @@ where \(h(c) = \overline 1 \ast c\), and define implicitly \(a_\gamma\) by
 	Applying \(N\) to the odd formula sums its cyclic translates.
 	After coning, each sequence in \(\mathcal S_{q + 1}\) occurs \(q + 1\) times, according to which of its consecutive pairs is the translate of \(\overline 2\).
 	Permuting these two-element pairs produces no sign, so the coefficient becomes \((q + 1)!\).
-	The only element of \(\mathcal S_m\) is \((2,4,\dots,p - 1)\), and the corresponding consecutive pairs exhaust \(\set{2,\dots,p}\).
-	The final odd-to-even step therefore gives \(h\bigl(\gamma(\partial e_{p - 1})\bigr) = m!\overline p\), proving \(a_\gamma = m!\).
+	The only element of \(\mathcal S_m\) is \((2,4,\dots,d)\), and the corresponding consecutive pairs exhaust \(\set{2,\dots,p}\).
+	The final odd-to-even step therefore gives \(h\bigl(\gamma(\partial e_d)\bigr) = m!\overline p\), proving \(a_\gamma = m!\).
 \end{proof}
 
 \begin{remark}
@@ -56,7 +58,7 @@ where \(h(c) = \overline 1 \ast c\), and define implicitly \(a_\gamma\) by
 
 \subsubsection{Splice stabilization with chain maps}
 
-Let \(E, F \in \mathcal E_R^n(\k)\) and \(\phi \colon E_\rR \longrightarrow F_\rR\) an augmented chain map whose top-degree is controlled by some \(\lambda \in \k\).
+Let \(E, F \in \mathcal E_R^n(\k)\) and \(\phi \colon E_\rR \longrightarrow F_\rR\) be an augmented chain map satisfying \(\phi_n = \lambda \cdot -\) for some \(\lambda \in \k\).
 Unless \(\lambda = 1\), \(\phi\) does not come from a morphism in \(\mathcal E_R^n(\k)\), so its splice powers are not supplied functorially.
 We define explicitly \(\phi^{\circ 2}\) as the augmented chain map
 \[
@@ -66,31 +68,41 @@ We define explicitly \(\phi^{\circ 2}\) as the augmented chain map
 \end{tikzcd}
 \]
 and generalize the construction to \(\phi^{\circ r} \colon (E^{\circ r})_\rR \longrightarrow (F^{\circ r})_\rR\) for all \(r \geq 1\).
-It is not hard to verify that \(\epsilon_r^\circ \phi^{\circ(r + 1)} = \phi^{\circ r} \epsilon_r^\circ\) \anibal{Check this identity well-typenes and use \((\epsilon_?) accordingly\)} and obtain, consequently, an augmented chain map
+It is not hard to verify that
+\[
+\epsilon_{F,r}^\circ \phi^{\circ(r + 1)} = \phi^{\circ r} \epsilon_{E,r}^\circ
+\]
+and obtain, consequently, an augmented chain map
 \[
 \St_\rR^\circ(\phi) \colon \St_\rR^\circ(E) \longrightarrow \St_\rR^\circ(F).
 \]
 
-\anibal{All above is good in this subsubs, below I am not convinced yet. Ideas? (in chat) I think we will have to introduce the idea of twisting a coaugmented chain map between R-relaized extensions into a L-realized extensions. Then here just apply that functor to the corresponding construction for general coaugmented chain maps.}
-
-\medskip
-If \(\lambda \in \k^\times\), then \(\psi \defeq (\susp^{-n} \lambda^{-1} \phi)\) defines a  coaugmented chain map \(E_\rL \longrightarrow F_\rL\).
-
-define explicitly \(\phi_\rL^{\circ 2} = (\lambda^{-2}\phi^{\circ 2})_\rL\) as the coaugmented chain map
+Assume now that \(\lambda \in \k^\times\).
+Applying the construction for left realizations to \(\phi^{\circ 2}\) gives the coaugmented chain map
 \[
 \begin{tikzcd}
 	(E^{\circ 2})_\rL \arrow[d, "\phi_\rL^{\circ 2}"] & \big(\; \k \arrow[d, "\lambda^{-2}", shift left=3.5pt] & E_0 \arrow[l, "\epsilon_E"'] \arrow[d, "\lambda^{-2}\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\lambda^{-2}\phi_{n-1}"] &[10pt] E_0 \arrow[l, "\eta_E\epsilon_E"'] \arrow[d, "\lambda^{-1}\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\lambda^{-1}\phi_{n-1}"] & \k \arrow[l, "\eta_E"'] \arrow[d, equal, shift right=3.5pt] \;\big)\\
 	(F^{\circ 2})_\rL & \big(\; \k & F_0 \arrow[l, "\epsilon_F"'] & \dotsb \arrow[l] & F_{n-1} \arrow[l] & F_0 \arrow[l, "\eta_F\epsilon_F"'] & \dotsb \arrow[l] & F_{n-1} \arrow[l] & \k \arrow[l, "\eta_F"'] \;\big)
 \end{tikzcd}
 \]
-Repeating this weighted-block construction gives coaugmented chain maps \(\phi_\rL^{\circ r} = (\lambda^{-r}\phi^{\circ r})_\rL \colon (E^{\circ r})_\rL \longrightarrow (F^{\circ r})_\rL\) for all \(r \geq 1\).
-For similar reasons, these maps induce a coaugmented chain map
+Repeating this weighted-block construction gives coaugmented chain maps
+\[
+\phi_\rL^{\circ r} \colon (E^{\circ r})_\rL \longrightarrow (F^{\circ r})_\rL
+\]
+for all \(r \geq 1\), satisfying
+\[
+\eta_{F,r}^\circ\phi_\rL^{\circ r} = \phi_\rL^{\circ(r + 1)}\eta_{E,r}^\circ.
+\]
+They induce a coaugmented chain map
 \[
 \St_\rL^\circ(\phi) \colon \St_\rL^\circ(E) \longrightarrow \St_\rL^\circ(F).
 \]
 
-\medskip
-Specializing to \(E = W_{\angles{p - 1}}\), \(F = \Na^{\overline G}\), and \(\lambda = a_\gamma = m! \in \k^\times\) gives
+Specializing to \(E = W_{\angles{d}}\), \(F = \Na^{\overline G}\), and \(\lambda = m! \in \k^\times\) gives
 \[
-\gamma_\rR \colon \St_\rR^\circ\bigl(W_{\angles{p - 1}}\bigr) \longrightarrow \St_\rR^\circ\bigl(\Na^{\overline G}\bigr), \qquad \gamma_\rL \colon \St_\rL^\circ\bigl(W_{\angles{p - 1}}\bigr) \longrightarrow \St_\rL^\circ\bigl(\Na^{\overline G}\bigr).
+\gamma_\rR \colon \St_\rR^\circ\bigl(W_{\angles{d}}\bigr) \longrightarrow \St_\rR^\circ\bigl(\Na^{\overline G}\bigr), \qquad \gamma_\rL \colon \St_\rL^\circ\bigl(W_{\angles{d}}\bigr) \longrightarrow \St_\rL^\circ\bigl(\Na^{\overline G}\bigr).
+\]
+Linear duality also gives the coaugmented chain map
+\[
+\gamma_\rR^\vee \colon \St_\rR^\circ\bigl(\Na^{\overline G}\bigr)^\vee \longrightarrow \St_\rR^\circ\bigl(W_{\angles{d}}\bigr)^\vee.
 \]

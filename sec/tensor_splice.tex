@@ -12,8 +12,6 @@ for any extension \(E\).
 We are interested in constructing such a map for the simplex extension \(\Na^{\overline G}\), which for simplicity is denoted \(E\) here.
 \anibal{No changes to file above here.}
 It suffices to construct a coaugmented chain map whose component in degree \(-2d\) is \(\id_\k\).
-\anibal{It is also the case if we construct an augmented chain map and verify the condition in degree 2d. Why are you using L and not R, even if the connection with geometry is simpler in the R context? respond in chat.}
-
 There is a canonical identification
 \[
 E_\rL \cong \susp^{-d}\Na\rS(G)
@@ -126,7 +124,7 @@ Since \(d\) is even, the top boundary is
 \]
 The final lift must satisfy
 \[
-c_{2,2d-1}^\rR\bigl(z \ot [G] + [G] \ot z\bigr) = \eta_E(1).
+c_{2,2d-1}^\rR\bigl(z \ot [G] + [G] \ot z\bigr) = \eta(1).
 \]
 By the comparison theorem for free extensions, the sole obstruction to this equality is the difference
 \[
@@ -162,7 +160,7 @@ For \(x \in X_i\) and \(y \in X_j\), define
 \[
 \widetilde c_2^\rR(x \ot y) =
 \begin{cases}
-	\epsilon_E(y)(x)_0 & i < d \text{ and } j = 0 \\
+	\epsilon(y)(x)_0 & i < d \text{ and } j = 0 \\
 	x(y)_1 & i = d \\
 	0 & i < d \text{ and } j > 0
 \end{cases}
@@ -170,10 +168,10 @@ For \(x \in X_i\) and \(y \in X_j\), define
 where \((x)_0\) denotes the first splice block, \((y)_1\) denotes the second, and \((y)_1\) is the terminal copy of \(\k\) when \(j=d\).
 This is the projection of the tensor bicomplex onto its bottom row and last column.
 
-Away from their intersection, the chain-map identity follows from \(\epsilon_E\partial=0\) and the tensor differential.
+Away from their intersection, the chain-map identity follows from \(\epsilon\partial=0\) and the tensor differential.
 At the intersection, for \(y \in E_0\), it is
 \[
-\partial\widetilde c_2^\rR(1 \ot y) = \eta_E\epsilon_E(y) = \widetilde c_2^\rR(z \ot y) = \widetilde c_2^\rR\partial(1 \ot y).
+\partial\widetilde c_2^\rR(1 \ot y) = \eta\epsilon(y) = \widetilde c_2^\rR(z \ot y) = \widetilde c_2^\rR\partial(1 \ot y).
 \]
 Since \(d\) is even, no sign occurs along the last column.
 Moreover,
