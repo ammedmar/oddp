@@ -1,230 +1,340 @@
-\subsubsection{Tensor and splice powers of \(\Na^{\overline G}\)}
+\subsection{Tensor and splice powers of \(A_{\angles p}\)}
 
 Recall that tensor product and splicing of extensions represent the same product in \(\Ext_R^\bullet(\k,\k)\).
 This implies the existence of a morphism
 \[
 \begin{tikzcd}[column sep=small]
-	E \otimes E \arrow[d] & \big(\;\k \arrow[d, equal, shift left=3.5pt] & E_0^{\oplus 2} \arrow[l] \arrow[d] & \dotsb \arrow[l] & \displaystyle\bigoplus_{\mathclap{i+j=d-2}} E_i \ot E_j \arrow[l] \arrow[d] & \displaystyle\bigoplus_{\mathclap{i+j=d-1}} E_i \ot E_j \arrow[l] \arrow[d] & \dotsb \arrow[l] & E_{d-1}^{\ot 2} \arrow[l] \arrow[d] & \k \arrow[l] \arrow[d, equal, shift right=3.5pt]\;\big) \\
-	E \circ E& \big(\;\k & E_0 \arrow[l] & \dotsb \arrow[l] & E_{d-1} \arrow[l] & E_0 \arrow[l, "\eta_E\epsilon_E"'] & \dotsb \arrow[l] & E_{d-1} \arrow[l] & \k \arrow[l]\;\big)
+	E \ot E \arrow[d] & \big(\;\k \arrow[d, equal, shift left=3.5pt] & E_0^{\oplus 2} \arrow[l] \arrow[d] & \dotsb \arrow[l] & \displaystyle\bigoplus_{\mathclap{i+j=d-2}} E_i \ot E_j \arrow[l] \arrow[d] & \displaystyle\bigoplus_{\mathclap{i+j=d-1}} E_i \ot E_j \arrow[l] \arrow[d] & \dotsb \arrow[l] & E_{d-1}^{\ot 2} \arrow[l] \arrow[d] & \k \arrow[l] \arrow[d, equal, shift right=3.5pt]\;\big) \\
+	E \circ E& \big(\;\k & E_0 \arrow[l] & \dotsb \arrow[l] & E_{d-1} \arrow[l] & E_0 \arrow[l, "\eta\epsilon"'] & \dotsb \arrow[l] & E_{d-1} \arrow[l] & \k \arrow[l]\;\big)
 \end{tikzcd}
 \]
 for any extension \(E\).
-We are interested in constructing such a map for the simplex extension \(\Na^{\overline G}\), which for simplicity is denoted \(E\) here.
-\anibal{No changes to file above here.}
-It suffices to construct a coaugmented chain map whose component in degree \(-2d\) is \(\id_\k\).
-There is a canonical identification
+In this subsection we construct the coaugmented comparison map
 \[
-E_\rL \cong \susp^{-d}\Na\rS(G)
+\xi_1 \colon (A_{\angles p})_\rL \ot (A_{\angles p})_\rL \longrightarrow (A_{\angles p} \circ A_{\angles p})_\rL
 \]
-under which \(z\) has degree zero.
-We construct the dashed maps using the simplicial combinatorics of \(\rS(G)\).
+whose component in degree \(-2d\) is \(\id_\k\).
+We extend it to higher splice powers, construct the stable comparison, and prove its cosemisimplicial factorization.
 
-Choose a \(G\)-equivariant simplicial map
+\subsubsection{The map \(\xi_1\)}
+
+There is an isomorphism of coaugmented chain complexes
+\[
+(A_{\angles p})_\rL \cong \susp^{-d}\Na\rS(G)
+\]
+with coaugmentation \(\susp^{-d}z\).
+Choose an equivariant face-carried straightening
 \[
 g \colon \sd\rS(G) \longrightarrow \rS(G)
 \]
-inducing a left inverse to chain subdivision.
+which induces a left inverse to chain subdivision.
 
-Let \(\mathsf P(\rS(G))\) be the cubical pair subdivision with interval cells
+We describe \(\susp^{2d}\xi_1\) by the graded diagram
 \[
-[A:B], \qquad \varnothing \neq B \subseteq A \subsetneq G.
+\begin{tikzcd}[column sep=small]
+	\k \arrow[d, equal] &[10pt]
+	\bigl((\Na\rS(G))^{\ot 2}\bigr)_1 \arrow[l, "\ \epsilon \ot \epsilon"'] \arrow[d, "\ast"] &
+	\dotsb \arrow[l] &
+	\bigl((\Na\rS(G))^{\ot 2}\bigr)_d \arrow[l] \arrow[d, "\ast"] &
+	\bigl((\Na\rS(G))^{\ot 2}\bigr)_{d + 1} \arrow[l] \arrow[d, "\diamond"] &
+	\dotsb \arrow[l] &
+	\bigl((\Na\rS(G))^{\ot 2}\bigr)_{2d} \arrow[l] \arrow[d, "\diamond"]
+	\\
+	\k &
+	\bigl(\Na\rS(G)\bigr)_1 \arrow[l, "\epsilon"'] &
+	\dotsb \arrow[l] &
+	\bigl(\Na\rS(G)\bigr)_d \arrow[l] &
+	\bigl(\Na\rS(G)\bigr)_1 \arrow[l, "z\epsilon"'] &
+	\dotsb \arrow[l] &
+	\bigl(\Na\rS(G)\bigr)_d \arrow[l].
+\end{tikzcd}
 \]
-Its subdivision map
+In degrees at most \(d\), it is the restriction of the join
 \[
-s_{\mathsf P} \colon C_*\bigl(\mathsf P(\rS(G))\bigr) \longrightarrow \N\bigl(\sd\rS(G)\bigr)
+\ast \colon \bigl(\Na\rS(G)\bigr)^{\ot 2} \longrightarrow \Na\rS(G),
 \]
-sends \([A:B]\) to the oriented sum of the flags from \(B\) to \(A\).
-For proper faces \(A,C \subsetneq G\), define
+which vanishes in higher degrees.
+In degrees greater than \(d\), it is the restriction of
+\begin{multline}
+	\diamond \colon \bigl(\Na\rS(G)\bigr)^{\ot 2}
+	\xrightarrow{\ \susp^{2d}q\ } \susp^{d + 1}\bigl(\N\rS(G) \ot \N\rS(G)^\vee\bigr)
+	\longrightarrow \susp^{d + 1}\mathsf P\bigl(\N\rS(G)\bigr)
+	\xrightarrow{\ \susp^{d + 1}s_{\mathsf P}\ } \susp^{d + 1}\N(\sd\rS(G)) \\
+	\xrightarrow{\ \susp^{d + 1}\N(g)\ }
+	\susp^{d + 1}\N\rS(G)
+	\cong \susp^d\bigl(\Na\rS(G) / \k\bigr).
+\end{multline}
+We must verify three conditions for this map.
+
+\medskip\noindent\textit{Chain map.}
+It suffices to check \(\ast\, \partial = z \, \epsilon \, \diamond\).
+A covering pair in degree \(d + 1\) maps to a vertex \([\sigma:\sigma]\) of the pair subdivision.
+Straightening preserves its augmentation, while the join of its signed boundary is \(z\).
+
+\medskip\noindent\textit{Equivariance.}
+The join, \(q\), the incidence quotient, pair subdivision, and straightening are \(G\)-equivariant.
+Hence \(\xi_1\) is as well.
+
+\medskip\noindent\textit{Coaugmentation.}
+The normalization \(\rD(z) = \epsilon^\vee(1)\) implies that the incidence quotient and \(s_{\mathsf P}\) carry \(x \ot z\) to the subdivision of \(x\).
+Since \(\N(g)\) is a left inverse to subdivision, the identity in suspended coordinates is
 \[
-q(A \ot C) =
-\begin{cases}
-	\epsilon_{\mathrm{pair}}(A,C)[A:G \setminus C] & A \cup C = G \\
-	0 & A \cup C \neq G.
-\end{cases}
+(\susp^{2d}\xi_1)(x \ot z) =
+(\susp^{2d}\eta_1^\circ)(\susp^d x).
 \]
-With the cellular Alexander orientations and the degree shift supplied by the second splice block, \(q\) is a chain map.
-Now define
-\[
-\xi_1(A \ot C) =
-\begin{cases}
-	\epsilon(A,C)[A \cup C]_0 & \lvert A\rvert + \lvert C\rvert \leq d \text{ and } A \cap C = \varnothing \\
-	\bigl[\N(g)s_{\mathsf P}q(A \ot C)\bigr]_1 & \lvert A\rvert + \lvert C\rvert > d \\
-	0 & \text{otherwise}
-\end{cases}
-\]
-where the subscripts indicate the two simplex summands of \((E^{\circ 2})_\rL\), and \(\epsilon(A,C)\) is the simplicial join sign.
-The pair-cell boundary supplies the missing join-boundary terms at the transition between the two summands.
-Hence this formula defines a \(G\)-equivariant chain map
-\[
-\xi_1 \colon E_\rL \ot E_\rL \longrightarrow (E^{\circ 2})_\rL.
-\]
+Equivalently,
+\begin{equation}\label{eq:xi-final-insertion}
+	\xi_1(\susp^{-d}x \ot \susp^{-d}z) = \eta_1^\circ(\susp^{-d}x).
+\end{equation}
+Taking \(x = z\) shows that \(\xi_1\) preserves the coaugmentation.
+
+\subsubsection{The higher \(\xi_r\) maps}
 
 For \(r \geq 1\), define
 \[
-\xi_r \colon E_\rL \ot (E^{\circ r})_\rL \longrightarrow (E^{\circ(r + 1)})_\rL
+\xi_r \colon (A_{\angles p})_\rL \ot (A_{\angles p}^{\circ r})_\rL \longrightarrow (A_{\angles p}^{\circ(r + 1)})_\rL
 \]
-by applying the same formula to each simplex summand of the second factor and translating the two output summands accordingly.
-The definition and the identity \(\N(g)\sd_* = \id\) give
-\[
-\xi_1(x \ot z) = \iota_1^\circ(x), \qquad \xi_{r + 1}(x \ot \iota_r^\circ y) = \iota_{r + 1}^\circ\xi_r(x \ot y).
-\]
+by taking on the \(j\)-th splice block the translate of \(\xi_1\) to the \(j\)-th and \((j + 1)\)-st output blocks.
+The three preceding verifications apply after translation, so \(\xi_r\) is an equivariant coaugmented chain map.
+Translating \cref{eq:xi-final-insertion} gives
+\begin{equation}\label{eq:xi-splice-translation}
+	\xi_{r + 1}(\id \ot \eta_r^\circ) = \eta_{r + 1}^\circ\xi_r.
+\end{equation}
 
-\subsubsection{Stabilization}
+\subsubsection{The stable map}
 
-Set \(c_0 = \id_\k\), \(c_1 = \id_{E_\rL}\), and, for \(r \geq 1\), define recursively
+Set \(\widetilde c_0 = \id_\k\), \(\widetilde c_1 = \id_{(A_{\angles p})_\rL}\), and, for \(r \geq 1\), define recursively
 \[
-c_{r + 1} \defeq \xi_r(\id \ot c_r) \colon E_\rL^{\ot(r + 1)} \longrightarrow (E^{\circ(r + 1)})_\rL.
+\widetilde c_{r + 1} \defeq \xi_r(\id \ot \widetilde c_r) \colon (A_{\angles p})_\rL^{\ot(r + 1)} \longrightarrow (A_{\angles p}^{\circ(r + 1)})_\rL.
 \]
-No associativity of the maps \(\xi_r\) is required.
-The preceding identities imply inductively that
+Equation \cref{eq:xi-splice-translation} implies inductively
 \[
-c_{r + 1}\iota_r^\ot = \iota_r^\circ c_r
+\widetilde c_{r + 1}\eta_r^\ot = \eta_r^\circ\widetilde c_r.
 \]
-for \(r \geq 0\).
-Consequently, the maps \(c_r\) induce an equivariant chain map
+They therefore induce an equivariant coaugmented chain map
 \[
-c \colon \St_\rL^\ot\bigl(\Na^{\overline G}\bigr) \longrightarrow \St_\rL^\circ\bigl(\Na^{\overline G}\bigr).
+\widetilde c \colon \St_\rL^\ot\bigl(A_{\angles p}\bigr) \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr).
 \]
+This construction uses only the final insertion.
 
-\subsubsection{The right-realized comparison: abstractly}
+\subsubsection{Cosemisimplicial factorization}
 
-The right realization has the direct geometric identification
+For \(r \geq 1\) and \(0 \leq i \leq r\), let
 \[
-E_\rR \cong \Na[G]
+\delta_i^\eta \defeq \id^{\ot i} \ot \eta \ot \id^{\ot(r-i)} \colon (A_{\angles p})_\rL^{\ot r} \longrightarrow (A_{\angles p})_\rL^{\ot(r + 1)}
 \]
-where the terminal generator is the top simplex \([G]\), with boundary \(z\).
-Thus
+where \(\eta \colon \k \to (A_{\angles p})_\rL\) is the coaugmentation.
+These tensor powers form the cosemisimplicial chain complex classified by the pointed complex \(((A_{\angles p})_\rL,\eta)\).
+The inclusion of the linear diagram consisting of the final cofaces \(\delta_r^\eta = \eta_r^\ot\) induces
 \[
-E_\rR^{\ot r} \cong C_*\bigl(\Delta(G)^{\times r}\bigr)
+\pi \colon \St_\rL^\ot\bigl(A_{\angles p}\bigr) \longrightarrow \operatorname*{colim}_{[r]\in\simplex_{\mathrm{inj}}}(A_{\angles p})_\rL^{\ot(r + 1)}.
 \]
-as augmented \(G\)-complexes.
-Every cell orbit is free except the top cell \([G]^{\ot r}\).
+The map \(\widetilde c\) need not descend along \(\pi\).
 
-We first construct an augmented chain map
+To obtain a cocone on all the cofaces, we use the transpose of the construction defining \(\diamond\).
+On barycentric vertices it replaces \(g\) by
 \[
-c_2^\rR \colon E_\rR^{\ot 2} \longrightarrow (E^{\circ 2})_\rR
+g^\dagger \colon \sd\rS(G) \longrightarrow \rS(G), \qquad g^\dagger(A) \defeq \rho^{-1}g(G \setminus A).
 \]
-whose component in degree \(2d\) is \(\id_\k\).
-On vertices, choose
-\[
-c_{2,0}^\rR\bigl([a] \ot [b]\bigr) = [a].
-\]
-Suppose that \(c_{2,q-1}^\rR\) has been defined.
-The chain \(c_{2,q-1}^\rR\partial(A \ot C)\) is a cycle in \((E^{\circ 2})_\rR\).
-Exactness of the target and freeness of the degree-\(q\) cell orbits permit an equivariant choice of
-\[
-c_{2,q}^\rR(A \ot C)
-\]
-whose boundary is that cycle.
-This defines the map recursively below degree \(2d\).
+We now require the chosen \(g\) to make \(g^\dagger\) face-carried as well.
+Then \(\N(g^\dagger)\) is a left inverse to subdivision, and the transposed coaugmentation identity is
+\begin{equation}\label{eq:xi-initial-insertion}
+	\xi_1(\susp^{-d}z \ot \susp^{-d}\rho^{-1}x) = \eta_1^\circ(\susp^{-d}x).
+\end{equation}
+Such a choice exists: on each \(G\)-orbit of nonempty proper faces, choose a vertex whose predecessor does not lie in the face and extend equivariantly.
 
-Since \(d\) is even, the top boundary is
+For \(r \geq 0\), define the equivariant coaugmented chain isomorphism
 \[
-\partial\bigl([G] \ot [G]\bigr) = z \ot [G] + [G] \ot z.
+\vartheta_r \colon (A_{\angles p})_\rL^{\ot(r + 1)} \longrightarrow (A_{\angles p})_\rL^{\ot(r + 1)}, \qquad \vartheta_r(x_0 \ot \dots \ot x_r) \defeq x_0 \ot \rho^{-1}x_1 \ot \dots \ot \rho^{-r}x_r.
 \]
-The final lift must satisfy
-\[
-c_{2,2d-1}^\rR\bigl(z \ot [G] + [G] \ot z\bigr) = \eta(1).
-\]
-By the comparison theorem for free extensions, the sole obstruction to this equality is the difference
-\[
-[E \ot E] - [E \circ E] \in \Ext_R^{2d}(\k,\k)
-\]
-which vanishes because tensor product and splicing represent the same product.
-The lifts may therefore be chosen so that the equality holds, and setting \(c_{2,2d}^\rR = \id_\k\) completes the augmented comparison.
+Since \(z\) is invariant, \(\vartheta_r\eta_r^\ot = \eta_r^\ot\vartheta_{r - 1}\) for \(r \geq 1\).
+Set \(c_0 = \id_\k\) and \(c_r = \widetilde c_r\vartheta_{r - 1}\) for \(r \geq 1\).
+Thus the \(\vartheta_r\) induce an automorphism \(\vartheta\) of the tensor stabilization, and the maps \(c_r\) induce the equivariant coaugmented chain map
+\begin{equation}\label{eq:tensor-to-splice-stabilization}
+	c = \widetilde c\vartheta \colon \St_\rL^\ot\bigl(A_{\angles p}\bigr) \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr).
+\end{equation}
 
-The same construction relative to the projection maps gives augmented chain maps
+Define the twisted cofaces by
 \[
-c_r^\rR \colon E_\rR^{\ot r} \longrightarrow (E^{\circ r})_\rR
+\delta_i^{\mathrm{tw}} \defeq \id^{\ot i} \ot \eta \ot (\rho^{-1})^{\ot(r-i)} \colon (A_{\angles p})_\rL^{\ot r} \longrightarrow (A_{\angles p})_\rL^{\ot(r + 1)}.
 \]
-with \(c_1^\rR = \id\) and
-\[
-\epsilon_r^\circ c_{r+1}^\rR = c_r^\rR\epsilon_r^\ot.
-\]
-They induce an augmented chain map
-\[
-c^\rR \colon \St_\rR^\ot(E) \longrightarrow \St_\rR^\circ(E).
-\]
+These isomorphisms satisfy
+\begin{equation}\label{eq:cyclic-correction}
+	\vartheta_r\delta_i^\eta = \delta_i^{\mathrm{tw}}\vartheta_{r - 1}.
+\end{equation}
+Equations \cref{eq:xi-final-insertion,eq:xi-initial-insertion}, together with \cref{eq:xi-splice-translation}, imply inductively
+\begin{equation}\label{eq:twisted-coface-comparison}
+	\widetilde c_{r + 1}\delta_i^{\mathrm{tw}} = \eta_r^\circ\widetilde c_r.
+\end{equation}
+Equations \cref{eq:cyclic-correction,eq:twisted-coface-comparison} give
+\begin{equation}\label{eq:all-coface-comparison}
+	c_{r + 1}\delta_i^\eta = \eta_r^\circ c_r.
+\end{equation}
 
-This construction uses only the cellular geometry of products of simplices and equivariant lifting; it requires neither pair subdivision nor straightening.
-Its choices are not canonical, and its compatibility concerns augmentation collapses rather than insertion of the fundamental cycle.
-It therefore gives the natural inverse-system comparison, but not the cocone required for the map from \(\pNat^\tau\) to \(\widehat W^\vee\).
+Let
+\[
+j_r^\circ \colon (A_{\angles p}^{\circ r})_\rL \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr)
+\]
+be the structure map.
+Equation \cref{eq:all-coface-comparison} gives
+\[
+j_{r + 1}^\circ c_{r + 1}\delta_i^\eta = j_{r + 1}^\circ\eta_r^\circ c_r = j_r^\circ c_r.
+\]
+Thus the maps \(j_r^\circ c_r\) form a cocone and induce the equivariant coaugmented chain map \(\overline c\).
+Its domain and target are
+\[
+\overline c \colon \operatorname*{colim}_{[r]\in\simplex_{\mathrm{inj}}}(A_{\angles p})_\rL^{\ot(r + 1)} \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr).
+\]
+Consequently, \cref{eq:tensor-to-splice-stabilization} factors as
+\begin{equation}\label{eq:cosemisimplicial-factorization}
+	c \colon \St_\rL^\ot\bigl(A_{\angles p}\bigr)
+	\xrightarrow{\ \pi\ }
+	\operatorname*{colim}_{[r]\in\simplex_{\mathrm{inj}}}(A_{\angles p})_\rL^{\ot(r + 1)}
+	\xrightarrow{\ \overline c\ }
+	\St_\rL^\circ\bigl(A_{\angles p}\bigr).
+\end{equation}
 
-\subsubsection{The right-realized comparison: explicitly}
+\anibal{Ignore below}
 
-Put \(X_i = E_i\) for \(0 \leq i < d\) and \(X_d = \k\), so that
-\[
-E_\rR = \bigl(X_0 \longleftarrow \dots \longleftarrow X_d\bigr).
-\]
-For \(x \in X_i\) and \(y \in X_j\), define
-\[
-\widetilde c_2^\rR(x \ot y) =
-\begin{cases}
-	\epsilon(y)(x)_0 & i < d \text{ and } j = 0 \\
-	x(y)_1 & i = d \\
-	0 & i < d \text{ and } j > 0
-\end{cases}
-\]
-where \((x)_0\) denotes the first splice block, \((y)_1\) denotes the second, and \((y)_1\) is the terminal copy of \(\k\) when \(j=d\).
-This is the projection of the tensor bicomplex onto its bottom row and last column.
-
-Away from their intersection, the chain-map identity follows from \(\epsilon\partial=0\) and the tensor differential.
-At the intersection, for \(y \in E_0\), it is
-\[
-\partial\widetilde c_2^\rR(1 \ot y) = \eta\epsilon(y) = \widetilde c_2^\rR(z \ot y) = \widetilde c_2^\rR\partial(1 \ot y).
-\]
-Since \(d\) is even, no sign occurs along the last column.
-Moreover,
-\[
-\widetilde c_2^\rR(1 \ot 1) = 1
-\]
-in degree \(2d\).
-Thus \(\widetilde c_2^\rR\) is an augmented chain map and defines the required morphism of extensions.
-
-For \(r \geq 1\), let
-\[
-\mu_r \colon (E^{\circ r})_\rR \ot E_\rR \longrightarrow (E^{\circ(r+1)})_\rR
-\]
-be the same bottom-row and last-column projection.
-Set
-\[
-\widetilde c_1^\rR = \id, \qquad
-\widetilde c_{r+1}^\rR = \mu_r(\widetilde c_r^\rR \ot \id).
-\]
-This gives maps
-\[
-\widetilde c_r^\rR \colon E_\rR^{\ot r} \longrightarrow (E^{\circ r})_\rR
-\]
-satisfying
-\[
-\epsilon_r^\circ\widetilde c_{r+1}^\rR = \widetilde c_r^\rR\epsilon_r^\ot.
-\]
-Hence they induce
-\[
-\widetilde c^\rR \colon \St_\rR^\ot(E) \longrightarrow \St_\rR^\circ(E).
-\]
-
-The explicit right-realized comparison therefore requires neither pair subdivision nor straightening.
-This does not give the left-realized comparison: tensor product of extensions is characterized by
-\[
-(E \ot E)_\rR \cong E_\rR \ot E_\rR
-\]
-and there is no corresponding identification of \((E \ot E)_\rL\) with \(E_\rL \ot E_\rL\).
-
-For the left realization, the full simplex is replaced by the shifted boundary
-\[
-E_\rL \cong \susp^{-d}\Na\rS(G)
-\]
-and augmentation collapse is replaced by insertion of \(z\).
-Below the splice seam, the comparison is the join of disjoint proper faces.
-Across the seam, a pair with \(A \cup C=G\) is sent through
-\[
-A \ot C
-\longmapsto
-[A:G\setminus C]
-\xmapsto{\ s_{\mathsf P}\ }
-\N\bigl(\sd\rS(G)\bigr)
-\xmapsto{\ \N(g)\ }
-\N\rS(G).
-\]
-The pair-cell boundary supplies the missing join-boundary terms, while \(\N(g)s_{\mathsf P}\) identifies insertion of \(z\) with translation to the next splice block.
+%\subsubsection{The right-realized comparison: abstractly}
+%
+%The right realization has the direct geometric identification
+%\[
+%E_\rR \cong \Na[G]
+%\]
+%where the terminal generator is the top simplex \([G]\), with boundary \(z\).
+%Thus
+%\[
+%E_\rR^{\ot r} \cong C_*\bigl(\Delta(G)^{\times r}\bigr)
+%\]
+%as augmented \(G\)-complexes.
+%Every cell orbit is free except the top cell \([G]^{\ot r}\).
+%
+%We first construct an augmented chain map
+%\[
+%c_2^\rR \colon E_\rR^{\ot 2} \longrightarrow (E^{\circ 2})_\rR
+%\]
+%whose component in degree \(2d\) is \(\id_\k\).
+%On vertices, choose
+%\[
+%c_{2,0}^\rR\bigl([a] \ot [b]\bigr) = [a].
+%\]
+%Suppose that \(c_{2,q-1}^\rR\) has been defined.
+%The chain \(c_{2,q-1}^\rR\partial(A \ot C)\) is a cycle in \((E^{\circ 2})_\rR\).
+%Exactness of the target and freeness of the degree-\(q\) cell orbits permit an equivariant choice of
+%\[
+%c_{2,q}^\rR(A \ot C)
+%\]
+%whose boundary is that cycle.
+%This defines the map recursively below degree \(2d\).
+%
+%Since \(d\) is even, the top boundary is
+%\[
+%\partial\bigl([G] \ot [G]\bigr) = z \ot [G] + [G] \ot z.
+%\]
+%The final lift must satisfy
+%\[
+%c_{2,2d-1}^\rR\bigl(z \ot [G] + [G] \ot z\bigr) = \eta(1).
+%\]
+%By the comparison theorem for free extensions, the sole obstruction to this equality is the difference
+%\[
+%[E \ot E] - [E \circ E] \in \Ext_R^{2d}(\k,\k)
+%\]
+%which vanishes because tensor product and splicing represent the same product.
+%The lifts may therefore be chosen so that the equality holds, and setting \(c_{2,2d}^\rR = \id_\k\) completes the augmented comparison.
+%
+%The same construction relative to the projection maps gives augmented chain maps
+%\[
+%c_r^\rR \colon E_\rR^{\ot r} \longrightarrow (E^{\circ r})_\rR
+%\]
+%with \(c_1^\rR = \id\) and
+%\[
+%\epsilon_r^\circ c_{r+1}^\rR = c_r^\rR\epsilon_r^\ot.
+%\]
+%They induce an augmented chain map
+%\[
+%c^\rR \colon \St_\rR^\ot(E) \longrightarrow \St_\rR^\circ(E).
+%\]
+%
+%This construction uses only the cellular geometry of products of simplices and equivariant lifting; it requires neither pair subdivision nor straightening.
+%Its choices are not canonical, and its compatibility concerns augmentation collapses rather than insertion of the fundamental cycle.
+%It therefore gives the natural inverse-system comparison, but not the cocone required for the map from \(\pNat^\tau\) to \(\widehat W^\vee\).
+%
+%\subsubsection{The right-realized comparison: explicitly}
+%
+%Put \(X_i = E_i\) for \(0 \leq i < d\) and \(X_d = \k\), so that
+%\[
+%E_\rR = \bigl(X_0 \longleftarrow \dots \longleftarrow X_d\bigr).
+%\]
+%For \(x \in X_i\) and \(y \in X_j\), define
+%\[
+%\widetilde c_2^\rR(x \ot y) =
+%\begin{cases}
+%	\epsilon(y)(x)_0 & i < d \text{ and } j = 0 \\
+%	x(y)_1 & i = d \\
+%	0 & i < d \text{ and } j > 0
+%\end{cases}
+%\]
+%where \((x)_0\) denotes the first splice block, \((y)_1\) denotes the second, and \((y)_1\) is the terminal copy of \(\k\) when \(j=d\).
+%This is the projection of the tensor bicomplex onto its bottom row and last column.
+%
+%Away from their intersection, the chain-map identity follows from \(\epsilon\partial=0\) and the tensor differential.
+%At the intersection, for \(y \in E_0\), it is
+%\[
+%\partial\widetilde c_2^\rR(1 \ot y) = \eta\epsilon(y) = \widetilde c_2^\rR(z \ot y) = \widetilde c_2^\rR\partial(1 \ot y).
+%\]
+%Since \(d\) is even, no sign occurs along the last column.
+%Moreover,
+%\[
+%\widetilde c_2^\rR(1 \ot 1) = 1
+%\]
+%in degree \(2d\).
+%Thus \(\widetilde c_2^\rR\) is an augmented chain map and defines the required morphism of extensions.
+%
+%For \(r \geq 1\), let
+%\[
+%\mu_r \colon (E^{\circ r})_\rR \ot E_\rR \longrightarrow (E^{\circ(r+1)})_\rR
+%\]
+%be the same bottom-row and last-column projection.
+%Set
+%\[
+%\widetilde c_1^\rR = \id, \qquad
+%\widetilde c_{r+1}^\rR = \mu_r(\widetilde c_r^\rR \ot \id).
+%\]
+%This gives maps
+%\[
+%\widetilde c_r^\rR \colon E_\rR^{\ot r} \longrightarrow (E^{\circ r})_\rR
+%\]
+%satisfying
+%\[
+%\epsilon_r^\circ\widetilde c_{r+1}^\rR = \widetilde c_r^\rR\epsilon_r^\ot.
+%\]
+%Hence they induce
+%\[
+%\widetilde c^\rR \colon \St_\rR^\ot(E) \longrightarrow \St_\rR^\circ(E).
+%\]
+%
+%The explicit right-realized comparison therefore requires neither pair subdivision nor straightening.
+%This does not give the left-realized comparison: tensor product of extensions is characterized by
+%\[
+%(E \ot E)_\rR \cong E_\rR \ot E_\rR
+%\]
+%and there is no corresponding identification of \((E \ot E)_\rL\) with \(E_\rL \ot E_\rL\).
+%
+%For the left realization, the full simplex is replaced by the shifted boundary
+%\[
+%E_\rL \cong \susp^{-d}\Na\rS(G)
+%\]
+%and augmentation collapse is replaced by insertion of \(z\).
+%Below the splice seam, the comparison is the join of disjoint proper faces.
+%Across the seam, a pair with \(A \cup C=G\) is sent through
+%\[
+%A \ot C
+%\longmapsto
+%[A:G\setminus C]
+%\xmapsto{\ s_{\mathsf P}\ }
+%\N\bigl(\sd\rS(G)\bigr)
+%\xmapsto{\ \N(g)\ }
+%\N\rS(G).
+%\]
+%The pair-cell boundary supplies the missing join-boundary terms, while \(\N(g)s_{\mathsf P}\) identifies insertion of \(z\) with translation to the next splice block.
