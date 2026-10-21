@@ -1,0 +1,313 @@
+% !TEX root = ../main.tex
+
+\section{Universal simplex algebra}
+
+Throughout this section, \((\Ch, \ot, \Z)\) denotes the closed symmetric monoidal category of chain complexes of abelian groups, \(\Ch^\pf\) its full monoidal subcategory of bounded complexes of finitely generated projective abelian groups, and \((-)^\vee\) the linear duality functor \(\Hom_\Z(-, \Z) \colon \Ch^\op \to \Ch\).
+\anibal{Add more about the closed symmetric monoidal structure on Ch. Brief and concise.}
+
+\subsection{Simplices and chains}
+
+\subsubsection{The category \(\simplex_a\)}\label{ss:augmented simplex category}
+
+The \defn{augmented simplex category} \(\simplex_a\) has objects the ordered sets \(\overline n \defeq \set{1, \dots, n}\), for \(n \geq 0\), and order-preserving maps.
+It contains the initial object \(\overline 0 = \emptyset\) and receives a fully faithful functor from the \defn{simplex category}:
+\[
+j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n + 1}.
+\]
+Ordinal sum, \(\overline n \ast \overline m = \overline{n + m}\), makes it into a strict monoidal category with unit \(\overline 0\).
+
+Given a monoidal category \((\cV, \ot, \bI)\), evaluation at \(\overline 1\) induces an equivalence between the category of monoidal functors \(\simplex_a \to \cV\) and monoidal natural transformations, and the category of monoids in~\(\cV\) ; see \cite[VII.5]{MacLane-CWM}.
+Furthermore, if the target is symmetric monoidal, this assignment induces an equivalence between the full subcategories of commutative monoids in \(\Fun(\simplex_a, \cV)\) and those in \(\cV\).
+Dually, cocommutative comonoids in \(\cV\) and in \(\Fun(\simplex_a^\op, \cV)\) correspond.
+
+\subsubsection{Augmented chains and cochains}
+
+Consider the exterior algebra
+\[
+A \defeq \bigl(\Lambda_\Z(x), \partial x = 1\bigr), \qquad \lvert x \rvert = 1.
+\]
+The augmented cosimplicial algebra
+\[
+\Na \colon \simplex_a \longrightarrow \Ch^\pf, \qquad
+\mu_a \colon \Na \ot \Na \longrightarrow \Na, \qquad
+\eta_a \colon \underline{\Z} \longrightarrow \Na.
+\]
+is the monoidal functor classified by the monoid \(A\).
+
+Consider the linear dual \(A^\vee\) with its induced cocommutative coalgebra structure.
+The augmented simplicial coalgebra
+\begin{equation}\label{eq:augmented-predual-coalgebra object}
+	\Na^\vee \colon \simplex_a^\op \longrightarrow \Ch^\pf, \qquad
+	\Delta_a \colon \Na^\vee \longrightarrow \Na^\vee \ot \Na^\vee, \qquad
+	\epsilon_a \colon \Na^\vee \longrightarrow \underline{\Z},
+\end{equation}
+is the monoidal functor classified by the comonoid \(A^\vee\).
+This functor is naturally equivalent to the composition of \(\Na \colon \simplex_a \to \Ch\) followed by linear duality \((-)^\vee \colon \Ch \to \Ch^\op\).
+
+\subsubsection{A supergeometric remark}
+
+The graded algebra \(A = \Lambda_\Z(x)\) is the coordinate algebra of the odd affine line \(\mathbb A^{0|1}_\Z\) and whose boundary map corresponds to the odd vector field \(\partial_x\).
+Thus, the functor \(\Na\) is determined by the algebra of functions of the \(Q\)-manifold \((\mathbb A^{0|1}_\Z, \partial_x)\).
+Furthermore, the trace \(\tr_A\) discussed below in \cref{ss:frobenius-duality} corresponds to Berezin integration
+\[
+\tr_A(f) = \int f(x)\,\mathrm dx = (\partial_x f)(0).
+\]
+
+\subsubsection{Ordinary chains and cochains}
+
+Recall the fully faithful functor \(j \colon \simplex \to \simplex_a\) from \cref{ss:augmented simplex category}.
+
+The usual cosimplicial chain complex \(\N \colon \simplex \to \Ch\) is obtained by quotienting \(j^*\Na\) by its unit.
+More precisely, \(\susp \N \cong \coker(\eta)\), where \(\eta \defeq j^*\eta_a\).
+Consequently, there is a short exact sequence
+\begin{equation}\label{eq:augmented-ordinary-chains}
+	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp \N \longrightarrow 0.
+\end{equation}
+
+The usual simplicial cochain complex \(\N^\vee \colon \simplex^\op \longrightarrow \Ch^\pf\) is the composition of \(\N \colon \simplex \to \Ch\) followed by linear duality \((-)^\vee \colon \Ch \to \Ch^\op\).
+Since the terms in \cref{eq:augmented-ordinary-chains} are degreewise finite free, dualizing it gives the short exact sequence
+\begin{equation}\label{eq:augmented-ordinary-preduals}
+	0 \longrightarrow \susp^{-1} \N^\vee \xrightarrow{\ q^\vee\ } j^*\Na^\vee \xrightarrow{\ \eta^\vee\ } \underline{\Z} \longrightarrow 0.
+\end{equation}
+
+\subsection{Enriched functor categories}
+
+Let \(\cC\) be a small category, for us either \(\simplex_a\), \(\simplex\), or their opposites.
+
+\subsubsection{Chain complexes of \(\cC\)-modules}\label{ss:monoidal_structure_on_functors}
+
+Following \cite{Mitchell-rings-several-objects}, the linearization \(\Z[\cC]\) is a preadditive category, or ring with several objects.
+Every functor \(\cC \to \Mod\) extends uniquely to an additive functor \(\Z[\cC] \to \Mod\), that is, to a left \(\Z[\cC]\)-module.
+Moreover, there is a natural identification
+\[
+\Ch\bigl(\Fun(\cC,\Mod)\bigr) \cong \Fun(\cC,\Ch).
+\]
+We therefore write
+\[
+\Ch(\cC) \defeq \Fun(\cC,\Ch)
+\]
+and regard its objects as chain complexes of left \(\cC\)-modules; right \(\cC\)-modules are objects of \(\Ch(\cC^\op)\).
+
+Objectwise tensor product
+%\[
+%(L \ot M)^c \defeq L^c \ot M^c
+%\]
+with unit the constant functor \(\underline{\Z}\) makes \(\Ch(\cC)\) into a symmetric monoidal category and objectwise linear duality exchanges left and right \(\cC\)-modules.
+
+\subsubsection{Enrichment}
+
+Since \(\Ch\) is enriched over itself and \(\cC\) is enriched over \(\Ch\) via its linearization \(\Z[\cC]\), the functor category \(\Ch(\cC)\) inherits a canonical \(\Ch\)-enrichment.
+For \(L, M \in \Ch(\cC)\), use the end construction to define the chain complex
+\[
+\Hom_\cC(L,M) \defeq \int_{c\in\cC}\Hom(L^c,M^c).
+\]
+For \(R \in \Ch(\cC^\op)\) and \(L \in \Ch(\cC)\), define their balanced tensor product by the coend
+\[
+R \ot_\cC L \defeq \int^{c\in\cC} R_c \ot L^c.
+\]
+This is the categorical analogue of the tensor product of a right and a left module over a ring.
+
+For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), the Hom--tensor adjunction in \(\Ch\) induces natural isomorphisms
+\begin{equation}\label{eq:coend-hom-duality}
+	\Hom_\cC(L,R^\vee) \cong (R \ot_\cC L)^\vee \cong \Hom_{\cC^\op}(R,L^\vee).
+\end{equation}
+
+\subsubsection{A remark on totalizations}\label{ss:totalizations}
+
+We situate the above constructions in perhaps a more familiar language when \(\cC = \simplex\).
+
+For \(R \colon \simplex^\op \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(\N_\Ch R\) whose horizontal differential lowers simplicial degree.
+There is a natural isomorphism
+\begin{equation}\label{eq:coend-direct-sum-totalization}
+	R \ot_\simplex \N \cong \Tot^\oplus(\N_\Ch R) \quad\text{where}\quad \Tot^\oplus(\N_\Ch R)_m = \bigoplus_{n \geq 0} (\N_\Ch R)_{n, m - n}.
+\end{equation}
+
+For \(L \colon \simplex \to \Ch\), the Dold--Kan correspondence gives a bicomplex \(\N^\Ch L\) whose horizontal differential raises cosimplicial degree.
+There is similarly a natural isomorphism
+\begin{equation}\label{eq:end-product-totalization}
+	\Hom_\simplex(\N, L) \cong \Tot^\Pi(\N^\Ch L) \quad\text{where}\quad \Tot^\Pi(\N^\Ch L)_m = \prod_{n \geq 0} (\N^\Ch L)^n_{m + n}.
+\end{equation}
+Thus \(\N\) realizes direct-sum totalization via a coend and product totalization via an end.
+
+\subsection{Universal cochain operations}
+
+For a simplicial set \(X \colon \simplex^\op \to \Set\), write \(\Z\set{X}\) for the composition
+\[
+\simplex^\op \xra{X} \Set \xra{\Z\set{-}}\Ch,
+\]
+where \(\Z\set{-} \colon \Set \to \Ch\) is the free abelian group functor landing in degree \(0\).
+The \defn{normalized chains} and \defn{cochains} of \(X\) are
+\[
+\N(X) \defeq \Z[X] \ot_\simplex \N, \qquad \N^\vee(X) \defeq \Hom_{\simplex^\op}\bigl(\Z[X],\N^\vee\bigr) \cong \N(X)^\vee,
+\]
+where the isomorphism follows from \cref{eq:coend-hom-duality}.
+
+For \(r \geq 1\), the chain complex of arity-\(r\) \defn{natural cochain operations} is
+\[
+\Nat(r) \defeq \Hom_{\simplex^\op}\bigl((\N^\vee)^{\ot r},\N^\vee\bigr).\anibal{Remove the sub simplex, and for sub augmented simplex just right sub a}
+\]
+Indeed, given \(\theta \in \Nat(r)\) and \(\alpha_i \in \N^\vee(X)\) for \(i = 1,\dots,r\), the value of \(\theta_X(\alpha_1 \ot\dotsb\ot \alpha_r)\) on \(x \in \Z[X]\) is \(\theta\big(\alpha_1(x) \ot\dotsb\ot \alpha_r(x)\big)\).
+
+Since \(\N\) takes values in \(\Ch^\pf\), linear duality gives an isomorphism
+\begin{equation}
+	\Hom_\simplex(N, N^{\ot r}) \cong \Nat(r), \quad f \mapsto f^\vee.
+\end{equation}
+
+%\subsubsection{Natural operations}
+%
+%For every \(\theta \in \Hom_{\simplex^\op}\bigl((\N^\vee)^{\ot r},\N^\vee\bigr)\), define for any simplicial set \(X\), the natural operation
+%\[
+%\theta_X \colon \N^\vee(X)^{\ot r} \longrightarrow \N^\vee(X), \qquad \theta_X(\alpha_1,\dots,\alpha_r) \defeq \theta \circ (\alpha_1 \ot \dots \ot \alpha_r) \circ \Z\set{\mathrm{diag}_X}
+%\]
+%where \(\alpha_1,\dots,\alpha_r \in \N^\vee(X)\) and \(\mathrm{diag}_X \colon X \to X^{\times r}\) is the iterated diagonal.
+%Conversely, every such operation arises uniquely in this way.
+%
+%The chain complex of universal \(r\)-ary cochain operations by
+%\[
+%\Nat_\simplex(r) \defeq \Hom_{\simplex^\op}\bigl((\N^\vee)^{\ot r},\N^\vee\bigr).
+%\]
+%It carries the canonical right \(\Sym_r\)-action by permutation of the inputs, with the signs supplied by the symmetry in \(\Ch\).
+%Since \(\N\) takes values in \(\Ch^\pf\), linear duality gives a \(\Sym_r\)-equivariant isomorphism of chain complexes
+%\[
+%\Hom_\simplex(\N,\N^{\ot r}) \xrightarrow{\ \cong\ } \Nat_\simplex(r), \qquad f \longmapsto f^\vee.
+%\]
+%Thus natural cochain operations are equivalently parameterized by natural chain cooperations.
+%For example, the cup product corresponds to the Alexander--Whitney diagonal.
+
+\subsubsection{Preduals}
+
+Define the predual complex
+\[
+\Nat_\simplex^\co(r) \defeq (\N^\vee)^{\ot r} \ot_\simplex \N
+\]
+with its canonical right \(\Sym_r\)-action on the first \(r\) tensor factors.
+By \cref{eq:coend-hom-duality}, there is a canonical \(\Sym_r\)-equivariant isomorphism
+\[
+\bigl(\Nat_\simplex^\co(r)\bigr)^\vee \cong \Nat_\simplex(r).
+\]
+This balanced tensor product provides the predual whose transposed model we describe below.
+
+\subsubsection{The augmented analogue}
+
+The same formulas with \(\simplex_a\) and \(\Na\) define augmented chains and cochains and their natural operations.
+The corresponding complexes are
+\[
+\Nat_{\simplex_a}(r) \defeq \Hom_{\simplex_a^\op}\bigl((\Na^\vee)^{\ot r},\Na^\vee\bigr) \cong \Hom_{\simplex_a}(\Na,\Na^{\ot r}),
+\]
+\[
+\Nat_{\simplex_a}^\co(r) \defeq (\Na^\vee)^{\ot r} \ot_{\simplex_a} \Na, \qquad \bigl(\Nat_{\simplex_a}^\co(r)\bigr)^\vee \cong \Nat_{\simplex_a}(r).
+\]
+The symmetric-group actions and duality identifications are analogous to those in the ordinary case.
+
+\subsection{Transposed models}\label{ss:transposed-models}
+
+Fix \(r \geq 1\).
+
+\subsubsection{The functor \(L_a^r\)}
+
+Let \(L_a^r\) be the augmented simplicial coalgebra classified by \((A^\vee)^{\ot r}\), so
+\[
+(L_a^r)_{\overline n} = \bigl((A^\vee)^{\ot r}\bigr)^{\ot n}
+\]
+Since \((\Na^\vee)^{\ot r}\) is classified by the same coalgebra, tensor transposition gives an isomorphism of augmented simplicial coalgebras
+\begin{equation}\label{eq:augmented-grid-transposition}
+	\tau_a^r \colon (\Na^\vee)^{\ot r} \xrightarrow{\ \cong\ } L_a^r
+\end{equation}
+whose component at \(\overline n\) is the brading \(\bigl((A^\vee)^{\ot n}\bigr)^{\ot r} \cong \bigl((A^\vee)^{\ot r}\bigr)^{\ot n}\).
+
+\subsubsection{The functor \(L^r\)}
+
+Tensoring the inclusion \(q^\vee \colon \susp^{-1}\N^\vee \to j^*\Na^\vee\) and applying \(j^*\tau_a^r\) gives the simplicial monomorphism
+\[
+\susp^{-r}(\N^\vee)^{\ot r} \xrightarrow{\ (q^\vee)^{\ot r}\ } (j^*\Na^\vee)^{\ot r} \xrightarrow{\ j^*\tau_a^r\ } j^*L_a^r
+\]
+Define \(\susp^{-r}L^r\) to be its image.
+The induced grid transposition is an isomorphism of simplicial chain complexes
+\begin{equation}\label{eq:ordinary-grid-transposition}
+	\tau^r \colon (\N^\vee)^{\ot r} \xrightarrow{\ \cong\ } L^r
+\end{equation}
+
+\subsubsection{Transposed preduals}
+
+Applying the balanced tensor product to \cref{eq:augmented-grid-transposition,eq:ordinary-grid-transposition} gives canonical \(\Sym_r\)-equivariant transposed predual models
+\begin{equation}\label{eq:transposed-predual-models}
+	\begin{aligned}
+		\tau^r \ot_\simplex\id_\N &\colon (\N^\vee)^{\ot r} \ot_\simplex \N \xrightarrow{\ \cong\ } L^r \ot_\simplex \N \\
+		\tau_a^r \ot_{\simplex_a}\id_{\Na} &\colon (\Na^\vee)^{\ot r} \ot_{\simplex_a}\Na \xrightarrow{\ \cong\ } L_a^r \ot_{\simplex_a}\Na
+	\end{aligned}
+\end{equation}
+The dual of the first line is the complex $\Nat_\simplex(r)$ of universal $r$-fold chain cooperations (equivalently, of cochain operations), while the dual of the second line is its augmented analogue.
+
+\subsection{Explicit formulas - TBW}
+
+\subsection{The Eilenberg--Zilber cooperad}\label{st:functor-operadic-structures}
+
+As the arity varies, the complexes above assemble into operads and cooperads in \(\Ch\).
+We consider only positive arities.
+For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), write
+\[
+\coEnd_L(r) \defeq \Hom_\cC(L,L^{\ot r}) \qquad\text{and}\qquad \End_R(r) \defeq \Hom_{\cC^\op}(R^{\ot r},R).
+\]
+For homogeneous \(f\) and \(g\) of arities \(r\) and \(s\), respectively, their partial compositions are
+\[
+f \circ_i g = \bigl(\id^{\otimes(i-1)} \otimes g \otimes \id^{\otimes(r-i)}\bigr) \circ f \qquad\text{in }\coEnd_L,
+\]
+\[
+f \circ_i g = f \circ \bigl(\id^{\otimes(i-1)} \otimes g \otimes \id^{\otimes(r-i)}\bigr) \qquad\text{in }\End_R.
+\]
+Together with the canonical right symmetric actions and the identity maps in arity one, these define the coendomorphism and endomorphism operads.
+For the terminal category \(\cC\), these definitions recover
+\[
+\coEnd_V(r) = \Hom(V,V^{\ot r}) \qquad\text{and}\qquad \End_V(r) = \Hom(V^{\ot r},V).
+\]
+For \(L \colon \cC \to \Ch^\pf\), linear duality respects these structures and gives an isomorphism of operads
+\begin{equation}\label{eq:coendomorphism-endomorphism-duality}
+	\coEnd_L \xrightarrow{\ \cong\ } \End_{L^\vee}, \qquad f \longmapsto f^\vee.
+\end{equation}
+In particular, the complexes of universal operations form the Eilenberg--Zilber operad and its augmented analogue:
+\[
+\Nat_\simplex \cong \coEnd_\N \cong \End_{\N^\vee} \qquad\text{and}\qquad \Nat_{\simplex_a} \cong \coEnd_{\Na} \cong \End_{\Na^\vee}.
+\]
+
+For \(V \in \Ch^\pf\), the complexes
+\[
+\coEnd_V^\co(r) \defeq (V^\vee)^{\ot r} \ot V \cong \Hom(V,V^{\ot r})^\vee = \coEnd_V(r)^\vee
+\]
+form the cooperad obtained by aritywise linear duality from \(\coEnd_V\).
+For \(L \colon \cC \to \Ch^\pf\), these objectwise cooperad structures descend to the balanced tensor products
+\[
+\coEnd_L^\co(r) \defeq (L^\vee)^{\ot r} \ot_\cC L,
+\]
+and the predual identifications assemble into isomorphisms of operads
+\[
+(\coEnd_L^\co)^\vee \cong \End_{L^\vee} \cong \coEnd_L.
+\]
+Thus the predual complexes considered above form the Eilenberg--Zilber cooperads
+\[
+\Nat_\simplex^\co = \coEnd_\N^\co \qquad\text{and}\qquad \Nat_{\simplex_a}^\co = \coEnd_{\Na}^\co.
+\]
+
+%\begin{proof}
+%Denoting the structure maps of the balanced tensor product by
+%\[
+%\iota_c^r \colon \bigl((L^c)^\vee\bigr)^{\ot r} \ot L^c \longrightarrow \coEnd_L^\co(r)
+%\]
+%gives the following.
+%	Let \(\coev_c(1) = \sum_\alpha e_{c,\alpha} \ot e_c^\alpha\) be the coevaluation of \(L^c\).
+%	For \(r,s \geq 1\) and \(1 \leq i \leq r\), define the partial cocomposition by
+%	\[
+%	\Delta_i\iota_c^{r+s-1}(\phi_1 \ot \dots \ot \phi_{r+s-1} \ot x) = \sum_\alpha \pm\, \iota_c^r(\phi_1 \ot \dots \ot \phi_{i-1} \ot e_c^\alpha \ot \phi_{i+s} \ot \dots \ot \phi_{r+s-1} \ot x) \ot \iota_c^s(\phi_i \ot \dots \ot \phi_{i+s-1} \ot e_{c,\alpha}),
+%	\]
+%	where the sign is determined by the symmetry in \(\Ch\).
+%	For a morphism \(a \colon c \to c'\), the dinaturality identity
+%	\[
+%	(L^a \ot \id) \circ \coev_c = \bigl(\id \ot (L^a)^\vee\bigr) \circ \coev_{c'} \colon \Z \longrightarrow L^{c'} \ot (L^c)^\vee
+%	\]
+%	shows that these maps respect the coend relations.
+%	The evaluations \((L^c)^\vee \ot L^c \to \Z\) similarly descend to the counit.
+%	The cooperad axioms follow from the corresponding objectwise identities.
+%	Finally, \cref{eq:coend-hom-duality} and \cref{eq:coendomorphism-endomorphism-duality} give, in arity \(r\),
+%	\[
+%	\bigl(\coEnd_L^\co(r)\bigr)^\vee \cong \Hom_{\cC^\op}\bigl((L^\vee)^{\ot r},L^\vee\bigr) = \End_{L^\vee}(r) \cong \coEnd_L(r).\qedhere
+%	\]
+%\end{proof}
