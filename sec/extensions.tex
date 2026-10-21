@@ -53,11 +53,11 @@ Denote the forgetful functors from \(\Ch_{\mathrm{aug}}(R)\) and \(\Ch_{\mathrm{
 
 \subsubsection{Bifunctoriality of \(\Ext\)}
 
-Given \(\lambda \colon \k \to \k\) and an extension \(E\), functoriality in the second variable of \(\Ext_R(\k, \k)\) gives \(\lambda_* [E] = \lambda [E]\).
+Given \(\lambda \in \k\) and an extension \(E\), functoriality in the second variable of \(\Ext_R(\k, \k)\) gives \(\lambda_* [E] = \lambda [E]\).
 The class \(\lambda_* [E]\) is represented by any extension \(E'\) admitting an augmented chain map \(E_\rR \to E'_\rR\) of the form
 \[
 \begin{tikzcd}
-	 E_0 \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta"'] \arrow[d, "\lambda"] \\
+	 E_0 \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta"'] \arrow[d, "\lambda"] \phantom{.}\\
 	E'_0 & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta'"'].
 \end{tikzcd}
 \]
@@ -189,7 +189,7 @@ The extension
 \[
 W_{\angles{2}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R \xleftarrow{\ T\ } R \xleftarrow{\ N\ } \k \longleftarrow 0\big)
 \]
-represents the generator \(y = \beta(x)\), where \(\beta\) is the bockstein and \(x\) is represented by
+represents the generator \(y\),whereas \(x\) is represented by
 \[
 W_{\angles{1}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R/(T^2) \xleftarrow{\ T\ } \k \longleftarrow 0\big).
 \]
@@ -205,24 +205,13 @@ As for any iterated splice of \(W_{\angles{2}}\), its right stabilization produc
 
 \subsubsection{The simplex \(p\)-extension}
 
-Consider a free \(G\)-set \(\set{x_1, \dots, x_p}\) and, for \(1 \leq q \leq p\), define the left \(R\)-module
+Recall the chain complex \(A^{\ot p}\), also denoted \(\Na^{\overline p}\), with its canonical left \(G\)-action.
+By forgetting the grading we obtain a \(d\)-extension
 \[
-\bigl(A_{\angles p}\bigr)_q \defeq \Lambda^q_{\k}(x_1, \dots, x_p).
+A_{\angles p} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (A^{\ot p})_1 \longleftarrow \dotsb \longleftarrow (A^{\ot p})_d \xleftarrow{\ z\ } \k \longleftarrow 0\bigr)
 \]
-For \(1 \leq q \leq p\), let \(\partial_q \colon (A_{\angles p})_q \to (A_{\angles p})_{q-1}\) be given by
-\[
-\partial_q(x_{i_1} \wedge \dots \wedge x_{i_q}) = \sum_{j=1}^q (-1)^{j-1} x_{i_1} \wedge \dots \wedge \widehat{x_{i_j}} \wedge \dots \wedge x_{i_q}
-\]
-where \((A_{\angles p})_0 = \k\), and put \(\epsilon = \partial_1\).
-Define \(z \colon \k \to (A_{\angles p})_d\) by
-\[
-z(1) = \partial_p(x_1 \wedge \dots \wedge x_p)
-\]
-These maps define the \(d\)-extension
-\[
-A_{\angles p} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (A_{\angles p})_1 \xleftarrow{\ \partial_2\ } \dots \xleftarrow{\ \partial_d\ } (A_{\angles p})_d \xleftarrow{\ z\ } \k \longleftarrow 0\bigr)
-\]
-We will next give a constructive proof of the fact that \(A_{\angles p}\) represents the class \(m!\, y^m\).
+where \(z\) is the fundamental cycle, the image of the boundary of the canonical generator in top degree.
+We will next give a constructive proof of the fact that \(A_{\angles p}\) represents the class \(m!\, y^m\) in \(\Ext_R^d(\k)\).
 
 \input{sec/factorial}
 \input{sec/tensor_splice}

@@ -1,34 +1,42 @@
-\section{Duality}
+\section{Cellular spaces}
+
+\anibal{Don't say it, but always \(\rho \leq \sigma \leq \tau\) alphabetical}
 
 \subsection{Cellular simplices}
 
-Recall the canonical functor to spaces \(\gsimplex \colon \simplex_{inj} \to \Top\) given on objects by
+Recall the canonical cosimplicial space functor \(\gsimplex \colon \simplex \to \Top\) given on objects by
 \[
-\gsimplex^n \defeq \Conv\set{e_0,\dots,e_n} = \set[\big]{x \in \R^{n+1} \mid x_i \geq 0,\ \textstyle\sum x_i = 1}.
+\gsimplex^n \defeq \Conv\set{e_0,\dots,e_n} = \set[\big]{x \in \R^{n+1} \mid x_i \geq 0,\ \textstyle\sum x_i = 1},
 \]
-We will describe several natural lift to the category of cellular spaces.
+and on morphisms by the restriction of linear maps.
+We will focus on its cosemisimplicial restriction \(\simplex_{inj} \to \simplex \to \Top\) and describe several natural lift to the category of cellular spaces.
 
-\subsubsection{Canonical}
+\subsubsection{Canonical cells}
 
-The canonical \(m\)-cells are parameterized by non-empty subsets
-\(\sigma = \set{\sigma_0,\dots,\sigma_m} \subseteq \set{0,\dots,n}\) and given by
+The canonical \(m\)-cells of \(\gsimplex^n\) are parameterized by non-empty subsets
+\(\sigma = \set{\sigma_0,\dots,\sigma_m} \subseteq \set{0,\dots,n}\) and are given by
 \[
-[\sigma_0,\dots,\sigma_m]
+[\sigma_0,\dots,\sigma_m] \defeq \Conv\set{e_{\sigma_0},\dots,e_{\sigma_m}}.
+\]
+
+\subsubsection{Dual cells}
+
+The \(m\)-dimensional dual cells are parameterized by non-empty subsets
+\(\sigma \subseteq \set{0,\dots,n}\) with \(m = n + 1 - \abs{\sigma}\) and are given by
+\[
+D(\sigma)
 \defeq
-\Conv\set{e_{\sigma_0},\dots,e_{\sigma_m}}.
+\Conv\set[\big]{b_\rho \mid \sigma \subseteq \rho \subseteq \set{0,\dots,n}}.
 \]
 
 \subsubsection{Pair subdivision}
 
-The \(m\)-cells of the pair subdivision are parameterized by non-empty subsets
+The pair subdivision is the common refinement of the canonical and dual cellular structures.
+Its \(m\)-cells are parameterized by non-empty subsets
 \(\sigma \subseteq \tau\) of \(\set{0,\dots,n}\) with
 \(m = \abs{\tau} - \abs{\sigma}\) and are given by
 \[
-[\sigma:\tau]
-=
-\Conv\set[\big]{b_\rho \mid \sigma \subseteq \rho \subseteq \tau},
-\qquad
-b_\rho \defeq \frac{1}{\abs{\rho}}\sum_{i \in \rho}e_i.
+[\sigma:\tau] \defeq \Conv\set[\big]{b_\rho \mid \sigma \subseteq \rho \subseteq \tau}.
 \]
 We denote the resulting functor by \(\rP\gsimplex \colon \simplex_{inj} \to \CW\).
 
@@ -46,29 +54,6 @@ of non-empty subsets of \( \set{0,\dots,n}\) and are given by
 \]
 We denote the resulting functor by \(\sd\gsimplex \colon \simplex_{inj} \to \CW\).
 
-\subsubsection{Dual cells}
-
-The \(m\)-dimensional dual cells are parameterized by non-empty subsets
-\(\sigma \subseteq \set{0,\dots,n}\) with \(m = n + 1 - \abs{\sigma}\) and are given by
-\[
-D(\sigma)
-\defeq
-\Conv\set[\big]{b_\rho \mid \sigma \subseteq \rho \subseteq \set{0,\dots,n}}.
-\]
-
-The pair subdivision is the common refinement of the canonical and dual cellular structures.
-More precisely,
-\[
-\tau \cap D(\sigma)
-=
-\begin{cases}
-	[\sigma:\tau] & \text{if } \sigma \subseteq \tau,\\
-	\varnothing & \text{otherwise}.
-\end{cases}
-\]
-Thus its cells are precisely the non-empty intersections of canonical cells with dual cells.
-
-
 
 The underlying identity maps define canonical natural subdivisions
 \[
@@ -78,6 +63,12 @@ The underlying identity maps define canonical natural subdivisions
 \longrightarrow
 \sd\gsimplex.
 \]
+
+Applying the functor of cellular chains gives us chain maps
+\[
+N^{[n]} \longrightarrow \rP^{[n]} \longrightarrow \sd N^{[n]}.
+\]
+
 
 %\subsubsection{Subdivisions}
 %
@@ -120,11 +111,11 @@ The underlying identity maps define canonical natural subdivisions
 %\longrightarrow
 %\sd\gsimplex^\bullet.
 %\]
-
-Applying the functor of cellular chains gives us chain maps
-\[
-N^{[n]} \longrightarrow \rP^{[n]} \longrightarrow \sd N^{[n]}.
-\]
+%
+%Applying the functor of cellular chains gives us chain maps
+%\[
+%N^{[n]} \longrightarrow \rP^{[n]} \longrightarrow \sd N^{[n]}.
+%\]
 
 \subsubsection{Equivariant amalgamation}
 

@@ -1,0 +1,230 @@
+% !TEX root = ../main.tex
+
+\section{Dualities}
+
+\subsection{Frobenius duality}\label{ss:frobenius-duality}
+
+The algebra \(A\) has the \(1\)-shifted Frobenius trace
+\[
+\tr_A \colon A \longrightarrow \susp \Z, \qquad \tr_A(1) = 0, \qquad \tr_A(x) = 1
+\]
+whose pairing induces
+\[
+\rD_A \colon A \xrightarrow{\ \cong\ } \susp A^\vee, \qquad b \longmapsto \tr_A(b \wedge -)
+\]
+
+For every \(n \geq 0\), tensoring \(\rD_A\) gives an isomorphism
+\begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
+	\rD_A^{\ot n} \colon A^{\ot n} \xrightarrow{\ \cong\ } \susp^n(A^\vee)^{\ot n}
+\end{equation}
+The associated perfect pairing identifies a basis monomial with the dual of its complementary monomial.
+The isomorphism in \cref{eq:augmented-cosimplicial-alexander-duality} and the short exact sequences in \cref{eq:augmented-ordinary-chains,eq:augmented-ordinary-preduals} induce, for every \(n \geq 0\), an isomorphism
+\begin{equation}\label{eq:cosimplicial-alexander-duality}
+	\rD^{[n]} \colon \N^{[n]} \xrightarrow{\ \cong\ } \susp^n\N^\vee_{[n]}.
+\end{equation}
+
+\subsection{Pair subdivision}
+
+\subsubsection{The interval sequence}
+
+The Frobenius trace fits into the short exact sequence
+\begin{equation}\label{eq:unit-trace-sequence}
+	0 \longrightarrow \Z \xra{\ \eta_A\ } A \xra{\ \tr_A\ } \susp\Z \longrightarrow 0
+\end{equation}
+where \(\eta_A\) is the unit.
+Since \(A\) is degreewise free, applying \(A \ot -\) preserves exactness and, after desuspension, gives the top row of the commutative diagram
+\begin{equation}\label{eq:interval-sequence}
+	\begin{tikzcd}[column sep=large]
+		0 \arrow[r] & \susp^{-1}A \arrow[r] \arrow[d, "q^{[0]}"'] & \susp^{-1}(A \ot A) \arrow[r] \arrow[d, "q^{[1]}"'] & A \arrow[r] \arrow[d, equal] & 0\phantom{.} \\
+		0 \arrow[r] & \N^{[0]} \arrow[r, "\delta_1"] & \N^{[1]} \arrow[r, "\pi_A"] & A \arrow[r] & 0.
+	\end{tikzcd}
+\end{equation}
+Here \(q^{[n]}\) is the component of the quotient map in \cref{eq:augmented-ordinary-chains}.
+Set
+\begin{equation}\label{eq:algebraic-interval}
+	\cI \defeq \susp^{-1}\frac{A \ot A}{\Z\set{1 \ot 1}} \cong \N^{[1]}.
+\end{equation}
+Writing \(\gcube \defeq [0,1]\), this identifies the bottom row with the cellular sequence of \((\gcube, \set{0})\):
+\begin{equation}\label{eq:cellular-interval-sequence}
+	0 \longrightarrow \gchains(\set{0}) \longrightarrow \gchains(\gcube) \longrightarrow \gchains(\gcube, \set{0}) \longrightarrow 0.
+\end{equation}
+
+\subsubsection{Monoidal extension}
+
+Taking the \(n\)-fold tensor power of \(\pi_A \colon \cI \to A\) gives
+\begin{equation}\label{eq:monoidal-pair-sequence-algebraic}
+	0 \longrightarrow \ker(\pi_A^{\ot n}) \longrightarrow \cI^{\ot n} \xrightarrow{\ \pi_A^{\ot n}\ } A^{\ot n} \longrightarrow 0.
+\end{equation}
+The identification \(\cI \cong \gchains(\gcube)\) and the cellular product identify this sequence with
+\begin{equation}\label{eq:monoidal-pair-sequence-geometric}
+	0 \longrightarrow \gchains(\partial_0\gcube^n) \longrightarrow \gchains(\gcube^n) \longrightarrow \gchains(\gcube^n, \partial_0 \gcube^n) \longrightarrow 0,
+\end{equation}
+where
+\[
+\partial_0\gcube^n \defeq \bigcup_{i=1}^n \set{(t_1, \dots, t_n) \in \gcube^n \mid t_i = 0}.
+\]
+For example, when \(n = 2\) we have
+\begin{equation}\label{eq:square-pair-sequence}
+	\begin{tikzpicture}[baseline=(current bounding box.center), line cap=round, line join=round]
+		% 1st element: \partial_0 \cube^2
+		\begin{scope}
+			\draw (0,1.2) -- (1.2,1.2) -- (1.2,0);
+			\fill (0,1.2) circle (2pt) (1.2,1.2) circle (2pt) (1.2,0) circle (2pt);
+			\node at (0.6,-0.35) {\(\partial_0\gcube^2\)};
+		\end{scope}
+
+		\draw[->] (1.6,0.6) -- (2.6,0.6);
+
+		% 2nd element: \cube^2
+		\begin{scope}[xshift=3cm]
+			\filldraw[fill=gray!20] (0,0) rectangle (1.2,1.2);
+			\fill (0,0) circle (2pt) (0,1.2) circle (2pt) (1.2,1.2) circle (2pt) (1.2,0) circle (2pt);
+			\node at (0.6,-0.35) {\(\gcube^2\)};
+		\end{scope}
+
+		\draw[->] (4.6,0.6) -- (5.6,0.6);
+
+		% 3rd element: (\cube^2, \partial_0 \cube^2)
+		\begin{scope}[xshift=6cm]
+			\fill[gray!20] (0,0) rectangle (1.2,1.2);
+			\draw (0,0) -- (0,1.2);
+			\draw (0,0) -- (1.2,0);
+			\draw[dashed] (0,1.2) -- (1.2,1.2) -- (1.2,0);
+			\fill (0,0) circle (2pt);
+			\filldraw[fill=white] (0,1.2) circle (2pt) (1.2,1.2) circle (2pt) (1.2,0) circle (2pt);
+			\node at (0.6,-0.35) {\((\gcube^2, \partial_0\gcube^2)\)};
+		\end{scope}
+	\end{tikzpicture}
+\end{equation}
+
+\subsubsection{Cubification}
+
+The subspace \(\partial_0\gcube^n \subset \gcube^n\) is canonically homeomorphic to the simplex
+\[
+\gsimplex^{n-1} \defeq \set[\big]{u \in \R^n \mid u_i \geq 0,\ \textstyle\sum_{i=1}^n u_i = 1}
+\]
+via the mutually inverse \(\Sym_n\)-equivariant maps
+\[
+u_i(t) = \frac{1 - t_i}{\sum_{j=1}^n (1 - t_j)}, \qquad t_i(u) = 1 - \frac{u_i}{\max_j u_j}.
+\]
+
+\subsubsection{Pair subdivision}
+
+Transporting the cubical structure of \(\partial_0\gcube^n\) defines the \defn{pair subdivision} of the \((n-1)\)-simplex, denoted \(\rP\gsimplex^{n-1}\).
+By \cref{eq:monoidal-pair-sequence-algebraic,eq:monoidal-pair-sequence-geometric}, there is a natural \(\Sym_n\)-equivariant chain isomorphism
+\begin{equation}\label{eq:pair-subdivision-kernel}
+	\gchains(\rP\gsimplex^{n-1}) \xrightarrow{\ \cong\ } \ker(\pi_A^{\ot n}).
+\end{equation}
+
+\subsubsection{Frobenius coordinates}
+
+The map \(\susp^{-1}(\id_A \ot \rD_A)\) carries \(1 \ot 1\) to \(1 \ot x^\vee\) and induces a chain isomorphism
+\begin{equation}\label{eq:frobenius-interval}
+	\rD_\cI \colon \cI \xrightarrow{\ \cong\ } \frac{A \ot A^\vee}{\Z\set{1 \ot x^\vee}}.
+\end{equation}
+Its basis consists of the classes of \(1 \ot 1^\vee\), \(x \ot 1^\vee\), and \(x \ot x^\vee\), and \(\pi_A\) vanishes only on the last one.
+
+For \(\tau \subseteq \overline n\), let \(x_\tau \in A^{\ot n}\) be the associated basis monomial.
+Tensoring \(\rD_\cI\) and regrouping the factors gives a chain isomorphism
+\begin{equation}\label{eq:incidence-cube}
+	\cI^{\ot n} \xrightarrow{\ \cong\ } \frac{A^{\ot n} \ot (A^{\ot n})^\vee}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}.
+\end{equation}
+In these coordinates,
+\begin{equation}\label{eq:pi-incidence-coordinates}
+	\pi_A^{\ot n}[x_\tau \ot x_\sigma^\vee] =
+	\begin{cases}
+		x_\tau & \text{if } \sigma = \varnothing, \\
+		0 & \text{otherwise}.
+	\end{cases}
+\end{equation}
+The sequences in \cref{eq:augmented-ordinary-chains,eq:augmented-ordinary-preduals} therefore identify its kernel with
+\begin{equation}\label{eq:pair-incidence-kernel}
+	\ker(\pi_A^{\ot n}) \xrightarrow{\ \cong\ } \frac{\N^{[n-1]} \ot \N^\vee_{[n-1]}}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}.
+\end{equation}
+The suspensions of the two factors cancel.
+
+Combining \cref{eq:pair-subdivision-kernel,eq:pair-incidence-kernel} gives
+\begin{equation}\label{eq:pair-subdivision-incidence-quotient}
+	\gchains(\rP\gsimplex^{n-1}) \xrightarrow{\ \cong\ } \frac{\N^{[n-1]} \ot \N^\vee_{[n-1]}}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}.
+\end{equation}
+
+\subsubsection{Pair cells}
+
+Under \cref{eq:incidence-cube}, the class of \(x_\tau \ot x_\sigma^\vee\) corresponds to the cubical cell with \(t_i = 0\) for \(i \in \sigma\), free for \(i \in \tau \setminus \sigma\), and \(t_i = 1\) for \(i \notin \tau\).
+Its cubification is
+\begin{equation}\label{eq:pair-subdivision-cell}
+	[\tau:\sigma] \defeq \Conv\set{b_\rho \mid \sigma \subseteq \rho \subseteq \tau}, \qquad \varnothing \neq \sigma \subseteq \tau \subseteq \overline n.
+\end{equation}
+It is a cube of dimension \(\abs{\tau} - \abs{\sigma}\), with facets obtained by removing an element from \(\tau\) or adjoining one to \(\sigma\).
+
+The construction is natural under injections and extends simplexwise.
+For a finite simplicial complex \(K\), set
+\begin{equation}\label{eq:pair-complex}
+	\mathsf P(\N K) \defeq \frac{\N K \ot (\N K)^\vee}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}.
+\end{equation}
+The preceding identifications extend to a natural chain isomorphism
+\begin{equation}\label{eq:pair-complex-cellular-chains}
+	\mathsf P(\N K) \xrightarrow{\ \cong\ } \gchains(\rP K).
+\end{equation}
+
+\subsection{Triangulation}
+
+The canonical triangulation of a pair cell is
+\begin{equation}\label{eq:pair-cell-triangulation-formula}
+	s_{\mathsf P}[\tau:\sigma] \defeq \sum_{\sigma = \rho_0 \subsetneq \dots \subsetneq \rho_k = \tau} \epsilon(\rho_0, \dots, \rho_k)[\rho_0 < \dots < \rho_k], \qquad k = \abs{\tau} - \abs{\sigma},
+\end{equation}
+where the sum is over saturated flags and \(\epsilon(\rho_0, \dots, \rho_k)\) is the orientation sign.
+These maps define a natural chain map
+\begin{equation}\label{eq:pair-cell-triangulation}
+	s_{\mathsf P} \colon \mathsf P(\N K) \longrightarrow \N(\sd K).
+\end{equation}
+
+%\subsection{Alexander--Eilenberg--Zilber cooperads}
+%
+%The Eilenberg--Zilber cooperads have underlying collections
+%\[
+%\Nat_\simplex^\co(r) = (\N^\vee)^{\ot r} \ot_\simplex \N,
+%\qquad
+%\Nat_{\simplex_a}^\co(r) = (\Na^\vee)^{\ot r} \ot_{\simplex_a} \Na.
+%\]
+%The Frobenius isomorphisms give their Alexander dual descriptions.
+%Their cooperad structures are the coendomorphism cooperad structures defined in the previous section, so no transfer is required.
+%
+%\subsection{Transposed models}\label{ss:transposed-models}
+%
+%Fix \(r \geq 1\).
+%
+%\subsubsection{The functor \(L^r_a\)}
+%
+%Let \(L_a^r\) be the augmented simplicial coalgebra classified by \((A^\vee)^{\ot r}\).
+%Thus
+%\[
+%(L_a^r)_{\overline n} = \bigl((A^\vee)^{\ot r}\bigr)^{\ot n}.
+%\]
+%Since \((\Na^\vee)^{\ot r}\) is classified by the same coalgebra, the identity of \((A^\vee)^{\ot r}\) extends uniquely to an isomorphism
+%\begin{equation}\label{eq:augmented-grid-transposition}
+%	\tau_a^r \colon (\Na^\vee)^{\ot r} \xrightarrow{\ \cong\ } L_a^r
+%\end{equation}
+%of augmented simplicial coalgebras.
+%
+%\subsubsection{The functor \(L^r\)}
+%
+%Tensoring the inclusion \(q^\vee \colon \susp^{-1}\N^\vee \to j^*\Na^\vee\) and applying \(j^*\tau_a^r\) gives a simplicial monomorphism
+%\[
+%\susp^{-r}(\N^\vee)^{\ot r} \longrightarrow j^*L_a^r.
+%\]
+%Define \(\susp^{-r}L^r\) to be its image.
+%The induced grid transposition is an isomorphism of simplicial chain complexes
+%\begin{equation}\label{eq:ordinary-grid-transposition}
+%	\tau^r \colon (\N^\vee)^{\ot r} \xrightarrow{\ \cong\ } L^r.
+%\end{equation}
+%
+%\subsubsection{Transposed Eilenberg--Zilber cooperads}
+%
+%Applying the balanced tensor product to \cref{eq:augmented-grid-transposition,eq:ordinary-grid-transposition} gives canonical \(\Sym_r\)-equivariant isomorphisms
+%\begin{equation}\label{eq:transposed-predual-models}
+%	\tau_a^r \ot_{\simplex_a}\id_{\Na} \colon \Nat_{\simplex_a}^\co(r) \xrightarrow{\ \cong\ } L_a^r \ot_{\simplex_a}\Na,
+%	\qquad
+%	\tau^r \ot_\simplex\id_\N \colon \Nat_\simplex^\co(r) \xrightarrow{\ \cong\ } L^r \ot_\simplex \N.
+%\end{equation}
+%These are the transposed models of the augmented and ordinary Eilenberg--Zilber cooperads.

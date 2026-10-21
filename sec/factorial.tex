@@ -7,8 +7,8 @@ Choose a basis \(\bigl(W_{\angles{d}}\bigr)_i \cong R\set{e_i}\) for \(i = 0,\do
 Our goal is to construct a map \(\gamma\) of augmented chain complexes
 \[
 \begin{tikzcd}[column sep=small]
-	 R\set{e_0} \arrow[d] & \dotsb \arrow[l] & R\set{e_{d-1}} \arrow[l] \arrow[d] & \k \arrow[l, "N\!"'] \arrow[d, "a_\gamma"] \\
-	\Lambda^1_\k(x_1, \dots, x_p) & \dotsb \arrow[l] & \Lambda^d_\k(x_1, \dots, x_p) \arrow[l] & \k \arrow[l, "\ z"']
+	 R\set{e_0} \arrow[d] & \dotsb \arrow[l] & R\set{e_{d-1}} \arrow[l] \arrow[d] & \k \arrow[l, "\ N"'] \arrow[d, "a_\gamma"] \\
+	A^{\ot p}_1 & \dotsb \arrow[l] & A^{\ot p}_d \arrow[l] & \k \arrow[l, "\ z"']
 \end{tikzcd}
 \]
 and identify the constant \(a_\gamma\).
@@ -94,13 +94,11 @@ and obtain, consequently, an augmented chain map
 %\[
 %\St_\rL^\circ(\phi) \colon \St_\rL^\circ(E) \longrightarrow \St_\rL^\circ(F).
 %\]
-\anibal{The commented out content is not used so far, keep it hidden.}
+%\anibal{The commented out content is not used so far, keep it hidden.}
 
 Specializing to \(\gamma \colon W_{\angles{d}} \to A_{\angles p}\) we obtain the stable \(m!\)-map:
-%, and \(\lambda = m! \in \k^\times\) gives
 \[
 \gamma_\rR \colon \St_\rR^\circ\bigl(W_{\angles{d}}\bigr) \longrightarrow \St_\rR^\circ\bigl(A_{\angles p}\bigr).
-%, \qquad \gamma_\rL \colon \St_\rL^\circ\bigl(W_{\angles{d}}\bigr) \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr).
 \]
 Using linear duality and the realization isomorphisms \anibal{add reference to these} gives the coaugmented chain map
 \[
