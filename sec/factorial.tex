@@ -1,51 +1,58 @@
+% !TEX root = ../main.tex
+
 \subsubsection{The \((m!)\)-map}
 
-Choose a basis \(\bigl(W_{\angles{d}}\bigr)_i \cong R\set{e_i}\) for \(i = 0,\dots,d-1\) with
+Define the augmented comparison
 \[
-\partial(e_{2q + 1}) = Te_{2q}, \qquad \partial(e_{2q}) = Ne_{2q - 1}, \qquad \varepsilon(e_0) = 1.
+\gamma \colon (W_{\angles d})_\rR \longrightarrow (A_{\angles p})_\rR
 \]
-Our goal is to construct a map \(\gamma\) of augmented chain complexes
+on the free generators by
 \[
-\begin{tikzcd}[column sep=small]
-	 R\set{e_0} \arrow[d] & \dotsb \arrow[l] & R\set{e_{d-1}} \arrow[l] \arrow[d] & \k \arrow[l, "\ N"'] \arrow[d, "a_\gamma"] \\
-	A^{\ot p}_1 & \dotsb \arrow[l] & A^{\ot p}_d \arrow[l] & \k \arrow[l, "\ z"']
-\end{tikzcd}
+\gamma(e_0) = [1], \qquad \gamma(e_i) = h\gamma(\partial e_i) \quad (1 \leq i < d), \qquad h(c) = [1]\ast c
 \]
-and identify the constant \(a_\gamma\).
-Define recursively
-\[
-\gamma(e_0) = \overline 1, \qquad \gamma(e_i) = h\bigl(\gamma(\partial e_i)\bigr) \quad (1 \leq i \leq d - 1)
-\]
-where \(h(c) = \overline 1 \ast c\), and implicitly \(a_\gamma\) by \(\gamma(N) = a_\gamma z\).
+where \(\ast\) is exterior multiplication in \(A^{\ot p}\).
+Its terminal component is multiplication by \(a_\gamma\), determined by
+\begin{equation}\label{eq:factorial-terminal-scalar}
+	N\gamma(e_{d - 1}) = a_\gamma z
+\end{equation}
+The initial component is \(\id_\k\).
 
-\begin{lemma}
-	The augmented chain map \(\gamma\) satisfies \(a_\gamma = m!\) and it is explicitly given by
+\begin{lemma}\label{st:factorial-comparison}
+	The map \(\gamma\) is an augmented chain map with \(a_\gamma = m!\).
+	For indices less than \(d\), its free components are
 	\[
-	\gamma(e_{2q}) = q! \sum_{t \in \mathcal S_q} \overline 1 \ast B(t), \qquad
-	\gamma(e_{2q + 1}) = q! \sum_{t \in \mathcal S'_q} \overline 2 \ast B(t),
+	\gamma(e_{2q}) = q!\sum_{t \in \mathcal S_q}[1]\ast B(t), \qquad \gamma(e_{2q + 1}) = q!\sum_{t \in \mathcal S'_q}[1,\rho]\ast B(t)
 	\]
-	where
+	where \(B(()) = [\varnothing]\) and
 	\[
-	\begin{aligned}
-		\mathcal S_0 &= \set{()}, &\qquad \mathcal S_q &= \set{(t_1,\dots,t_q) \mid 2 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq d}, \\
-		\mathcal S'_0 &= \set{()}, &\qquad \mathcal S'_q &= \set{(t_1,\dots,t_q) \mid 3 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq d},
-	\end{aligned}
+	B(t_1,\dots,t_q) = [\rho^{t_1},\rho^{t_1 + 1},\dots,\rho^{t_q},\rho^{t_q + 1}]
 	\]
-	and
+	with
 	\[
-	B(()) = \overline 0, \qquad B(t_1,\dots,t_q) = \set{t_1, t_1 + 1, \dots, t_q, t_q + 1}.
+	\mathcal S_q = \set{(t_1,\dots,t_q) \mid 1 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq d - 1}, \qquad \mathcal S'_q = \set{t \in \mathcal S_q \mid t_1 \geq 2}
 	\]
+	and \(\mathcal S_0 = \mathcal S'_0 = \set{()}\).
 \end{lemma}
 
 \begin{proof}
-	The formulas follow together by induction from the recursion defining \(\gamma\).
-	Applying \(T = \rho - 1\) to the even formula and then coning on \(\overline 1\) kills the terms containing the first vertex and shifts the remaining indices, giving the odd formula.
-	Applying \(N\) to the odd formula sums its cyclic translates.
-	After coning, each sequence in \(\mathcal S_{q + 1}\) occurs \(q + 1\) times, according to which of its consecutive pairs is the translate of \(\overline 2\).
-	Permuting these two-element pairs produces no sign, so the coefficient becomes \((q + 1)!\).
-	The only element of \(\mathcal S_m\) is \((2,4,\dots,d)\), and the corresponding consecutive pairs exhaust \(\set{2,\dots,p}\).
-	The final odd-to-even step therefore gives \(h\bigl(\gamma(\partial e_d)\bigr) = m!\overline p\), proving \(a_\gamma = m!\).
+	The cone satisfies \(\partial h+h\partial = \id\), so the recursion gives a chain map on the free terms.
+	For the formulas, the case \(q = 0\) is \(\gamma(e_0) = [1]\) and \(\gamma(e_1) = [1,\rho]\).
+	Applying \(T\) to the even formula and then coning kills the terms containing \(1\); shifting the remaining exponents gives the odd formula.
+	Applying \(N\) to the odd formula sums the cyclic translates of its pairs of consecutive vertices.
+	After coning, each configuration of \(q + 1\) disjoint pairs avoiding \(1\) occurs \(q + 1\) times, according to which pair is the translate of \([1,\rho]\).
+	Permuting pairs introduces no sign, giving the coefficient \((q + 1)!\).
+	The same induction in degree \(d\) gives
+	\[
+	h\bigl(N\gamma(e_{d - 1})\bigr) = m![G]
+	\]
+	since the only configuration of \(m\) pairs is indexed by \((1,3,\dots,d - 1)\).
+	Taking boundaries proves \cref{eq:factorial-terminal-scalar} with \(a_\gamma = m!\).
 \end{proof}
+
+By \cref{eq:extension-terminal-scalar}, the simplex extension represents
+\begin{equation}\label{eq:simplex-extension-class}
+	[A_{\angles p}] = (m!)^{-1}y^m
+\end{equation}
 
 \begin{remark}
 	Reduced sphere representation and Euler class of the associated bundle.\anibal{Ignore for now}
@@ -53,26 +60,72 @@ where \(h(c) = \overline 1 \ast c\), and implicitly \(a_\gamma\) by \(\gamma(N) 
 
 \subsubsection{The stable \((m!)\)-map}
 
-We will construct stable version of the augmented chain map \(\gamma \colon (W_{\angles p})_\rR \to (A_{\angles p})_\rR\).
-Since it is not induced from a morphism of extensions, its splice powers are not supplied functorially.
-We do the construciton in general.
-Let \(E, F \in \mathcal E_R^n(\k)\) and \(\phi \colon E_\rR \longrightarrow F_\rR\) be an augmented chain map satisfying \(\phi_n = \lambda \cdot -\) for some \(\lambda \in \k\).
-We define explicitly \(\phi^{\circ 2}\) as the augmented chain map
+For \(r \geq 1\), define
 \[
-\begin{tikzcd}
-	(E^{\circ 2})_\rR \arrow[d, "\phi^{\circ 2}"] & \big(\; \k \arrow[d, equal, shift left=3.5pt] & E_0 \arrow[l, "\epsilon_E"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] &[10pt] E_0 \arrow[l, "\eta_E\epsilon_E"'] \arrow[d, "\lambda\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\lambda\phi_{n-1}"] & \k \arrow[l, "\eta_E"'] \arrow[d, "\lambda^2", shift right=3.5pt] \;\big)\\
-	(F^{\circ 2})_\rR & \big(\; \k & F_0 \arrow[l, "\epsilon_F"'] & \dotsb \arrow[l] & F_{n-1} \arrow[l] & F_0 \arrow[l, "\eta_F\epsilon_F"'] & \dotsb \arrow[l] & F_{n-1} \arrow[l] & \k \arrow[l, "\eta_F"'] \;\big)
-\end{tikzcd}
+\gamma^{\circ r} \colon (W_{\angles d}^{\circ r})_\rR \longrightarrow (A_{\angles p}^{\circ r})_\rR
 \]
-and generalize the construction to \(\phi^{\circ r} \colon (E^{\circ r})_\rR \longrightarrow (F^{\circ r})_\rR\) for all \(r \geq 1\).
-It is not hard to verify that
+by the translated components
+\begin{equation}\label{eq:weighted-splice-comparison}
+	\gamma^{\circ r}_{jd + i} = (m!)^j\gamma_i \quad (0 \leq j < r,\ 0 \leq i < d), \qquad \gamma^{\circ r}_{rd} = (m!)^r\id_\k
+\end{equation}
+
+\begin{proposition}\label{st:weighted-splice-comparison}
+	The augmented chain maps \(\gamma^{\circ r}\) commute with the splice projections:
+	\begin{equation}\label{eq:factorial-projection-comparison}
+		\epsilon_{A,r}^\circ\gamma^{\circ(r + 1)} = \gamma^{\circ r}\epsilon_{W,r}^\circ
+	\end{equation}
+	Consequently they induce
+	\[
+	\gamma_\rR \colon W \longrightarrow \St_\rR^\circ(A_{\angles p})
+	\]
+\end{proposition}
+
+\begin{proof}
+	Within each block the chain identity is that of \(\gamma\).
+	At the \(j\)-th seam both composites are \((m!)^jz\epsilon\), by \cref{eq:factorial-terminal-scalar} and \(\epsilon\gamma_0 = \epsilon\).
+	The terminal identity is \(N\gamma(e_{d - 1}) = m!z\).
+	The two sides of \cref{eq:factorial-projection-comparison} agree below degree \(rd\), are both \((m!)^r\epsilon\) in degree \(rd\), and vanish above it.
+\end{proof}
+
+\subsubsection{Alexander duality and the dual comparison}
+
+The simplex extension has the endpoint-preserving duality
 \[
-\epsilon_{F,r}^\circ \phi^{\circ(r + 1)} = \phi^{\circ r} \epsilon_{E,r}^\circ
+D_{\angles p} \colon A_{\angles p}\xrightarrow{\ \cong\ }A_{\angles p}^\vee, \qquad [A]\longmapsto\sgn(A,G\setminus A)[G\setminus A]^\vee
 \]
-and obtain, consequently, an augmented chain map
+on its middle terms.
+The Leibniz identity for \(\ast\) gives the dual differential signs, and the coefficient of each vertex in its pairing with \(z\) is \(1\), so both endpoint maps are \(\id_\k\).
+For the \(r\)-fold splice, duality reverses the blocks and gives
 \[
-\St_\rR^\circ(\phi) \colon \St_\rR^\circ(E) \longrightarrow \St_\rR^\circ(F).
+D_{\angles p}^{\circ r} \colon (A_{\angles p}^{\circ r})_\rL\xrightarrow{\ \cong\ }\bigl((A_{\angles p}^{\circ r})_\rR\bigr)^\vee
 \]
+The finite comparisons fit into the diagram
+\begin{equation}\label{eq:finite-dual-comparison}
+	\begin{tikzcd}[column sep = large]
+		(A_{\angles p}^{\circ r})_\rL \arrow[r,"D_{\angles p}^{\circ r}"] \arrow[d,"\eta_{A,r}^\circ"'] & \bigl((A_{\angles p}^{\circ r})_\rR\bigr)^\vee \arrow[r,"(\gamma^{\circ r})^\vee"] \arrow[d,"(\epsilon_{A,r}^\circ)^\vee"'] & \bigl((W_{\angles d}^{\circ r})_\rR\bigr)^\vee \arrow[d,"(\epsilon_{W,r}^\circ)^\vee"] \\
+		(A_{\angles p}^{\circ(r + 1)})_\rL \arrow[r,"D_{\angles p}^{\circ(r + 1)}"'] & \bigl((A_{\angles p}^{\circ(r + 1)})_\rR\bigr)^\vee \arrow[r,"(\gamma^{\circ(r + 1)})^\vee"'] & \bigl((W_{\angles d}^{\circ(r + 1)})_\rR\bigr)^\vee
+	\end{tikzcd}
+\end{equation}
+The left square identifies insertion of \(z\) with the dual augmentation; the right square is \cref{eq:factorial-projection-comparison} dualized.
+All arrows have degree zero.
+The projection systems are degreewise eventually constant, so passing to colimits gives the coaugmented comparison
+\begin{equation}\label{eq:splice-to-minimal-dual}
+	\St_\rL^\circ(A_{\angles p})\xrightarrow{\ \St_\rL^\circ(D_{\angles p})\ }\bigl(\St_\rR^\circ(A_{\angles p})\bigr)^\vee\xrightarrow{\ \gamma_\rR^\vee\ }W^\vee
+\end{equation}
+
+\subsubsection{The complete minimal resolution}
+
+The complete resolution has \(\widehat W_q = R\set{e_q}\) for \(q \in \Z\), with differential \(T\) from odd degrees and \(N\) from even degrees.
+Its quotient by the negative-degree subcomplex is \(W\).
+Since \(d\) is even, block translation gives
+\[
+\widehat W\xrightarrow{\ \cong\ }\susp^{-d}\widehat W, \qquad e_q\longmapsto\susp^{-d}e_{q + d}
+\]
+Dualizing the quotient and this isomorphism gives
+\begin{equation}\label{eq:splice-to-complete-dual}
+	\susp^d\St_\rL^\circ(A_{\angles p}) \longrightarrow \susp^dW^\vee \longrightarrow \susp^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee
+\end{equation}
+where the first map is the suspension of \cref{eq:splice-to-minimal-dual}.
 
 %Assume now that \(\lambda \in \k^\times\).
 %Applying the construction for left realizations to \(\phi^{\circ 2}\) gives the coaugmented chain map
@@ -95,17 +148,3 @@ and obtain, consequently, an augmented chain map
 %\St_\rL^\circ(\phi) \colon \St_\rL^\circ(E) \longrightarrow \St_\rL^\circ(F).
 %\]
 %\anibal{The commented out content is not used so far, keep it hidden.}
-
-Specializing to \(\gamma \colon W_{\angles{d}} \to A_{\angles p}\) we obtain the stable \(m!\)-map:
-\[
-\gamma_\rR \colon \St_\rR^\circ\bigl(W_{\angles{d}}\bigr) \longrightarrow \St_\rR^\circ\bigl(A_{\angles p}\bigr).
-\]
-Using linear duality and the realization isomorphisms \anibal{add reference to these} gives the coaugmented chain map
-\[
-\St_\rL^\circ\bigl(A_{\angles p}^\vee\bigr) \cong \St_\rR^\circ\bigl(A_{\angles p}\bigr)^\vee \xrightarrow{\ \gamma_\rR^\vee\ } \St_\rR^\circ\bigl(W_{\angles d}\bigr)^\vee \cong W^\vee.
-\]
-Alexander duality \(D_{\angles p}\) induces an isomorphism of extensions \(A_{\angles p} \to A_{\angles p}^\vee\), no grading shift, and therefore a coaugmented chain map
-\[
-\St_\rL^\circ\bigl(A_{\angles p}\bigr) \xrightarrow{\ \St_\rL^\circ(D_{\angles p})\ } \St_\rR^\circ\bigl(A_{\angles p}\bigr)^\vee \xrightarrow{\ \gamma_\rR^\vee\ } W^\vee.
-\]
-\anibal{Careful here about the aug and coaug in W and W dual. We need to introduce this more carefully in the sss introudcing \(W_{\angles p}\)}

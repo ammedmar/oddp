@@ -53,15 +53,12 @@ Denote the forgetful functors from \(\Ch_{\mathrm{aug}}(R)\) and \(\Ch_{\mathrm{
 
 \subsubsection{Bifunctoriality of \(\Ext\)}
 
-Given \(\lambda \in \k\) and an extension \(E\), functoriality in the second variable of \(\Ext_R(\k, \k)\) gives \(\lambda_* [E] = \lambda [E]\).
-The class \(\lambda_* [E]\) is represented by any extension \(E'\) admitting an augmented chain map \(E_\rR \to E'_\rR\) of the form
-\[
-\begin{tikzcd}
-	 E_0 \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta"'] \arrow[d, "\lambda"] \phantom{.}\\
-	E'_0 & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta'"'].
-\end{tikzcd}
-\]
-Functoriality in the first variable is represented similarly.
+An augmented chain map \(\phi \colon E_\rR \to F_\rR\) with terminal component \(\lambda\cdot-\) gives
+\begin{equation}\label{eq:extension-terminal-scalar}
+	[E] = \lambda[F]
+\end{equation}
+Indeed, pulling back \(F\) along \(\lambda \colon \k \to \k\) gives an extension representing \(\lambda[F]\), and \(\phi\) induces a morphism from \(E\) to this pullback which is the identity at both endpoints.
+Dually, a map with initial component \(\lambda\cdot-\) and terminal component \(\id_\k\) gives \([F] = \lambda[E]\).
 
 \subsubsection{Splicing}
 
@@ -201,7 +198,14 @@ We will focus on the \(d\)-extension
 W_{\angles{d}} \defeq W_{\angles{2}}^{\circ m}
 \]
 where \(m = d/2\).
-As for any iterated splice of \(W_{\angles{2}}\), its right stabilization produces the minimal free resolution of \(\k\) as a \(\k[G]\)-module.
+Its right splice stabilization is the minimal resolution
+\[
+W \defeq \St_\rR^\circ(W_{\angles d}),\qquad W_q = R\set{e_q}\quad (q \geq 0)
+\]
+with external augmentation \(\epsilon(e_0) = 1\) and differential
+\[
+\partial e_{2q+1}=Te_{2q}\quad (q \geq 0),\qquad \partial e_{2q} = Ne_{2q - 1} \quad (q \geq 1)
+\]
 
 \subsubsection{The simplex \(p\)-extension}
 
@@ -210,8 +214,9 @@ By forgetting the grading we obtain a \(d\)-extension
 \[
 A_{\angles p} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (A^{\ot p})_1 \longleftarrow \dotsb \longleftarrow (A^{\ot p})_d \xleftarrow{\ z\ } \k \longleftarrow 0\bigr)
 \]
-where \(z\) is the fundamental cycle, the image of the boundary of the canonical generator in top degree.
-We will next give a constructive proof of the fact that \(A_{\angles p}\) represents the class \(m!\, y^m\) in \(\Ext_R^d(\k)\).
+Here the vertices are ordered \(1,\rho,\dots,\rho^d\), and \(z = \partial[G]\).
+For disjoint faces \(A,C\), let \(\sgn(A,C)\) be the sign ordering their concatenated vertex lists.
+We compute the class of \(A_{\angles p}\) by comparing it with \(W_{\angles d}\).
 
 \input{sec/factorial}
 \input{sec/tensor_splice}

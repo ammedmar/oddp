@@ -60,11 +60,11 @@ The user has accepted the injective augmented simplex category as the setting fo
 | Material | Current role | Assessment |
 |---|---|---|
 | [preduals.tex](../sec/preduals.tex) | Simplex algebra, enrichment, coends, universal operations, predual, grid transposition | Accepted framework; explicit formulas and some exposition remain unfinished |
-| [extensions.tex](../sec/extensions.tex) | Extensions, two realizations, tensor and splice stabilization, duality, minimal and simplex examples | Substantial framework; endpoint conventions need a final reconciliation |
-| [factorial.tex](../sec/factorial.tex) | Minimal-to-simplex comparison and its weighted splice powers; dual comparison | Drafted; distinguish the finite comparison, its stabilization, and the final passage to the complete resolution |
+| [extensions.tex](../sec/extensions.tex) | Extensions, two realizations, tensor and splice stabilization, duality, minimal and simplex examples | Framework in place; terminal-versus-initial scalar convention corrected, and the connective minimal resolution defined explicitly |
+| [factorial.tex](../sec/factorial.tex) | Minimal-to-simplex comparison and its weighted splice powers; dual comparison | Step 6 written and checked: finite factorial formulas corrected, scalar-weighted projection diagram proved, duality and passage to the complete dual displayed separately |
 | [duality.tex](../sec/duality.tex) | Frobenius coordinates, interval sequence, cubical model of pair subdivision, incidence quotient, triangulation | Step 2 written with explicit orientations, proofs, and subdivision/cap-unit identities; the later join–cap comparison remains to be checked against these conventions |
 | [subdivisions2.tex](../sec/subdivisions2.tex) | Canonical, dual, pair, and barycentric cells | Useful geometric reference; overlaps with `duality.tex`, with different pair-cell indexing conventions |
-| [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Binary comparison and complementary insertion proved with the signed pair-cell formula; higher compatibility remains a draft |
+| [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Steps 3–5 proved: both binary insertion identities, gluing across splice blocks, corrected recursion, and all-insertions compatibility |
 | [cap.tex](../sec/cap.tex) | Interpretation of the upper comparison as incidence cap; seam, complementary straightening, higher recursion | Earlier workbench; its binary and complementary-unit accounts are superseded by `st:binary-join-cap` and `st:complementary-insertion` in `tensor_splice.tex`; its higher recursion remains a reference for Step 5 |
 | [second.tex](../sec/second.tex) | Projection defect and its relation to the predual; explicit degeneracy question | Assembly workbench containing an unresolved issue |
 | [aug7.tex](../sec/aug7.tex) | Earlier semisimplicial predual and complete construction outline | Source of the intended global composite, not a substitute for descent in the newer coend formulation |
@@ -151,9 +151,15 @@ Explain why requiring both `g` and `g` dagger to be face-carried gives both subd
 
 **Deliverable:** a lemma giving the two insertion identities with their exact cyclic correction. Describe the condition through this compatibility; do not suggest it requires literal equality between the two straightenings.
 
-### 5. Deduce higher compatibility and the cosemisimplicial cocone
+### 5. Deduce higher compatibility and the cosemisimplicial cocone — written and checked
 
-Reconcile the two presentations already drafted: factorwise cyclic correction in `tensor_splice.tex`, and the recursively corrected comparison in `cap.tex`. Choose one for exposition and prove they agree if both are retained.
+Completed in `tensor_splice.tex`: `st:splice-block-comparison` proves that the translated binary maps glue across the relation identifying an empty face with the preceding block's fundamental cycle. The final-insertion identity supplies the gluing and bottom-face translation checks; the complementary identity supplies insertion in the first factor. Proposition `st:all-insertions` then proves every insertion identity by induction.
+
+The exposition uses the direct corrected recursion `c_(r+1) = xi_r(id tensor rho^(-1)c_r)` from the earlier cap workbench. The auxiliary untwisted comparisons, factorwise correction maps, and twisted cofaces have been removed. The final cocone is explicitly indexed by the injective augmented simplex category.
+
+Finite checks verified the blockwise chain maps and translation on 273 generators at `p = 3` and 5,673 at `p = 5`; the corrected comparisons on every tensor generator through arity four at `p = 3` (2,800 generators over those arities) and arity three at `p = 5` (30,783 generators); and all positional insertions from the preceding arities (1,533 and 2,945 checks, respectively). The built-in compiler processes the TeX but still cannot launch Biber.
+
+The following records the completed milestone.
 
 - Define the higher maps by block translation and a fixed right-associated recursion.
 - Prove compatibility with translation by a splice block.
@@ -162,7 +168,17 @@ Reconcile the two presentations already drafted: factorwise cyclic correction in
 
 **Deliverable:** a proposition proving that all positional insertions induce the same splice transition. No associativity or full codegeneracy structure should be assumed in this induction. Call the result cosemisimplicial until additional identities are established.
 
-### 6. Consolidate the minimal-resolution comparison
+### 6. Consolidate the minimal-resolution comparison — written and checked
+
+Completed in `factorial.tex`, using the minimal resolution now defined in `extensions.tex`. The free components of the finite comparison use the vertices `1,rho,...,rho^(p-1)` and `B(())` is the empty face. The terminal scalar is `m!`. The weighted splice comparison has component `(m!)^j gamma_i` in degree `jd+i` and terminal scalar `(m!)^r`; `st:weighted-splice-comparison` proves compatibility with the canonical projections, including their terminal degree.
+
+An important normalization correction is recorded in `eq:extension-terminal-scalar`: an endpoint diagram with initial scalar one and terminal scalar `lambda` gives `[E] = lambda [F]`. Thus the current comparison gives `[A_<p>] = (m!)^(-1) y^m`, rather than the earlier claim `m! y^m`. The broad Euler-class notes must be read with their own orientation conventions; the existing Euler-interpretation placeholder remains deferred.
+
+The finite Alexander dualities reverse the splice blocks and intertwine the left transition maps with the dual right projections, as displayed in `eq:finite-dual-comparison`. Degreewise eventual constancy then gives the map from the left simplex splice stabilization to `W dual`, without an additional suspension. The separately displayed complete-resolution composite has source `Sigma^d St_L^circ(A_<p>)`, passes through `Sigma^d W dual`, and uses the dual quotient and complete periodicity isomorphism to reach `widehat W dual`. No new stable-resolution object is introduced.
+
+Exact checks verified the finite factorial formulas, terminal scalar, and weighted splice chain maps for `p = 3,5,7,11`, with 1,614 projection checks over the first three transitions. For `p = 3,5,7`, 981 finite checks verified Alexander duality against the graded dual differential and its compatibility with the dual projections over the first three stages. The built-in compiler processes the TeX but still fails to launch Biber.
+
+The following records the completed milestone.
 
 Use `extensions.tex` and `factorial.tex` to make the other end of the construction self-contained.
 
@@ -196,4 +212,4 @@ The broad Tate motivation, consequences for operations, comparison with the orig
 
 ## Next work session
 
-The indexing-category decision in Step 1 is complete; its source edits remain to be made. Steps 2–4 are written and checked. Next verify block translation and the all-insertions induction in Step 5, using the two binary insertion identities now proved in `tensor_splice.tex`.
+The indexing-category decision in Step 1 is complete; its source edits remain to be made. Steps 2–6 are written and checked. Next implement the restricted predual and assemble its projection-defect map with the cosemisimplicial cocone and the suspended minimal-dual comparison in Step 7.

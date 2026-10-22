@@ -3,7 +3,7 @@
 \subsection{Tensor and splice powers of \(A_{\angles p}\)}
 
 Let \(\rS(G)\) be the boundary of the simplex on the ordered vertices \(1,\rho,\dots,\rho^{p-1}\), and write \(z = \partial[G]\).
-The coaugmentation of
+The coaugmentation \(\eta\) of
 \[
 (A_{\angles p})_\rL \cong \susp^{-d}\Na\rS(G)
 \]
@@ -12,8 +12,6 @@ is \(\susp^{-d}z\).
 \subsubsection{The map \(\xi_1\)}
 
 Choose a \(G\)-equivariant face-carried straightening \(g \colon \sd\rS(G) \to \rS(G)\) with \(\N(g)s = \id\).
-For disjoint faces \(A,C\), let \(\sgn(A,C)\) be the sign ordering their concatenated vertex lists.
-Write \(\ast\) for exterior multiplication in \(A^{\ot p}\).
 Alexander complementation and the cap map of \cref{eq:pair-incidence-cap} give the graded map
 \[
 \diamond \colon (\Na\rS(G))^{\ot 2} \longrightarrow \susp^d\bigl(\Na\rS(G)/\k\bigr)
@@ -99,99 +97,83 @@ Fix such a straightening for the remaining construction.
 
 \subsubsection{The higher \(\xi_r\) maps}
 
-For \(r \geq 1\), define
+The complex \(\susp^{rd}(A_{\angles p}^{\circ r})_\rL\) is obtained from the copies \(\susp^{jd}\Na\rS(G)\), for \(0 \leq  j < r\), by identifying
 \[
-\xi_r \colon (A_{\angles p})_\rL \ot (A_{\angles p}^{\circ r})_\rL \longrightarrow (A_{\angles p}^{\circ(r + 1)})_\rL
+\susp^{jd}[\varnothing] = \susp^{(j - 1)d}z \qquad (1 \leq  j < r)
 \]
-by taking on the \(j\)-th splice block the translate of \(\xi_1\) to the \(j\)-th and \((j + 1)\)-st output blocks.
-The three preceding verifications apply after translation, so \(\xi_r\) is an equivariant coaugmented chain map.
-Translating \cref{eq:xi-final-insertion} gives
-\begin{equation}\label{eq:xi-splice-translation}
-	\xi_{r + 1}(\id \ot \eta_r^\circ) = \eta_{r + 1}^\circ\xi_r.
+Define
+\[
+\xi_r \colon (A_{\angles p})_\rL\ot(A_{\angles p}^{\circ r})_\rL \longrightarrow (A_{\angles p}^{\circ(r + 1)})_\rL
+\]
+on each copy by the corresponding translate of \(\xi_1\).
+
+\begin{lemma}\label{st:splice-block-comparison}
+	The maps \(\xi_r\) are \(G\)-equivariant coaugmented chain maps and satisfy
+	\begin{equation}\label{eq:xi-initial-blocks}
+		\xi_r(\eta\ot\rho^{-1}\id) = \eta_r^\circ
+	\end{equation}
+	and
+	\begin{equation}\label{eq:xi-splice-translation}
+		\xi_{r + 1}(\id\ot\eta_r^\circ) = \eta_{r + 1}^\circ\xi_r
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	The maps on adjacent copies agree on the displayed identification by \cref{eq:xi-final-insertion}.
+	Thus they define an equivariant coaugmented chain map by \cref{st:binary-join-cap}.
+	Equation \cref{eq:xi-initial-blocks} follows on each copy from \cref{eq:xi-initial-insertion}.
+	For \cref{eq:xi-splice-translation}, the two sides agree on nonempty faces by translation, and on the empty face by \cref{eq:xi-final-insertion}.
+\end{proof}
+
+\subsubsection{The stable comparison}
+
+Set \(c_0 = \id_\k\), \(c_1 = \id_{(A_{\angles p})_\rL}\), and define
+\begin{equation}\label{eq:corrected-splice-recursion}
+	c_{r + 1} \defeq \xi_r(\id\ot\rho^{-1}c_r) \colon (A_{\angles p})_\rL^{\ot(r + 1)} \longrightarrow (A_{\angles p}^{\circ(r + 1)})_\rL
 \end{equation}
-
-\subsubsection{The stable map}
-
-Set \(\widetilde c_0 = \id_\k\), \(\widetilde c_1 = \id_{(A_{\angles p})_\rL}\), and, for \(r \geq 1\), define recursively
+Here \(\rho^{-1}\) acts on \((A_{\angles p}^{\circ r})_\rL\).
+Insertion of the coaugmentation defines the cofaces
 \[
-\widetilde c_{r + 1} \defeq \xi_r(\id \ot \widetilde c_r) \colon (A_{\angles p})_\rL^{\ot(r + 1)} \longrightarrow (A_{\angles p}^{\circ(r + 1)})_\rL.
+\delta_i^\eta \defeq \id^{\ot i}\ot\eta\ot\id^{\ot(r-i)} \colon (A_{\angles p})_\rL^{\ot r} \longrightarrow (A_{\angles p})_\rL^{\ot(r + 1)}, \qquad 0 \leq  i \leq  r
 \]
-Equation \cref{eq:xi-splice-translation} implies inductively
-\[
-\widetilde c_{r + 1}\eta_r^\ot = \eta_r^\circ\widetilde c_r.
-\]
-They therefore induce an equivariant coaugmented chain map
-\[
-\widetilde c \colon \St_\rL^\ot\bigl(A_{\angles p}\bigr) \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr).
-\]
-This construction uses only the final insertion.
 
-\subsubsection{Cosemisimplicial factorization}
+\begin{proposition}\label{st:all-insertions}
+	The \(G\)-equivariant coaugmented chain maps \(c_r\) satisfy
+	\begin{equation}\label{eq:all-coface-comparison}
+		c_{r + 1}\delta_i^\eta = \eta_r^\circ c_r \qquad (0 \leq  i \leq  r)
+	\end{equation}
+\end{proposition}
 
-For \(r \geq 1\) and \(0 \leq i \leq r\), let
-\[
-\delta_i^\eta \defeq \id^{\ot i} \ot \eta \ot \id^{\ot(r-i)} \colon (A_{\angles p})_\rL^{\ot r} \longrightarrow (A_{\angles p})_\rL^{\ot(r + 1)}
-\]
-where \(\eta \colon \k \to (A_{\angles p})_\rL\) is the coaugmentation.
-These tensor powers form the cosemisimplicial chain complex classified by the pointed complex \(((A_{\angles p})_\rL,\eta)\).
-The inclusion of the linear diagram consisting of the final cofaces \(\delta_r^\eta = \eta_r^\ot\) induces
-\[
-\pi \colon \St_\rL^\ot\bigl(A_{\angles p}\bigr) \longrightarrow \operatorname*{colim}_{[r]\in\simplex_{\mathrm{inj}}}(A_{\angles p})_\rL^{\ot(r + 1)}.
-\]
-The map \(\widetilde c\) need not descend along \(\pi\).
+\begin{proof}
+	The cases \(r = 0,1\) follow from coaugmentation compatibility and the two binary insertion identities.
+	For \(r \geq 2\), \cref{eq:xi-initial-blocks} gives
+	\[
+	c_{r + 1}\delta_0^\eta = \xi_r(\eta\ot\rho^{-1}c_r) = \eta_r^\circ c_r
+	\]
+	For \(i > 0\), induction, equivariance of \(\eta_{r - 1}^\circ\), and \cref{eq:xi-splice-translation} give
+	\begin{align*}
+		c_{r + 1}\delta_i^\eta
+		&= \xi_r(\id\ot\rho^{-1}c_r\delta_{i - 1}^\eta) \\
+		&= \xi_r(\id\ot\eta_{r - 1}^\circ\rho^{-1}c_{r - 1}) \\
+		&= \eta_r^\circ\xi_{r - 1}(\id\ot\rho^{-1}c_{r - 1}) = \eta_r^\circ c_r
+	\end{align*}
+\end{proof}
 
-The insertion identities \cref{eq:xi-final-insertion,eq:xi-initial-insertion} give the following cyclic correction.
-
-For \(r \geq 0\), define the equivariant coaugmented chain isomorphism
-\[
-\vartheta_r \colon (A_{\angles p})_\rL^{\ot(r + 1)} \longrightarrow (A_{\angles p})_\rL^{\ot(r + 1)}, \qquad \vartheta_r(x_0 \ot \dots \ot x_r) \defeq x_0 \ot \rho^{-1}x_1 \ot \dots \ot \rho^{-r}x_r.
-\]
-Since \(z\) is invariant, \(\vartheta_r\eta_r^\ot = \eta_r^\ot\vartheta_{r - 1}\) for \(r \geq 1\).
-Set \(c_0 = \id_\k\) and \(c_r = \widetilde c_r\vartheta_{r - 1}\) for \(r \geq 1\).
-Thus the \(\vartheta_r\) induce an automorphism \(\vartheta\) of the tensor stabilization, and the maps \(c_r\) induce the equivariant coaugmented chain map
+Taking \(i = r\) gives the equivariant coaugmented chain map
 \begin{equation}\label{eq:tensor-to-splice-stabilization}
-	c = \widetilde c\vartheta \colon \St_\rL^\ot\bigl(A_{\angles p}\bigr) \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr).
+	c \colon \St_\rL^\ot(A_{\angles p}) \longrightarrow \St_\rL^\circ(A_{\angles p})
 \end{equation}
-
-Define the twisted cofaces by
+Let \(j_r^\circ\) denote the structure map into \(\St_\rL^\circ(A_{\angles p})\).
+For every \(i\), \cref{eq:all-coface-comparison} gives
 \[
-\delta_i^{\mathrm{tw}} \defeq \id^{\ot i} \ot \eta \ot (\rho^{-1})^{\ot(r-i)} \colon (A_{\angles p})_\rL^{\ot r} \longrightarrow (A_{\angles p})_\rL^{\ot(r + 1)}.
+j_{r + 1}^\circ c_{r + 1}\delta_i^\eta = j_{r + 1}^\circ\eta_r^\circ c_r = j_r^\circ c_r
 \]
-These isomorphisms satisfy
-\begin{equation}\label{eq:cyclic-correction}
-	\vartheta_r\delta_i^\eta = \delta_i^{\mathrm{tw}}\vartheta_{r - 1}.
-\end{equation}
-Equations \cref{eq:xi-final-insertion,eq:xi-initial-insertion}, together with \cref{eq:xi-splice-translation}, imply inductively
-\begin{equation}\label{eq:twisted-coface-comparison}
-	\widetilde c_{r + 1}\delta_i^{\mathrm{tw}} = \eta_r^\circ\widetilde c_r.
-\end{equation}
-Equations \cref{eq:cyclic-correction,eq:twisted-coface-comparison} give
-\begin{equation}\label{eq:all-coface-comparison}
-	c_{r + 1}\delta_i^\eta = \eta_r^\circ c_r.
-\end{equation}
-
-Let
-\[
-j_r^\circ \colon (A_{\angles p}^{\circ r})_\rL \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr)
-\]
-be the structure map.
-Equation \cref{eq:all-coface-comparison} gives
-\[
-j_{r + 1}^\circ c_{r + 1}\delta_i^\eta = j_{r + 1}^\circ\eta_r^\circ c_r = j_r^\circ c_r.
-\]
-Thus the maps \(j_r^\circ c_r\) form a cocone and induce the equivariant coaugmented chain map \(\overline c\).
-Its domain and target are
-\[
-\overline c \colon \operatorname*{colim}_{[r]\in\simplex_{\mathrm{inj}}}(A_{\angles p})_\rL^{\ot(r + 1)} \longrightarrow \St_\rL^\circ\bigl(A_{\angles p}\bigr).
-\]
-Consequently, \cref{eq:tensor-to-splice-stabilization} factors as
+Thus the maps \(j_r^\circ c_r\) form a cocone over the injective augmented simplex category.
+Consequently,
 \begin{equation}\label{eq:cosemisimplicial-factorization}
-	c \colon \St_\rL^\ot\bigl(A_{\angles p}\bigr)
-	\xrightarrow{\ \pi\ }
-	\operatorname*{colim}_{[r]\in\simplex_{\mathrm{inj}}}(A_{\angles p})_\rL^{\ot(r + 1)}
-	\xrightarrow{\ \overline c\ }
-	\St_\rL^\circ\bigl(A_{\angles p}\bigr).
+	c \colon \St_\rL^\ot(A_{\angles p}) \xrightarrow{\ \pi\ } \operatorname*{colim}_{\overline r\in\simplex_{a,\mathrm{inj}}}(A_{\angles p})_\rL^{\ot r} \xrightarrow{\ \overline c\ } \St_\rL^\circ(A_{\angles p})
 \end{equation}
+where \(\pi\) is induced by the final cofaces and \(\overline c\) by the cocone.
 
 \anibal{Ignore below}
 
