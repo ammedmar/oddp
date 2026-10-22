@@ -17,5 +17,7 @@ Compile the current manuscript from the repository root with
 The previous manuscript is self-contained in `old/`. Compile it from that
 directory with `latexmk -pdf oddp.tex`.
 
+Start with [the rewrite orientation](notes/orientation.md) for the current
+mathematical route, next milestones, and an assessment of the older notes.
 Conceptual and editorial material lives in `notes/`. The `latexdiff/`
 directory contains comparison tooling and snapshots.

@@ -1,0 +1,187 @@
+# Orientation for the conceptual rewrite
+
+Updated: 21 October 2026.
+
+## Purpose and scope
+
+This is the current orientation and work plan for rewriting the original `oddp` paper conceptually. It records the route agreed in discussion, the material already available, and the next proof and exposition tasks. Update it when a milestone is completed or the construction changes.
+
+The immediate goal is to construct the equivariant map from the predual of universal operations to the dual complete minimal resolution. The broader interpretation through Tate structures, the identification of cohomology operations, and the computational applications belong to the eventual paper, but are not prerequisites for completing this construction section.
+
+Status here means a reading of the sources and notes, not a new verification of all their mathematics. In particular, “drafted” does not mean that the signs, endpoint maps, and descent relations have been checked. The predual framework is accepted as the starting point for the rewrite; its downstream assembly remains a separate task.
+
+## The destination and the route
+
+The construction is organized around
+
+\[
+\operatorname{pNat}(p)\longrightarrow\widehat W^\vee,
+\qquad
+\operatorname{pNat}(p)^\vee\cong\operatorname{Nat}(p).
+\]
+
+Dualizing recovers the original map from the complete minimal resolution to natural chain cooperations, equivalently natural cochain operations. The notation for stable and complete resolutions must be reconciled with the original paper when assembling the final statement.
+
+The route has five parts:
+
+1. Express the predual as a coend and transpose the tensor grid of simplex factors.
+2. Project full simplex factors to boundary factors. The projection's differential defect relates predual faces to insertion of the fundamental cycle.
+3. Compare tensor powers of the simplex extension with its splice powers. Join handles the lower degrees; an Alexander cap construction handles the degrees beyond the splice seam.
+4. Use a straightening compatible with the complementary cell structure to make every insertion of the fundamental cycle induce the same splice transition.
+5. Compare the stabilized simplex splice with the dual minimal resolution, retaining the factorial normalization, and pass to the complete dual with the necessary suspension and periodicity map.
+
+There are two distinct stabilization questions. Compatibility with final insertion gives a map between sequential tensor and splice stabilizations. Compatibility with insertion in every position gives a cosemisimplicial cocone. The agreed setting for the main construction is the injective augmented simplex category. Descent to normalized chains of simplicial objects is deferred to a separate result.
+
+## Semisimplicial scope: findings from the original paper
+
+The original construction is semisimplicial at its central comparison stages. In `old/sec/4tensorproducts.tex`, the definition beginning at line 133 gives the interior complex a semisimplicial structure, and line 157 does the same for the minimal-dual diagram. The comparison theorem beginning at line 170 assumes compatibility with cofaces. The Milnor and periodic comparisons in `old/sec/5inttomilnor.tex` and `old/sec/6milnortoper.tex` are likewise cosemisimplicial. The remark at `old/sec/6milnortoper.tex:87` explicitly records failure of the candidate codegeneracy identities, including the adjacent coface retraction identities.
+
+There is a direct obstruction to extending the current representation-sphere diagram to a cosimplicial diagram on the same objects over `Fp`. This is stronger than the obstruction to simple factor deletion recorded in `second.tex`.
+
+Use the notation of `second.tex`: `C` is augmented boundary chains, its empty face `u` has degree zero and spans a trivial module, and the fundamental cycle `z` has degree `d = p - 1`. Choose an oriented facet `b` such that `z = N b`, where `N` is the cyclic norm. The first insertion coface sends
+
+\[
+u\longmapsto\Sigma^{-d}(z\otimes u)=N\bigl(\Sigma^{-d}(b\otimes u)\bigr)
+\]
+
+from `J^0 = C` to `J^1 = Sigma^(-d)(C tensor C)`. Any equivariant degree-zero candidate codegeneracy from `J^1` to `C` sends this element to zero: its image lies in `C_0 = Fp`, where the norm acts as multiplication by `p`. But a cosimplicial codegeneracy would have to be a left inverse to this coface, taking its value back to `u`. Thus no such equivariant codegeneracy exists, even without requiring differential compatibility. A different model or a weaker structure would be needed for a full cosimplicial extension.
+
+This obstruction does not establish that the final universal operation fails to respect simplicial degeneracies. A composite out of a normalized predual can exist without extending every intermediate diagram cosimplicially.
+
+The original theorem nevertheless claims normalized chains of augmented simplicial coalgebras (`old/sec/1introduction.tex:76`). Its normalization bridge must be treated separately:
+
+- `old/sec/4tensorproducts.tex:143` states the comparison between the semisimplicial interior model and the full coend; its proof is marked “TO BE WRITTEN BY ANIBAL” at line 150.
+- `old/sec/2preliminaries.tex:116` asserts that quotienting degreewise by degenerate simplices gives a semisimplicial object with induced individual face maps. This assertion is false for general simplicial modules. In standard unaugmented indexing, `d_0 s_0(v) = d_1 s_0(v) = v`; the degenerate simplex is zero in the quotient but either individual face need not be zero. Only the alternating boundary descends automatically.
+
+The user has accepted the injective augmented simplex category as the setting for the construction. Establish normalized simplicial descent separately if retaining the original theorem's full claim. Restriction to semisimplicial inputs gives an immediate setting for the comparison, but normalized chains of a simplicial input cannot be recovered merely by forgetting its degeneracies. Changing the predual's indexing category must also be stated explicitly.
+
+## Current source map
+
+| Material | Current role | Assessment |
+|---|---|---|
+| [preduals.tex](../sec/preduals.tex) | Simplex algebra, enrichment, coends, universal operations, predual, grid transposition | Accepted framework; explicit formulas and some exposition remain unfinished |
+| [extensions.tex](../sec/extensions.tex) | Extensions, two realizations, tensor and splice stabilization, duality, minimal and simplex examples | Substantial framework; endpoint conventions need a final reconciliation |
+| [factorial.tex](../sec/factorial.tex) | Minimal-to-simplex comparison and its weighted splice powers; dual comparison | Drafted; distinguish the finite comparison, its stabilization, and the final passage to the complete resolution |
+| [duality.tex](../sec/duality.tex) | Frobenius coordinates, interval sequence, cubical model of pair subdivision, incidence quotient, triangulation | Current geometric groundwork; identities and orientations need verification before downstream use |
+| [subdivisions2.tex](../sec/subdivisions2.tex) | Canonical, dual, pair, and barycentric cells | Useful geometric reference; overlaps with `duality.tex`, with different pair-cell indexing conventions |
+| [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Working draft of the algebraic argument; the geometric input is compressed |
+| [cap.tex](../sec/cap.tex) | Interpretation of the upper comparison as incidence cap; seam, complementary straightening, higher recursion | Most direct account of the current conceptual question; treat its assertions as proof obligations |
+| [second.tex](../sec/second.tex) | Projection defect and its relation to the predual; explicit degeneracy question | Assembly workbench containing an unresolved issue |
+| [aug7.tex](../sec/aug7.tex) | Earlier semisimplicial predual and complete construction outline | Source of the intended global composite, not a substitute for descent in the newer coend formulation |
+| [third.tex](../sec/third.tex) | Earlier stable-dual comparison | Historical reference; contains objections to its own notation and organization |
+| [old/](../old/) | Original manuscript | Reference for the original results, formulas, examples, and applications |
+
+`first.tex` was renamed to `preduals.tex` on 21 October. At this reading, `main.tex` includes only `preduals.tex`; the other inputs are commented out. Inclusion in the driver is therefore not a reliable measure of mathematical progress.
+
+## How to use the older Markdown notes
+
+The older notes remain useful, but none should be used as the current task list.
+
+| Note | What remains useful | What is outdated or needs qualification |
+|---|---|---|
+| [aug6guide.md](aug6guide.md) | The concrete goal `pNat → complete W dual`; finite-stage bookkeeping; projection defect; complementary insertion identities; explicit suspension into the complete dual | Instructions to freeze Section 1 of `aug7.tex` were local to that rewrite. Its finite-join presentation predates the current general extension formalism and cap interpretation. It does not resolve descent for the newer full coend |
+| [aug7review.md](aug7review.md) | Local sign checks and requests to spell out straightening, translation, and endpoint compatibility | Read the appended response together with the review. The objection that the image of `e_0` must be a cycle was rejected for a complete-resolution source. This is an audit of an older draft, not a current list of defects |
+| [improvement-analysis.md](improvement-analysis.md) | Motivation for separating universal algebra from combinatorial choices; Koszul coordinates; explanation of the factorial; original-paper editorial inventory | Its proposed architecture predates the predual/extensions/cap route. Some claims about identifying classical operations and uniqueness are stronger than the later reframing allows. Its old file references are not a current work queue |
+| [conceptual-reframing.md](conceptual-reframing.md) | Broad mathematical motivation, representation-sphere interpretation, distinction between strict choices and invariant meaning, cautions concerning identification of operations | A proposal for the whole paper, not a report of completed results. Its suggested theorem package, homotopy-independence statement, and surrounding Tate discussion require their own proofs and do not determine the present construction workflow |
+| [conceptual_synthesis_koszul_representation_spheres.md](conceptual_synthesis_koszul_representation_spheres.md) | Vertexwise tensor viewpoint; finite representation stages; positional insertion versus a single period map; pair subdivision as the setting for primal/dual incidence | Uses older covering/interior and stacked-resolution notation. Do not identify those objects with the current predual or splice stabilization without a precise comparison. Statements interpreting the stacked complex as a cellular telescope are conceptual proposals requiring justification |
+
+Preserve these notes as records of the reasoning. Use this document to decide what to work on now. Broad conceptual proposals should enter the manuscript only when the relevant statement is established in the chosen conventions.
+
+## Concrete next steps
+
+### 1. Choose the indexing category — decision complete
+
+The construction will use the injective augmented simplex category. The obstruction is identified above; constructing genuine codegeneracies and proving normalized simplicial descent are no longer prerequisites for the main comparison.
+
+Implementation remains: state the restricted coend/end definitions, identify their semisimplicial totalizations, and label the resulting natural operations with the correct domain. Retain the full simplex category where it explains the universal algebra: its monoidal classification by a monoid uses surjections as well as injections. Thus this is not a global search-and-replace of category symbols in `preduals.tex`.
+
+Write the source, target, grading, action, and endpoint maps for the binary comparison when beginning the join–cap proposition. Use the current notation rather than importing a second set of names from older notes.
+
+### 2. Establish one oriented incidence model for pair subdivision
+
+Use `duality.tex` as the algebraic development and `subdivisions2.tex` as the geometric reference.
+
+- Choose one convention for ordering the two indices in a pair cell, and record its translation to the other draft.
+- Derive the incidence quotient from the tensor interval model, first for one coordinate and then by tensoring.
+- Give the differential of an oriented pair cell explicitly: one family removes a vertex from the larger face, the other adds a vertex to the smaller face.
+- Specify the triangulation signs using the chosen cubical orientation rather than leaving them as an unspecified orientation sign.
+- Distinguish ordinary simplex chains, augmented chains, and boundary chains in every duality statement. In particular, check the source and target in `eq:cosimplicial-alexander-duality` against the quotient and subcomplex actually induced by the Frobenius pairing.
+
+**Deliverable:** one proposition identifying the incidence quotient with chains of pair subdivision, followed by a chain triangulation map with explicit conventions. Check an edge and a two-dimensional pair cell as worked examples.
+
+### 3. State and prove the binary join–cap comparison
+
+Develop `cap.tex` into the explanation of the binary map used in `tensor_splice.tex`.
+
+The cap map is the composite
+
+\[
+N(S)\otimes N(S)^\vee\longrightarrow\mathsf P(N(S))\longrightarrow N(\operatorname{sd}S)\xrightarrow{N(g)}N(S),
+\]
+
+where `S` is the boundary simplex. Explain that the incidence condition becomes the covering-pair condition after Alexander complementation. Prove that the augmentation cochain is a right unit because straightening retracts subdivision.
+
+Define the binary tensor-to-splice map by join below the seam and the shifted cap composite above it. Verify the chain-map identity at the seam directly on oriented covering pairs, and include the cases involving the empty face and the fundamental cycle. Do not use “cellular cap product” as a replacement for proving the identities required of this particular composite.
+
+**Deliverable:** a single binary comparison proposition giving its source, target, equivariance, seam identity, and final-insertion identity. This is the immediate mathematical writing milestone.
+
+### 4. Derive the complementary unit and the straightening condition
+
+Show how swapping the two inputs corresponds to complementing and reversing pair cells. Compute the orientation sign and the cyclic translation separately.
+
+Then introduce the complementary straightening already used in `cap.tex`:
+
+\[
+g^\dagger(A)=\rho^{-1}g(G\setminus A).
+\]
+
+Explain why requiring both `g` and `g` dagger to be face-carried gives both subdivision retractions. Prove existence using the predecessor-outside-the-face selector on each free orbit. Derive the initial-insertion identity from the second retraction.
+
+**Deliverable:** a lemma giving the two insertion identities with their exact cyclic correction. Describe the condition through this compatibility; do not suggest it requires literal equality between the two straightenings.
+
+### 5. Deduce higher compatibility and the cosemisimplicial cocone
+
+Reconcile the two presentations already drafted: factorwise cyclic correction in `tensor_splice.tex`, and the recursively corrected comparison in `cap.tex`. Choose one for exposition and prove they agree if both are retained.
+
+- Define the higher maps by block translation and a fixed right-associated recursion.
+- Prove compatibility with translation by a splice block.
+- Prove the all-insertions identity by induction, using the two binary unit identities.
+- State the sequential stable comparison first, then its factorization through the colimit over all insertion cofaces.
+
+**Deliverable:** a proposition proving that all positional insertions induce the same splice transition. No associativity or full codegeneracy structure should be assumed in this induction. Call the result cosemisimplicial until additional identities are established.
+
+### 6. Consolidate the minimal-resolution comparison
+
+Use `extensions.tex` and `factorial.tex` to make the other end of the construction self-contained.
+
+- Record which endpoint of the finite comparison is the identity and which is multiplication by `m!`.
+- Show explicitly how the scalar weights change from block to block under iterated splicing, and why the resulting maps commute with the projections.
+- Dualize the finite diagrams before passing to stabilization, with the reversal of splice order visible.
+- Identify the resulting minimal dual, then display separately its suspended inclusion into the complete dual and the complete periodicity isomorphism.
+
+**Deliverable:** one comparison diagram whose arrows are all degree-zero chain maps after the displayed suspensions. The factorial formula and its Euler-class interpretation should have distinct roles: the former supplies the actual normalization; the latter explains it.
+
+### 7. Assemble the universal map in the agreed setting
+
+Use the predual over the injection category from Step 1. Expand the tensor-power projection defect with the chosen signs and compose with the cocone from Step 5. Check the face relations and totalization differential in this semisimplicial model.
+
+Compose with Step 6 to obtain the predual-to-complete-dual map. Dualize only after that map is well defined. State clearly the indexing category, coefficient field, equivariance, suspensions, and finiteness used in the final dualization. Normalized simplicial descent is a separate future theorem, not a completion criterion for this step.
+
+**Deliverable:** the construction theorem and one displayed finite-stage description recovering every arrow in it.
+
+## Proposed manuscript order
+
+1. Preduals and the universal simplex algebra.
+2. Extensions and their stabilizations, including the minimal and simplex examples.
+3. Frobenius duality and the geometry of pair subdivision.
+4. The binary join–cap comparison and compatible straightenings.
+5. Higher comparison and cosemisimplicial stabilization.
+6. Assembly from the predual and comparison with the complete minimal resolution.
+
+The minimal-resolution comparison can be proved near the extension examples and recalled at assembly. The main exposition should make its independence from the straightening construction apparent.
+
+The broad Tate motivation, consequences for operations, comparison with the original formulas, and `fastop` applications can frame this construction once it is complete. Claims about classical-operation identification, independence of choices, Cartan, or Adem relations need separate supporting arguments.
+
+## Next work session
+
+The indexing-category decision in Step 1 is complete; its source edits remain to be made. Next work on the oriented incidence proposition in Step 2, then explain the binary join–cap comparison in Steps 3–4. Reassess this plan once its two insertion identities and seam identity have been proved in one consistent convention.
