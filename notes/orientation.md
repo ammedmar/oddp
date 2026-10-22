@@ -64,14 +64,14 @@ The user has accepted the injective augmented simplex category as the setting fo
 | [factorial.tex](../sec/factorial.tex) | Minimal-to-simplex comparison and its weighted splice powers; dual comparison | Drafted; distinguish the finite comparison, its stabilization, and the final passage to the complete resolution |
 | [duality.tex](../sec/duality.tex) | Frobenius coordinates, interval sequence, cubical model of pair subdivision, incidence quotient, triangulation | Step 2 written with explicit orientations, proofs, and subdivision/cap-unit identities; the later join–cap comparison remains to be checked against these conventions |
 | [subdivisions2.tex](../sec/subdivisions2.tex) | Canonical, dual, pair, and barycentric cells | Useful geometric reference; overlaps with `duality.tex`, with different pair-cell indexing conventions |
-| [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Working draft of the algebraic argument; the geometric input is compressed |
-| [cap.tex](../sec/cap.tex) | Interpretation of the upper comparison as incidence cap; seam, complementary straightening, higher recursion | Most direct account of the current conceptual question; treat its assertions as proof obligations |
+| [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Binary comparison proved with the signed pair-cell formula and explicit seam calculation; higher compatibility remains a draft |
+| [cap.tex](../sec/cap.tex) | Interpretation of the upper comparison as incidence cap; seam, complementary straightening, higher recursion | Earlier workbench; its binary account is superseded by `st:binary-join-cap` in `tensor_splice.tex`; the complementary straightening discussion remains input for Step 4 |
 | [second.tex](../sec/second.tex) | Projection defect and its relation to the predual; explicit degeneracy question | Assembly workbench containing an unresolved issue |
 | [aug7.tex](../sec/aug7.tex) | Earlier semisimplicial predual and complete construction outline | Source of the intended global composite, not a substitute for descent in the newer coend formulation |
 | [third.tex](../sec/third.tex) | Earlier stable-dual comparison | Historical reference; contains objections to its own notation and organization |
 | [old/](../old/) | Original manuscript | Reference for the original results, formulas, examples, and applications |
 
-`first.tex` was renamed to `preduals.tex` on 21 October. After Step 2, `main.tex` includes `preduals.tex` and `duality.tex`; the other section inputs are commented out. Inclusion in the driver is therefore not a reliable measure of mathematical progress.
+`first.tex` was renamed to `preduals.tex` on 21 October. After Step 3, `main.tex` includes `preduals.tex`, `duality.tex`, and `extensions.tex`, the latter including `factorial.tex` and `tensor_splice.tex`. Inclusion in the driver is not a reliable measure of mathematical progress.
 
 ## How to use the older Markdown notes
 
@@ -113,9 +113,13 @@ Use `duality.tex` as the algebraic development and `subdivisions2.tex` as the ge
 
 **Deliverable:** one proposition identifying the incidence quotient with chains of pair subdivision, followed by a chain triangulation map with explicit conventions. Check an edge and a two-dimensional pair cell as worked examples.
 
-### 3. State and prove the binary join–cap comparison
+### 3. State and prove the binary join–cap comparison — written and checked
 
-Develop `cap.tex` into the explanation of the binary map used in `tensor_splice.tex`.
+Completed in `tensor_splice.tex`, Proposition `st:binary-join-cap`. The formula `eq:cap-diamond-binary` uses the signed pair generators from Step 2. The proof checks the seam on complementary faces: the join boundary has coefficient `sgn(A,C)`, while the cap term has coefficient `sgn(C,A)`; these agree since `p` is odd. The subdivision identity gives final insertion, including a separate check for the empty face, and hence preservation of the coaugmentation. The binary construction requires only an equivariant face-carried straightening; the complementary straightening condition belongs to Step 4.
+
+Finite checks verified the chain-map and equivariance identities on every tensor generator at `p = 3,5` (1,010 generators, including 268 at the seam), and final insertion on all 38 proper faces. The local manuscript build succeeds; the built-in compiler still stops when launching Biber, after processing the TeX.
+
+The following describes the completed milestone; `cap.tex` remains a reference for the subsequent complementary-unit argument.
 
 The cap map is the composite
 
@@ -188,4 +192,4 @@ The broad Tate motivation, consequences for operations, comparison with the orig
 
 ## Next work session
 
-The indexing-category decision in Step 1 is complete; its source edits remain to be made. Step 2 is written and checked. Next explain the binary join–cap comparison in Steps 3–4, reconciling the raw tensor notation in `cap.tex` with the signed pair generators now fixed in `duality.tex`. Reassess this plan once its two insertion identities and seam identity have been proved in one consistent convention.
+The indexing-category decision in Step 1 is complete; its source edits remain to be made. Steps 2 and 3 are written and checked. Next prove the complementary insertion identity in Step 4 using the signed pair generators and the binary formula now fixed in `tensor_splice.tex`, then verify the higher comparison in Step 5.

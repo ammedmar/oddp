@@ -1,92 +1,68 @@
+% !TEX root = ../main.tex
+
 \subsection{Tensor and splice powers of \(A_{\angles p}\)}
 
-Recall that tensor product and splicing of extensions represent the same product in \(\Ext_R^\bullet(\k,\k)\).
-This implies the existence of a morphism
-\[
-\begin{tikzcd}[column sep=small]
-	E \ot E \arrow[d] & \big(\;\k \arrow[d, equal, shift left=3.5pt] & E_0^{\oplus 2} \arrow[l] \arrow[d] & \dotsb \arrow[l] & \displaystyle\bigoplus_{\mathclap{i+j=d-2}} E_i \ot E_j \arrow[l] \arrow[d] & \displaystyle\bigoplus_{\mathclap{i+j=d-1}} E_i \ot E_j \arrow[l] \arrow[d] & \dotsb \arrow[l] & E_{d-1}^{\ot 2} \arrow[l] \arrow[d] & \k \arrow[l] \arrow[d, equal, shift right=3.5pt]\;\big) \\
-	E \circ E& \big(\;\k & E_0 \arrow[l] & \dotsb \arrow[l] & E_{d-1} \arrow[l] & E_0 \arrow[l, "\eta\epsilon"'] & \dotsb \arrow[l] & E_{d-1} \arrow[l] & \k \arrow[l]\;\big)
-\end{tikzcd}
-\]
-for any extension \(E\).
-In this subsection we construct the coaugmented comparison map
-\[
-\xi_1 \colon (A_{\angles p})_\rL \ot (A_{\angles p})_\rL \longrightarrow (A_{\angles p} \circ A_{\angles p})_\rL
-\]
-whose component in degree \(-2d\) is \(\id_\k\).
-We extend it to higher splice powers, construct the stable comparison, and prove its cosemisimplicial factorization.
-
-\subsubsection{The map \(\xi_1\)}
-
-There is an isomorphism of coaugmented chain complexes
+Let \(\rS(G)\) be the boundary of the simplex on the ordered vertices \(1,\rho,\dots,\rho^{p-1}\), and write \(z = \partial[G]\).
+The coaugmentation of
 \[
 (A_{\angles p})_\rL \cong \susp^{-d}\Na\rS(G)
 \]
-with coaugmentation \(\susp^{-d}z\).
-Choose an equivariant face-carried straightening
-\[
-g \colon \sd\rS(G) \longrightarrow \rS(G)
-\]
-which induces a left inverse to chain subdivision.
+is \(\susp^{-d}z\).
 
-We describe \(\susp^{2d}\xi_1\) by the graded diagram
-\[
-\begin{tikzcd}[column sep=small]
-	\k \arrow[d, equal] &[10pt]
-	\bigl((\Na\rS(G))^{\ot 2}\bigr)_1 \arrow[l, "\ \epsilon \ot \epsilon"'] \arrow[d, "\ast"] &
-	\dotsb \arrow[l] &
-	\bigl((\Na\rS(G))^{\ot 2}\bigr)_d \arrow[l] \arrow[d, "\ast"] &
-	\bigl((\Na\rS(G))^{\ot 2}\bigr)_{d + 1} \arrow[l] \arrow[d, "\diamond"] &
-	\dotsb \arrow[l] &
-	\bigl((\Na\rS(G))^{\ot 2}\bigr)_{2d} \arrow[l] \arrow[d, "\diamond"]
-	\\
-	\k &
-	\bigl(\Na\rS(G)\bigr)_1 \arrow[l, "\epsilon"'] &
-	\dotsb \arrow[l] &
-	\bigl(\Na\rS(G)\bigr)_d \arrow[l] &
-	\bigl(\Na\rS(G)\bigr)_1 \arrow[l, "z\epsilon"'] &
-	\dotsb \arrow[l] &
-	\bigl(\Na\rS(G)\bigr)_d \arrow[l].
-\end{tikzcd}
-\]
-In degrees at most \(d\), it is the restriction of the join
-\[
-\ast \colon \bigl(\Na\rS(G)\bigr)^{\ot 2} \longrightarrow \Na\rS(G),
-\]
-which vanishes in higher degrees.
-In degrees greater than \(d\), it is the restriction of
-\begin{multline}
-	\diamond \colon \bigl(\Na\rS(G)\bigr)^{\ot 2}
-	\xrightarrow{\ \susp^{2d}q\ } \susp^{d + 1}\bigl(\N\rS(G) \ot \N\rS(G)^\vee\bigr)
-	\longrightarrow \susp^{d + 1}\mathsf P\bigl(\N\rS(G)\bigr)
-	\xrightarrow{\ \susp^{d + 1}s_{\mathsf P}\ } \susp^{d + 1}\N(\sd\rS(G)) \\
-	\xrightarrow{\ \susp^{d + 1}\N(g)\ }
-	\susp^{d + 1}\N\rS(G)
-	\cong \susp^d\bigl(\Na\rS(G) / \k\bigr).
-\end{multline}
-We must verify three conditions for this map.
+\subsubsection{The map \(\xi_1\)}
 
-\medskip\noindent\textit{Chain map.}
-It suffices to check \(\ast\, \partial = z \, \epsilon \, \diamond\).
-A covering pair in degree \(d + 1\) maps to a vertex \([\sigma:\sigma]\) of the pair subdivision.
-Straightening preserves its augmentation, while the join of its signed boundary is \(z\).
-
-\medskip\noindent\textit{Equivariance.}
-The join, \(q\), the incidence quotient, pair subdivision, and straightening are \(G\)-equivariant.
-Hence \(\xi_1\) is as well.
-
-\medskip\noindent\textit{Coaugmentation.}
-The normalization \(\rD(z) = \epsilon^\vee(1)\) implies that the incidence quotient and \(s_{\mathsf P}\) carry \(x \ot z\) to the subdivision of \(x\).
-Since \(\N(g)\) is a left inverse to subdivision, the identity in suspended coordinates is
+Choose a \(G\)-equivariant face-carried straightening \(g \colon \sd\rS(G) \to \rS(G)\) with \(\N(g)s = \id\).
+For disjoint faces \(A,C\), let \(\sgn(A,C)\) be the sign ordering their concatenated vertex lists.
+Write \(\ast\) for exterior multiplication in \(A^{\ot p}\).
+Alexander complementation and the cap map of \cref{eq:pair-incidence-cap} give the graded map
 \[
-(\susp^{2d}\xi_1)(x \ot z) =
-(\susp^{2d}\eta_1^\circ)(\susp^d x).
+\diamond \colon (\Na\rS(G))^{\ot 2} \longrightarrow \susp^d\bigl(\Na\rS(G)/\k\bigr)
 \]
-Equivalently,
-\begin{equation}\label{eq:xi-final-insertion}
-	\xi_1(\susp^{-d}x \ot \susp^{-d}z) = \eta_1^\circ(\susp^{-d}x).
+\begin{equation}\label{eq:cap-diamond-binary}
+	\diamond(A\ot C) = \begin{cases} \sgn(C,G\setminus C)\,\susp^d\N(g)s_{\mathsf P}[A:G\setminus C] & A\cup C = G \\ 0 & A\cup C \neq G \end{cases}
 \end{equation}
-Taking \(x = z\) shows that \(\xi_1\) preserves the coaugmentation.
+The right-hand side uses the oriented generators of \(\Na\rS(G)/\k\).
+In particular, the pair-cell sign is the one in \cref{eq:pair-orientation}.
+
+The two blocks of \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) are \(\Na\rS(G)\) in degrees \(0,\dots,d\) and \(\susp^d(\Na\rS(G)/\k)\) in degrees \(d+1,\dots,2d\), joined by \(z\epsilon\).
+Define \(\susp^{2d}\xi_1\) by \(\ast\) in degrees at most \(d\) and by \(\diamond\) in degrees greater than \(d\).
+
+\begin{proposition}\label{st:binary-join-cap}
+	The map
+	\[
+	\xi_1 \colon (A_{\angles p})_\rL^{\ot 2} \longrightarrow (A_{\angles p}\circ A_{\angles p})_\rL
+	\]
+	is a \(G\)-equivariant coaugmented chain map and satisfies
+	\begin{equation}\label{eq:xi-final-insertion}
+		\xi_1(\susp^{-d}x\ot\susp^{-d}z) = \eta_1^\circ(\susp^{-d}x)
+	\end{equation}
+\end{proposition}
+
+\begin{proof}
+	Below degree \(p\), exterior multiplication commutes with the boundary.
+	Above degree \(p\), the two sums in \cref{eq:pair-boundary} are the images of \(\partial A\ot C\) and \((-1)^{|A|}A\ot\partial C\), respectively, under the signed complementation in \cref{eq:cap-diamond-binary}.
+	Thus \(\diamond\) commutes with the boundary there, since \(d\) is even and \(\N(g)s_{\mathsf P}\) is a chain map.
+
+	In degree \(p\), the chain-map identity is
+	\begin{equation}\label{eq:cap-seam-binary}
+		\ast\,\partial = z\epsilon\,\diamond
+	\end{equation}
+	Both sides vanish unless \(A\sqcup C = G\).
+	In that case,
+	\[
+	\ast\,\partial(A\ot C) = \partial(A\ast C) = \sgn(A,C)z, \qquad z\epsilon\,\diamond(A\ot C) = \sgn(C,A)z
+	\]
+	The second equality uses \(s_{\mathsf P}[A:A] = [b_A]\) and \(\epsilon\N(g)[b_A] = 1\).
+	Since \(|A|+|C| = p\) is odd, \(\sgn(A,C) = \sgn(C,A)\), proving \cref{eq:cap-seam-binary}.
+
+	For a nonempty face \(A\), the coefficients of \(z\) cancel the complementation signs, so \cref{st:pair-subdivision-unit} gives
+	\[
+	\diamond(A\ot z) = \susp^d\N(g)s_{\mathsf P}\sum_{v\in A}[A:v] = \susp^d A
+	\]
+	For the empty face, \(\varnothing\ast z = z\).
+	These are precisely \cref{eq:xi-final-insertion}, and taking \(x=z\) proves coaugmentation compatibility.
+	Finally, complementation and the oriented pair maps are \(G\)-equivariant because the cyclic permutation preserves \([G]\); hence so is \(\xi_1\).
+\end{proof}
 
 \subsubsection{The higher \(\xi_r\) maps}
 
