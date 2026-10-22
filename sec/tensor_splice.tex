@@ -64,6 +64,39 @@ Define \(\susp^{2d}\xi_1\) by \(\ast\) in degrees at most \(d\) and by \(\diamon
 	Finally, complementation and the oriented pair maps are \(G\)-equivariant because the cyclic permutation preserves \([G]\); hence so is \(\xi_1\).
 \end{proof}
 
+Define
+\[
+g^\dagger \colon \sd\rS(G) \longrightarrow \rS(G), \qquad g^\dagger(A) = \rho^{-1}g(G\setminus A)
+\]
+
+\begin{lemma}\label{st:complementary-insertion}
+	The straightening \(g\) may be chosen so that \(g^\dagger\) is face-carried.
+	For such a choice,
+	\begin{equation}\label{eq:xi-initial-insertion}
+		\xi_1(\susp^{-d}z\ot\susp^{-d}\rho^{-1}x) = \eta_1^\circ(\susp^{-d}x)
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	Every nonempty proper face contains a vertex whose predecessor lies outside it.
+	Choose such a vertex on each \(G\)-orbit and extend equivariantly; this is possible because these orbits are free.
+	Then \(\rho^{-1}g(A)\notin A\), so \(g^\dagger(A)\in A\).
+	Both face-carried maps retract subdivision, by induction on the dimension of each face.
+
+	Let \(A\) be a nonempty proper face and put \(k = \dim A\).
+	In \cref{eq:cap-diamond-binary} applied to \(z\ot A\), only the facets \(G\setminus\set{v}\) with \(v\in A\) contribute.
+	A flag adjoining the vertices of \(A\setminus\set{v}\) in the order \(\pi\) has coefficient \((-1)^{\operatorname{pos}_A(v)+k}\sgn(\pi)\).
+	This is the coefficient obtained by complementing and reversing the flag of \(s(A)\) that starts at \(v\) and adjoins the remaining vertices in reverse order.
+	Thus
+	\[
+	\diamond(z\ot A) = \susp^d\rho\N(g^\dagger)s(A) = \susp^d\rho A
+	\]
+	Substituting \(\rho^{-1}x\) gives \cref{eq:xi-initial-insertion} for nonempty faces.
+	For the empty face it follows from \(z\ast\varnothing=z\).
+\end{proof}
+
+Fix such a straightening for the remaining construction.
+
 \subsubsection{The higher \(\xi_r\) maps}
 
 For \(r \geq 1\), define
@@ -107,17 +140,7 @@ The inclusion of the linear diagram consisting of the final cofaces \(\delta_r^\
 \]
 The map \(\widetilde c\) need not descend along \(\pi\).
 
-To obtain a cocone on all the cofaces, we use the transpose of the construction defining \(\diamond\).
-On barycentric vertices it replaces \(g\) by
-\[
-g^\dagger \colon \sd\rS(G) \longrightarrow \rS(G), \qquad g^\dagger(A) \defeq \rho^{-1}g(G \setminus A).
-\]
-We now require the chosen \(g\) to make \(g^\dagger\) face-carried as well.
-Then \(\N(g^\dagger)\) is a left inverse to subdivision, and the transposed coaugmentation identity is
-\begin{equation}\label{eq:xi-initial-insertion}
-	\xi_1(\susp^{-d}z \ot \susp^{-d}\rho^{-1}x) = \eta_1^\circ(\susp^{-d}x).
-\end{equation}
-Such a choice exists: on each \(G\)-orbit of nonempty proper faces, choose a vertex whose predecessor does not lie in the face and extend equivariantly.
+The insertion identities \cref{eq:xi-final-insertion,eq:xi-initial-insertion} give the following cyclic correction.
 
 For \(r \geq 0\), define the equivariant coaugmented chain isomorphism
 \[

@@ -1,6 +1,6 @@
 # Orientation for the conceptual rewrite
 
-Updated: 21 October 2026.
+Updated: 22 October 2026.
 
 ## Purpose and scope
 
@@ -64,8 +64,8 @@ The user has accepted the injective augmented simplex category as the setting fo
 | [factorial.tex](../sec/factorial.tex) | Minimal-to-simplex comparison and its weighted splice powers; dual comparison | Drafted; distinguish the finite comparison, its stabilization, and the final passage to the complete resolution |
 | [duality.tex](../sec/duality.tex) | Frobenius coordinates, interval sequence, cubical model of pair subdivision, incidence quotient, triangulation | Step 2 written with explicit orientations, proofs, and subdivision/cap-unit identities; the later join–cap comparison remains to be checked against these conventions |
 | [subdivisions2.tex](../sec/subdivisions2.tex) | Canonical, dual, pair, and barycentric cells | Useful geometric reference; overlaps with `duality.tex`, with different pair-cell indexing conventions |
-| [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Binary comparison proved with the signed pair-cell formula and explicit seam calculation; higher compatibility remains a draft |
-| [cap.tex](../sec/cap.tex) | Interpretation of the upper comparison as incidence cap; seam, complementary straightening, higher recursion | Earlier workbench; its binary account is superseded by `st:binary-join-cap` in `tensor_splice.tex`; the complementary straightening discussion remains input for Step 4 |
+| [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Binary comparison and complementary insertion proved with the signed pair-cell formula; higher compatibility remains a draft |
+| [cap.tex](../sec/cap.tex) | Interpretation of the upper comparison as incidence cap; seam, complementary straightening, higher recursion | Earlier workbench; its binary and complementary-unit accounts are superseded by `st:binary-join-cap` and `st:complementary-insertion` in `tensor_splice.tex`; its higher recursion remains a reference for Step 5 |
 | [second.tex](../sec/second.tex) | Projection defect and its relation to the predual; explicit degeneracy question | Assembly workbench containing an unresolved issue |
 | [aug7.tex](../sec/aug7.tex) | Earlier semisimplicial predual and complete construction outline | Source of the intended global composite, not a substitute for descent in the newer coend formulation |
 | [third.tex](../sec/third.tex) | Earlier stable-dual comparison | Historical reference; contains objections to its own notation and organization |
@@ -133,7 +133,11 @@ Define the binary tensor-to-splice map by join below the seam and the shifted ca
 
 **Deliverable:** a single binary comparison proposition giving its source, target, equivariance, seam identity, and final-insertion identity. This is the immediate mathematical writing milestone.
 
-### 4. Derive the complementary unit and the straightening condition
+### 4. Derive the complementary unit and the straightening condition — written and checked
+
+Completed in `tensor_splice.tex`, Lemma `st:complementary-insertion`, immediately after the binary proposition. Its proof constructs the predecessor-outside selector and compares the coefficients of complementary reversed flags. This gives `diamond(z tensor A) = Sigma^d rho N(g dagger) s(A) = Sigma^d rho A`; replacing `A` by `rho^(-1) x` proves the initial-insertion identity. The empty face is checked using the join. The duplicate assertion later in the cosemisimplicial-factorization subsection has been removed.
+
+Exact finite checks verified the signed flag identity before straightening for every nonempty proper face at `p = 3,5,7` (162 faces), and the corrected insertion identity for all proper faces at `p = 3,5` (38 faces). With the predecessor selector, the binary chain-map, equivariance, and final-insertion checks still pass. The built-in compiler processes the revised TeX and stops at the existing Biber launch failure.
 
 Show how swapping the two inputs corresponds to complementing and reversing pair cells. Compute the orientation sign and the cyclic translation separately.
 
@@ -192,4 +196,4 @@ The broad Tate motivation, consequences for operations, comparison with the orig
 
 ## Next work session
 
-The indexing-category decision in Step 1 is complete; its source edits remain to be made. Steps 2 and 3 are written and checked. Next prove the complementary insertion identity in Step 4 using the signed pair generators and the binary formula now fixed in `tensor_splice.tex`, then verify the higher comparison in Step 5.
+The indexing-category decision in Step 1 is complete; its source edits remain to be made. Steps 2–4 are written and checked. Next verify block translation and the all-insertions induction in Step 5, using the two binary insertion identities now proved in `tensor_splice.tex`.
