@@ -62,7 +62,7 @@ The user has accepted the injective augmented simplex category as the setting fo
 | [preduals.tex](../sec/preduals.tex) | Simplex algebra, enrichment, coends, universal operations, predual, grid transposition | Accepted framework; explicit formulas and some exposition remain unfinished |
 | [extensions.tex](../sec/extensions.tex) | Extensions, two realizations, tensor and splice stabilization, duality, minimal and simplex examples | Substantial framework; endpoint conventions need a final reconciliation |
 | [factorial.tex](../sec/factorial.tex) | Minimal-to-simplex comparison and its weighted splice powers; dual comparison | Drafted; distinguish the finite comparison, its stabilization, and the final passage to the complete resolution |
-| [duality.tex](../sec/duality.tex) | Frobenius coordinates, interval sequence, cubical model of pair subdivision, incidence quotient, triangulation | Current geometric groundwork; identities and orientations need verification before downstream use |
+| [duality.tex](../sec/duality.tex) | Frobenius coordinates, interval sequence, cubical model of pair subdivision, incidence quotient, triangulation | Step 2 written with explicit orientations, proofs, and subdivision/cap-unit identities; the later join–cap comparison remains to be checked against these conventions |
 | [subdivisions2.tex](../sec/subdivisions2.tex) | Canonical, dual, pair, and barycentric cells | Useful geometric reference; overlaps with `duality.tex`, with different pair-cell indexing conventions |
 | [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Working draft of the algebraic argument; the geometric input is compressed |
 | [cap.tex](../sec/cap.tex) | Interpretation of the upper comparison as incidence cap; seam, complementary straightening, higher recursion | Most direct account of the current conceptual question; treat its assertions as proof obligations |
@@ -71,7 +71,7 @@ The user has accepted the injective augmented simplex category as the setting fo
 | [third.tex](../sec/third.tex) | Earlier stable-dual comparison | Historical reference; contains objections to its own notation and organization |
 | [old/](../old/) | Original manuscript | Reference for the original results, formulas, examples, and applications |
 
-`first.tex` was renamed to `preduals.tex` on 21 October. At this reading, `main.tex` includes only `preduals.tex`; the other inputs are commented out. Inclusion in the driver is therefore not a reliable measure of mathematical progress.
+`first.tex` was renamed to `preduals.tex` on 21 October. After Step 2, `main.tex` includes `preduals.tex` and `duality.tex`; the other section inputs are commented out. Inclusion in the driver is therefore not a reliable measure of mathematical progress.
 
 ## How to use the older Markdown notes
 
@@ -97,7 +97,11 @@ Implementation remains: state the restricted coend/end definitions, identify the
 
 Write the source, target, grading, action, and endpoint maps for the binary comparison when beginning the join–cap proposition. Use the current notation rather than importing a second set of names from older notes.
 
-### 2. Establish one oriented incidence model for pair subdivision
+### 2. Establish one oriented incidence model for pair subdivision — written and checked
+
+Completed in `duality.tex`: `st:pair-incidence-model` identifies the signed incidence generators with oriented pair cells, `eq:pair-cell-triangulation-formula` specifies the flag signs, and `st:pair-subdivision-unit` proves the subdivision identity and the cap map's right unit. The convention is `[tau:sigma] = (-1)^(dim sigma) pi_P(tau tensor sigma dual)`, with the larger face first. Edge and quadrilateral examples are included. The ordinary-simplex duality target has also been corrected to augmented boundary chains.
+
+In addition to the proofs, finite checks on simplices and their boundaries with up to five vertices verified the tensor/cellular differential, its square, and the triangulation chain-map identity on 545 incident pairs, and the subdivision and cap-unit identities on 109 simplices. The local manuscript build succeeds. The built-in compiler processes the TeX but cannot launch Biber in this environment; the local build supplies the checked PDF.
 
 Use `duality.tex` as the algebraic development and `subdivisions2.tex` as the geometric reference.
 
@@ -184,4 +188,4 @@ The broad Tate motivation, consequences for operations, comparison with the orig
 
 ## Next work session
 
-The indexing-category decision in Step 1 is complete; its source edits remain to be made. Next work on the oriented incidence proposition in Step 2, then explain the binary join–cap comparison in Steps 3–4. Reassess this plan once its two insertion identities and seam identity have been proved in one consistent convention.
+The indexing-category decision in Step 1 is complete; its source edits remain to be made. Step 2 is written and checked. Next explain the binary join–cap comparison in Steps 3–4, reconciling the raw tensor notation in `cap.tex` with the signed pair generators now fixed in `duality.tex`. Reassess this plan once its two insertion identities and seam identity have been proved in one consistent convention.

@@ -8,61 +8,70 @@ The algebra \(A\) has the \(1\)-shifted Frobenius trace
 \[
 \tr_A \colon A \longrightarrow \susp \Z, \qquad \tr_A(1) = 0, \qquad \tr_A(x) = 1
 \]
-whose pairing induces
+whose pairing induces the chain isomorphism
 \[
 \rD_A \colon A \xrightarrow{\ \cong\ } \susp A^\vee, \qquad b \longmapsto \tr_A(b \wedge -)
 \]
-
-For every \(n \geq 0\), tensoring \(\rD_A\) gives an isomorphism
+For every \(n \geq 0\), tensoring this isomorphism gives
 \begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
 	\rD_A^{\ot n} \colon A^{\ot n} \xrightarrow{\ \cong\ } \susp^n(A^\vee)^{\ot n}
 \end{equation}
-The associated perfect pairing identifies a basis monomial with the dual of its complementary monomial.
-The isomorphism in \cref{eq:augmented-cosimplicial-alexander-duality} and the short exact sequences in \cref{eq:augmented-ordinary-chains,eq:augmented-ordinary-preduals} induce, for every \(n \geq 0\), an isomorphism
+The associated perfect pairing identifies a basis monomial with the dual of its complementary monomial, with the signs supplied by the symmetry and suspension isomorphisms in \(\Ch\).
+
+Write \(\Na(\partial\Delta^n)\) for the subcomplex of \(A^{\ot(n+1)}\) spanned by all proper faces, including the empty face.
+It is the kernel of the top trace, and is therefore the annihilator of the unit under the Frobenius pairing.
+Quotienting the other factor by its unit and using \cref{eq:augmented-ordinary-chains} gives
 \begin{equation}\label{eq:cosimplicial-alexander-duality}
-	\rD^{[n]} \colon \N^{[n]} \xrightarrow{\ \cong\ } \susp^n\N^\vee_{[n]}.
+	\rD^{[n]} \colon \N^{[n]} \xrightarrow{\ \cong\ } \susp^n\bigl(\Na(\partial\Delta^n)\bigr)^\vee
 \end{equation}
+Thus the induced duality pairs ordinary simplex chains with augmented boundary chains.
 
 \subsection{Pair subdivision}
 
 \subsubsection{The interval sequence}
 
-The Frobenius trace fits into the short exact sequence
+The unit and trace fit into the short exact sequence
 \begin{equation}\label{eq:unit-trace-sequence}
-	0 \longrightarrow \Z \xra{\ \eta_A\ } A \xra{\ \tr_A\ } \susp\Z \longrightarrow 0
+	0 \longrightarrow \Z \xrightarrow{\ \eta_A\ } A \xrightarrow{\ \tr_A\ } \susp\Z \longrightarrow 0
 \end{equation}
-where \(\eta_A\) is the unit.
-Since \(A\) is degreewise free, applying \(A \ot -\) preserves exactness and, after desuspension, gives the top row of the commutative diagram
-\begin{equation}\label{eq:interval-sequence}
-	\begin{tikzcd}[column sep=large]
-		0 \arrow[r] & \susp^{-1}A \arrow[r] \arrow[d, "q^{[0]}"'] & \susp^{-1}(A \ot A) \arrow[r] \arrow[d, "q^{[1]}"'] & A \arrow[r] \arrow[d, equal] & 0\phantom{.} \\
-		0 \arrow[r] & \N^{[0]} \arrow[r, "\delta_1"] & \N^{[1]} \arrow[r, "\pi_A"] & A \arrow[r] & 0.
-	\end{tikzcd}
-\end{equation}
-Here \(q^{[n]}\) is the component of the quotient map in \cref{eq:augmented-ordinary-chains}.
-Set
+Tensoring by \(A\), desuspending, and quotienting the first two terms by the unit gives an exact sequence whose middle term is the interval complex
 \begin{equation}\label{eq:algebraic-interval}
-	\cI \defeq \susp^{-1}\frac{A \ot A}{\Z\set{1 \ot 1}} \cong \N^{[1]}.
+	\cI \defeq \susp^{-1}\frac{A \ot A}{\Z\set{1 \ot 1}} \cong \N^{[1]}
 \end{equation}
-Writing \(\gcube \defeq [0,1]\), this identifies the bottom row with the cellular sequence of \((\gcube, \set{0})\):
+Explicitly, its vertices and oriented edge are
+\[
+[0] = \susp^{-1}(x \ot 1), \qquad [1] = \susp^{-1}(1 \ot x), \qquad [01] = -\susp^{-1}(x \ot x)
+\]
+so \(\partial[01] = [1] - [0]\).
+The chain map \(\pi_A \colon \cI \to A\) defined by
+\[
+\pi_A[0] = 0, \qquad \pi_A[1] = 1, \qquad \pi_A[01] = x
+\]
+identifies the resulting sequence with
+\begin{equation}\label{eq:interval-sequence}
+	0 \longrightarrow \Z\set{[0]} \longrightarrow \cI \xrightarrow{\ \pi_A\ } A \longrightarrow 0
+\end{equation}
+Writing \(\gcube = [0,1]\), this is the cellular sequence
 \begin{equation}\label{eq:cellular-interval-sequence}
-	0 \longrightarrow \gchains(\set{0}) \longrightarrow \gchains(\gcube) \longrightarrow \gchains(\gcube, \set{0}) \longrightarrow 0.
+	0 \longrightarrow \gchains(\set{0}) \longrightarrow \gchains(\gcube) \longrightarrow \gchains(\gcube,\set{0}) \longrightarrow 0
 \end{equation}
 
-\subsubsection{Monoidal extension}
+\subsubsection{Monoidal extension and cubification}
 
-Taking the \(n\)-fold tensor power of \(\pi_A \colon \cI \to A\) gives
+Tensoring the interval map gives
 \begin{equation}\label{eq:monoidal-pair-sequence-algebraic}
-	0 \longrightarrow \ker(\pi_A^{\ot n}) \longrightarrow \cI^{\ot n} \xrightarrow{\ \pi_A^{\ot n}\ } A^{\ot n} \longrightarrow 0.
+	0 \longrightarrow \ker(\pi_A^{\ot n}) \longrightarrow \cI^{\ot n} \xrightarrow{\ \pi_A^{\ot n}\ } A^{\ot n} \longrightarrow 0
 \end{equation}
-The identification \(\cI \cong \gchains(\gcube)\) and the cellular product identify this sequence with
+For \(n \geq 1\), the tensor basis identifies this with
 \begin{equation}\label{eq:monoidal-pair-sequence-geometric}
-	0 \longrightarrow \gchains(\partial_0\gcube^n) \longrightarrow \gchains(\gcube^n) \longrightarrow \gchains(\gcube^n, \partial_0 \gcube^n) \longrightarrow 0,
+	0 \longrightarrow \gchains(\partial_0\gcube^n) \longrightarrow \gchains(\gcube^n) \longrightarrow \gchains(\gcube^n,\partial_0\gcube^n) \longrightarrow 0
 \end{equation}
 where
 \[
-\partial_0\gcube^n \defeq \bigcup_{i=1}^n \set{(t_1, \dots, t_n) \in \gcube^n \mid t_i = 0}.
+\partial_0\gcube^n \defeq \bigcup_{i=1}^n\set{t \in \gcube^n \mid t_i = 0}
 \]
+Indeed, a tensor cell is killed by \(\pi_A^{\ot n}\) precisely when at least one factor is the vertex \([0]\).
+
 For example, when \(n = 2\) we have
 \begin{equation}\label{eq:square-pair-sequence}
 	\begin{tikzpicture}[baseline=(current bounding box.center), line cap=round, line join=round]
@@ -97,87 +106,165 @@ For example, when \(n = 2\) we have
 	\end{tikzpicture}
 \end{equation}
 
-\subsubsection{Cubification}
-
-The subspace \(\partial_0\gcube^n \subset \gcube^n\) is canonically homeomorphic to the simplex
+The following mutually inverse \(\Sym_n\)-equivariant maps identify this subspace with the simplex \(\gsimplex^{n-1}\):
 \[
-\gsimplex^{n-1} \defeq \set[\big]{u \in \R^n \mid u_i \geq 0,\ \textstyle\sum_{i=1}^n u_i = 1}
+u_i(t) = \frac{1 - t_i}{\sum_{j=1}^n(1 - t_j)}, \qquad t_i(u) = 1 - \frac{u_i}{\max_j u_j}
 \]
-via the mutually inverse \(\Sym_n\)-equivariant maps
-\[
-u_i(t) = \frac{1 - t_i}{\sum_{j=1}^n (1 - t_j)}, \qquad t_i(u) = 1 - \frac{u_i}{\max_j u_j}.
-\]
-
-\subsubsection{Pair subdivision}
-
-Transporting the cubical structure of \(\partial_0\gcube^n\) defines the \defn{pair subdivision} of the \((n-1)\)-simplex, denoted \(\rP\gsimplex^{n-1}\).
-By \cref{eq:monoidal-pair-sequence-algebraic,eq:monoidal-pair-sequence-geometric}, there is a natural \(\Sym_n\)-equivariant chain isomorphism
+Transporting its cubical cells defines the \defn{pair subdivision} \(\rP\gsimplex^{n-1}\), and gives
 \begin{equation}\label{eq:pair-subdivision-kernel}
-	\gchains(\rP\gsimplex^{n-1}) \xrightarrow{\ \cong\ } \ker(\pi_A^{\ot n}).
+	\gchains(\rP\gsimplex^{n-1}) \cong \ker(\pi_A^{\ot n})
 \end{equation}
 
 \subsubsection{Frobenius coordinates}
 
-The map \(\susp^{-1}(\id_A \ot \rD_A)\) carries \(1 \ot 1\) to \(1 \ot x^\vee\) and induces a chain isomorphism
+In one coordinate, Frobenius duality identifies the interval with the incidence quotient
 \begin{equation}\label{eq:frobenius-interval}
-	\rD_\cI \colon \cI \xrightarrow{\ \cong\ } \frac{A \ot A^\vee}{\Z\set{1 \ot x^\vee}}.
+	\rD_\cI \colon \cI \xrightarrow{\ \cong\ } \frac{A \ot A^\vee}{\Z\set{1 \ot x^\vee}}
 \end{equation}
-Its basis consists of the classes of \(1 \ot 1^\vee\), \(x \ot 1^\vee\), and \(x \ot x^\vee\), and \(\pi_A\) vanishes only on the last one.
-
-For \(\tau \subseteq \overline n\), let \(x_\tau \in A^{\ot n}\) be the associated basis monomial.
-Tensoring \(\rD_\cI\) and regrouping the factors gives a chain isomorphism
+The images of \([0]\), \([1]\), and \([01]\) are, respectively,
+\[
+-x \ot x^\vee, \qquad 1 \ot 1^\vee, \qquad x \ot 1^\vee
+\]
+These signs make the edge boundary the difference of the two vertices.
+Tensoring and regrouping the factors gives
 \begin{equation}\label{eq:incidence-cube}
-	\cI^{\ot n} \xrightarrow{\ \cong\ } \frac{A^{\ot n} \ot (A^{\ot n})^\vee}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}.
+	\cI^{\ot n} \cong \frac{A^{\ot n} \ot (A^{\ot n})^\vee}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}
 \end{equation}
-In these coordinates,
-\begin{equation}\label{eq:pi-incidence-coordinates}
-	\pi_A^{\ot n}[x_\tau \ot x_\sigma^\vee] =
-	\begin{cases}
-		x_\tau & \text{if } \sigma = \varnothing, \\
-		0 & \text{otherwise}.
-	\end{cases}
-\end{equation}
-The sequences in \cref{eq:augmented-ordinary-chains,eq:augmented-ordinary-preduals} therefore identify its kernel with
+Here \(x_\tau\) denotes the exterior monomial indexed by \(\tau \subseteq \overline n\).
+A surviving pair has coordinate \(0\) on \(\sigma\), coordinate \(1\) outside \(\tau\), and a free coordinate on \(\tau \setminus \sigma\).
+Thus the kernel consists of the pairs with \(\sigma \neq \varnothing\).
+Passing from augmented to ordinary chains in the two factors cancels their suspensions, identifying this kernel, with the induced signs, with
 \begin{equation}\label{eq:pair-incidence-kernel}
-	\ker(\pi_A^{\ot n}) \xrightarrow{\ \cong\ } \frac{\N^{[n-1]} \ot \N^\vee_{[n-1]}}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}.
+	\frac{\N^{[n-1]} \ot \N^\vee_{[n-1]}}{\operatorname{span}\set{\tau \ot \sigma^\vee \mid \sigma \nsubseteq \tau}}
 \end{equation}
-The suspensions of the two factors cancel.
+We specify these orientations directly below.
 
-Combining \cref{eq:pair-subdivision-kernel,eq:pair-incidence-kernel} gives
-\begin{equation}\label{eq:pair-subdivision-incidence-quotient}
-	\gchains(\rP\gsimplex^{n-1}) \xrightarrow{\ \cong\ } \frac{\N^{[n-1]} \ot \N^\vee_{[n-1]}}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}.
-\end{equation}
+\subsubsection{Oriented pair cells}
 
-\subsubsection{Pair cells}
-
-Under \cref{eq:incidence-cube}, the class of \(x_\tau \ot x_\sigma^\vee\) corresponds to the cubical cell with \(t_i = 0\) for \(i \in \sigma\), free for \(i \in \tau \setminus \sigma\), and \(t_i = 1\) for \(i \notin \tau\).
-Its cubification is
-\begin{equation}\label{eq:pair-subdivision-cell}
-	[\tau:\sigma] \defeq \Conv\set{b_\rho \mid \sigma \subseteq \rho \subseteq \tau}, \qquad \varnothing \neq \sigma \subseteq \tau \subseteq \overline n.
-\end{equation}
-It is a cube of dimension \(\abs{\tau} - \abs{\sigma}\), with facets obtained by removing an element from \(\tau\) or adjoining one to \(\sigma\).
-
-The construction is natural under injections and extends simplexwise.
-For a finite simplicial complex \(K\), set
+Let \(K\) be a finite simplicial complex with ordered vertices, and use ordinary, unaugmented chains in \(\N K\).
+Every face appearing below is nonempty and is oriented by increasing vertex order.
+Define the \defn{pair complex} by
 \begin{equation}\label{eq:pair-complex}
-	\mathsf P(\N K) \defeq \frac{\N K \ot (\N K)^\vee}{\operatorname{span}\set{x_\tau \ot x_\sigma^\vee \mid \sigma \nsubseteq \tau}}.
+	\mathsf P(\N K) \defeq \frac{\N K \ot (\N K)^\vee}{\operatorname{span}\set{\tau \ot \sigma^\vee \mid \sigma \nsubseteq \tau}}
 \end{equation}
-The preceding identifications extend to a natural chain isomorphism
-\begin{equation}\label{eq:pair-complex-cellular-chains}
-	\mathsf P(\N K) \xrightarrow{\ \cong\ } \gchains(\rP K).
+Write \(\pi_{\mathsf P}\) for the quotient map.
+The span of the nonincident pairs is a subcomplex: removing a vertex from \(\tau\) or adding a vertex to \(\sigma\) cannot turn a nonincident pair into an incident one.
+
+For \(\sigma \subseteq \tau\), orient the corresponding generator by
+\begin{equation}\label{eq:pair-orientation}
+	[\tau:\sigma] \defeq (-1)^{\dim\sigma}\pi_{\mathsf P}(\tau \ot \sigma^\vee), \qquad |[\tau:\sigma]| = \abs{\tau} - \abs{\sigma}
 \end{equation}
+The larger face is the first index.
+The underlying geometric cell is
+\begin{equation}\label{eq:pair-subdivision-cell}
+	\Conv\set{b_\rho \mid \sigma \subseteq \rho \subseteq \tau}
+\end{equation}
+where \(b_\rho\) is the barycenter of \(\rho\).
+It is combinatorially a cube, with one free coordinate for every vertex of \(\tau \setminus \sigma\).
 
-\subsection{Triangulation}
+For \(v \in \rho\), let \(\operatorname{pos}_\rho(v)\) be its position in the increasing list of vertices, starting at zero.
+Put \(k = \abs{\tau} - \abs{\sigma}\) and
+\[
+\nu(\sigma,\tau) \defeq \#\set{(a,w) \in \sigma \times (\tau \setminus \sigma) \mid a < w}
+\]
+Orient the geometric cell by \((-1)^{\nu(\sigma,\tau)}\) times the product orientation of its free \(t\)-coordinates, in increasing order.
+In particular, every zero-dimensional pair cell is the positive vertex \(b_\sigma\).
 
-The canonical triangulation of a pair cell is
+\begin{proposition}\label{st:pair-incidence-model}
+	The assignment of \([\tau:\sigma]\) to the oriented cell in \cref{eq:pair-subdivision-cell} is a chain isomorphism
+	\begin{equation}\label{eq:pair-complex-cellular-chains}
+		\mathsf P(\N K) \xrightarrow{\ \cong\ } \gchains(\rP K)
+	\end{equation}
+	Its boundary is
+	\begin{equation}\label{eq:pair-boundary}
+		\partial[\tau:\sigma] = \sum_{v \in \tau \setminus \sigma}(-1)^{\operatorname{pos}_\tau(v)}[\tau \setminus\set{v}:\sigma] + (-1)^k\sum_{v \in \tau \setminus \sigma}(-1)^{\operatorname{pos}_{\sigma\cup\set{v}}(v)}[\tau:\sigma\cup\set{v}]
+	\end{equation}
+	These identifications are natural under order-preserving injections and equivariant under simplicial automorphisms, with the usual orientation signs.
+\end{proposition}
+
+\begin{proof}
+	We use \(\partial f = (-1)^{|f|+1}f\partial\) on the linear dual.
+	In the tensor differential of \(\tau \ot \sigma^\vee\), the first term removes a vertex of \(\tau\), and the second adds a vertex to \(\sigma\).
+	Only vertices in \(\tau \setminus \sigma\) survive the quotient.
+	The sign in \cref{eq:pair-orientation} changes the second coefficient from \((-1)^{k+1}\) to \((-1)^k\), giving \cref{eq:pair-boundary}.
+
+	Write \(\tau \setminus \sigma = \set{w_1 < \dots < w_k}\).
+	The face \(t_{w_i} = 1\) removes \(w_i\) from \(\tau\), and has product-boundary coefficient \((-1)^{i-1}\).
+	The change in \(\nu\) is the number of vertices of \(\sigma\) less than \(w_i\); since \(\operatorname{pos}_\tau(w_i) = i - 1 + \#\set{a \in \sigma \mid a < w_i}\), its oriented coefficient is the first one in \cref{eq:pair-boundary}.
+	The face \(t_{w_i} = 0\) adds \(w_i\) to \(\sigma\), and has product-boundary coefficient \((-1)^i\).
+	In this case the change in \(\nu\) is \(k-i-\#\set{a \in \sigma \mid a < w_i}\), giving the second coefficient in \cref{eq:pair-boundary}.
+	Thus the tensor and cellular boundaries agree.
+	The cells are in bijection with the incident pairs, proving the isomorphism.
+	The construction restricts to every face of \(K\).
+	An injective relabeling acts on the incident generators by its orientation signs on \(\tau\) and \(\sigma\), and these are also the cellular orientation signs under the identification above.
+\end{proof}
+
+\subsection{Triangulation and subdivision}
+
+\subsubsection{Saturated flags}
+
+For a permutation \(\pi\) of \(\set{1,\dots,k}\), set \(\rho_0 = \sigma\) and \(\rho_j = \sigma \cup\set{w_{\pi(1)},\dots,w_{\pi(j)}}\).
+The canonical triangulation of the oriented pair cell is
 \begin{equation}\label{eq:pair-cell-triangulation-formula}
-	s_{\mathsf P}[\tau:\sigma] \defeq \sum_{\sigma = \rho_0 \subsetneq \dots \subsetneq \rho_k = \tau} \epsilon(\rho_0, \dots, \rho_k)[\rho_0 < \dots < \rho_k], \qquad k = \abs{\tau} - \abs{\sigma},
+	s_{\mathsf P}[\tau:\sigma] \defeq (-1)^{\nu(\sigma,\tau)+k}\sum_{\pi \in \Sym_k}\sgn(\pi)[\rho_0 < \dots < \rho_k]
 \end{equation}
-where the sum is over saturated flags and \(\epsilon(\rho_0, \dots, \rho_k)\) is the orientation sign.
-These maps define a natural chain map
+For \(k = 0\), this sends \([\sigma:\sigma]\) to \([b_\sigma]\).
+The saturated flags triangulate the cube by the order in which its free coordinates pass from \(1\) to \(0\).
+The determinant sign of the simplex for \(\pi\), relative to the increasing free coordinates, is \((-1)^k\sgn(\pi)\), giving the coefficient in \cref{eq:pair-cell-triangulation-formula}.
+Interior facets cancel in pairs, and the exterior facets give the triangulations of \cref{eq:pair-boundary}.
+Consequently this defines the natural chain map
 \begin{equation}\label{eq:pair-cell-triangulation}
-	s_{\mathsf P} \colon \mathsf P(\N K) \longrightarrow \N(\sd K).
+	s_{\mathsf P} \colon \mathsf P(\N K) \longrightarrow \N(\sd K)
 \end{equation}
+
+\begin{example}\label{ex:pair-edge}
+	For the oriented edge \(01\), the two pair edges satisfy
+	\[
+	\partial[01:0] = [01:01] - [0:0], \qquad \partial[01:1] = [1:1] - [01:01]
+	\]
+	Their triangulations are \([0 < 01]\) and \(-[1 < 01]\), respectively, so their sum is the subdivision of the edge from \(0\) to \(1\).
+\end{example}
+
+\begin{example}\label{ex:pair-square}
+	For \(\tau = 012\) and \(\sigma = 0\), the pair cell is a quadrilateral and
+	\[
+	\partial[012:0] = [01:0] - [02:0] - [012:01] - [012:02]
+	\]
+	Its triangulation is
+	\[
+	s_{\mathsf P}[012:0] = [0 < 01 < 012] - [0 < 02 < 012]
+	\]
+	The two copies of the diagonal \([0 < 012]\) cancel in the boundary.
+\end{example}
+
+\subsubsection{The subdivision identity}
+
+Let \(\epsilon \colon \N K \to \Z\) be the augmentation, and let \(s \colon \N K \to \N(\sd K)\) be barycentric chain subdivision.
+Since \(\epsilon^\vee(1)\) is the sum of the vertex cochains, the associated map into the pair complex is
+\begin{equation}\label{eq:pair-subdivision-map}
+	\pi_{\mathsf P}\bigl(\tau \ot \epsilon^\vee(1)\bigr) = \sum_{v \in \tau}[\tau:v]
+\end{equation}
+
+\begin{proposition}\label{st:pair-subdivision-unit}
+	The maps above satisfy
+	\begin{equation}\label{eq:pair-subdivision-unit}
+		s_{\mathsf P}\pi_{\mathsf P}\bigl(x \ot \epsilon^\vee(1)\bigr) = s(x)
+	\end{equation}
+	If a simplicial straightening \(g \colon \sd K \to K\) satisfies \(\N(g)s = \id\), then the chain map
+	\begin{equation}\label{eq:pair-incidence-cap}
+		\cap_g \defeq \N(g)s_{\mathsf P}\pi_{\mathsf P} \colon \N K \ot (\N K)^\vee \longrightarrow \N K
+	\end{equation}
+	has the right unit \(\epsilon^\vee(1)\).
+\end{proposition}
+
+\begin{proof}
+	For a vertex \(v \in \tau\), put \(k = \dim\tau\).
+	Then \(\nu(\set{v},\tau) = k - \operatorname{pos}_\tau(v)\), so the coefficient in \cref{eq:pair-cell-triangulation-formula} is \((-1)^{\operatorname{pos}_\tau(v)}\sgn(\pi)\).
+	This is precisely the sign of the permutation listing \(v\) first and the remaining vertices in the order \(\pi\).
+	Summing over \(v\) and \(\pi\) gives the usual barycentric subdivision of the oriented simplex \(\tau\).
+	Applying \(\N(g)\) proves the unit law.
+	Every factor of \cref{eq:pair-incidence-cap} is a chain map, so their composite is a chain map as well.
+\end{proof}
 
 %\subsection{Alexander--Eilenberg--Zilber cooperads}
 %
