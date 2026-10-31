@@ -1,94 +1,111 @@
 % !TEX root = ../main.tex
 
-\section{TBD}
+\section{From the predual to the complete minimal resolution}
 
-Fix an odd prime \(p\) and write \(G\) for the cyclic group of order \(p\) with \(d \defeq p - 1\).
-%We identify the \(p\) tensor factors with the elements of \(G\), so that the action of \(G\) is the restriction of the signed permutation action.
+Work over \(\k = \mathbb F_p\), for \(p\) odd, with \(G = \angles{\rho}\) and \(d = p-1\) as above.
+All preduals in this section are formed over \(\k\).
+The action of \(G\) is the restriction of the signed permutation action on the \(p\) inputs.
 
+\subsection{Frobenius coordinates on the predual}
 
-\subsection{The representation sphere}
-
-The top trace fits into a short exact sequence
-\begin{equation}\label{eq:top-trace-sequence}
-	0 \longrightarrow C \longrightarrow N_a\overline p \xrightarrow{\ \tr_a\overline p\ } \susp^p \k \longrightarrow 0,
-	\qquad
-	C \defeq \ker(\tr_a\overline p).
+The top trace \(\tr_a\overline p \colon \Na\overline p \to \susp^p\k\) pairs complementary faces by exterior multiplication.
+Its Frobenius isomorphism identifies \(((A^\vee)^{\ot p})^{\ot(n+1)}\) with \((\susp^{-p}\Na\overline p)^{\ot(n+1)}\), carrying the counit in each factor to the top trace.
+Together with \cref{eq:ordinary-grid-transposition}, this gives
+\begin{equation}\label{eq:predual-frobenius-columns}
+	\susp^n L^p_{[n]} \cong \susp^{-nd}\operatorname{span}\set{a_0\ot\dots\ot a_n \mid a_i = [S_i] \in \Na\overline p,\ S_0\cap\dots\cap S_n = \varnothing}
 \end{equation}
-Thus \(C\) is the subcomplex of \(N_a\overline p\) with its top-degree generator removed, and
+Indeed, the image of \((q^\vee)^{\ot p}\) consists of dual monomials in which every input occurs at least once.
+Complementation in each column turns this condition into the empty-intersection condition.
+The identifications are \(G\)-equivariant, since \(\rho\) preserves the top orientation.
+
+We use the suspension isomorphism
 \[
-\pN[p-1] = \susp^{-d} C.
+(\susp^{-p}a_0)\ot\dots\ot(\susp^{-p}a_n) \longmapsto (-1)^{\sum_{j=0}^n(n-j)|a_j|}\susp^{-(n+1)p}(a_0\ot\dots\ot a_n)
 \]
-Under the identification of the \(p\) vertices with \(G\), this is the augmented chain complex of the boundary of the simplex on \(G\), hence of the representation sphere.
-Let \(t \in (N_a\overline p)_p\) be the top generator, normalized by \((\tr_a\overline p)(t) = 1\), and put
-\[
-z \defeq \partial t \in C_d.
-\]
-As graded objects there is a canonical decomposition
-\[
-N_a\overline p = C \oplus \k\set{t}.
-\]
-Equivalently, \(N_a\overline p\) is obtained from \(C\) by attaching the generator \(t\) along the cycle \(z\).
+In the coordinates of \cref{eq:predual-frobenius-columns}, the vertical differential is the ordinary tensor differential, since \(nd\) is even.
+Write \(a=a_0\ot\dots\ot a_n\) and \(a_{\widehat i}=a_0\ot\dots\ot\widehat{a_i}\ot\dots\ot a_n\).
+The horizontal differential of \cref{eq:semisimplicial-total-differential} becomes
+\begin{equation}\label{eq:predual-trace-faces}
+	h_n(\susp^{-nd}a) = \sum_{i=0}^n(-1)^{n+\sum_{j<i}|a_j|}\tr_a\overline p(a_i)\,\susp^{-(n-1)d}a_{\widehat i}
+\end{equation}
+Here the trace denotes the top coefficient, and \(h_0 = 0\).
+To check the sign, a nonzero trace has \(|a_i| = p\); deleting this factor changes the suspension sign by \(\sum_{j<i}|a_j|+n-i\), to which the alternating face contributes \(i\).
+
+\subsection{The projection defect}
+
 Let
 \[
-\pi \colon N_a\overline p \longrightarrow C
+\pi \colon \Na\overline p \longrightarrow \Na\rS(G)
 \]
-be the associated graded projection.
-Its failure to commute with the differential is the rank-one operator
+be the graded projection which fixes proper faces and kills \([G]\).
+With \(z = \partial[G]\), its defect is
 \begin{equation}\label{eq:pi-defect}
-	\pi \partial - \partial \pi = z\,(\tr_a\overline p),
+	\pi\partial-\partial\pi = z\,\tr_a\overline p
 \end{equation}
-where \(z\,(\tr_a\overline p)\) sends \(t\) to \(z\) and vanishes on \(C\).
-
-\subsection{The Maurer--Cartan equation}
-
-For the moment, let
+Consider the cosemisimplicial diagram
 \begin{equation}\label{eq:J-inj}
-	\mathcal J_{\mathrm{inj}}^n \defeq \susp^{-nd} C^{\ot(n+1)}.
+	\mathcal J^n \defeq \susp^{-nd}(\Na\rS(G))^{\ot(n+1)} = \susp^d(A_{\angles p})_\rL^{\ot(n+1)}
 \end{equation}
-Insertion of \(z\) in the \(i\)-th position defines a coface
-\[
-\mathcal J_{\mathrm{inj}}(\delta_i) \colon \mathcal J_{\mathrm{inj}}^{n-1} \longrightarrow \mathcal J_{\mathrm{inj}}^n.
-\]
-Since \(z\) is an invariant cycle of even degree, these maps make \(\mathcal J_{\mathrm{inj}}\) a cosemisimplicial \(G\)-complex.
-Using \(\pN_a\overline p = \susp^{-p}N_a\overline p\), the comparison defining \(L\) realizes
-\[
-L[n]
-\subseteq
-\susp^p L_a\overline{n+1}
-=
-\susp^{-np}(N_a\overline p)^{\ot(n+1)}.
-\]
-Applying \(\pi\) to every factor defines a graded \(G\)-equivariant map
+Its coface \(\mathcal J(\delta_i)\) inserts \(z\) in position \(i\).
+Since \(z\) is an invariant cycle of even degree, these are equivariant chain maps satisfying the coface identities.
+In the coordinates above, define the graded maps
 \begin{equation}\label{eq:kappa-components}
-	\kappa_n \colon \susp^n L[n] \longrightarrow \mathcal J_{\mathrm{inj}}^n.
+	\kappa_n \colon \susp^n L^p_{[n]} \longrightarrow \mathcal J^n, \qquad \kappa_n = (-1)^{\binom n2}\susp^{-nd}\pi^{\ot(n+1)}
 \end{equation}
-The suspension in the source changes the shift \(-np\) into \(-n(p-1) = -nd\), as required.
-The projection defect \cref{eq:pi-defect} gives
-\begin{equation}\label{eq:kappa-MC}
-	\partial \kappa_n - \kappa_n \partial = \sum_{i=0}^n \mathcal J_{\mathrm{inj}}(\delta_i) \kappa_{n-1} \face_i^L.
-	\tag{MC}
-\end{equation}
-Indeed, under the preceding component realization, the occurrence of \(\tr_a\overline p\) in the \(i\)-th summand of \cref{eq:pi-defect} gives the induced face \(\face_i^L\), while the occurrence of \(z\) gives the corresponding coface of \(\mathcal J_{\mathrm{inj}}\).
-Equation \cref{eq:kappa-MC} is the structural content of the projection calculation.
-It regards \(\kappa = (\kappa_n)_{n \geq 0}\) as a twisting pairing between the simplicial object \(L\) and the cosemisimplicial object \(\mathcal J_{\mathrm{inj}}\).
-In particular, the correction term is forced by the symmetric monoidal identification; it is not an additional differential introduced by a choice of totalization.
 
-\subsection{The unresolved degeneracy problem}
+\begin{lemma}\label{st:predual-projection-cocone}
+	The maps \(\kappa_n\) assemble to a \(G\)-equivariant chain map
+	\[
+	\Nat^\co(p) \longrightarrow \operatorname*{colim}_{[n]\in\simplex_{\mathrm{inj}}}\mathcal J^n
+	\]
+\end{lemma}
 
-The object \(L\) is simplicial, whereas \(\mathcal J_{\mathrm{inj}}\) has so far only been defined on injections.
-Consequently, \cref{eq:kappa-MC} settles the compatibility with faces but does not by itself show that a cocone under \(\mathcal J_{\mathrm{inj}}\) produces a map out of the full coend \cref{eq:transposed-universal-maps}.
-One must still verify the relations arising from the degeneracies of \(L\).
-There is a concrete obstruction to the most immediate extension of \(\mathcal J_{\mathrm{inj}}\).
-A codegeneracy which simply deletes a tensor factor would require a \(G\)-equivariant map
+\begin{proof}
+	Write \(\pi a_{\widehat i}\) for the tensor of the remaining projected factors.
+	For \(n\geq1\), expanding \cref{eq:pi-defect} gives
+	\begin{equation}\label{eq:kappa-MC}
+		(\partial\kappa_n-\kappa_n\partial)(\susp^{-nd}a) = \sum_{i=0}^n(-1)^{\binom n2+1+\sum_{j<i}|a_j|}\tr_a\overline p(a_i)\,\mathcal J(\delta_i)\bigl(\susp^{-(n-1)d}\pi a_{\widehat i}\bigr)
+	\end{equation}
+	The identity \(\binom n2+1 \equiv \binom{n-1}2+n \pmod2\) identifies these terms with those of \(\kappa_{n-1}h_n\), followed by the corresponding cofaces.
+	The colimit identifies each coface with its source structure map.
+	Consequently the defect is exactly the image of the horizontal differential, proving the chain identity for the totalization.
+	For \(n=0\), the empty-intersection condition forces \(a_0=[\varnothing]\), and the defect vanishes.
+\end{proof}
+
+\subsection{Assembly}
+
+The nonempty part of \(\simplex_{a,\mathrm{inj}}\) is \(\simplex_{\mathrm{inj}}\), and its inclusion is final.
+Hence \cref{eq:J-inj,eq:cosemisimplicial-factorization} give
 \[
-\epsilon \colon C \longrightarrow \susp^d \k,
-\qquad
-\epsilon(z) = 1.
+\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^n \cong \susp^d\operatorname*{colim}_{\overline r\in\simplex_{a,\mathrm{inj}}}(A_{\angles p})_\rL^{\ot r} \xrightarrow{\ \susp^d\overline c\ } \susp^d\St_\rL^\circ(A_{\angles p})
 \]
-No such map exists.
-The codimension-one faces form a \(G\)-orbit, and an invariant functional takes the same value on each translated oriented face.
-It therefore evaluates their invariant orbit sum \(z\) as \(p\) times that value, which is zero in \(\k = \mathbb F_p\).
-This only rules out the deletion model for the codegeneracies; it does not rule out a corrected cosimplicial replacement of \(\mathcal J_{\mathrm{inj}}\).
-The next question is therefore whether the degeneracy relations induced on \(L\) are killed after composition with the intended cocone under \(\mathcal J_{\mathrm{inj}}\).
-If they are, the cosemisimplicial object already suffices.
-If they are not, the same calculation should identify the smallest correction of \(\mathcal J_{\mathrm{inj}}\) for which \cref{eq:kappa-MC} descends through \(N \ot_\simplex L\).
+
+\begin{theorem}\label{st:predual-complete-comparison}
+	A straightening as in \cref{st:complementary-insertion} determines a \(G\)-equivariant chain map
+	\begin{equation}\label{eq:predual-complete-comparison}
+		\Nat^\co(p) \longrightarrow \susp^d\St_\rL^\circ(A_{\angles p}) \longrightarrow \susp^dW^\vee \longrightarrow \widehat W^\vee
+	\end{equation}
+	Its linear dual is a \(G\)-equivariant chain map \(\widehat W \to \Nat(p)\) of natural operations on semisimplicial cochains.
+\end{theorem}
+
+\begin{proof}
+	Compose \cref{st:predual-projection-cocone} with the preceding cocone and \cref{eq:splice-to-complete-dual}.
+	On the summand \(\susp^nL^p_{[n]}\), with \(r=n+1\), the construction is
+	\begin{equation}\label{eq:predual-finite-stage}
+		\begin{aligned}
+			\susp^nL^p_{[n]} &\xrightarrow{\ \kappa_n\ } \susp^d(A_{\angles p})_\rL^{\ot r} \xrightarrow{\ \susp^d c_r\ } \susp^d(A_{\angles p}^{\circ r})_\rL \\
+			\susp^d(A_{\angles p}^{\circ r})_\rL &\xrightarrow{\ \susp^d D_{\angles p}^{\circ r}\ } \susp^d\bigl((A_{\angles p}^{\circ r})_\rR\bigr)^\vee \xrightarrow{\ \susp^d(\gamma^{\circ r})^\vee\ } \susp^d\bigl((W_{\angles d}^{\circ r})_\rR\bigr)^\vee \\
+			\susp^d\bigl((W_{\angles d}^{\circ r})_\rR\bigr)^\vee &\longrightarrow \widehat W^\vee
+		\end{aligned}
+	\end{equation}
+	The first arrow is graded; its defect is canceled by the horizontal differential as proved above.
+	All subsequent arrows are chain maps, and the last arrow is the stable inclusion followed by complete periodicity.
+	Finally, \(\widehat W\) is degreewise finite dimensional, so \(\widehat W\cong(\widehat W^\vee)^\vee\), while \cref{eq:coend-hom-duality} identifies \((\Nat^\co(p))^\vee\) with \(\Nat(p)\).
+	No finiteness of the whole predual is needed.
+\end{proof}
+
+For the augmented predual, the same coordinates give columns \(\susp^{-rd}(\Na\overline p)^{\ot r}\), including \(r=0\), without the empty-intersection condition.
+Their horizontal trace coefficient is \((-1)^{r-1+\sum_{j<i}|a_j|}\).
+Using \((-1)^{\binom{r+1}2}\pi^{\ot r}\) gives the same defect cancellation, now with target \(\operatorname*{colim}_{\simplex_{a,\mathrm{inj}}}(A_{\angles p})_\rL^{\ot r}\).
+Thus there is also an equivariant chain map \(\Nat_a^\co(p)\to W^\vee\), and dually \(W\to\Nat_a(p)\).
+Descent of these operations to normalized simplicial cochains is not asserted here.

@@ -8,7 +8,7 @@ This is the current orientation and work plan for rewriting the original `oddp` 
 
 The immediate goal is to construct the equivariant map from the predual of universal operations to the dual complete minimal resolution. The broader interpretation through Tate structures, the identification of cohomology operations, and the computational applications belong to the eventual paper, but are not prerequisites for completing this construction section.
 
-Status here means a reading of the sources and notes, not a new verification of all their mathematics. In particular, “drafted” does not mean that the signs, endpoint maps, and descent relations have been checked. The predual framework is accepted as the starting point for the rewrite; its downstream assembly remains a separate task.
+Status here means a reading of the sources and notes, not a new verification of all their mathematics. In particular, “drafted” does not mean that the signs, endpoint maps, and descent relations have been checked. Steps 1–7 below are now written and checked in the injection-category setting; normalized simplicial descent and identification with the original operations remain separate tasks.
 
 ## The destination and the route
 
@@ -20,7 +20,7 @@ The construction is organized around
 \operatorname{pNat}(p)^\vee\cong\operatorname{Nat}(p).
 \]
 
-Dualizing recovers the original map from the complete minimal resolution to natural chain cooperations, equivalently natural cochain operations. The notation for stable and complete resolutions must be reconciled with the original paper when assembling the final statement.
+Dualizing recovers the original map from the complete minimal resolution to natural chain cooperations, equivalently natural cochain operations. Here `W` is the connective minimal resolution and `widehat W` its complete extension; the ordinary predual uses the suspended comparison and complete periodicity.
 
 The route has five parts:
 
@@ -36,9 +36,9 @@ There are two distinct stabilization questions. Compatibility with final inserti
 
 The original construction is semisimplicial at its central comparison stages. In `old/sec/4tensorproducts.tex`, the definition beginning at line 133 gives the interior complex a semisimplicial structure, and line 157 does the same for the minimal-dual diagram. The comparison theorem beginning at line 170 assumes compatibility with cofaces. The Milnor and periodic comparisons in `old/sec/5inttomilnor.tex` and `old/sec/6milnortoper.tex` are likewise cosemisimplicial. The remark at `old/sec/6milnortoper.tex:87` explicitly records failure of the candidate codegeneracy identities, including the adjacent coface retraction identities.
 
-There is a direct obstruction to extending the current representation-sphere diagram to a cosimplicial diagram on the same objects over `Fp`. This is stronger than the obstruction to simple factor deletion recorded in `second.tex`.
+There is a direct obstruction to extending the current representation-sphere diagram to a cosimplicial diagram on the same objects over `Fp`. This strengthens the earlier obstruction to simple factor deletion; the assembly now uses only injections.
 
-Use the notation of `second.tex`: `C` is augmented boundary chains, its empty face `u` has degree zero and spans a trivial module, and the fundamental cycle `z` has degree `d = p - 1`. Choose an oriented facet `b` such that `z = N b`, where `N` is the cyclic norm. The first insertion coface sends
+Put `C = Na S(G)` for this obstruction; its empty face `u` has degree zero and spans a trivial module, and the fundamental cycle `z` has degree `d = p - 1`. Choose an oriented facet `b` such that `z = N b`, where `N` is the cyclic norm. The first insertion coface sends
 
 \[
 u\longmapsto\Sigma^{-d}(z\otimes u)=N\bigl(\Sigma^{-d}(b\otimes u)\bigr)
@@ -59,19 +59,19 @@ The user has accepted the injective augmented simplex category as the setting fo
 
 | Material | Current role | Assessment |
 |---|---|---|
-| [preduals.tex](../sec/preduals.tex) | Simplex algebra, enrichment, coends, universal operations, predual, grid transposition | Accepted framework; explicit formulas and some exposition remain unfinished |
+| [preduals.tex](../sec/preduals.tex) | Simplex algebra, enrichment, coends, universal operations, predual, grid transposition | Restricted ends/coends and semisimplicial totalizations implemented; the full simplex category is retained for monoidal classification |
 | [extensions.tex](../sec/extensions.tex) | Extensions, two realizations, tensor and splice stabilization, duality, minimal and simplex examples | Framework in place; terminal-versus-initial scalar convention corrected, and the connective minimal resolution defined explicitly |
 | [factorial.tex](../sec/factorial.tex) | Minimal-to-simplex comparison and its weighted splice powers; dual comparison | Step 6 written and checked: finite factorial formulas corrected, scalar-weighted projection diagram proved, duality and passage to the complete dual displayed separately |
-| [duality.tex](../sec/duality.tex) | Frobenius coordinates, interval sequence, cubical model of pair subdivision, incidence quotient, triangulation | Step 2 written with explicit orientations, proofs, and subdivision/cap-unit identities; the later join–cap comparison remains to be checked against these conventions |
+| [duality.tex](../sec/duality.tex) | Frobenius coordinates, interval sequence, cubical model of pair subdivision, incidence quotient, triangulation | Step 2 written with explicit orientations, proofs, and subdivision/cap-unit identities; the join–cap comparison uses these conventions |
 | [subdivisions2.tex](../sec/subdivisions2.tex) | Canonical, dual, pair, and barycentric cells | Useful geometric reference; overlaps with `duality.tex`, with different pair-cell indexing conventions |
 | [tensor_splice.tex](../sec/tensor_splice.tex) | Binary comparison, blockwise extension, stable map, all-insertions factorization | Steps 3–5 proved: both binary insertion identities, gluing across splice blocks, corrected recursion, and all-insertions compatibility |
 | [cap.tex](../sec/cap.tex) | Interpretation of the upper comparison as incidence cap; seam, complementary straightening, higher recursion | Earlier workbench; its binary and complementary-unit accounts are superseded by `st:binary-join-cap` and `st:complementary-insertion` in `tensor_splice.tex`; its higher recursion remains a reference for Step 5 |
-| [second.tex](../sec/second.tex) | Projection defect and its relation to the predual; explicit degeneracy question | Assembly workbench containing an unresolved issue |
+| [second.tex](../sec/second.tex) | Frobenius columns, signed projection defect, finite-stage assembly, and dual construction | Step 7 proved over injections; includes the augmented analogue |
 | [aug7.tex](../sec/aug7.tex) | Earlier semisimplicial predual and complete construction outline | Source of the intended global composite, not a substitute for descent in the newer coend formulation |
 | [third.tex](../sec/third.tex) | Earlier stable-dual comparison | Historical reference; contains objections to its own notation and organization |
 | [old/](../old/) | Original manuscript | Reference for the original results, formulas, examples, and applications |
 
-`first.tex` was renamed to `preduals.tex` on 21 October. After Step 3, `main.tex` includes `preduals.tex`, `duality.tex`, and `extensions.tex`, the latter including `factorial.tex` and `tensor_splice.tex`. Inclusion in the driver is not a reliable measure of mathematical progress.
+`first.tex` was renamed to `preduals.tex` on 21 October. After Step 7, `main.tex` includes `preduals.tex`, `duality.tex`, `extensions.tex`, and `second.tex`; `extensions.tex` includes `factorial.tex` and `tensor_splice.tex`. Inclusion in the driver is not a reliable measure of mathematical progress.
 
 ## How to use the older Markdown notes
 
@@ -89,13 +89,11 @@ Preserve these notes as records of the reasoning. Use this document to decide wh
 
 ## Concrete next steps
 
-### 1. Choose the indexing category — decision complete
+### 1. Choose the indexing category — implemented
 
 The construction will use the injective augmented simplex category. The obstruction is identified above; constructing genuine codegeneracies and proving normalized simplicial descent are no longer prerequisites for the main comparison.
 
-Implementation remains: state the restricted coend/end definitions, identify their semisimplicial totalizations, and label the resulting natural operations with the correct domain. Retain the full simplex category where it explains the universal algebra: its monoidal classification by a monoid uses surjections as well as injections. Thus this is not a global search-and-replace of category symbols in `preduals.tex`.
-
-Write the source, target, grading, action, and endpoint maps for the binary comparison when beginning the join–cap proposition. Use the current notation rather than importing a second set of names from older notes.
+Implemented in `preduals.tex`: ordinary operations and their predual use `Delta_inj`, and the augmented analogue uses `Delta_(a,inj)`. The coend is the unnormalized semisimplicial direct-sum totalization, with its suspension and alternating-face signs specified. The full simplex categories remain in the monoidal classification and the definition of the transposed functors. This restriction changes the operations being parameterized; normalized simplicial descent is not automatic.
 
 ### 2. Establish one oriented incidence model for pair subdivision — written and checked
 
@@ -189,13 +187,17 @@ Use `extensions.tex` and `factorial.tex` to make the other end of the constructi
 
 **Deliverable:** one comparison diagram whose arrows are all degree-zero chain maps after the displayed suspensions. The factorial formula and its Euler-class interpretation should have distinct roles: the former supplies the actual normalization; the latter explains it.
 
-### 7. Assemble the universal map in the agreed setting
+### 7. Assemble the universal map in the agreed setting — written and checked
 
-Use the predual over the injection category from Step 1. Expand the tensor-power projection defect with the chosen signs and compose with the cocone from Step 5. Check the face relations and totalization differential in this semisimplicial model.
+Completed in `second.tex`, now included in `main.tex`. Frobenius complementation identifies the ordinary predual's columns with tensors of full simplex faces whose intersection is empty. With the specified suspension convention, a horizontal trace term has sign `(-1)^(n + sum of preceding face degrees)`. The projection must therefore be multiplied by `(-1)^(n choose 2)`. The expanded defect proves that these graded column maps assemble to a chain map into the cosemisimplicial colimit.
 
-Compose with Step 6 to obtain the predual-to-complete-dual map. Dualize only after that map is well defined. State clearly the indexing category, coefficient field, equivariance, suspensions, and finiteness used in the final dualization. Normalized simplicial descent is a separate future theorem, not a completion criterion for this step.
+Theorem `st:predual-complete-comparison` composes this map with the all-insertions cocone, the weighted minimal-dual comparison, and complete periodicity. Its finite-stage description displays each arrow and distinguishes the graded projection from the subsequent chain maps. Degreewise finiteness of the complete resolution, together with coend–end duality, gives `widehat W -> Nat(p)` without a finiteness assumption on the entire predual.
 
-**Deliverable:** the construction theorem and one displayed finite-stage description recovering every arrow in it.
+The augmented predual includes the empty stage and has no empty-intersection restriction. Its projection scalar is `(-1)^((r+1) choose 2)` in the column with `r` factors; it maps to `W dual` without the ordinary construction's suspension, and dualizes to `W -> Nat_a(p)`.
+
+Exact integral checks verified assembly and the square-zero total differential on 3,746 ordinary and 4,680 augmented generators for `p=3` (through four factors), and 17,051 ordinary and 33,824 augmented generators for `p=5` (through three factors). A further 5,394 checks verified the suspension/counit signs directly. These checks cover tensors containing top faces, multiple top faces, and the augmented empty stage. The built-in compiler processes the TeX and still stops when launching Biber.
+
+Normalized simplicial descent, comparison with the original formulas, and identification of the resulting cohomology operations remain separate results.
 
 ## Proposed manuscript order
 
@@ -212,4 +214,4 @@ The broad Tate motivation, consequences for operations, comparison with the orig
 
 ## Next work session
 
-The indexing-category decision in Step 1 is complete; its source edits remain to be made. Steps 2–6 are written and checked. Next implement the restricted predual and assemble its projection-defect map with the cosemisimplicial cocone and the suspended minimal-dual comparison in Step 7.
+Steps 1–7 are written and checked in the semisimplicial setting. The next useful mathematical check is the normalization and comparison with the original construction: evaluate the assembled map on the first minimal-resolution generators, account for the factorial and orientation conventions, and state precisely which original formula it recovers. This should precede claims identifying the resulting classical operations. Normalized simplicial descent remains a separate theorem; it is not implied by the cosemisimplicial cocone.
