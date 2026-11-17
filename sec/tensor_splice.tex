@@ -61,6 +61,36 @@ The hypothesis of \cref{st:recursion} is vacuous, since the projection vanishes 
 	Taking \(x = z\) gives coaugmentation compatibility.
 \end{proof}
 
+In the rest of this subsection we identify \(\susp^{2d}(A_{\angles p})_\rL^{\ot 2}\) with \((\Na\rS(G))^{\ot 2}\) and \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) with its two blocks, and omit the suspensions; since \(d\) is even, no signs arise.
+Recall that a face \(A\) of degree \(\abs{A}\) has \(\abs{A}\) vertices.
+
+\begin{lemma}\label{st:xi-support}
+	Let \(A\) and \(C\) be faces with \(\abs{A} + \abs{C} > d\), and write \(A = \rho^jF\) with \(F\) a representative as in \cref{eq:representatives}.
+	Then \(\xi_1(A\ot C)\) is a linear combination of elements \(\susp^dS\) of the second block with
+	\[
+	\rho^j \in S \subseteq A \cap \rho C
+	\]
+	and it vanishes unless \(A \cup C = \overline G\).
+\end{lemma}
+
+\begin{proof}
+	By equivariance we may assume \(j = 0\), so that \(A \ot C = F \ot C\) is in \(B\).
+	We argue by induction on \(\abs{F} + \abs{C}\).
+
+	If \(\abs{F} + \abs{C} = p\), then \(\xi_1(F\ot C) = \tr_a\overline p(\set{1}c)\,\susp^d\set{1}\), where \(c = \xi_1\partial(F\ot C)\) is computed by the product of \(\Na^{\overline G}\), by \cref{st:binary-join-cap}.
+	Since \(1 \in F\), the only terms of \(c\) not killed by \(\set{1}\) are multiples of \((F\setminus\set{1})C\).
+	The product \(\set{1}(F\setminus\set{1})C\) is nonzero only if the three faces are pairwise disjoint, and then their union is \(\overline G\) since their sizes add up to \(p\).
+	Hence \(\xi_1(F\ot C)\) vanishes unless \(F \cup C = \overline G\).
+	In that case \(\rho^{-1} \in C\), since \(\rho^{-1} \notin F\), so \(1 \in \rho C\) and \(S = \set{1}\) satisfies \(1 \in S \subseteq F \cap \rho C\).
+
+	If \(\abs{F} + \abs{C} > p\), then \(\xi_1(F\ot C) = \set{1}\,\xi_1\partial(F\ot C)\).
+	The boundary \(\partial(F\ot C)\) is a signed sum of the elements \((F\setminus\set{t})\ot C\) and \(F\ot(C\setminus\set{t})\), all of degree greater than \(d\), so the induction hypothesis applies to them.
+	By induction, \(\xi_1(F\ot(C\setminus\set{t}))\) is a combination of elements \(\susp^dS\) with \(1 \in S\), which are killed by \(\set{1}\).
+	By induction, \(\xi_1((F\setminus\set{t})\ot C)\) is a combination of elements \(\susp^dS'\) with \(S' \subseteq (F\setminus\set{t}) \cap \rho C\), and vanishes unless \((F\setminus\set{t}) \cup C = \overline G\).
+	If \(\set{1}\susp^dS'\) is nonzero, then it is a multiple of \(\susp^d(S'\cup\set{1})\), and \(F \cup C = \overline G\).
+	As before, this gives \(\rho^{-1} \in C\), so \(1 \in \rho C\), and hence \(1 \in S'\cup\set{1} \subseteq F \cap \rho C\).
+\end{proof}
+
 \begin{lemma}\label{st:complementary-insertion}
 	The map \(\xi_1\) satisfies
 	\begin{equation}\label{eq:xi-initial-insertion}
@@ -69,8 +99,24 @@ The hypothesis of \cref{st:recursion} is vacuous, since the projection vanishes 
 \end{lemma}
 
 \begin{proof}
-	\anibal{Proof to be written. Verified by computer for \(p = 3, 5, 7\). The condition \(\rho^{-1} \notin F\) in \cref{eq:representatives} is necessary: with \(\rho \notin F\) instead, the identity holds with \(\rho\) in place of \(\rho^{-1}\). By equivariance, the identity is equivalent to \(\xi_1(z\ot F) = \rho\,\susp^dF\) for representatives \(F\), which reduces to \(\xi_1((\overline G\setminus\set{\rho^{-1}})\ot C) = \pm\,\susp^d\rho C\) when \(\rho^{-1} \in C\) and \(\rho C\) is a representative, and \(0\) otherwise.}
+	For \(x = \varnothing\), both \(\xi_1(z\ot\varnothing)\) and \(\eta_1^\circ(\varnothing)\) are \(z\), by \cref{st:binary-join-cap}.
+	Let \(y\) be a nonempty face.
+	The element \(z\ot y\) is a signed sum of the elements \((\overline G\setminus\set{v})\ot y\), of degree \(d + \abs{y} > d\).
+	By \cref{st:xi-support}, the image of each of them is a combination of elements \(\susp^dS\) with \(S \subseteq \rho y\).
+	Since \(\abs{S} = \abs{y}\) by degree, we have \(S = \rho y\), so
+	\[
+	\xi_1(z\ot y) = \lambda_y\,\susp^d\rho y
+	\]
+	for some \(\lambda_y \in \k\).
+	Since \(z\) is a cycle of even degree, \(\partial(z\ot y) = z\ot\partial y\), and since \(\xi_1\) and \(\rho\) are chain maps, comparing the coefficients of \(\susp^d\rho(y\setminus\set{t})\) in \(\partial\xi_1(z\ot y) = \xi_1(z\ot\partial y)\) gives \(\lambda_y = \lambda_{y\setminus\set{t}}\) for \(\abs{y} \geq 2\) and \(t \in y\).
+	For a vertex \(y\), the same identity reads \(\lambda_y z = \xi_1(z\ot\varnothing) = z\), so \(\lambda_y = 1\).
+	Hence \(\xi_1(z\ot y) = \susp^d\rho y\) for every nonempty face \(y\).
+	Taking \(y = \rho^{-1}x\) gives \cref{eq:xi-initial-insertion}, since \(\eta_1^\circ(x) = \susp^dx\) for nonempty \(x\).
 \end{proof}
+
+\begin{remark}\label{st:twist-straightening}
+	The condition \(\rho^{-1} \notin F\) in \cref{eq:representatives} is used only in \cref{st:xi-support}, and it determines the twist \(\rho^{-1}\) in \cref{eq:xi-initial-insertion}.
+\end{remark}
 
 \subsubsection{The higher \(\xi_r\) maps}
 
