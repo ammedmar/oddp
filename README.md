@@ -1,6 +1,6 @@
 # oddp
 
-The current manuscript is [main.tex](main.tex). Its sections live in `sec/`, but only some files there are part of it.
+The current manuscript is [main.tex](main.tex). On the `recursive` branch it loads only the five files in `sec/mvp/`; the other files in `sec/` are earlier attempts and are not part of it.
 
 **On the `recursive` branch, start with [recursive_branch.md](recursive_branch.md)**: status, the files that `main.tex` actually loads, and the decisions still needed.
 
