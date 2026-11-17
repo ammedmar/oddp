@@ -2,22 +2,19 @@
 
 \subsubsection{The \((m!)\)-map}
 
-The cone
-\[
-h \colon A^{\ot p} \longrightarrow A^{\ot p}, \qquad h(c) = [1]\ast c
-\]
-where \(\ast\) is exterior multiplication, satisfies \(\partial h + h\partial = \id\) on \(A^{\ot p}\).
-On \((A_{\angles p})_\rR\), it is a contraction in the sense of \cref{ss:recursive-constructions} whose projection is \(p_h(c) = \epsilon(c)[1]\) in degree \(0\) and vanishes elsewhere.
+Let \(h \colon A^{\ot p} \to A^{\ot p}\) be left multiplication by the vertex \(\set{1}\).
+Since \(\partial\set{1} = 1\), the Leibniz rule gives \(\partial h + h\partial = \id\) on \(A^{\ot p}\).
+On \((A_{\angles p})_\rR\), the map \(h\) is a contraction in the sense of \cref{ss:recursive-constructions} whose projection is \(c \mapsto \epsilon(c)\set{1}\) in degree \(0\) and vanishes elsewhere.
 
 Define the augmented comparison
 \[
 \gamma \colon (W_{\angles d})_\rR \longrightarrow (A_{\angles p})_\rR
 \]
-below degree \(d\) by \cref{st:recursion}, applied to the subcomplex of \((W_{\angles d})_\rR\) in degrees less than \(d\), the basis \(\set{e_i}\), and \(\theta_0(e_0) = [1]\).
-The hypothesis holds since \(p_h([\rho] - [1]) = 0\).
+below degree \(d\) by \cref{st:recursion}, applied to the subcomplex of \((W_{\angles d})_\rR\) in degrees less than \(d\), the basis \(\set{e_i}\), and \(\theta_0(e_0) = \set{1}\).
+The hypothesis holds since \(p_h(\set{\rho} - \set{1}) = 0\).
 Thus
 \[
-\gamma(e_0) = [1], \qquad \gamma(e_i) = h\gamma(\partial e_i) \quad (1 \leq i < d)
+\gamma(e_0) = \set{1}, \qquad \gamma(e_i) = h\gamma(\partial e_i) \quad (1 \leq i < d)
 \]
 Its terminal component is multiplication by \(a_\gamma\), determined by
 \begin{equation}\label{eq:factorial-terminal-scalar}
@@ -29,11 +26,11 @@ The initial component is \(\id_\k\).
 	The map \(\gamma\) is an augmented chain map with \(a_\gamma = m!\).
 	For indices less than \(d\), its free components are
 	\[
-	\gamma(e_{2q}) = q!\sum_{t \in \mathcal S_q}[1]\ast B(t), \qquad \gamma(e_{2q + 1}) = q!\sum_{t \in \mathcal S'_q}[1,\rho]\ast B(t)
+	\gamma(e_{2q}) = q!\sum_{t \in \mathcal S_q}\set{1}B(t), \qquad \gamma(e_{2q + 1}) = q!\sum_{t \in \mathcal S'_q}\set{1,\rho}B(t)
 	\]
-	where \(B(()) = [\varnothing]\) and
+	where \(B(()) = \varnothing\) and
 	\[
-	B(t_1,\dots,t_q) = [\rho^{t_1},\rho^{t_1 + 1},\dots,\rho^{t_q},\rho^{t_q + 1}]
+	B(t_1,\dots,t_q) = \set{\rho^{t_1},\rho^{t_1 + 1},\dots,\rho^{t_q},\rho^{t_q + 1}}
 	\]
 	with
 	\[
@@ -44,14 +41,14 @@ The initial component is \(\id_\k\).
 
 \begin{proof}
 	By \cref{st:recursion}, \(\gamma\) is a chain map below degree \(d\).
-	For the formulas, the case \(q = 0\) is \(\gamma(e_0) = [1]\) and \(\gamma(e_1) = [1,\rho]\).
+	For the formulas, the case \(q = 0\) is \(\gamma(e_0) = \set{1}\) and \(\gamma(e_1) = \set{1,\rho}\).
 	Applying \(T\) to the even formula and then coning kills the terms containing \(1\); shifting the remaining exponents gives the odd formula.
 	Applying \(N\) to the odd formula sums the cyclic translates of its pairs of consecutive vertices.
-	After coning, each configuration of \(q + 1\) disjoint pairs avoiding \(1\) occurs \(q + 1\) times, according to which pair is the translate of \([1,\rho]\).
+	After coning, each configuration of \(q + 1\) disjoint pairs avoiding \(1\) occurs \(q + 1\) times, according to which pair is the translate of \(\set{1,\rho}\).
 	Permuting pairs introduces no sign, giving the coefficient \((q + 1)!\).
 	The same induction in degree \(d\) gives
 	\[
-	h\bigl(N\gamma(e_{d - 1})\bigr) = m![G]
+	h\bigl(N\gamma(e_{d - 1})\bigr) = m!\,\overline G
 	\]
 	since the only configuration of \(m\) pairs is indexed by \((1,3,\dots,d - 1)\).
 	Taking boundaries proves \cref{eq:factorial-terminal-scalar} with \(a_\gamma = m!\).

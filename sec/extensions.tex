@@ -212,12 +212,14 @@ with external augmentation \(\epsilon(e_0) = 1\) and differential
 \subsubsection{The simplex \(p\)-extension}
 
 Recall the chain complex \(A^{\ot p}\), also denoted \(\Na^{\overline p}\), with its canonical left \(G\)-action.
+We write \(\overline G\) for the object \(\overline p\) of \(\simplex_a\) with its elements identified with \(1,\rho,\dots,\rho^d\), in this order.
+The faces of \(\overline G\), that is, its subsets, form the basis of monomials of the algebra \(A^{\ot p} = \Na^{\overline G}\), and we write its product as juxtaposition.
 By forgetting the grading we obtain a \(d\)-extension
 \[
 A_{\angles p} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (A^{\ot p})_1 \longleftarrow \dotsb \longleftarrow (A^{\ot p})_d \xleftarrow{\ z\ } \k \longleftarrow 0\bigr)
 \]
-Here the vertices are ordered \(1,\rho,\dots,\rho^d\), and \(z = \partial[G]\).
-For disjoint faces \(A,C\), let \(\sgn(A,C)\) be the sign ordering their concatenated vertex lists.
+For faces \(A,C\), the product \(AC\) is \(\sgn(A,C)\,(A \cup C)\) if they are disjoint, where \(\sgn(A,C)\) is the sign ordering their concatenated vertex lists, and \(0\) otherwise.
+Let \(z = \partial\overline G\).
 We compute the class of \(A_{\angles p}\) by comparing it with \(W_{\angles d}\).
 
 \input{sec/factorial}

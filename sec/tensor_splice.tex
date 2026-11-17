@@ -2,7 +2,7 @@
 
 \subsection{Tensor and splice powers of \(A_{\angles p}\)}
 
-Let \(\rS(G)\) be the boundary of the simplex on the ordered vertices \(1,\rho,\dots,\rho^{p-1}\), and write \(z = \partial[G]\).
+Let \(\Na\rS(G) \subset \Na^{\overline G}\) be the subcomplex spanned by the proper faces of \(\overline G\), including the empty face \(\varnothing\).
 The coaugmentation \(\eta\) of
 \[
 (A_{\angles p})_\rL \cong \susp^{-d}\Na\rS(G)
@@ -12,18 +12,18 @@ is \(\susp^{-d}z\).
 \subsubsection{The map \(\xi_1\)}
 
 The two blocks of \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) are \(\Na\rS(G)\) in degrees \(0,\dots,d\) and \(\susp^d(\Na\rS(G)/\k)\) in degrees \(d+1,\dots,2d\), joined by \(z\epsilon\).
-Let \(h\) be the \(\k\)-linear map of degree \(1\) given on faces of either block by \(h(c) = [1]\ast c\), except in degree \(d\), where
+Let \(h\) be the \(\k\)-linear map of degree \(1\) given on either block by left multiplication by \(\set{1}\), except in degree \(d\), where it is
 \[
-h(c) = \tr_a\overline p([1]\ast c)\,\susp^d[1]
+c \longmapsto \tr_a\overline p(\set{1}c)\,\susp^d\set{1}
 \]
-Since \(\partial h + h\partial = \id\) on \(A^{\ot p}\) and \([1]\ast z = [G]\), this is a contraction whose projection vanishes outside degree \(2d\).
+Since \(\partial h + h\partial = \id\) on \(A^{\ot p}\) and \(\set{1}z = \overline G\), this is a contraction whose projection vanishes outside degree \(2d\).
 
 Every nonempty proper face contains a vertex whose predecessor lies outside it, and the orbits of these faces are free.
 Choose, on each orbit, a representative \(F\) with
 \begin{equation}\label{eq:representatives}
 	1 \in F, \qquad \rho^{-1} \notin F
 \end{equation}
-Let \(B\) be the set of elements \(F \ot C\) and \([\varnothing] \ot F\) of \((\Na\rS(G))^{\ot 2}\), where \(F\) is such a representative and \(C\) is any face.
+Let \(B\) be the set of elements \(F \ot C\) and \(\varnothing \ot F\) of \((\Na\rS(G))^{\ot 2}\), where \(F\) is such a representative and \(C\) is any face.
 Since a pair of faces not both empty has trivial stabilizer, \(B\) is an \(R\)-basis of the positive degree part of \((\Na\rS(G))^{\ot 2} \cong \susp^{2d}(A_{\angles p})_\rL^{\ot 2}\).
 
 \begin{definition}\label{d:xi-one}
@@ -31,14 +31,14 @@ Since a pair of faces not both empty has trivial stabilizer, \(B\) is an \(R\)-b
 	\[
 	\xi_1 \colon (A_{\angles p})_\rL^{\ot 2} \longrightarrow (A_{\angles p}\circ A_{\angles p})_\rL
 	\]
-	be the \(G\)-equivariant chain map given by \cref{st:recursion} for the contraction \(h\), the basis \(B\), and \(\theta_0([\varnothing]\ot[\varnothing]) = [\varnothing]\).
+	be the \(G\)-equivariant chain map given by \cref{st:recursion} for the contraction \(h\), the basis \(B\), and \(\theta_0(\varnothing\ot\varnothing) = \varnothing\).
 \end{definition}
 
 The hypothesis of \cref{st:recursion} is vacuous, since the projection vanishes in degree \(0\).
 
 \begin{proposition}\label{st:binary-join-cap}
 	The map \(\xi_1\) is a \(G\)-equivariant coaugmented chain map.
-	In degrees at most \(d\), \(\susp^{2d}\xi_1\) is the exterior product \(\ast\).
+	In degrees at most \(d\), \(\susp^{2d}\xi_1\) is the product of \(\Na^{\overline G}\).
 	Furthermore,
 	\begin{equation}\label{eq:xi-final-insertion}
 		\xi_1(\susp^{-d}x\ot\susp^{-d}z) = \eta_1^\circ(\susp^{-d}x)
@@ -46,18 +46,18 @@ The hypothesis of \cref{st:recursion} is vacuous, since the projection vanishes 
 \end{proposition}
 
 \begin{proof}
-	In degrees at most \(d\), the exterior product is an equivariant chain map into the first block extending \(\theta_0\).
-	It is normalized on \(B\): if \(A \cap C \neq \varnothing\) then \(A \ast C = 0\), and otherwise \(1 \in A \cup C\), so \([1] \ast (A \ast C) = 0\), which also covers the formula for \(h\) in degree \(d\).
-	By \cref{st:recursion-degreewise}, \(\susp^{2d}\xi_1\) is \(\ast\) in these degrees.
+	In degrees at most \(d\), the product of \(\Na^{\overline G}\) is an equivariant chain map into the first block extending \(\theta_0\).
+	It is normalized on \(B\): if \(A \cap C \neq \varnothing\) then \(AC = 0\), and otherwise \(1 \in A \cup C\), so \(\set{1}AC = 0\), which also covers the formula for \(h\) in degree \(d\).
+	By \cref{st:recursion-degreewise}, \(\susp^{2d}\xi_1\) is the product in these degrees.
 
 	For \cref{eq:xi-final-insertion}, let \(D'\) be the quotient of \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) by its part of degree less than \(d\), regraded to start in degree \(0\).
-	The map \(h\) restricts to a contraction of \(D'\) whose projection vanishes outside degrees \(0\) and \(d\), where in degree \(0\) it is \(c \mapsto c - \tr_a\overline p([1]\ast c)z\).
+	The map \(h\) restricts to a contraction of \(D'\) whose projection vanishes outside degrees \(0\) and \(d\), where in degree \(0\) it is \(c \mapsto c - \tr_a\overline p(\set{1}c)z\).
 	Both sides of \cref{eq:xi-final-insertion} land in degrees at least \(d\), so it suffices to compare them as equivariant chain maps \(\Na\rS(G) \to D'\).
 	We apply the uniqueness in \cref{st:recursion} to the basis of representatives \(F\).
-	In degree \(0\), both sides send \([\varnothing]\) to \(z\), the left one by the first part.
-	The condition in degree \(1\) holds since \(\tr_a\overline p([1]\ast z) = 1\).
-	The right side is normalized, since \([1] \ast F = 0\) and, for \(\abs{F} = d\), the identity \(\partial h + h\partial = \id\) gives \([1]\ast\partial F = F\).
-	The left side is normalized, since \(\xi_1(F\ot z)\) is a signed sum of the elements \(\xi_1(F\ot[G\setminus v])\) with \(F\ot[G\setminus v] \in B\), which lie in the image of \(h\) and are therefore killed by \(h\) and by its projection.
+	In degree \(0\), both sides send \(\varnothing\) to \(z\), the left one by the first part.
+	The condition in degree \(1\) holds since \(\tr_a\overline p(\set{1}z) = 1\).
+	The right side is normalized, since \(\set{1}F = 0\) and, for \(\abs{F} = d\), the identity \(\partial h + h\partial = \id\) gives \(\set{1}\partial F = F\).
+	The left side is normalized, since \(\xi_1(F\ot z)\) is a signed sum of the elements \(\xi_1(F\ot(\overline G\setminus\set{v}))\) with \(F\ot(\overline G\setminus\set{v}) \in B\), which lie in the image of \(h\) and are therefore killed by \(h\) and by its projection.
 	Taking \(x = z\) gives coaugmentation compatibility.
 \end{proof}
 
@@ -69,14 +69,14 @@ The hypothesis of \cref{st:recursion} is vacuous, since the projection vanishes 
 \end{lemma}
 
 \begin{proof}
-	\anibal{Proof to be written. Verified by computer for \(p = 3, 5, 7\). The condition \(\rho^{-1} \notin F\) in \cref{eq:representatives} is necessary: with \(\rho \notin F\) instead, the identity holds with \(\rho\) in place of \(\rho^{-1}\). By equivariance, the identity is equivalent to \(\xi_1(z\ot F) = \rho\,\susp^dF\) for representatives \(F\), which reduces to \(\xi_1([G\setminus\rho^{-1}]\ot C) = \pm\,\susp^d\rho C\) when \(\rho^{-1} \in C\) and \(\rho C\) is a representative, and \(0\) otherwise.}
+	\anibal{Proof to be written. Verified by computer for \(p = 3, 5, 7\). The condition \(\rho^{-1} \notin F\) in \cref{eq:representatives} is necessary: with \(\rho \notin F\) instead, the identity holds with \(\rho\) in place of \(\rho^{-1}\). By equivariance, the identity is equivalent to \(\xi_1(z\ot F) = \rho\,\susp^dF\) for representatives \(F\), which reduces to \(\xi_1((\overline G\setminus\set{\rho^{-1}})\ot C) = \pm\,\susp^d\rho C\) when \(\rho^{-1} \in C\) and \(\rho C\) is a representative, and \(0\) otherwise.}
 \end{proof}
 
 \subsubsection{The higher \(\xi_r\) maps}
 
 The complex \(\susp^{rd}(A_{\angles p}^{\circ r})_\rL\) is obtained from the copies \(\susp^{jd}\Na\rS(G)\), for \(0 \leq  j < r\), by identifying
 \[
-\susp^{jd}[\varnothing] = \susp^{(j - 1)d}z \qquad (1 \leq  j < r)
+\susp^{jd}\varnothing = \susp^{(j - 1)d}z \qquad (1 \leq  j < r)
 \]
 Define
 \[
