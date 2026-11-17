@@ -26,7 +26,7 @@ where \(\mathcal{E}_R^0(\k) \defeq \operatorname{End}_R(\k)\) as a discrete cate
 
 The set of connected components of \(\mathcal E_R^n(\k)\) is canonically identified with the underlying set of
 \[
-\Ext_R^n(\k, \k) \cong \rH^n(G; \k).
+\Ext_R^n(\k, \k) \cong \rH^n(G; \k)
 \]
 
 \subsubsection{Realization functors}
@@ -44,7 +44,7 @@ be placed in degrees \(-n,\dots,0\), with coaugmentation \(\eta \colon \k \longr
 For \(f \in \mathcal E_R^0(\k)\) set \(f_\rR = f_\rL = \k\), with augmentation and coaugmentation \(f\), respectively.
 The resulting functors
 \[
-(-)_\rR \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{aug}}(R), \qquad (-)_\rL \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{coaug}}(R),
+(-)_\rR \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{aug}}(R), \qquad (-)_\rL \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{coaug}}(R)
 \]
 are faithful and injective on objects.
 Furthermore, an augmented chain map \(\phi \colon E_\rR \to F_\rR\) (respectively, a coaugmented chain map \(\phi \colon E_\rL \to F_\rL\)) is induced by a morphism of \(n\)-extensions \(E \to F\) if and only if \(\phi_n = \id_\k\) (respectively, \(\phi_{-n} = \id_\k\)).
@@ -68,7 +68,7 @@ Splicing is the bifunctor
 \]
 defined on objects by
 \[
-E \circ E' = \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta\epsilon'} E'_0 \longleftarrow \dots \longleftarrow E'_{m-1} \xleftarrow{\ \eta'\ } \k \longleftarrow 0\big).
+E \circ E' = \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta\epsilon'} E'_0 \longleftarrow \dots \longleftarrow E'_{m-1} \xleftarrow{\ \eta'\ } \k \longleftarrow 0\big)
 \]
 It makes \(\mathcal E_R(\k)\) into a monoidal category with identity \(\id_\k\).
 Furthermore, on connected components, splicing represents the product of \(\Ext_R^\bullet(\k,\k)\).
@@ -84,7 +84,7 @@ where map \(\epsilon_r^\circ\) is \(\epsilon\) in degree \(rn\), the identity be
 \[
 \begin{tikzcd}[column sep=small]
 	(E^{\circ(r + 1)})_\rR \arrow[d, "\epsilon_r^\circ"'] & \big( \dotsb & E_{n-1} \arrow[l] \arrow[d, "\id"] &[10pt] E_0 \arrow[l, "\ \eta\epsilon"'] \arrow[d, "\epsilon"] & E_1 \arrow[l] \arrow[d, "0"] & \dotsb \arrow[l] \big)\phantom{.} \\
-	(E^{\circ r})_\rR & \big( \dotsb & E_{n-1} \arrow[l] & \k \arrow[l, "\eta"'] & 0 \arrow[l] & \dotsb \arrow[l] \big).
+	(E^{\circ r})_\rR & \big( \dotsb & E_{n-1} \arrow[l] & \k \arrow[l, "\eta"'] & 0 \arrow[l] & \dotsb \arrow[l] \big)
 \end{tikzcd}
 \]
 We denote the augmented chain complex \(\lim_r (E^{\circ r})_\rR\) by \(\St_\rR^\circ(E)\).
@@ -97,7 +97,7 @@ where map \(\eta_r^\circ\) is \(\eta\) in degree \(-rn\), the identity above it 
 \[
 \begin{tikzcd}[column sep=small]
 	(E^{\circ r})_\rL \arrow[d, "\eta_r^\circ"'] & \big( \dotsb & 0 \arrow[l] \arrow[d, "0"] & \k \arrow[l] \arrow[d, "\eta"] &[10pt] E_0 \arrow[l, "\epsilon"'] \arrow[d, "\id"] & \dotsb \arrow[l] \big)\phantom{.} \\
-	(E^{\circ(r + 1)})_\rL & \big( \dotsb & E_{n-2} \arrow[l] & E_{n-1} \arrow[l] & E_0 \arrow[l, "\ \eta\epsilon"'] & \dotsb \arrow[l] \big).
+	(E^{\circ(r + 1)})_\rL & \big( \dotsb & E_{n-2} \arrow[l] & E_{n-1} \arrow[l] & E_0 \arrow[l, "\ \eta\epsilon"'] & \dotsb \arrow[l] \big)
 \end{tikzcd}
 \]
 We denote the coaugmented chain complex \(\operatorname*{colim}_r (E^{\circ r})_\rL\) by \(\St_\rL^\circ(E)\).
@@ -111,11 +111,11 @@ Since \(\k\) is a field, tensoring is exact so we ontain a monoidal structure
 \]
 characterized by
 \[
-(E \ot E')_\rR \cong E_\rR \otimes_\k E'_\rR.
+(E \ot E')_\rR \cong E_\rR \otimes_\k E'_\rR
 \]
 It also represents the product in \(\Ext_R^{n + m}(\k,\k)\), i.e.
 \[
-[E \ot E'] = [E \circ E'].
+[E \ot E'] = [E \circ E']
 \]
 
 \subsubsection{Tensor stabilization}
@@ -144,13 +144,13 @@ Identifying \(\k^\vee \cong \k\), linear duality defines a functor
 \]
 satisfying
 \[
-(E \circ F)^\vee \cong F^\vee \circ E^\vee, \qquad (E \ot F)^\vee \cong E^\vee \ot F^\vee.
+(E \circ F)^\vee \cong F^\vee \circ E^\vee, \qquad (E \ot F)^\vee \cong E^\vee \ot F^\vee
 \]
 
 Using the functors
 \[
 (-)^\vee \colon \Ch_{\mathrm{aug}}(R)^\op \longrightarrow \Ch_{\mathrm{coaug}}(R), \qquad
-(-)^\vee \colon \Ch_{\mathrm{coaug}}(R)^\op \longrightarrow \Ch_{\mathrm{aug}}(R),
+(-)^\vee \colon \Ch_{\mathrm{coaug}}(R)^\op \longrightarrow \Ch_{\mathrm{aug}}(R)
 \]
 we have naturally commutative diagrams
 \[
@@ -162,7 +162,7 @@ we have naturally commutative diagrams
 In particular, there are natural isomorphisms in \(\Ch(R)\)
 \[
 \overline{(E_\rR)^\vee} \cong \overline{(E^\vee)_\rL}, \qquad
-\overline{(E_\rL)^\vee} \cong \overline{(E^\vee)_\rR}.
+\overline{(E_\rL)^\vee} \cong \overline{(E^\vee)_\rR}
 \]
 
 %Consequently, dualizing the splice stabilization systems gives natural isomorphisms in \(\Ch(R)\)
@@ -178,7 +178,7 @@ In particular, there are natural isomorphisms in \(\Ch(R)\)
 Throughout, let \(p\) be an odd prime and \(d \defeq p-1\).
 Let \(G = \angles{\rho}\) be cyclic of order \(p\), and
 \[
-\k = \Fp, \qquad R = \k[G], \qquad T = \rho - 1, \qquad N = 1 + \rho + \dots + \rho^d.
+\k = \Fp, \qquad R = \k[G], \qquad T = \rho - 1, \qquad N = 1 + \rho + \dots + \rho^d
 \]
 Recall that \(\Ext_R(\k) \cong \rH^\bullet(G; \k)\) is isomorphic as a ring to \(\Lambda_\k(x) \otimes \k[y]\) with \(\bars{x} = 1\) and \(\bars{y} = 2\).
 
@@ -190,7 +190,7 @@ W_{\angles{2}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R \xlef
 \]
 represents the generator \(y\),whereas \(x\) is represented by
 \[
-W_{\angles{1}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R/(T^2) \xleftarrow{\ T\ } \k \longleftarrow 0\big).
+W_{\angles{1}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R/(T^2) \xleftarrow{\ T\ } \k \longleftarrow 0\big)
 \]
 
 \subsubsection{The minimal \(p\)-extension}

@@ -8,11 +8,11 @@ The action of \(G\) is the restriction of the signed permutation action on the \
 
 \subsection{Frobenius coordinates on the predual}
 
-The top trace \(\tr_a\overline p \colon \Na\overline p \to \susp^p\k\) pairs complementary faces by multiplication.
-Its Frobenius isomorphism identifies \(((A^\vee)^{\ot p})^{\ot(n+1)}\) with \((\susp^{-p}\Na\overline p)^{\ot(n+1)}\), carrying the counit in each factor to the top trace.
+The top trace \(\tr_a\overline p \colon \Na^{\overline p} \to \susp^p\k\) pairs complementary faces by multiplication.
+Its Frobenius isomorphism, \cref{eq:augmented-cosimplicial-alexander-duality} for \(n = p\), identifies \(((A^\vee)^{\ot p})^{\ot(n+1)}\) with \((\susp^{-p}\Na^{\overline p})^{\ot(n+1)}\), carrying the counit in each factor to the top trace.
 Together with \cref{eq:ordinary-grid-transposition}, this gives
 \begin{equation}\label{eq:predual-frobenius-columns}
-	\susp^n L^p_{[n]} \cong \susp^{-nd}\operatorname{span}\set{a_0\ot\dots\ot a_n \mid a_i = [S_i] \in \Na\overline p,\ S_0\cap\dots\cap S_n = \varnothing}
+	\susp^n L^p_{[n]} \cong \susp^{-nd}\operatorname{span}\set{a_0\ot\dots\ot a_n \mid a_i = S_i \text{ a face of } \overline G,\ S_0\cap\dots\cap S_n = \varnothing}
 \end{equation}
 Indeed, the image of \((q^\vee)^{\ot p}\) consists of dual monomials in which every input occurs at least once.
 Complementation in each column turns this condition into the empty-intersection condition.
@@ -35,7 +35,7 @@ To check the sign, a nonzero trace has \(|a_i| = p\); deleting this factor chang
 
 Let
 \[
-\pi \colon \Na\overline p \longrightarrow \Na\rS(G)
+\pi \colon \Na^{\overline p} \longrightarrow \Na\rS(G)
 \]
 be the graded projection which fixes proper faces and kills \(\overline G\).
 With \(z = \partial\overline G\), its defect is
@@ -103,7 +103,7 @@ Hence \cref{eq:J-inj,eq:cosemisimplicial-factorization} give
 	No finiteness of the whole predual is needed.
 \end{proof}
 
-For the augmented predual, the same coordinates give columns \(\susp^{-rd}(\Na\overline p)^{\ot r}\), including \(r=0\), without the empty-intersection condition.
+For the augmented predual, the same coordinates give columns \(\susp^{-rd}(\Na^{\overline p})^{\ot r}\), including \(r=0\), without the empty-intersection condition.
 Their horizontal trace coefficient is \((-1)^{r-1+\sum_{j<i}|a_j|}\).
 Using \((-1)^{\binom{r+1}2}\pi^{\ot r}\) gives the same defect cancellation, now with target \(\operatorname*{colim}_{\simplex_{a,\mathrm{inj}}}(A_{\angles p})_\rL^{\ot r}\).
 Thus there is also an equivariant chain map \(\Nat_a^\co(p)\to W^\vee\), and dually \(W\to\Nat_a(p)\).

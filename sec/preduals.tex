@@ -12,7 +12,7 @@ Throughout this section, \((\Ch, \ot, \Z)\) denotes the closed symmetric monoida
 The \defn{augmented simplex category} \(\simplex_a\) has objects the ordered sets \(\overline n \defeq \set{1, \dots, n}\), for \(n \geq 0\), and order-preserving maps.
 It contains the initial object \(\overline 0 = \emptyset\) and receives a fully faithful functor from the \defn{simplex category}:
 \[
-j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n + 1}.
+j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n + 1}
 \]
 The wide subcategories of injections are denoted by \(\simplex_{a,\mathrm{inj}}\) and \(\simplex_{\mathrm{inj}}\), respectively.
 Ordinal sum, \(\overline n \ast \overline m = \overline{n + m}\), makes it into a strict monoidal category with unit \(\overline 0\).
@@ -25,13 +25,13 @@ Dually, cocommutative comonoids in \(\cV\) and in \(\Fun(\simplex_a^\op, \cV)\) 
 
 Consider the exterior algebra
 \[
-A \defeq \bigl(\Lambda_\Z(x), \partial x = 1\bigr), \qquad \lvert x \rvert = 1.
+A \defeq \bigl(\Lambda_\Z(x), \partial x = 1\bigr), \qquad \lvert x \rvert = 1
 \]
 The augmented cosimplicial algebra
 \[
 \Na \colon \simplex_a \longrightarrow \Ch^\pf, \qquad
 \mu_a \colon \Na \ot \Na \longrightarrow \Na, \qquad
-\eta_a \colon \underline{\Z} \longrightarrow \Na.
+\eta_a \colon \underline{\Z} \longrightarrow \Na
 \]
 is the monoidal functor classified by the monoid \(A\).
 
@@ -40,7 +40,7 @@ The augmented simplicial coalgebra
 \begin{equation}\label{eq:augmented-predual-coalgebra object}
 	\Na^\vee \colon \simplex_a^\op \longrightarrow \Ch^\pf, \qquad
 	\Delta_a \colon \Na^\vee \longrightarrow \Na^\vee \ot \Na^\vee, \qquad
-	\epsilon_a \colon \Na^\vee \longrightarrow \underline{\Z},
+	\epsilon_a \colon \Na^\vee \longrightarrow \underline{\Z}
 \end{equation}
 is the monoidal functor classified by the comonoid \(A^\vee\).
 This functor is naturally equivalent to the composition of \(\Na \colon \simplex_a \to \Ch\) followed by linear duality \((-)^\vee \colon \Ch \to \Ch^\op\).
@@ -51,7 +51,7 @@ The graded algebra \(A = \Lambda_\Z(x)\) is the coordinate algebra of the odd af
 Thus, the functor \(\Na\) is determined by the algebra of functions of the \(Q\)-manifold \((\mathbb A^{0|1}_\Z, \partial_x)\).
 Furthermore, the trace \(\tr_A\) discussed below in \cref{ss:frobenius-duality} corresponds to Berezin integration
 \[
-\tr_A(f) = \int f(x)\,\mathrm dx = (\partial_x f)(0).
+\tr_A(f) = \int f(x)\,\mathrm dx = (\partial_x f)(0)
 \]
 
 \subsubsection{Ordinary chains and cochains}
@@ -62,13 +62,13 @@ The usual cosimplicial chain complex \(\N \colon \simplex \to \Ch\) is obtained 
 More precisely, \(\susp \N \cong \coker(\eta)\), where \(\eta \defeq j^*\eta_a\).
 Consequently, there is a short exact sequence
 \begin{equation}\label{eq:augmented-ordinary-chains}
-	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp \N \longrightarrow 0.
+	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp \N \longrightarrow 0
 \end{equation}
 
 The usual simplicial cochain complex \(\N^\vee \colon \simplex^\op \longrightarrow \Ch^\pf\) is the composition of \(\N \colon \simplex \to \Ch\) followed by linear duality \((-)^\vee \colon \Ch \to \Ch^\op\).
 Since the terms in \cref{eq:augmented-ordinary-chains} are degreewise finite free, dualizing it gives the short exact sequence
 \begin{equation}\label{eq:augmented-ordinary-preduals}
-	0 \longrightarrow \susp^{-1} \N^\vee \xrightarrow{\ q^\vee\ } j^*\Na^\vee \xrightarrow{\ \eta^\vee\ } \underline{\Z} \longrightarrow 0.
+	0 \longrightarrow \susp^{-1} \N^\vee \xrightarrow{\ q^\vee\ } j^*\Na^\vee \xrightarrow{\ \eta^\vee\ } \underline{\Z} \longrightarrow 0
 \end{equation}
 
 \subsection{Enriched functor categories}
@@ -81,7 +81,7 @@ Following \cite{Mitchell-rings-several-objects}, the linearization \(\Z[\cC]\) i
 Every functor \(\cC \to \Mod\) extends uniquely to an additive functor \(\Z[\cC] \to \Mod\), that is, to a left \(\Z[\cC]\)-module.
 Moreover, there is a natural identification
 \[
-\Ch\bigl(\Fun(\cC,\Mod)\bigr) \cong \Fun(\cC,\Ch).
+\Ch\bigl(\Fun(\cC,\Mod)\bigr) \cong \Fun(\cC,\Ch)
 \]
 We therefore write
 \[
@@ -100,17 +100,17 @@ with unit the constant functor \(\underline{\Z}\) makes \(\Ch(\cC)\) into a symm
 Since \(\Ch\) is enriched over itself and \(\cC\) is enriched over \(\Ch\) via its linearization \(\Z[\cC]\), the functor category \(\Ch(\cC)\) inherits a canonical \(\Ch\)-enrichment.
 For \(L, M \in \Ch(\cC)\), use the end construction to define the chain complex
 \[
-\Hom_\cC(L,M) \defeq \int_{c\in\cC}\Hom(L^c,M^c).
+\Hom_\cC(L,M) \defeq \int_{c\in\cC}\Hom(L^c,M^c)
 \]
 For \(R \in \Ch(\cC^\op)\) and \(L \in \Ch(\cC)\), define their balanced tensor product by the coend
 \[
-R \ot_\cC L \defeq \int^{c\in\cC} R_c \ot L^c.
+R \ot_\cC L \defeq \int^{c\in\cC} R_c \ot L^c
 \]
 This is the categorical analogue of the tensor product of a right and a left module over a ring.
 
 For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), the Hom--tensor adjunction in \(\Ch\) induces natural isomorphisms
 \begin{equation}\label{eq:coend-hom-duality}
-	\Hom_\cC(L,R^\vee) \cong (R \ot_\cC L)^\vee \cong \Hom_{\cC^\op}(R,L^\vee).
+	\Hom_\cC(L,R^\vee) \cong (R \ot_\cC L)^\vee \cong \Hom_{\cC^\op}(R,L^\vee)
 \end{equation}
 
 \subsubsection{Totalizations}\label{ss:totalizations}
@@ -217,27 +217,27 @@ As the arity varies, the complexes above assemble into operads and cooperads in 
 We consider only positive arities.
 For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), write
 \[
-\coEnd_L(r) \defeq \Hom_\cC(L,L^{\ot r}) \qquad\text{and}\qquad \End_R(r) \defeq \Hom_{\cC^\op}(R^{\ot r},R).
+\coEnd_L(r) \defeq \Hom_\cC(L,L^{\ot r}) \qquad\text{and}\qquad \End_R(r) \defeq \Hom_{\cC^\op}(R^{\ot r},R)
 \]
 For homogeneous \(f\) and \(g\) of arities \(r\) and \(s\), respectively, their partial compositions are
 \[
-f \circ_i g = \bigl(\id^{\otimes(i-1)} \otimes g \otimes \id^{\otimes(r-i)}\bigr) \circ f \qquad\text{in }\coEnd_L,
+f \circ_i g = \bigl(\id^{\otimes(i-1)} \otimes g \otimes \id^{\otimes(r-i)}\bigr) \circ f \qquad\text{in }\coEnd_L
 \]
 \[
-f \circ_i g = f \circ \bigl(\id^{\otimes(i-1)} \otimes g \otimes \id^{\otimes(r-i)}\bigr) \qquad\text{in }\End_R.
+f \circ_i g = f \circ \bigl(\id^{\otimes(i-1)} \otimes g \otimes \id^{\otimes(r-i)}\bigr) \qquad\text{in }\End_R
 \]
 Together with the canonical right symmetric actions and the identity maps in arity one, these define the coendomorphism and endomorphism operads.
 For the terminal category \(\cC\), these definitions recover
 \[
-\coEnd_V(r) = \Hom(V,V^{\ot r}) \qquad\text{and}\qquad \End_V(r) = \Hom(V^{\ot r},V).
+\coEnd_V(r) = \Hom(V,V^{\ot r}) \qquad\text{and}\qquad \End_V(r) = \Hom(V^{\ot r},V)
 \]
 For \(L \colon \cC \to \Ch^\pf\), linear duality respects these structures and gives an isomorphism of operads
 \begin{equation}\label{eq:coendomorphism-endomorphism-duality}
-	\coEnd_L \xrightarrow{\ \cong\ } \End_{L^\vee}, \qquad f \longmapsto f^\vee.
+	\coEnd_L \xrightarrow{\ \cong\ } \End_{L^\vee}, \qquad f \longmapsto f^\vee
 \end{equation}
 For the restricted functors over the injection categories, this gives the semisimplicial Eilenberg--Zilber operads:
 \[
-\Nat \cong \coEnd_\N \cong \End_{\N^\vee} \qquad\text{and}\qquad \Nat_a \cong \coEnd_{\Na} \cong \End_{\Na^\vee}.
+\Nat \cong \coEnd_\N \cong \End_{\N^\vee} \qquad\text{and}\qquad \Nat_a \cong \coEnd_{\Na} \cong \End_{\Na^\vee}
 \]
 
 For \(V \in \Ch^\pf\), the complexes
@@ -247,15 +247,15 @@ For \(V \in \Ch^\pf\), the complexes
 form the cooperad obtained by aritywise linear duality from \(\coEnd_V\).
 For \(L \colon \cC \to \Ch^\pf\), these objectwise cooperad structures descend to the balanced tensor products
 \[
-\coEnd_L^\co(r) \defeq (L^\vee)^{\ot r} \ot_\cC L,
+\coEnd_L^\co(r) \defeq (L^\vee)^{\ot r} \ot_\cC L
 \]
 and the predual identifications assemble into isomorphisms of operads
 \[
-(\coEnd_L^\co)^\vee \cong \End_{L^\vee} \cong \coEnd_L.
+(\coEnd_L^\co)^\vee \cong \End_{L^\vee} \cong \coEnd_L
 \]
 Thus the predual complexes considered above form the semisimplicial Eilenberg--Zilber cooperads
 \[
-\Nat^\co = \coEnd_\N^\co \qquad\text{and}\qquad \Nat_a^\co = \coEnd_{\Na}^\co.
+\Nat^\co = \coEnd_\N^\co \qquad\text{and}\qquad \Nat_a^\co = \coEnd_{\Na}^\co
 \]
 
 %\begin{proof}

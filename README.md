@@ -1,6 +1,8 @@
 # oddp
 
-The current manuscript is [main.tex](main.tex). Its sections live in `sec/`.
+The current manuscript is [main.tex](main.tex). Its sections live in `sec/`, but only some files there are part of it.
+
+**On the `recursive` branch, start with [recursive_branch.md](recursive_branch.md)**: status, the files that `main.tex` actually loads, and the decisions still needed.
 
 Its LaTeX infrastructure follows the layout in `template/`:
 
