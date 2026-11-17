@@ -2,15 +2,23 @@
 
 \subsubsection{The \((m!)\)-map}
 
+The cone
+\[
+h \colon A^{\ot p} \longrightarrow A^{\ot p}, \qquad h(c) = [1]\ast c
+\]
+where \(\ast\) is exterior multiplication, satisfies \(\partial h + h\partial = \id\) on \(A^{\ot p}\).
+On \((A_{\angles p})_\rR\), it is a contraction in the sense of \cref{ss:recursive-constructions} whose projection is \(p_h(c) = \epsilon(c)[1]\) in degree \(0\) and vanishes elsewhere.
+
 Define the augmented comparison
 \[
 \gamma \colon (W_{\angles d})_\rR \longrightarrow (A_{\angles p})_\rR
 \]
-on the free generators by
+below degree \(d\) by \cref{st:recursion}, applied to the subcomplex of \((W_{\angles d})_\rR\) in degrees less than \(d\), the basis \(\set{e_i}\), and \(\theta_0(e_0) = [1]\).
+The hypothesis holds since \(p_h([\rho] - [1]) = 0\).
+Thus
 \[
-\gamma(e_0) = [1], \qquad \gamma(e_i) = h\gamma(\partial e_i) \quad (1 \leq i < d), \qquad h(c) = [1]\ast c
+\gamma(e_0) = [1], \qquad \gamma(e_i) = h\gamma(\partial e_i) \quad (1 \leq i < d)
 \]
-where \(\ast\) is exterior multiplication in \(A^{\ot p}\).
 Its terminal component is multiplication by \(a_\gamma\), determined by
 \begin{equation}\label{eq:factorial-terminal-scalar}
 	N\gamma(e_{d - 1}) = a_\gamma z
@@ -35,7 +43,7 @@ The initial component is \(\id_\k\).
 \end{lemma}
 
 \begin{proof}
-	The cone satisfies \(\partial h+h\partial = \id\), so the recursion gives a chain map on the free terms.
+	By \cref{st:recursion}, \(\gamma\) is a chain map below degree \(d\).
 	For the formulas, the case \(q = 0\) is \(\gamma(e_0) = [1]\) and \(\gamma(e_1) = [1,\rho]\).
 	Applying \(T\) to the even formula and then coning kills the terms containing \(1\); shifting the remaining exponents gives the odd formula.
 	Applying \(N\) to the odd formula sums the cyclic translates of its pairs of consecutive vertices.
@@ -54,63 +62,80 @@ By \cref{eq:extension-terminal-scalar}, the simplex extension represents
 	[A_{\angles p}] = (m!)^{-1}y^m
 \end{equation}
 
-\begin{remark}
-	Reduced sphere representation and Euler class of the associated bundle.\anibal{Ignore for now}
-\end{remark}
+\subsubsection{The \((m!)^{-1}\)-map}
 
-\subsubsection{The stable \((m!)\)-map}
+The polygon cone of each copy of \(W_{\angles 2}\) in \(W_{\angles d}\), completed through \(\k\) at the seams, is the \(\k\)-linear map \(h_W\) of degree \(1\) on \((W_{\angles d})_\rL\) given, for \(0 \leq j \leq d\), by
+\[
+h_W(1) = e_0, \qquad
+h_W(\rho^je_{2q}) = \sum_{i=0}^{j-1}\rho^ie_{2q+1}, \qquad
+h_W(\rho^je_{2q+1}) = \begin{cases} e_{2q+2} & j = d \text{ and } 2q+1 < d-1 \\ 0 & \text{otherwise} \end{cases}
+\]
+A direct check shows that \(h_W\) is a contraction whose projection vanishes outside degree \(0\) of \((W_{\angles d})_\rL\), where it is the projection onto the image \(\k\set{Ne_{d-1}}\) of the coaugmentation.
+
+Since \(p\) is prime, the nonempty proper faces of \(\rS(G)\) form free \(G\)-orbits.
+Choose a representative of each orbit; these form an \(R\)-basis of the positive degree part of \(\susp^d(A_{\angles p})_\rL \cong \Na\rS(G)\).
+Define the coaugmented comparison
+\[
+\phi \colon (A_{\angles p})_\rL \longrightarrow (W_{\angles d})_\rL
+\]
+by \cref{st:recursion}, applied to \(\susp^d(A_{\angles p})_\rL\) and \(\susp^d(W_{\angles d})_\rL\), this basis, the contraction \(h_W\), and \(\theta_0 = \id_\k\).
+The hypothesis is vacuous, since \(p_{h_W}\) vanishes in the lowest degree.
+
+\begin{lemma}\label{st:inverse-factorial-comparison}
+	The map \(\phi\) is a coaugmented chain map with initial component \(\id_\k\) and terminal component multiplication by \((m!)^{-1}\), that is,
+	\[
+	\phi(z) = (m!)^{-1}Ne_{d-1}
+	\]
+\end{lemma}
+
+\begin{proof}
+	The element \(\phi(z)\) is a cycle in degree \(0\) of \((W_{\angles d})_\rL\), where there are no boundaries, so \(\phi(z) = \lambda Ne_{d-1}\) for some \(\lambda \in \k\).
+	The components of \(\phi\) form a map of exact sequences from \(A_{\angles p}\) to \(W_{\angles d}\) with endpoint components \(\id_\k\) and \(\lambda\), so the argument of \cref{eq:extension-terminal-scalar} gives \([A_{\angles p}] = \lambda[W_{\angles d}] = \lambda y^m\).
+	Hence \(\lambda = (m!)^{-1}\) by \cref{eq:simplex-extension-class}.
+\end{proof}
+
+\subsubsection{The stable \((m!)^{-1}\)-map}
 
 For \(r \geq 1\), define
 \[
-\gamma^{\circ r} \colon (W_{\angles d}^{\circ r})_\rR \longrightarrow (A_{\angles p}^{\circ r})_\rR
+\phi^{\circ r} \colon (A_{\angles p}^{\circ r})_\rL \longrightarrow (W_{\angles d}^{\circ r})_\rL
 \]
-by the translated components
-\begin{equation}\label{eq:weighted-splice-comparison}
-	\gamma^{\circ r}_{jd + i} = (m!)^j\gamma_i \quad (0 \leq j < r,\ 0 \leq i < d), \qquad \gamma^{\circ r}_{rd} = (m!)^r\id_\k
-\end{equation}
+on the \(j\)-th block counted from degree \(0\), for \(0 \leq j < r\), as \((m!)^j\phi\), and on the lowest copy of \(\k\) as \((m!)^{r-1}\id_\k\).
 
 \begin{proposition}\label{st:weighted-splice-comparison}
-	The augmented chain maps \(\gamma^{\circ r}\) commute with the splice projections:
-	\begin{equation}\label{eq:factorial-projection-comparison}
-		\epsilon_{A,r}^\circ\gamma^{\circ(r + 1)} = \gamma^{\circ r}\epsilon_{W,r}^\circ
+	The coaugmented chain maps \(\phi^{\circ r}\) commute with the splice inclusions:
+	\begin{equation}\label{eq:factorial-inclusion-comparison}
+		\eta_{W,r}^\circ\phi^{\circ r} = \phi^{\circ(r + 1)}\eta_{A,r}^\circ
 	\end{equation}
 	Consequently they induce
 	\[
-	\gamma_\rR \colon W \longrightarrow \St_\rR^\circ(A_{\angles p})
+	\St_\rL^\circ(\phi) \colon \St_\rL^\circ(A_{\angles p}) \longrightarrow \St_\rL^\circ(W_{\angles d})
 	\]
 \end{proposition}
 
 \begin{proof}
-	Within each block the chain identity is that of \(\gamma\).
-	At the \(j\)-th seam both composites are \((m!)^jz\epsilon\), by \cref{eq:factorial-terminal-scalar} and \(\epsilon\gamma_0 = \epsilon\).
-	The terminal identity is \(N\gamma(e_{d - 1}) = m!z\).
-	The two sides of \cref{eq:factorial-projection-comparison} agree below degree \(rd\), are both \((m!)^r\epsilon\) in degree \(rd\), and vanish above it.
+	Within each block the chain identity is that of \(\phi\).
+	At the seam below the \(j\)-th block, a vertex \(v\) satisfies \(\partial v = \epsilon(v)z\), and the target identity involves \(\epsilon(v)Ne_{d-1}\); by \cref{st:inverse-factorial-comparison} both composites are \((m!)^j\epsilon(v)Ne_{d-1}\).
+	The same computation applies to the lowest copy of \(\k\).
+	The map \(\eta_r^\circ\) is the identity on the \(r\) blocks and sends the lowest copy of \(\k\) to \(z\), respectively \(Ne_{d-1}\), in the new block; both sides of \cref{eq:factorial-inclusion-comparison} send it to \((m!)^{r-1}Ne_{d-1}\).
 \end{proof}
 
-\subsubsection{Alexander duality and the dual comparison}
+\begin{lemma}\label{st:polygon-stabilization-dual}
+	There is an isomorphism of coaugmented chain complexes \(\St_\rL^\circ(W_{\angles d}) \cong W^\vee\).
+\end{lemma}
 
-The simplex extension has the endpoint-preserving duality
-\[
-D_{\angles p} \colon A_{\angles p}\xrightarrow{\ \cong\ }A_{\angles p}^\vee, \qquad [A]\longmapsto\sgn(A,G\setminus A)[G\setminus A]^\vee
-\]
-on its middle terms.
-The Leibniz identity for \(\ast\) gives the dual differential signs, and the coefficient of each vertex in its pairing with \(z\) is \(1\), so both endpoint maps are \(\id_\k\).
-For the \(r\)-fold splice, duality reverses the blocks and gives
-\[
-D_{\angles p}^{\circ r} \colon (A_{\angles p}^{\circ r})_\rL\xrightarrow{\ \cong\ }\bigl((A_{\angles p}^{\circ r})_\rR\bigr)^\vee
-\]
-The finite comparisons fit into the diagram
-\begin{equation}\label{eq:finite-dual-comparison}
-	\begin{tikzcd}[column sep = large]
-		(A_{\angles p}^{\circ r})_\rL \arrow[r,"D_{\angles p}^{\circ r}"] \arrow[d,"\eta_{A,r}^\circ"'] & \bigl((A_{\angles p}^{\circ r})_\rR\bigr)^\vee \arrow[r,"(\gamma^{\circ r})^\vee"] \arrow[d,"(\epsilon_{A,r}^\circ)^\vee"'] & \bigl((W_{\angles d}^{\circ r})_\rR\bigr)^\vee \arrow[d,"(\epsilon_{W,r}^\circ)^\vee"] \\
-		(A_{\angles p}^{\circ(r + 1)})_\rL \arrow[r,"D_{\angles p}^{\circ(r + 1)}"'] & \bigl((A_{\angles p}^{\circ(r + 1)})_\rR\bigr)^\vee \arrow[r,"(\gamma^{\circ(r + 1)})^\vee"'] & \bigl((W_{\angles d}^{\circ(r + 1)})_\rR\bigr)^\vee
-	\end{tikzcd}
-\end{equation}
-The left square identifies insertion of \(z\) with the dual augmentation; the right square is \cref{eq:factorial-projection-comparison} dualized.
-All arrows have degree zero.
-The projection systems are degreewise eventually constant, so passing to colimits gives the coaugmented comparison
+\begin{proof}
+	Both complexes have \(R\) in each nonpositive degree and the coaugmentation \(N\) in degree \(0\).
+	The differentials of \(\St_\rL^\circ(W_{\angles d})\) are \(T\) and \(N\), alternately, starting from degree \(0\).
+	Identifying \(R^\vee\) with \(R\) by the dual basis, the linear duals of \(T\) and \(N\) for the action of \cref{ss:linear-duality} are \(\rho^{-1} - 1 = -\rho^{-1}T\) and \(N\).
+	Rescaling the generators by powers of the unit \(-\rho^{-1}\) of \(R\), and by the signs of the dual differential, gives the isomorphism.
+\end{proof}
+
+\anibal{Check the signs in \cref{st:polygon-stabilization-dual}.}
+
+Thus we obtain the coaugmented comparison
 \begin{equation}\label{eq:splice-to-minimal-dual}
-	\St_\rL^\circ(A_{\angles p})\xrightarrow{\ \St_\rL^\circ(D_{\angles p})\ }\bigl(\St_\rR^\circ(A_{\angles p})\bigr)^\vee\xrightarrow{\ \gamma_\rR^\vee\ }W^\vee
+	\St_\rL^\circ(A_{\angles p})\xrightarrow{\ \St_\rL^\circ(\phi)\ }\St_\rL^\circ(W_{\angles d}) \cong W^\vee
 \end{equation}
 
 \subsubsection{The complete minimal resolution}
@@ -126,25 +151,3 @@ Dualizing the quotient and this isomorphism gives
 	\susp^d\St_\rL^\circ(A_{\angles p}) \longrightarrow \susp^dW^\vee \longrightarrow \susp^d\widehat W^\vee\xrightarrow{\ \cong\ }\widehat W^\vee
 \end{equation}
 where the first map is the suspension of \cref{eq:splice-to-minimal-dual}.
-
-%Assume now that \(\lambda \in \k^\times\).
-%Applying the construction for left realizations to \(\phi^{\circ 2}\) gives the coaugmented chain map
-%\[
-%\begin{tikzcd}
-%	(E^{\circ 2})_\rL \arrow[d, "\phi_\rL^{\circ 2}"] & \big(\; \k \arrow[d, "\lambda^{-2}", shift left=3.5pt] & E_0 \arrow[l, "\epsilon_E"'] \arrow[d, "\lambda^{-2}\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\lambda^{-2}\phi_{n-1}"] &[10pt] E_0 \arrow[l, "\eta_E\epsilon_E"'] \arrow[d, "\lambda^{-1}\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\lambda^{-1}\phi_{n-1}"] & \k \arrow[l, "\eta_E"'] \arrow[d, equal, shift right=3.5pt] \;\big)\\
-%	(F^{\circ 2})_\rL & \big(\; \k & F_0 \arrow[l, "\epsilon_F"'] & \dotsb \arrow[l] & F_{n-1} \arrow[l] & F_0 \arrow[l, "\eta_F\epsilon_F"'] & \dotsb \arrow[l] & F_{n-1} \arrow[l] & \k \arrow[l, "\eta_F"'] \;\big)
-%\end{tikzcd}
-%\]
-%Repeating this weighted-block construction gives coaugmented chain maps
-%\[
-%\phi_\rL^{\circ r} \colon (E^{\circ r})_\rL \longrightarrow (F^{\circ r})_\rL
-%\]
-%for all \(r \geq 1\), satisfying
-%\[
-%\eta_{F,r}^\circ\phi_\rL^{\circ r} = \phi_\rL^{\circ(r + 1)}\eta_{E,r}^\circ.
-%\]
-%They induce a coaugmented chain map
-%\[
-%\St_\rL^\circ(\phi) \colon \St_\rL^\circ(E) \longrightarrow \St_\rL^\circ(F).
-%\]
-%\anibal{The commented out content is not used so far, keep it hidden.}
