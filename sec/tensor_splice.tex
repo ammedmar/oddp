@@ -11,89 +11,66 @@ is \(\susp^{-d}z\).
 
 \subsubsection{The map \(\xi_1\)}
 
-Choose a \(G\)-equivariant face-carried straightening \(g \colon \sd\rS(G) \to \rS(G)\) with \(\N(g)s = \id\).
-Alexander complementation and the cap map of \cref{eq:pair-incidence-cap} give the graded map
-\[
-\diamond \colon (\Na\rS(G))^{\ot 2} \longrightarrow \susp^d\bigl(\Na\rS(G)/\k\bigr)
-\]
-\begin{equation}\label{eq:cap-diamond-binary}
-	\diamond(A\ot C) = \begin{cases} \sgn(C,G\setminus C)\,\susp^d\N(g)s_{\mathsf P}[A:G\setminus C] & A\cup C = G \\ 0 & A\cup C \neq G \end{cases}
-\end{equation}
-The right-hand side uses the oriented generators of \(\Na\rS(G)/\k\).
-In particular, the pair-cell sign is the one in \cref{eq:pair-orientation}.
-
 The two blocks of \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) are \(\Na\rS(G)\) in degrees \(0,\dots,d\) and \(\susp^d(\Na\rS(G)/\k)\) in degrees \(d+1,\dots,2d\), joined by \(z\epsilon\).
-Define \(\susp^{2d}\xi_1\) by \(\ast\) in degrees at most \(d\) and by \(\diamond\) in degrees greater than \(d\).
+Let \(h\) be the \(\k\)-linear map of degree \(1\) given on faces of either block by \(h(c) = [1]\ast c\), except in degree \(d\), where
+\[
+h(c) = \tr_a\overline p([1]\ast c)\,\susp^d[1]
+\]
+Since \(\partial h + h\partial = \id\) on \(A^{\ot p}\) and \([1]\ast z = [G]\), this is a contraction whose projection vanishes outside degree \(2d\).
 
-\begin{proposition}\label{st:binary-join-cap}
-	The map
+Every nonempty proper face contains a vertex whose predecessor lies outside it, and the orbits of these faces are free.
+Choose, on each orbit, a representative \(F\) with
+\begin{equation}\label{eq:representatives}
+	1 \in F, \qquad \rho^{-1} \notin F
+\end{equation}
+Let \(B\) be the set of elements \(F \ot C\) and \([\varnothing] \ot F\) of \((\Na\rS(G))^{\ot 2}\), where \(F\) is such a representative and \(C\) is any face.
+Since a pair of faces not both empty has trivial stabilizer, \(B\) is an \(R\)-basis of the positive degree part of \((\Na\rS(G))^{\ot 2} \cong \susp^{2d}(A_{\angles p})_\rL^{\ot 2}\).
+
+\begin{definition}\label{d:xi-one}
+	Let
 	\[
 	\xi_1 \colon (A_{\angles p})_\rL^{\ot 2} \longrightarrow (A_{\angles p}\circ A_{\angles p})_\rL
 	\]
-	is a \(G\)-equivariant coaugmented chain map and satisfies
+	be the \(G\)-equivariant chain map given by \cref{st:recursion} for the contraction \(h\), the basis \(B\), and \(\theta_0([\varnothing]\ot[\varnothing]) = [\varnothing]\).
+\end{definition}
+
+The hypothesis of \cref{st:recursion} is vacuous, since the projection vanishes in degree \(0\).
+
+\begin{proposition}\label{st:binary-join-cap}
+	The map \(\xi_1\) is a \(G\)-equivariant coaugmented chain map.
+	In degrees at most \(d\), \(\susp^{2d}\xi_1\) is the exterior product \(\ast\).
+	Furthermore,
 	\begin{equation}\label{eq:xi-final-insertion}
 		\xi_1(\susp^{-d}x\ot\susp^{-d}z) = \eta_1^\circ(\susp^{-d}x)
 	\end{equation}
 \end{proposition}
 
 \begin{proof}
-	Below degree \(p\), exterior multiplication commutes with the boundary.
-	Above degree \(p\), the two sums in \cref{eq:pair-boundary} are the images of \(\partial A\ot C\) and \((-1)^{|A|}A\ot\partial C\), respectively, under the signed complementation in \cref{eq:cap-diamond-binary}.
-	Thus \(\diamond\) commutes with the boundary there, since \(d\) is even and \(\N(g)s_{\mathsf P}\) is a chain map.
+	In degrees at most \(d\), the exterior product is an equivariant chain map into the first block extending \(\theta_0\).
+	It is normalized on \(B\): if \(A \cap C \neq \varnothing\) then \(A \ast C = 0\), and otherwise \(1 \in A \cup C\), so \([1] \ast (A \ast C) = 0\), which also covers the formula for \(h\) in degree \(d\).
+	By \cref{st:recursion-degreewise}, \(\susp^{2d}\xi_1\) is \(\ast\) in these degrees.
 
-	In degree \(p\), the chain-map identity is
-	\begin{equation}\label{eq:cap-seam-binary}
-		\ast\,\partial = z\epsilon\,\diamond
-	\end{equation}
-	Both sides vanish unless \(A\sqcup C = G\).
-	In that case,
-	\[
-	\ast\,\partial(A\ot C) = \partial(A\ast C) = \sgn(A,C)z, \qquad z\epsilon\,\diamond(A\ot C) = \sgn(C,A)z
-	\]
-	The second equality uses \(s_{\mathsf P}[A:A] = [b_A]\) and \(\epsilon\N(g)[b_A] = 1\).
-	Since \(|A|+|C| = p\) is odd, \(\sgn(A,C) = \sgn(C,A)\), proving \cref{eq:cap-seam-binary}.
-
-	For a nonempty face \(A\), the coefficients of \(z\) cancel the complementation signs, so \cref{st:pair-subdivision-unit} gives
-	\[
-	\diamond(A\ot z) = \susp^d\N(g)s_{\mathsf P}\sum_{v\in A}[A:v] = \susp^d A
-	\]
-	For the empty face, \(\varnothing\ast z = z\).
-	These are precisely \cref{eq:xi-final-insertion}, and taking \(x=z\) proves coaugmentation compatibility.
-	Finally, complementation and the oriented pair maps are \(G\)-equivariant because the cyclic permutation preserves \([G]\); hence so is \(\xi_1\).
+	For \cref{eq:xi-final-insertion}, let \(D'\) be the quotient of \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) by its part of degree less than \(d\), regraded to start in degree \(0\).
+	The map \(h\) restricts to a contraction of \(D'\) whose projection vanishes outside degrees \(0\) and \(d\), where in degree \(0\) it is \(c \mapsto c - \tr_a\overline p([1]\ast c)z\).
+	Both sides of \cref{eq:xi-final-insertion} land in degrees at least \(d\), so it suffices to compare them as equivariant chain maps \(\Na\rS(G) \to D'\).
+	We apply the uniqueness in \cref{st:recursion} to the basis of representatives \(F\).
+	In degree \(0\), both sides send \([\varnothing]\) to \(z\), the left one by the first part.
+	The condition in degree \(1\) holds since \(\tr_a\overline p([1]\ast z) = 1\).
+	The right side is normalized, since \([1] \ast F = 0\) and, for \(\abs{F} = d\), the identity \(\partial h + h\partial = \id\) gives \([1]\ast\partial F = F\).
+	The left side is normalized, since \(\xi_1(F\ot z)\) is a signed sum of the elements \(\xi_1(F\ot[G\setminus v])\) with \(F\ot[G\setminus v] \in B\), which lie in the image of \(h\) and are therefore killed by \(h\) and by its projection.
+	Taking \(x = z\) gives coaugmentation compatibility.
 \end{proof}
 
-Define
-\[
-g^\dagger \colon \sd\rS(G) \longrightarrow \rS(G), \qquad g^\dagger(A) = \rho^{-1}g(G\setminus A)
-\]
-
 \begin{lemma}\label{st:complementary-insertion}
-	The straightening \(g\) may be chosen so that \(g^\dagger\) is face-carried.
-	For such a choice,
+	The map \(\xi_1\) satisfies
 	\begin{equation}\label{eq:xi-initial-insertion}
 		\xi_1(\susp^{-d}z\ot\susp^{-d}\rho^{-1}x) = \eta_1^\circ(\susp^{-d}x)
 	\end{equation}
 \end{lemma}
 
 \begin{proof}
-	Every nonempty proper face contains a vertex whose predecessor lies outside it.
-	Choose such a vertex on each \(G\)-orbit and extend equivariantly; this is possible because these orbits are free.
-	Then \(\rho^{-1}g(A)\notin A\), so \(g^\dagger(A)\in A\).
-	Both face-carried maps retract subdivision, by induction on the dimension of each face.
-
-	Let \(A\) be a nonempty proper face and put \(k = \dim A\).
-	In \cref{eq:cap-diamond-binary} applied to \(z\ot A\), only the facets \(G\setminus\set{v}\) with \(v\in A\) contribute.
-	A flag adjoining the vertices of \(A\setminus\set{v}\) in the order \(\pi\) has coefficient \((-1)^{\operatorname{pos}_A(v)+k}\sgn(\pi)\).
-	This is the coefficient obtained by complementing and reversing the flag of \(s(A)\) that starts at \(v\) and adjoins the remaining vertices in reverse order.
-	Thus
-	\[
-	\diamond(z\ot A) = \susp^d\rho\N(g^\dagger)s(A) = \susp^d\rho A
-	\]
-	Substituting \(\rho^{-1}x\) gives \cref{eq:xi-initial-insertion} for nonempty faces.
-	For the empty face it follows from \(z\ast\varnothing=z\).
+	\anibal{Proof to be written. Verified by computer for \(p = 3, 5, 7\). The condition \(\rho^{-1} \notin F\) in \cref{eq:representatives} is necessary: with \(\rho \notin F\) instead, the identity holds with \(\rho\) in place of \(\rho^{-1}\). By equivariance, the identity is equivalent to \(\xi_1(z\ot F) = \rho\,\susp^dF\) for representatives \(F\), which reduces to \(\xi_1([G\setminus\rho^{-1}]\ot C) = \pm\,\susp^d\rho C\) when \(\rho^{-1} \in C\) and \(\rho C\) is a representative, and \(0\) otherwise.}
 \end{proof}
-
-Fix such a straightening for the remaining construction.
 
 \subsubsection{The higher \(\xi_r\) maps}
 
