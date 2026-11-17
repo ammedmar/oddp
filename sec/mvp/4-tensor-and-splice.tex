@@ -12,18 +12,18 @@ is \(\susp^{-d}z\).
 \subsection{The map \(\xi_1\)}
 
 The two blocks of \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) are \(\Na\rS(G)\) in degrees \(0,\dots,d\) and \(\susp^d(\Na\rS(G)/\k)\) in degrees \(d+1,\dots,2d\), joined by \(z\epsilon\).
-Let \(h\) be the \(\k\)-linear map of degree \(1\) given on either block by left multiplication by \(\set{1}\), except in degree \(d\), where it is
+Let \(h\) be the \(\k\)-linear map of degree \(1\) given on either block by \(h_A\) of \cref{eq:cone-contraction}, that is, multiplication by \(\set{1}\), except in degree \(d\), where it is
 \[
 c \longmapsto \tr_a\overline p(\set{1}c)\,\susp^d\set{1}
 \]
-Since \(\partial h + h\partial = \id\) on \(A^{\ot p}\) and \(\set{1}z = \overline G\), this is a contraction whose projection vanishes outside degree \(2d\).
+Since \(\partial h_A + h_A\partial = \id\) on \(A^{\ot p}\) and \(\set{1}z = \overline G\), this is a contraction whose projection vanishes outside degree \(2d\).
 
 Every nonempty proper face contains a vertex whose predecessor lies outside it, and the orbits of these faces are free.
 Choose, on each orbit, a representative \(F\) with
 \begin{equation}\label{eq:representatives}
 	1 \in F, \qquad \rho^{-1} \notin F
 \end{equation}
-Let \(B\) be the set of elements \(F \ot C\) and \(\varnothing \ot F\) of \((\Na\rS(G))^{\ot 2}\), where \(F\) is such a representative and \(C\) is any face.
+Let \(B\) be the set of elements \(F \ot \sigma'\) and \(\varnothing \ot F\) of \((\Na\rS(G))^{\ot 2}\), where \(F\) is such a representative and \(\sigma'\) is any face.
 Since a pair of faces not both empty has trivial stabilizer, \(B\) is an \(R\)-basis of the positive degree part of \((\Na\rS(G))^{\ot 2} \cong \susp^{2d}(A_{\angles p})_\rL^{\ot 2}\).
 
 \begin{definition}\label{d:xi-one}
@@ -47,7 +47,7 @@ The hypothesis of \cref{st:recursion} is vacuous, since the projection vanishes 
 
 \begin{proof}
 	In degrees at most \(d\), the product of \(\Na^{\overline G}\) is an equivariant chain map into the first block extending \(\theta_0\).
-	It is normalized on \(B\): if \(A \cap C \neq \varnothing\) then \(AC = 0\), and otherwise \(1 \in A \cup C\), so \(\set{1}AC = 0\), which also covers the formula for \(h\) in degree \(d\).
+	It is normalized on \(B\): for \(\sigma \ot \sigma' \in B\), if \(\sigma \cap \sigma' \neq \varnothing\) then \(\sigma\sigma' = 0\), and otherwise \(1 \in \sigma \cup \sigma'\), so \(\set{1}\sigma\sigma' = 0\), which also covers the formula for \(h\) in degree \(d\).
 	By \cref{st:recursion-degreewise}, \(\susp^{2d}\xi_1\) is the product in these degrees.
 
 	For \cref{eq:xi-final-insertion}, let \(D'\) be the quotient of \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) by its part of degree less than \(d\), regraded to start in degree \(0\).
@@ -56,39 +56,39 @@ The hypothesis of \cref{st:recursion} is vacuous, since the projection vanishes 
 	We apply the uniqueness in \cref{st:recursion} to the basis of representatives \(F\).
 	In degree \(0\), both sides send \(\varnothing\) to \(z\), the left one by the first part.
 	The condition in degree \(1\) holds since \(\tr_a\overline p(\set{1}z) = 1\).
-	The right side is normalized, since \(\set{1}F = 0\) and, for \(\abs{F} = d\), the identity \(\partial h + h\partial = \id\) gives \(\set{1}\partial F = F\).
+	The right side is normalized, since \(\set{1}F = 0\) and, for \(\abs{F} = d\), the identity \(\partial h_A + h_A\partial = \id\) gives \(\set{1}\partial F = F\).
 	The left side is normalized, since \(\xi_1(F\ot z)\) is a signed sum of the elements \(\xi_1(F\ot(\overline G\setminus\set{v}))\) with \(F\ot(\overline G\setminus\set{v}) \in B\), which lie in the image of \(h\) and are therefore killed by \(h\) and by its projection.
 	Taking \(x = z\) gives coaugmentation compatibility.
 \end{proof}
 
 In the rest of this subsection we identify \(\susp^{2d}(A_{\angles p})_\rL^{\ot 2}\) with \((\Na\rS(G))^{\ot 2}\) and \(\susp^{2d}(A_{\angles p}\circ A_{\angles p})_\rL\) with its two blocks, and omit the suspensions; since \(d\) is even, no signs arise.
-Recall that a face \(A\) of degree \(\abs{A}\) has \(\abs{A}\) vertices.
+Recall that a face \(\sigma\) of degree \(\abs{\sigma}\) has \(\abs{\sigma}\) vertices.
 
 \begin{lemma}\label{st:xi-support}
-	Let \(A\) and \(C\) be faces with \(\abs{A} + \abs{C} > d\), and write \(A = \rho^jF\) with \(F\) a representative as in \cref{eq:representatives}.
-	Then \(\xi_1(A\ot C)\) is a linear combination of elements \(\susp^dS\) of the second block with
+	Let \(\sigma\) and \(\sigma'\) be faces with \(\abs{\sigma} + \abs{\sigma'} > d\), and write \(\sigma = \rho^jF\) with \(F\) a representative as in \cref{eq:representatives}.
+	Then \(\xi_1(\sigma\ot \sigma')\) is a linear combination of elements \(\susp^dS\) of the second block with
 	\[
-	\rho^j \in S \subseteq A \cap \rho C
+	\rho^j \in S \subseteq \sigma \cap \rho \sigma'
 	\]
-	and it vanishes unless \(A \cup C = \overline G\).
+	and it vanishes unless \(\sigma \cup \sigma' = \overline G\).
 \end{lemma}
 
 \begin{proof}
-	By equivariance we may assume \(j = 0\), so that \(A \ot C = F \ot C\) is in \(B\).
-	We argue by induction on \(\abs{F} + \abs{C}\).
+	By equivariance we may assume \(j = 0\), so that \(\sigma \ot \sigma' = F \ot \sigma'\) is in \(B\).
+	We argue by induction on \(\abs{F} + \abs{\sigma'}\).
 
-	If \(\abs{F} + \abs{C} = p\), then \(\xi_1(F\ot C) = \tr_a\overline p(\set{1}c)\,\susp^d\set{1}\), where \(c = \xi_1\partial(F\ot C)\) is computed by the product of \(\Na^{\overline G}\), by \cref{st:binary-join-cap}.
-	Since \(1 \in F\), the only terms of \(c\) not killed by \(\set{1}\) are multiples of \((F\setminus\set{1})C\).
-	The product \(\set{1}(F\setminus\set{1})C\) is nonzero only if the three faces are pairwise disjoint, and then their union is \(\overline G\) since their sizes add up to \(p\).
-	Hence \(\xi_1(F\ot C)\) vanishes unless \(F \cup C = \overline G\).
-	In that case \(\rho^{-1} \in C\), since \(\rho^{-1} \notin F\), so \(1 \in \rho C\) and \(S = \set{1}\) satisfies \(1 \in S \subseteq F \cap \rho C\).
+	If \(\abs{F} + \abs{\sigma'} = p\), then \(\xi_1(F\ot \sigma') = \tr_a\overline p(\set{1}c)\,\susp^d\set{1}\), where \(c = \xi_1\partial(F\ot \sigma')\) is computed by the product of \(\Na^{\overline G}\), by \cref{st:binary-join-cap}.
+	Since \(1 \in F\), the only terms of \(c\) not killed by \(\set{1}\) are multiples of \((F\setminus\set{1})\sigma'\).
+	The product \(\set{1}(F\setminus\set{1})\sigma'\) is nonzero only if the three faces are pairwise disjoint, and then their union is \(\overline G\) since their sizes add up to \(p\).
+	Hence \(\xi_1(F\ot \sigma')\) vanishes unless \(F \cup \sigma' = \overline G\).
+	In that case \(\rho^{-1} \in \sigma'\), since \(\rho^{-1} \notin F\), so \(1 \in \rho \sigma'\) and \(S = \set{1}\) satisfies \(1 \in S \subseteq F \cap \rho \sigma'\).
 
-	If \(\abs{F} + \abs{C} > p\), then \(\xi_1(F\ot C) = \set{1}\,\xi_1\partial(F\ot C)\).
-	The boundary \(\partial(F\ot C)\) is a signed sum of the elements \((F\setminus\set{t})\ot C\) and \(F\ot(C\setminus\set{t})\), all of degree greater than \(d\), so the induction hypothesis applies to them.
-	By induction, \(\xi_1(F\ot(C\setminus\set{t}))\) is a combination of elements \(\susp^dS\) with \(1 \in S\), which are killed by \(\set{1}\).
-	By induction, \(\xi_1((F\setminus\set{t})\ot C)\) is a combination of elements \(\susp^dS'\) with \(S' \subseteq (F\setminus\set{t}) \cap \rho C\), and vanishes unless \((F\setminus\set{t}) \cup C = \overline G\).
-	If \(\set{1}\susp^dS'\) is nonzero, then it is a multiple of \(\susp^d(S'\cup\set{1})\), and \(F \cup C = \overline G\).
-	As before, this gives \(\rho^{-1} \in C\), so \(1 \in \rho C\), and hence \(1 \in S'\cup\set{1} \subseteq F \cap \rho C\).
+	If \(\abs{F} + \abs{\sigma'} > p\), then \(\xi_1(F\ot \sigma') = \set{1}\,\xi_1\partial(F\ot \sigma')\).
+	The boundary \(\partial(F\ot \sigma')\) is a signed sum of the elements \((F\setminus\set{t})\ot \sigma'\) and \(F\ot(\sigma'\setminus\set{t})\), all of degree greater than \(d\), so the induction hypothesis applies to them.
+	By induction, \(\xi_1(F\ot(\sigma'\setminus\set{t}))\) is a combination of elements \(\susp^dS\) with \(1 \in S\), which are killed by \(\set{1}\).
+	By induction, \(\xi_1((F\setminus\set{t})\ot \sigma')\) is a combination of elements \(\susp^dS'\) with \(S' \subseteq (F\setminus\set{t}) \cap \rho \sigma'\), and vanishes unless \((F\setminus\set{t}) \cup \sigma' = \overline G\).
+	If \(\set{1}\susp^dS'\) is nonzero, then it is a multiple of \(\susp^d(S'\cup\set{1})\), and \(F \cup \sigma' = \overline G\).
+	As before, this gives \(\rho^{-1} \in \sigma'\), so \(1 \in \rho \sigma'\), and hence \(1 \in S'\cup\set{1} \subseteq F \cap \rho \sigma'\).
 \end{proof}
 
 \begin{lemma}\label{st:complementary-insertion}

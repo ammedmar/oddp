@@ -36,6 +36,14 @@ The augmented cosimplicial algebra
 \]
 is the monoidal functor classified by the monoid \(A\).
 
+Multiplication by \(x\) is a map \(h_A \colon A \to A\) of degree \(1\) with \(h_A^2 = 0\), since \(x^2 = 0\), and \(\partial h_A + h_A\partial = \id\), by the Leibniz rule and \(\partial x = 1\).
+For \(n \geq 1\), we also write \(h_A\) for the map
+\begin{equation}\label{eq:cone-contraction}
+	h_A \ot \id^{\ot(n-1)} \colon A^{\ot n} \longrightarrow A^{\ot n}
+\end{equation}
+which is multiplication by \(x \ot 1^{\ot(n-1)}\) in the algebra \(A^{\ot n} = \Na^{\overline n}\).
+It again satisfies \(h_A^2 = 0\) and \(\partial h_A + h_A\partial = \id\), since the Koszul signs in the differential of \(A^{\ot n}\) cancel.
+
 Consider the linear dual \(A^\vee\) with its induced cocommutative coalgebra structure.
 The augmented simplicial coalgebra
 \begin{equation}\label{eq:augmented-predual-coalgebra object}

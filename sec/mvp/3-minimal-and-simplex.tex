@@ -45,24 +45,34 @@ By forgetting the grading we obtain a \(d\)-extension
 \[
 A_{\angles p} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (A^{\ot p})_1 \longleftarrow \dotsb \longleftarrow (A^{\ot p})_d \xleftarrow{\ z\ } \k \longleftarrow 0\bigr)
 \]
-For faces \(A,C\), the product \(AC\) is \(\sgn(A,C)\,(A \cup C)\) if they are disjoint, where \(\sgn(A,C)\) is the sign ordering their concatenated vertex lists, and \(0\) otherwise.
+For faces \(\sigma,\sigma'\), the product \(\sigma\sigma'\) is \(\sgn(\sigma,\sigma')\,(\sigma \cup \sigma')\) if they are disjoint, where \(\sgn(\sigma,\sigma')\) is the sign ordering their concatenated vertex lists, and \(0\) otherwise.
 Let \(z = \partial\overline G\).
 
 \subsection{The \((m!)\)-map}
 
-Let \(h \colon A^{\ot p} \to A^{\ot p}\) be left multiplication by the vertex \(\set{1}\).
-Since \(\partial\set{1} = 1\), the Leibniz rule gives \(\partial h + h\partial = \id\) on \(A^{\ot p}\).
-On \((A_{\angles p})_\rR\), the map \(h\) is a contraction in the sense of \cref{ss:recursive-constructions} whose projection is \(c \mapsto \epsilon(c)\set{1}\) in degree \(0\) and vanishes elsewhere.
+Recall from \cref{eq:cone-contraction} the map
+\[
+h_A = h_A \ot \id^{\ot(p-1)} \colon A^{\ot p} \longrightarrow A^{\ot p}
+\]
+In the notation above, it is multiplication by the vertex \(\set{1}\).
 
 Define the augmented comparison
 \[
 \gamma \colon (W_{\angles d})_\rR \longrightarrow (A_{\angles p})_\rR
 \]
-below degree \(d\) by \cref{st:recursion}, applied to the subcomplex of \((W_{\angles d})_\rR\) in degrees less than \(d\), the basis \(\set{e_i}\), and \(\theta_0(e_0) = \set{1}\).
-The hypothesis holds since \(p_h(\set{\rho} - \set{1}) = 0\).
+below degree \(d\) by \cref{st:recursion} with \(n = d - 1\) and the following data:
+\begin{itemize}
+	\item \(C\) and \(D\) are the parts of \((W_{\angles d})_\rR\) and \((A_{\angles p})_\rR\) in degrees at most \(d - 1\), and \(D\) has the contraction \(h_A\), set to zero in degree \(d - 1\);
+	\item the basis of \(C_{>0}\) is \(\set{e_1,\dots,e_{d-1}}\);
+	\item \(\theta_0 \colon C_0 = R\set{e_0} \to D_0\) is given by \(\theta_0(e_0) = \set{1}\).
+\end{itemize}
+The hypotheses of \cref{st:recursion} hold.
+Each \(C_q = R\set{e_q}\) is free.
+The truncated \(h_A\) is still a contraction, and its projection is \(c \mapsto \epsilon(c)\set{1}\) in degree \(0\) and vanishes in degrees \(1,\dots,d-2\).
+Finally, \(p_{h_A}\theta_0\partial(e_1) = p_{h_A}(\set{\rho} - \set{1}) = 0\).
 Thus
 \[
-\gamma(e_0) = \set{1}, \qquad \gamma(e_i) = h\gamma(\partial e_i) \quad (1 \leq i < d)
+\gamma(e_0) = \set{1}, \qquad \gamma(e_i) = h_A\gamma(\partial e_i) \quad (1 \leq i < d)
 \]
 Its terminal component is multiplication by \(a_\gamma\), determined by
 \begin{equation}\label{eq:factorial-terminal-scalar}
@@ -72,39 +82,31 @@ The initial component is \(\id_\k\).
 
 \begin{lemma}\label{st:factorial-comparison}
 	The map \(\gamma\) is an augmented chain map with \(a_\gamma = m!\).
-	For indices less than \(d\), its free components are
-	\[
-	\gamma(e_{2q}) = q!\sum_{t \in \mathcal S_q}\set{1}B(t), \qquad \gamma(e_{2q + 1}) = q!\sum_{t \in \mathcal S'_q}\set{1,\rho}B(t)
-	\]
-	where \(B(()) = \varnothing\) and
-	\[
-	B(t_1,\dots,t_q) = \set{\rho^{t_1},\rho^{t_1 + 1},\dots,\rho^{t_q},\rho^{t_q + 1}}
-	\]
-	with
-	\[
-	\mathcal S_q = \set{(t_1,\dots,t_q) \mid 1 \leq t_1,\ t_j + 2 \leq t_{j + 1},\ t_q \leq d - 1}, \qquad \mathcal S'_q = \set{t \in \mathcal S_q \mid t_1 \geq 2}
-	\]
-	and \(\mathcal S_0 = \mathcal S'_0 = \set{()}\).
 \end{lemma}
 
 \begin{proof}
-	By \cref{st:recursion}, \(\gamma\) is a chain map below degree \(d\).
-	For the formulas, the case \(q = 0\) is \(\gamma(e_0) = \set{1}\) and \(\gamma(e_1) = \set{1,\rho}\).
-	Applying \(T\) to the even formula and then coning kills the terms containing \(1\); shifting the remaining exponents gives the odd formula.
-	Applying \(N\) to the odd formula sums the cyclic translates of its pairs of consecutive vertices.
-	After coning, each configuration of \(q + 1\) disjoint pairs avoiding \(1\) occurs \(q + 1\) times, according to which pair is the translate of \(\set{1,\rho}\).
-	Permuting pairs introduces no sign, giving the coefficient \((q + 1)!\).
-	The same induction in degree \(d\) gives
+	By \cref{st:recursion}, \(\gamma\) is a chain map below degree \(d\), and \cref{eq:factorial-terminal-scalar} makes it a chain map in degree \(d\).
+	For \(t = (t_1,\dots,t_q)\), let \(B(t) = \set{\rho^{t_1},\rho^{t_1 + 1},\dots,\rho^{t_q},\rho^{t_q + 1}}\), a union of \(q\) pairs of consecutive vertices, with \(B(()) = \varnothing\).
+	Induction on \(q\) gives, for indices less than \(d\),
 	\[
-	h\bigl(N\gamma(e_{d - 1})\bigr) = m!\,\overline G
+	\gamma(e_{2q}) = q!\sum_t\set{1}B(t), \qquad \gamma(e_{2q + 1}) = q!\sum_{t,\ t_1 \geq 2}\set{1,\rho}B(t)
+	\]
+	where \(t\) runs over the sequences with \(1 \leq t_1\), \(t_j + 2 \leq t_{j+1}\) and \(t_q \leq d - 1\).
+	Indeed, applying \(T\) to the even formula and multiplying by \(\set{1}\) kills the terms containing \(1\), and shifting the remaining exponents gives the odd formula.
+	Applying \(N\) to the odd formula sums the cyclic translates of its pairs of consecutive vertices.
+	After multiplying by \(\set{1}\), each configuration of \(q + 1\) disjoint pairs avoiding \(1\) occurs \(q + 1\) times, according to which pair is the translate of \(\set{1,\rho}\).
+	Permuting pairs introduces no sign, giving the coefficient \((q + 1)!\).
+	The same computation in degree \(d\) gives
+	\[
+	h_A\bigl(N\gamma(e_{d - 1})\bigr) = m!\,\overline G
 	\]
 	since the only configuration of \(m\) pairs is indexed by \((1,3,\dots,d - 1)\).
-	Taking boundaries proves \cref{eq:factorial-terminal-scalar} with \(a_\gamma = m!\).
+	Since \(h_A(z) = \set{1}\partial\overline G = \overline G\), this proves \(a_\gamma = m!\).
 \end{proof}
 
-By \cref{eq:extension-terminal-scalar}, the simplex extension represents
+Therefore, the simplex extension represents the class
 \begin{equation}\label{eq:simplex-extension-class}
-	[A_{\angles p}] = (m!)^{-1}y^m
+	[A_{\angles p}] = (m!)^{-1}y^m \in \Ext_R^d(\k,\k)
 \end{equation}
 
 \subsection{The \((m!)^{-1}\)-map}

@@ -11,22 +11,21 @@ E = \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } E_0 \longleftarrow \dots 
 and whose morphisms \(\phi \colon E \to E'\) are commutative diagrams of \(R\)-module maps restricting to the identity at both endpoints
 \[
 \begin{tikzcd}
-	0 & \k \arrow[l] \arrow[d, equal] & E_0 \arrow[l, "\epsilon_E"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta_E"'] \arrow[d, equal] & 0\phantom{.} \arrow[l] \\
-	0 & \k \arrow[l] & E'_0 \arrow[l, "\epsilon_{E'}"'] & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta_{E'}"'] & 0. \arrow[l]
+	0 & \k \arrow[l] \arrow[d, equal] & E_0 \arrow[l, "\epsilon"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta"'] \arrow[d, equal] & 0\phantom{.} \arrow[l] \\
+	0 & \k \arrow[l] & E'_0 \arrow[l, "\epsilon'"'] & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta'"'] & 0. \arrow[l]
 \end{tikzcd}
 \]
-\anibal{Remove subscripts of co/aug maps}
 Define the category of extensions by
 \[
 \mathcal{E}_R(\k) \defeq \coprod_{n \geq 0} \mathcal{E}_R^n(\k)
 \]
-where \(\mathcal{E}_R^0(\k) \defeq \operatorname{End}_R(\k)\) as a discrete category.
+where \(\mathcal{E}_R^0(\k)\) is the discrete category whose objects are the elements of \(\operatorname{End}_R(\k) \cong \k\) and whose only morphisms are identities, so that its set of connected components is \(\Ext_R^0(\k,\k)\).
 
 \subsection{\(\Ext\) groups}
 
 The set of connected components of \(\mathcal E_R^n(\k)\) is canonically identified with the underlying set of
 \[
-\Ext_R^n(\k, \k) \cong \rH^n(G; \k)
+\Ext_R^n(\k, \k) \cong \rH^n(G; \k).
 \]
 
 \subsection{Realization functors}
