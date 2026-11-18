@@ -8,9 +8,8 @@ Labels are cited instead of numbers.
 The descent to normalized cochains of simplicial sets reduces to a local identity (L) for $\xi_1$, stated in §3.
 (L) is proved for $p=3,5$ and every choice of representatives (§4).
 For $p\ge7$ it depends on the choice in `eq:representatives`: for $p=7$ it fails for 1024 of the 9216 admissible choices, and for these the descent itself fails, also after $\phi$ (§5).
-For the lexicographically minimal representatives every term of (L) vanishes for $p\le13$, by computer.
-This is reduced to a statement about chains of leading vertices, which is proved only in the first cases (§6).
-So Theorem 15 gives operations on normalized cochains of simplicial sets only under a hypothesis on the representatives.
+It is proved for every odd $p$ when each representative has the vertex $1$ at the start of one of its longest runs, for example for the lexicographically minimal representatives; then every term of (L) vanishes (§6).
+So, with this choice of representatives, Theorem 15 gives operations on normalized cochains of simplicial sets, with formulas of surjection type.
 
 ## 1. What has to be shown
 
@@ -24,7 +23,7 @@ So the question is whether the map $\Nat^{\mathrm c}(p)\to\widehat W^\vee$ of `e
 
 A sufficient, termwise, condition is that it vanishes on every basis element $a_0\ot\dots\ot a_n$, $a_i=S_i$, with $S_j\cup S_{j+1}=\overline G$ for some $j$.
 Dually this says that every term $\sigma_1\ot\dots\ot\sigma_p$ of the operation on $\Delta^n$ has each edge $\{j,j+1\}$ inside some $\sigma_k$, which is the property of the surjection operad.
-§5 shows that this stronger condition depends on the choice of representatives, and that for $p\ge7$ so does the descent itself.
+§5 shows that this stronger condition depends on the choice of representatives, and that for $p\ge7$ so does the descent itself; §6 proves it for the longest-run representatives.
 
 **The augmented setting does not change the picture.**
 By `aug_vs_non_aug.md`, the ordinary predual is the subcomplex of the augmented one spanned by the tensors with $S_0\cap\dots\cap S_n=\varnothing$, the ordinary map is the restriction of the augmented one, and $L^p$ is a simplicial subobject of $j^*L^p_a$.
@@ -155,19 +154,19 @@ In particular the representative $\{0,2,4\}$ never fails.
 For three of the four combinations, $c_r$ vanishes on every basis tuple with an adjacent pair $S_j\cup S_{j+1}=\overline G$ ($n\le3$, `check2.py`), so in this range the operations have the surjection-like property of §1.
 For $\{0,3\},\{0,2,3\}$ it fails at $n=3$, e.g. on $\varnothing\ot\{0,1,3\}\ot\{0,2,3,4\}\ot\{0,2,3\}$, while the signed sums vanish by (f).
 
-## 6. Lexicographically minimal representatives
+## 6. Longest-run representatives
 
-Choose on each orbit the lexicographically smallest representative satisfying `eq:representatives`, as a sorted tuple of exponents.
-Equivalently, the leading vertex of a face is the one from which its cyclic indicator word is lexicographically largest.
-For $p=5$ this is $\{0,2\},\{0,1,3\}$, and for $p=7$ it contains $\{0,2,4\},\{0,1,3,5\}$.
+A *run* of a nonempty proper face is a maximal cyclic interval of exponents contained in it.
+Choose the representatives so that the vertex $1$ is the first vertex of a run of $F$ of maximal length; every such $F$ satisfies `eq:representatives`.
+Equivalently, the leading vertex $\ell(\sigma)$ of every face is the first vertex of one of its longest runs.
+Ties between longest runs are broken arbitrarily, but $\ell$ is a function of the face.
+The lexicographically smallest representative of each orbit (as a sorted tuple of exponents) is one such choice; for $p=5$ it is $\{0,2\},\{0,1,3\}$, and for $p=7$ it contains $\{0,2,4\},\{0,1,3,5\}$.
 
-With this choice every term of (L) vanishes, on all pairs $(S,y)$ with $1\in S$ and $S\cup\rho^{-1}y=\overline G$, for $p=5,7,11,13$ (`rules.py`; 8, 194, 39136 and 454564 pairs).
-By §3 this gives the descent and the surjection-like property of §1 for these primes.
-The lexicographically largest choice fails: termwise for $p=5,7$, and (L) itself for $p=11$, on 611 pairs.
-Two random choices for $p=11$ fail on 3586 and 3119 pairs.
+> **Theorem.** For longest-run representatives and every odd $p$, every term of (L) vanishes.
+> Hence the map of `eq:predual-complete-comparison` descends to normalized cochains of simplicial sets, and it vanishes on every basis element $a_0\ot\dots\ot a_n$ with $S_j\cup S_{j+1}=\overline G$ for some $j$ (the surjection-like property of §1).
 
-The rest of this section reduces the vanishing to a statement about chains of sets, with no signs or coefficients, and records what is proved about it.
-The statement itself is **open**.
+The proof occupies (a) to (c).
+Since the vanishing is termwise, it uses from §2 only which pairs of columns occur in a degenerate element, namely $S'\cap S''=S_j$ and $S'\cup S''=\overline G$, and not the signs.
 
 **(a) Chain formula for $\xi_1$ above degree $d$** (any representatives).
 Write $\ell(\sigma)$ for the leading vertex of a nonempty proper face $\sigma$: $\sigma=\rho^jF$ with $F$ a representative and $\ell(\sigma)=\rho^j$.
@@ -187,7 +186,7 @@ A *chain* is a sequence $\sigma_0\supset\sigma_1\supset\dots\supset\sigma_j$ rem
 The recursive form with its signs was checked against `xi.py` (`chain_formula.py`, $p=5,7$, three rules).
 
 **(b) Reduction.**
-Let $S'\cup S''=\overline G$ and $W=\overline G\setminus S'\subseteq S''$.
+Let $S'\cup S''=\overline G$ and $W=\overline G\setminus S'\subseteq S''$; in (L), $W\neq\varnothing$ because $S'$ is proper.
 By (a) and §4(c), a nonzero term $\xi\bigl(S'\ot\rho^{-1}\xi(S''\ot\rho^{-1}y)\bigr)$ requires
 
 1. a chain from $S''$ with distinct leads, with set of leads $Q$;
@@ -196,37 +195,68 @@ By (a) and §4(c), a nonzero term $\xi\bigl(S'\ot\rho^{-1}\xi(S''\ot\rho^{-1}y)\
 
 Neither $y$ nor the coefficients enter.
 
-> **Chain statement.** For the lexicographically minimal representatives there are no $S''$, $W\neq\varnothing$ and chains as in 1 to 3.
+> **Chain statement.** For longest-run representatives there are no $S''$, $W\neq\varnothing$ and chains as in 1 to 3.
 
-It implies that every term of (L) vanishes, for every $p$.
-It was verified for $p=5,7,11$ (`chains.py`: 3, 64 and 11049 configurations satisfying 1, 2 and $W\not\subseteq Q$, none satisfying 3); for the lexicographically largest choice there are 2 and 26 configurations satisfying 1 to 3 for $p=5,7$.
+It implies the Theorem, by §3 and §4(b).
 
-**(c) Two lemmas for the lexicographically minimal choice.**
-Let $w_X(v)$ be the cyclic indicator word of $X$ read from $v$, so that $\ell(X)$ is the $v$ maximizing $w_X(v)$; the rotations are distinct since $p$ is prime.
-Let $\ell=\ell(X)$, $t\in X$, and $\ell'=\ell(X\setminus\{t\})\neq\ell$.
+**(c) Proof of the chain statement.**
+Pass to complements.
+For a nonempty proper subset $D$ of $\Z/p$ and $c\in D$, the *arc* $\alpha_D(c)$ is the set of elements strictly between $c$ and the next element of $D$ in the cyclic order.
+The nonempty arcs of $D$ are the runs of $\overline G\setminus D$.
+Let $A(D)$ be the largest size of an arc of $D$, and $\mu(D)=\rho^{-1}\ell(\overline G\setminus D)$, the *mark* of $D$.
+The hypothesis on the representatives is that $\mu(D)\in D$ and $|\alpha_D(\mu(D))|=A(D)$.
+Adding to $D$ an element $x$ of the arc of $c$ replaces this arc by the arcs of $c$ and of $x$, both strictly smaller, and leaves the other arcs unchanged.
 
-- *Forward jump.* $t$ lies in the cyclic interval $[\ell,\ell')$, and $w_X(\ell)$ and $w_X(\ell')$ agree in their first $t-\ell$ entries.
-Indeed, let $a=t-\ell$ and $b=t-\ell'$ be the positions of $t$ in the two words, and $k$ the first position where they differ; for $a=0$ there is nothing to prove.
-If $a>k$, the word from $\ell$ is unchanged up to $k$ and still wins.
-If $b<a\le k$, the word from $\ell'$ drops at $b$, where the words agreed, and loses.
-So $a\le k$ and $b>a$, which is $t\in[\ell,\ell')$.
-- *Initial segment.* If moreover $t'\in X\cap[\ell,t)$, then $\ell(X\setminus\{t'\})\neq\ell$.
-Indeed $t'-\ell<a\le k$ and $t'$ is reached from $\ell'$ only after $\ell$, so in $X\setminus\{t'\}$ the word from $\ell'$ is unchanged at position $t'-\ell$, where the word from $\ell$ drops.
+A chain with distinct leads is a sequence $D_0\subset D_1\subset\dots\subset D_j$ with $D_i=D_{i-1}\cup\{x_i\}$ whose marks $n_t=\mu(D_t)$ are pairwise distinct.
+Step $i$ is *regular* if $x_i$ lies in the arc of $n_{i-1}$ in $D_{i-1}$.
+Let $\alpha=A(D_j)$ and let $\Theta$ be the first $t$ with $A(D_t)=\alpha$; $A(D_t)$ is nonincreasing.
+For $t\le\Theta$ call $d\in D_t$ *terminal* if the next element of $D_t$ after $d$ lies in $D_0$.
 
-So the vertices whose removal changes the lead form an initial segment of $X$ read from its lead, and each change of lead repeats the initial pattern of $X$ further on.
-The leads of a chain with distinct leads need not stay in cyclic order: such a chain can wind around $\overline G$ more than once, already for $p=7$.
+- *Lemma 1.* If step $i$ is not regular, then $A(D_t)=A(D_{i-1})$ for all $t\ge i-1$. In particular steps $1,\dots,\Theta$ are regular.
+Indeed, we show that for $t\ge i$ the set $D_t$ has an arc with $A(D_{i-1})$ elements which is the arc of an earlier mark $n_u$, $u<t$.
+For $t=i$ this is the arc of $n_{i-1}$, which was not cut.
+If it holds for $t$, then $A(D_t)=A(D_{i-1})$; if $x_{t+1}$ is not in that arc, the arc survives, and if it is, then step $t+1$ is not regular, because $n_t\neq n_u$, so the arc of $n_t$ survives and has $A(D_t)$ elements.
+- *Lemma 2.* For $t\le\Theta$: $n_t$ is terminal in $D_t$; the elements of $D_t$ that are not terminal are $n_0,\dots,n_{t-1}$; and for $u<t$ the arc of $n_u$ in $D_t$ is the interval from $n_u$ to $x_{u+1}$.
+Indeed, in $D_0$ every element is terminal. If the claim holds for $t<\Theta$, then $x_{t+1}$ lies in the arc of the terminal element $n_t$, so in $D_{t+1}$ the element $x_{t+1}$ is terminal, $n_t$ is not and has arc ending at $x_{t+1}$, and nothing else changes; and $n_{t+1}$ is none of $n_0,\dots,n_t$.
+- *Lemma 3.* For $t\ge\Theta$: $n_t$ is a terminal element of $D_\Theta$, and its arc in $D_t$ is its arc in $D_\Theta$, with $\alpha$ elements. In particular $N=\{n_0,\dots,n_j\}\subseteq D_\Theta$.
+Indeed, if $n_t=x_i$ with $\Theta<i\le t$, its arc is a proper part of an arc of $D_{i-1}$, so it has fewer than $\alpha$ elements. So $n_t\in D_\Theta$; its arc in $D_\Theta$ contains its arc in $D_t$ and has at most $\alpha$ elements, so they agree. By Lemma 2 it is terminal, being none of $n_0,\dots,n_{\Theta-1}$.
 
-**(d) What is proved of the chain statement.**
+Now suppose that 1 to 3 hold.
+Let $D_0=\overline G\setminus S''\subset\dots\subset D_j$ be the chain of 1, so that $N=\rho^{-1}Q$, and $W\subseteq N\setminus D_0$ by 2.
+The chain of 3 is $C_0=W\subset\dots\subset C_k=N$, with pairwise distinct marks $m_s=\mu(C_s)$.
+Put $a=A(N)$ and $z=m_k=\mu(N)$.
 
-- If the first vertex removed from $S'$ lies in $S''$, the remaining chain starts at a smaller $S'$ with $S'\cup S''=\overline G$. So in a minimal counterexample the first vertex removed is some $v\notin S''$, and then $\rho v\in Q$ is the first vertex of a run of $S''$.
-- One lead: $Q=\{\ell(S'')\}$ and $\rho^{-1}\ell(S'')\notin S''$, so $W=\varnothing$; this is §4(b).
-- Two leads: $Q=\{\ell_0,x\}$ with $x=\ell(S''\setminus\{t\})$. Then $W=\{\rho^{-1}x\}$ and $t=\rho^{-1}x$. Writing $x=\rho^m\ell_0$, the chain from $\overline G\setminus W$ has leads $x$ and then, to be distinct, $\ell_0$, which requires $m>p/2$. On the other side $\rho^{-1}x$ and $x$ lie in one run of $S''$; for $x$ to lead $S''\setminus\{\rho^{-1}x\}$ this must be the leading run, of length $r$, and its piece from $x$ must be at least as long as the piece before, so $2m\le r+1\le p$. Contradiction.
+*Step 1: the element of $N$ after $z$ is some $w\in W$, and the arc of $z$ in $N$ has $a$ elements.*
+Apply Lemmas 2 and 3 to the chain $C_0\subset\dots\subset C_k$, with $\vartheta$ in the role of $\Theta$: $z$ is terminal in $C_\vartheta$, that is, followed by an element of $C_0=W$, and its arc in $C_k$ is its arc in $C_\vartheta$.
 
-**(e) Where the difficulty is.**
-Call $q\in Q$ *old* if $\rho^{-1}q\notin S''$ and *new* otherwise, so that condition 2 says that $\rho W$ consists of new vertices.
-For a set $P_0\subseteq Q$ replacing $\rho W$, chains as in 3 never exist when $P_0$ is new ($p=7,11$: 261 and 24476 cases), but they do exist in 244 of the 441 cases where $P_0$ contains an old vertex ($p=7$, `chain_starts.py`).
-So a proof must use that every vertex of $W$ was removed along the chain of $S''$.
-The squares $X\supset X\setminus\{u\},X\setminus\{v\}\supset X\setminus\{u,v\}$ do not allow to exchange two removals in general, so the induction of (d) does not close by itself.
+*Step 2: $z=n_u$ for some $u<\Theta$, and $a\le\alpha$.*
+By Lemma 3, $w\in N\subseteq D_\Theta$, and $w\notin D_0$, so $\Theta\ge1$ and $w=x_{u+1}$ with $u<\Theta$.
+By Lemma 2 the arc of $n_u$ in $D_\Theta$ ends at $w$.
+Since $n_u\in N\subseteq D_\Theta$, it is the element of $N$ before $w$, so $z=n_u$, and $a=|\alpha_{D_\Theta}(n_u)|\le A(D_\Theta)=\alpha$.
+
+*Step 3: $N=D_\Theta$.*
+The elements of $D_\Theta$ that are not terminal are in $N$.
+Let $c\in D_0$, let $e$ be the next element of $D_0$, and let $d$ be the terminal element of $D_\Theta$ between them, that is, the last element of $D_\Theta$ in $[c,e)$.
+Suppose that $N$ meets $[c,e)$ and let $n$ be its last element there, so that the arc of $n$ in $N$ contains the interval from $n$ to $e$.
+If $n\neq d$, then $n=n_u$ with $u<\Theta$, and by Lemma 2 this interval is the arc of $n_u$ in $D_u$, with $A(D_u)>\alpha$ elements; this contradicts $a\le\alpha$.
+So $d=n\in N$, and by Lemma 3 the interval from $d$ to $e$ has $\alpha$ elements.
+Then $\alpha\le a\le\alpha$, which forces the arc of $d$ in $N$ to end at $e$, so $e\in N$.
+Thus if $N$ meets $[c,e)$, then $d\in N$ and $N$ meets the next such interval.
+Going around the circle, every terminal element of $D_\Theta$ is in $N$.
+
+*Step 4.*
+By Lemma 2, $\mu(D_\Theta)=n_\Theta$ differs from $n_u=z=\mu(N)$.
+This contradicts $N=D_\Theta$.
+
+So the set $\overline G\setminus\rho^{-1}Q$ ending the chain of 3 is the set $X_\Theta$ of the chain of 1, where the longest run first reaches its final length, and the two chains would need different leading vertices for it.
+
+**(d) Remarks.**
+
+- The proof uses only that $\ell(\sigma)$ starts a longest run and that it is a function of $\sigma$; equivariance and the oddness of $p$ are not used in (c).
+- That $\ell$ is a function is essential. If at every step any first vertex of a longest run is allowed, configurations 1 to 3 exist (4, 88 and 74154 for $p=5,7,11$), and in each of them the last set of the outer chain is $X_\Theta$ with a different lead (`longest_run.py`). For example, for $p=11$, $S''=\overline G\setminus\{10\}$ and $W=\{2,6\}$: the inner leads are $0,3,7$, the outer ones $7$ and then $3$, on the set $\{0,1,3,4,5,7,8,9\}$, which has the two longest runs $\{3,4,5\}$ and $\{7,8,9\}$.
+- Checks. The chain statement for a longest-run rule with random ties: `chains.py`, $p=7,11$. Every term of (L), computed with $\xi_1$ itself, vanishes on all pairs $(S,y)$ with $1\in S$ and $S\cup\rho^{-1}y=\overline G$: for the lexicographically minimal choice, $p=5,7,11,13$ (8, 194, 39136 and 454564 pairs), and for longest-run choices with random ties, $p=5,7,11$ (`rules.py`).
+- Other rules. The condition is not necessary for (L), which holds for 8192 of the 9216 choices for $p=7$ (§5). The lexicographically largest choice fails: termwise for $p=5,7$, and (L) itself for $p=11$, on 611 pairs. Two random choices for $p=11$ fail on 3586 and 3119 pairs.
+- For the paper: `eq:representatives` would be strengthened to "$F\supseteq\{1,\rho,\dots,\rho^{L-1}\}$, $\rho^{-1}\notin F$, where $L$ is the length of the longest run of $F$".
 
 ## 7. Computer checks
 
@@ -240,9 +270,10 @@ The seeds are those of `Model` in `xi.py`.
 | chain identity of §4(d) | `theta_chain.py` | $p=3$; $p=5$, seeds 0 to 3; $p=7$, seeds 0, 1, 10, 11 | holds |
 | one degenerate generator, original coordinates, with $\phi$ | `counterexample.py` | $p=7$, $n=3$, seeds 0, 1, 10, 11 | vanishes for 0, 1; nonzero for 10, 11 |
 | chain formula of §6(a) | `chain_formula.py` | $p=5,7$; lexmin, lexmax, one random | holds |
-| chain statement of §6(b) | `chains.py` | lexmin: $p=5,7,11$; lexmax: $p=5,7$ | lexmin: holds; lexmax: fails |
-| starting sets admitting a chain, §6(e) | `chain_starts.py` | lexmin, $p=7,11$ | none when all vertices are new |
-| (L) and its terms for a rule | `rules.py` | lexmin: $p=5,7,11,13$; lexmax: $p=5,7,11$ | lexmin: all terms vanish; lexmax: (L) fails for $p=11$ |
+| chain statement of §6(b) | `chains.py` | lexmin: $p=5,7,11$; longest run, random ties: $p=7,11$; lexmax: $p=5,7$ | holds for lexmin and longest run; lexmax: fails |
+| proof of §6(c): all configurations when ties are free | `longest_run.py` | $p=5,7,11$ | the last outer set is always $X_\Theta$, with a different lead |
+| (L) and its terms for a rule | `rules.py` | lexmin: $p=5,7,11,13$; longest run, random ties: $p=5,7,11$; lexmax: $p=5,7,11$ | lexmin and longest run: all terms vanish; lexmax: (L) fails for $p=11$ |
+| starting sets admitting a chain (an earlier attempt, lexmin only) | `chain_starts.py` | $p=7,11$ | none when all vertices are new |
 | full signed test: $\phi^{\circ r}c_r\kappa$ on the images of all $L^p(s^j)$ | `degen.py` | $p=3$, $n\le4$, two choices; $p=5$, $n\le3$, the choice failing termwise, two choices for $\phi$ | vanishes |
 | same at the level of $c_r$, and of the partial nest from column $j$ | `degen2.py` | $p=3$, $n\le3$; $p=5$, $n\le3$ | vanishes |
 | control: same as previous row with all signs $+$ | `degen2.py` | $p=5$, $n=3$ | nonzero on 16 generators, so the test detects signs |
@@ -259,4 +290,4 @@ This is unverified.
 
 The inclusion $\Hom_{\simplex}(\N,\N^{\ot p})\subseteq\Hom_{\simplex_{\mathrm{inj}}}(\N,\N^{\ot p})$ is the inclusion of the normalized product totalization of a cosimplicial chain complex into the unnormalized one.
 The Dold–Kan retraction and homotopy are natural, hence $G$-equivariant, so composing with the retraction always gives an operation on normalized cochains homotopic to the given one.
-This loses the explicit formulas, so it is only a fallback for the choices of representatives for which (L) fails or is not proved.
+This loses the explicit formulas, so it is only a fallback for the choices of representatives for which (L) fails or is not proved; it is not needed for the longest-run representatives of §6.

@@ -1,4 +1,4 @@
-"""(L), with termwise count, on all pairs (S,y) with 0 in S where a nonzero term is possible; rule = lexmin | lexmax | any other string (random seed). Usage: rules.py p rule [timeout seconds]."""
+"""(L), with termwise count, on all pairs (S,y) with 0 in S where a nonzero term is possible; rule = lexmin | lexmax | lr<seed> (a random representative in which the vertex 0 starts a longest run) | any other string (random seed). Usage: rules.py p rule [timeout seconds]."""
 import sys, itertools, random, signal, time
 sys.setrecursionlimit(100000)
 from xi import Model
@@ -15,7 +15,13 @@ def orbits():
             seen.add(key); out.append(sorted(o for o in orb if 0 in o and p-1 not in o))
     return out
 rng=random.Random(rule)
-pick={"lexmin":lambda c:c[0],"lexmax":lambda c:c[-1]}.get(rule,lambda c:rng.choice(c))
+def runlen(F,v):
+    r=0
+    while (v+r)%p in F: r+=1
+    return r
+def longrun(c):
+    return rng.choice([F for F in c if runlen(F,0)==max(runlen(F,v) for v in F)])
+pick={"lexmin":lambda c:c[0],"lexmax":lambda c:c[-1]}.get(rule,longrun if rule.startswith("lr") else (lambda c:rng.choice(c)))
 M=Model.__new__(Model); M.p=p; M.d=d; M.P=p; M.full=G; M.rep_of={}; M.xi_cache={}
 for c in orbits():
     Fr=pick(c)

@@ -11,8 +11,9 @@ Questions 1 and 2 have been explored, in `aug_vs_non_aug.md` and `degeneracies.m
 2. **Degeneracies.** Is either construction, old or new, compatible with degeneracies, so that it descends to normalized cochains of simplicial sets? Neither paper proves it; for the new one this means extending $\simplex_{\mathrm{inj}}$ to $\simplex$ (Dold–Kan normalizations, §2.2.3).
 	*Status* (`degeneracies.md`, scripts in `degeneracies/`): for the new construction the descent reduces to a local identity (L) for $\xi_1$, which is proved for $p=3,5$ and every choice of representatives.
 	For $p\ge7$ the answer depends on the representatives: for $p=7$, (L) and the descent itself fail for 1024 of the 9216 admissible choices.
-	For the lexicographically minimal representatives every term of (L) vanishes for $p\le13$ (computer); proving this for all $p$ is open, and would also give the surjection-like form of the formulas.
-	A Dold–Kan retraction gives a fallback without explicit formulas.
+	For every odd $p$, (L) is proved, with every term vanishing, when each representative has the vertex $1$ at the start of one of its longest runs (for example the lexicographically minimal representatives); this gives the descent and the surjection-like form of the formulas.
+	The paper would need this condition added to `eq:representatives`.
+	A Dold–Kan retraction gives a fallback, without explicit formulas, for other choices.
 	The old construction is not checked separately.
 3. **Coefficients.** Does the construction work over $\Z[1/m!]$, or integrally after the rescaling $\phi^{\circ r}$? This requires the recursion lemma over $\Z[G]$ and a replacement for the Ext argument fixing the terminal scalar of $\phi$.
 4. **The even prime.** Write an appendix for $p=2$, presumably starting from $W_{\langle 1\rangle}$, and compare with fast Sq as in old §8.3.

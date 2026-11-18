@@ -1,7 +1,7 @@
 """Chains of leads (degeneracies.md, section 6).  Stage A: chains sigma = s_0 > s_1 > ... > s_j with distinct
    leads, giving Q, and W nonempty with W in sigma, rho W in Q, W not in Q.  Stage B: chains with distinct leads from
    the complement of W, removing the elements of rho^{-1}Q not in W.  A nonzero term of (L) needs a stage B survivor.
-   Usage: chains.py p rule   (rule = lexmin | lexmax | any string as random seed)."""
+   Usage: chains.py p rule   (rule = lexmin | lexmax | lr<seed>, longest run with random ties | any other string as random seed)."""
 import sys, itertools, random, collections
 sys.setrecursionlimit(100000)
 p=int(sys.argv[1]); rule=sys.argv[2]; G=frozenset(range(p))
@@ -13,6 +13,8 @@ def lead(s):
     starts=[v for v in s if (v-1)%p not in s]
     if rule=="lexmin": l=max(starts,key=lambda v:word(s,v))
     elif rule=="lexmax": l=min(starts,key=lambda v:word(s,v))
+    elif rule.startswith("lr"):
+        rl=lambda v:word(s,v).index(0); m=max(map(rl,starts)); l=rng.choice(sorted(v for v in starts if rl(v)==m))
     else:
         l=rng.choice(sorted(starts))
     for t in range(p): cache[frozenset((x+t)%p for x in s)]=(l+t)%p
