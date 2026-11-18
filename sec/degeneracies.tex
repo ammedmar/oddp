@@ -5,6 +5,7 @@
 The operations of \cref{st:predual-complete-comparison} are natural with respect to injections only.
 In this appendix we show that, for a suitable choice of the representatives in \eqref{eq:representatives}, they are also natural with respect to degeneracies, so that they act on the normalized cochains of simplicial sets.
 We keep the notation of \cref{st:predual-complete-comparison}: \(\k = \mathbb F_p\) with \(p\) odd, \(G = \angles{\rho}\) and \(d = p - 1\).
+\claude{About this appendix. It is self-contained and the body of the paper is unchanged: the condition on the representatives is stated here, in \eqref{eq:longest-run-representatives}, and the notes below say what I would change in the body. The source is \texttt{notes/degeneracies.md}, Section 6, and the scripts are in \texttt{notes/degeneracies/}. The appendix proves only what is needed for longest-run representatives; the partial results valid for every choice (the chain identity for the left side of (L) and the cases \(p = 3, 5\)) are in Section 4 of the note and are not reproduced.}
 
 \subsection{Statement}
 
@@ -13,8 +14,14 @@ Its \defn{first vertex} is \(v\) and its \defn{length} is \(l\).
 The runs of \(\sigma\) partition it.
 
 \begin{definition}\label{d:longest-run}
-	The representatives in \eqref{eq:representatives} are \defn{longest-run representatives} if, for each of them, \(1\) is the first vertex of a run of maximal length.
+	The representatives in \eqref{eq:representatives} are \defn{longest-run representatives} if, for each of them, \(1\) is the first vertex of a run of maximal length, that is,
+	\begin{equation}\label{eq:longest-run-representatives}
+		\set{1, \rho, \dots, \rho^{L - 1}} \subseteq F, \qquad \rho^{-1} \notin F,
+	\end{equation}
+	where \(L\) is the largest length of a run of \(F\).
 \end{definition}
+
+\claude{Change to Section 5.1. I would replace \eqref{eq:representatives} by \eqref{eq:longest-run-representatives}, moving the definition of runs there, and add to \cref{st:twist-straightening} that the condition on the longest run is used only in this appendix. Nothing else in Sections 5 and 6 changes, since \eqref{eq:longest-run-representatives} implies \eqref{eq:representatives}. The representatives for \(\phi\) in Section 4 are unrelated and need no condition. The README sentence ``the straightening is the choice of representatives'' would be updated.}
 
 Every orbit contains such a face, obtained by rotating the first vertex of a longest run to \(1\), and any such face satisfies \eqref{eq:representatives}.
 When an orbit contains several, any of them may be chosen.
@@ -34,6 +41,8 @@ An element of the summand \(\susp^n L^p_{[n]}\) of \eqref{eq:transposed-predual-
 	More precisely, in the coordinates of \eqref{eq:predual-frobenius-columns}, the map \(c_{n + 1}\kappa_n\) vanishes on every basis element \(a_0 \ot \dots \ot a_n\) with \(S_j \cup S_{j + 1} = \overline G\) for some \(0 \leq j < n\).
 \end{theorem}
 
+\claude{Changes to the statements in the body. (1) \cref{st:predual-complete-comparison}: add ``For the representatives \eqref{eq:longest-run-representatives}, these operations are natural with respect to all maps of the simplex category, and so act on normalized cochains of simplicial sets (\cref{st:degeneracies})''. Alternatively state this as a corollary after the theorem. (2) Section 2.2.3 ends with ``over the full simplex category, the corresponding formulas use the Dold--Kan normalizations instead'': the paragraph after this theorem is the statement needed, and could move there as a lemma characterizing the operations in \(\Nat(r)\) that are natural for degeneracies. (3) Section 2.3 says ``for the construction below we restrict to the injective categories'': add a forward reference to this appendix. (4) Abstract and introduction: the operations are defined on simplicial sets, not only semisimplicial ones, and their formulas are of surjection type (last remark of this appendix); this bears on the decision ``Explicit formulas'' in the README.}
+
 The second statement follows from the first.
 Indeed, let \(\theta\) be an element of
 \[
@@ -46,6 +55,7 @@ Under \eqref{eq:coend-hom-duality} this says that the functional \(\theta\) on \
 The hypothesis cannot be dropped for \(p \geq 7\).
 For \(p = 7\), a computer calculation exhibits choices allowed by \eqref{eq:representatives} for which the map \eqref{eq:predual-complete-comparison} does not vanish on a degenerate element of \(\susp^3 L^7_{[3]}\).
 For \(p = 3\) and \(p = 5\) it vanishes on degenerate elements for every choice.
+\claude{Evidence for this paragraph. For \(p = 7\): the identity (L) of the note fails for 1024 of the 9216 choices (\texttt{enumerate.py}); the map itself, including \(\phi\), was computed only for two of them (seeds 10 and 11 of \texttt{xi.py}, script \texttt{counterexample.py}), on the image under \(s^0\) of the generator with columns \(\set{0,2,4}\), \(\set{6}\), \(\set{1,3,5}\) (exponents). So the text claims existence only. For \(p = 3, 5\) the proof is Section 4 of the note and is not in the paper: either add it (about one page, it needs the chain identity) or delete the sentence. Decide also whether a computer-assisted counterexample belongs in the paper, and if so whether the scripts are made public.}
 
 The proof has three parts.
 We first show that a degenerate element is a combination of basis elements with two adjacent columns whose union is \(\overline G\) (\cref{st:degenerate-columns}).
@@ -69,6 +79,8 @@ Finally we prove this nonexistence (\cref{st:no-chains}), which is the only plac
 \end{proof}
 
 \subsection{Leading vertices and chains}
+
+\claude{Possible move to Section 5.1. The leading vertex \(\ell\), \eqref{eq:leading-vertex} and \cref{st:xi-chains,st:xi-covering} hold for every choice of representatives and refine \cref{st:xi-support}; they could follow it in the body, which would also make \(\xi_1\) explicit above degree \(d\) (relevant for the formulas and for \texttt{fastop}). The signs in \cref{st:xi-chains} are not determined here because they are not needed; a signed recursive form was checked by computer for \(p = 5, 7\) (\texttt{chain\_formula.py}).}
 
 Every nonempty proper face is \(\sigma = \rho^j F\) for a unique representative \(F\) and a unique \(j\) modulo \(p\).
 We call \(\ell(\sigma) \defeq \rho^j\) the \defn{leading vertex} of \(\sigma\).
@@ -303,6 +315,8 @@ In words: as long as the longest arc is longer than it will be at the end, each 
 	We have \(\mu(D_\Theta) = n_\Theta\) and \(\mu(N) = z = n_u\) with \(u < \Theta\).
 	These are different, since the marks of the first sequence are pairwise distinct, which contradicts \(N = D_\Theta\).
 \end{proof}
+
+\claude{Checks of this subsection. \cref{st:no-chains} was verified by enumeration for \(p = 5, 7, 11\), allowing every tie-breaking at once (\texttt{longest\_run.py}): in all 74154 configurations for \(p = 11\) the two chains meet at the face described in the remark below, with different leading vertices. The conclusion of \cref{st:adjacent-columns} was verified with \(\xi_1\) itself for \(p = 5, 7, 11, 13\) (\texttt{rules.py}, lexicographic and random longest-run choices). The proof uses neither that \(p\) is odd nor the equivariance of \(\ell\).}
 
 \begin{remark}\label{st:degeneracies-remarks}
 	The proof shows that, in a configuration as in \cref{st:no-chains}, the last face \(\overline G \setminus \rho^{-1}Q\) of the second chain would be the face of the first chain at which the longest run first attains its final length, and that the two chains would assign different leading vertices to it.
