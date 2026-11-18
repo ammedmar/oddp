@@ -8,7 +8,8 @@ Labels are cited instead of numbers.
 The descent to normalized cochains of simplicial sets reduces to a local identity (L) for $\xi_1$, stated in §3.
 (L) is proved for $p=3,5$ and every choice of representatives (§4).
 For $p\ge7$ it depends on the choice in `eq:representatives`: for $p=7$ it fails for 1024 of the 9216 admissible choices, and for these the descent itself fails, also after $\phi$ (§5).
-For the lexicographically minimal representatives every term of (L) vanishes for $p\le13$, by computer; this is not proved (§6).
+For the lexicographically minimal representatives every term of (L) vanishes for $p\le13$, by computer.
+This is reduced to a statement about chains of leading vertices, which is proved only in the first cases (§6).
 So Theorem 15 gives operations on normalized cochains of simplicial sets only under a hypothesis on the representatives.
 
 ## 1. What has to be shown
@@ -24,6 +25,15 @@ So the question is whether the map $\Nat^{\mathrm c}(p)\to\widehat W^\vee$ of `e
 A sufficient, termwise, condition is that it vanishes on every basis element $a_0\ot\dots\ot a_n$, $a_i=S_i$, with $S_j\cup S_{j+1}=\overline G$ for some $j$.
 Dually this says that every term $\sigma_1\ot\dots\ot\sigma_p$ of the operation on $\Delta^n$ has each edge $\{j,j+1\}$ inside some $\sigma_k$, which is the property of the surjection operad.
 §5 shows that this stronger condition depends on the choice of representatives, and that for $p\ge7$ so does the descent itself.
+
+**The augmented setting does not change the picture.**
+By `aug_vs_non_aug.md`, the ordinary predual is the subcomplex of the augmented one spanned by the tensors with $S_0\cap\dots\cap S_n=\varnothing$, the ordinary map is the restriction of the augmented one, and $L^p$ is a simplicial subobject of $j^*L^p_a$.
+So ordinary degenerate elements are augmented degenerate elements, and augmented descent implies ordinary descent.
+The reduction of §2 and §3 does not use the empty-intersection condition, and a pair of columns $S\ot y$ with no condition is an augmented generator in column $r=2$, on whose degenerate image $c_3$ is the left side of (L).
+Hence, before $\phi$, augmented descent is equivalent to (L) for all $S$ and $y$.
+The pairs on which (L) can fail have $S\cap y\neq\varnothing$ (§4), but this does not help the ordinary case: $y$ arises as a product of later columns with empty total intersection, as in the counterexample of §5, which is the augmented failure at $r=3$ seen at $n=3$.
+For $p=7$, at the level of $c_r$, ordinary and augmented descent fail for the same 1024 choices.
+This uses only that the augmented map is $\kappa$, $c_r$, $\phi^{\circ r}$ column by column; it is not written out with signs (`aug_vs_non_aug.md`, "To check").
 
 ## 2. Degeneracies in Frobenius coordinates
 
@@ -156,10 +166,67 @@ By §3 this gives the descent and the surjection-like property of §1 for these 
 The lexicographically largest choice fails: termwise for $p=5,7$, and (L) itself for $p=11$, on 611 pairs.
 Two random choices for $p=11$ fail on 3586 and 3119 pairs.
 
-**Open.** Prove that the terms of (L) vanish for the lexicographically minimal representatives, for every odd $p$.
-By (c), a nonzero term needs $W=\overline G\setminus S'$ with $W\subseteq S''$, $\rho W\subseteq Q$, $W\not\subseteq Q$, and the leading vertex of $S'$ in $Q\setminus W$, for a face $Q$ of $\xi_1(S''\ot\rho^{-1}y)$.
-So what is missing is a refinement of `st:xi-support` for this choice, describing which faces $Q\subseteq S''\cap y$ occur.
-A weaker goal is (L) itself, for which by (e) it suffices to treat the pairs $(*)$.
+The rest of this section reduces the vanishing to a statement about chains of sets, with no signs or coefficients, and records what is proved about it.
+The statement itself is **open**.
+
+**(a) Chain formula for $\xi_1$ above degree $d$** (any representatives).
+Write $\ell(\sigma)$ for the leading vertex of a nonempty proper face $\sigma$: $\sigma=\rho^jF$ with $F$ a representative and $\ell(\sigma)=\rho^j$.
+It satisfies $\ell(\sigma)\in\sigma$, $\rho^{-1}\ell(\sigma)\notin\sigma$ and $\ell(\rho\sigma)=\rho\,\ell(\sigma)$.
+By the proof of `st:xi-support` and equivariance, for $|\sigma|+|\sigma'|>p$
+$$
+\xi_1(\sigma\ot\sigma')=\ell(\sigma)\cdot\xi_1(\partial\sigma\ot\sigma'),
+$$
+the terms of $\sigma\ot\partial\sigma'$ being killed because their images contain $\ell(\sigma)$; and for $|\sigma|+|\sigma'|=p$, $\xi_1(\sigma\ot\sigma')=\pm\susp^d\ell(\sigma)$ if $\sigma$ and $\sigma'$ are complementary, and $0$ otherwise.
+Since the image vanishes unless $\sigma\cup\sigma'=\overline G$, only the vertices of $I=\sigma\cap\sigma'$ can be removed.
+Hence, for $\sigma\cup\sigma'=\overline G$,
+$$
+\xi_1(\sigma\ot\sigma')=\sum_{(t_1,\dots,t_j)}\pm\,\susp^d\,\ell(\sigma_0)\,\ell(\sigma_1)\cdots\ell(\sigma_j),\qquad\sigma_i=\sigma\setminus\{t_1,\dots,t_i\},
+$$
+the sum over the orderings of $I$.
+A *chain* is a sequence $\sigma_0\supset\sigma_1\supset\dots\supset\sigma_j$ removing one vertex at a time; it contributes only if its leads $\ell(\sigma_i)$ are pairwise distinct, and then its face is the set of its leads.
+The recursive form with its signs was checked against `xi.py` (`chain_formula.py`, $p=5,7$, three rules).
+
+**(b) Reduction.**
+Let $S'\cup S''=\overline G$ and $W=\overline G\setminus S'\subseteq S''$.
+By (a) and §4(c), a nonzero term $\xi\bigl(S'\ot\rho^{-1}\xi(S''\ot\rho^{-1}y)\bigr)$ requires
+
+1. a chain from $S''$ with distinct leads, with set of leads $Q$;
+2. $\rho W\subseteq Q$;
+3. a chain with distinct leads from $S'=\overline G\setminus W$ to $\overline G\setminus\rho^{-1}Q$.
+
+Neither $y$ nor the coefficients enter.
+
+> **Chain statement.** For the lexicographically minimal representatives there are no $S''$, $W\neq\varnothing$ and chains as in 1 to 3.
+
+It implies that every term of (L) vanishes, for every $p$.
+It was verified for $p=5,7,11$ (`chains.py`: 3, 64 and 11049 configurations satisfying 1, 2 and $W\not\subseteq Q$, none satisfying 3); for the lexicographically largest choice there are 2 and 26 configurations satisfying 1 to 3 for $p=5,7$.
+
+**(c) Two lemmas for the lexicographically minimal choice.**
+Let $w_X(v)$ be the cyclic indicator word of $X$ read from $v$, so that $\ell(X)$ is the $v$ maximizing $w_X(v)$; the rotations are distinct since $p$ is prime.
+Let $\ell=\ell(X)$, $t\in X$, and $\ell'=\ell(X\setminus\{t\})\neq\ell$.
+
+- *Forward jump.* $t$ lies in the cyclic interval $[\ell,\ell')$, and $w_X(\ell)$ and $w_X(\ell')$ agree in their first $t-\ell$ entries.
+Indeed, let $a=t-\ell$ and $b=t-\ell'$ be the positions of $t$ in the two words, and $k$ the first position where they differ.
+If $a>k$, the word from $\ell$ is unchanged up to $k$ and still wins.
+If $b<a\le k$, the word from $\ell'$ drops at $b$, where the words agreed, and loses.
+So $a\le k$ and $b>a$, which is $t\in[\ell,\ell')$.
+- *Initial segment.* If moreover $t'\in X\cap[\ell,t)$, then $\ell(X\setminus\{t'\})\neq\ell$.
+Indeed $t'-\ell<a\le k$ and $t'$ is reached from $\ell'$ only after $\ell$, so in $X\setminus\{t'\}$ the word from $\ell'$ is unchanged at position $t'-\ell$, where the word from $\ell$ drops.
+
+So the vertices whose removal changes the lead form an initial segment of $X$ read from its lead, and each change of lead repeats the initial pattern of $X$ further on.
+A chain with distinct leads can wind around $\overline G$ more than once ($p=7$: 9 of 103 maximal chains).
+
+**(d) What is proved of the chain statement.**
+
+- If the first vertex removed from $S'$ lies in $S''$, the remaining chain starts at a smaller $S'$ with $S'\cup S''=\overline G$. So in a minimal counterexample the first vertex removed is some $v\notin S''$, and then $\rho v\in Q$ is the first vertex of a run of $S''$.
+- One lead: $Q=\{\ell(S'')\}$ and $\rho^{-1}\ell(S'')\notin S''$, so $W=\varnothing$; this is §4(b).
+- Two leads: $Q=\{\ell_0,x\}$ with $x=\ell(S''\setminus\{t\})$. Then $W=\{\rho^{-1}x\}$ and $t=\rho^{-1}x$. Writing $x=\rho^m\ell_0$, the chain from $\overline G\setminus W$ has leads $x$ and then, to be distinct, $\ell_0$, which requires $m>p/2$. On the other side $\rho^{-1}x$ and $x$ lie in one run of $S''$; for $x$ to lead $S''\setminus\{\rho^{-1}x\}$ this must be the leading run, of length $r$, and its piece from $x$ must be at least as long as the piece before, so $2m\le r+1\le p$. Contradiction.
+
+**(e) Where the difficulty is.**
+Call $q\in Q$ *old* if $\rho^{-1}q\notin S''$ and *new* otherwise, so that condition 2 says that $\rho W$ consists of new vertices.
+For a set $P_0\subseteq Q$ replacing $\rho W$, chains as in 3 never exist when $P_0$ is new ($p=7,11$: 261 and 24476 cases), but they do exist for 244 of the 441 sets $P_0$ containing an old vertex ($p=7$, `chain_starts.py`).
+So a proof must use that every vertex of $W$ was removed along the chain of $S''$.
+The squares $X\supset X\setminus\{u\},X\setminus\{v\}\supset X\setminus\{u,v\}$ do not allow to exchange two removals in general, so the induction of (d) does not close by itself.
 
 ## 7. Computer checks
 
@@ -172,6 +239,9 @@ The seeds are those of `Model` in `xi.py`.
 | (L) on the pairs $(*)$ | `enumerate.py` | $p=7$, all 9216 choices | fails for 1024 |
 | chain identity of §4(d) | `theta_chain.py` | $p=3$; $p=5$, seeds 0 to 3; $p=7$, seeds 0, 1, 10, 11 | holds |
 | one degenerate generator, original coordinates, with $\phi$ | `counterexample.py` | $p=7$, $n=3$, seeds 0, 1, 10, 11 | vanishes for 0, 1; nonzero for 10, 11 |
+| chain formula of §6(a) | `chain_formula.py` | $p=5,7$; lexmin, lexmax, one random | holds |
+| chain statement of §6(b) | `chains.py` | lexmin: $p=5,7,11$; lexmax: $p=5,7$ | lexmin: holds; lexmax: fails |
+| starting sets admitting a chain, §6(e) | `chain_starts.py` | lexmin, $p=7,11$ | none when all vertices are new |
 | (L) and its terms for a rule | `rules.py` | lexmin: $p=5,7,11,13$; lexmax: $p=5,7,11$ | lexmin: all terms vanish; lexmax: (L) fails for $p=11$ |
 | full signed test: $\phi^{\circ r}c_r\kappa$ on the images of all $L^p(s^j)$ | `degen.py` | $p=3$, $n\le4$, two choices; $p=5$, $n\le3$, the choice failing termwise, two choices for $\phi$ | vanishes |
 | same at the level of $c_r$, and of the partial nest from column $j$ | `degen2.py` | $p=3$, $n\le3$; $p=5$, $n\le3$ | vanishes |
