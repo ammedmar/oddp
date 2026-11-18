@@ -206,7 +206,7 @@ Let $w_X(v)$ be the cyclic indicator word of $X$ read from $v$, so that $\ell(X)
 Let $\ell=\ell(X)$, $t\in X$, and $\ell'=\ell(X\setminus\{t\})\neq\ell$.
 
 - *Forward jump.* $t$ lies in the cyclic interval $[\ell,\ell')$, and $w_X(\ell)$ and $w_X(\ell')$ agree in their first $t-\ell$ entries.
-Indeed, let $a=t-\ell$ and $b=t-\ell'$ be the positions of $t$ in the two words, and $k$ the first position where they differ.
+Indeed, let $a=t-\ell$ and $b=t-\ell'$ be the positions of $t$ in the two words, and $k$ the first position where they differ; for $a=0$ there is nothing to prove.
 If $a>k$, the word from $\ell$ is unchanged up to $k$ and still wins.
 If $b<a\le k$, the word from $\ell'$ drops at $b$, where the words agreed, and loses.
 So $a\le k$ and $b>a$, which is $t\in[\ell,\ell')$.
@@ -214,7 +214,7 @@ So $a\le k$ and $b>a$, which is $t\in[\ell,\ell')$.
 Indeed $t'-\ell<a\le k$ and $t'$ is reached from $\ell'$ only after $\ell$, so in $X\setminus\{t'\}$ the word from $\ell'$ is unchanged at position $t'-\ell$, where the word from $\ell$ drops.
 
 So the vertices whose removal changes the lead form an initial segment of $X$ read from its lead, and each change of lead repeats the initial pattern of $X$ further on.
-A chain with distinct leads can wind around $\overline G$ more than once ($p=7$: 9 of 103 maximal chains).
+The leads of a chain with distinct leads need not stay in cyclic order: such a chain can wind around $\overline G$ more than once, already for $p=7$.
 
 **(d) What is proved of the chain statement.**
 
@@ -224,7 +224,7 @@ A chain with distinct leads can wind around $\overline G$ more than once ($p=7$:
 
 **(e) Where the difficulty is.**
 Call $q\in Q$ *old* if $\rho^{-1}q\notin S''$ and *new* otherwise, so that condition 2 says that $\rho W$ consists of new vertices.
-For a set $P_0\subseteq Q$ replacing $\rho W$, chains as in 3 never exist when $P_0$ is new ($p=7,11$: 261 and 24476 cases), but they do exist for 244 of the 441 sets $P_0$ containing an old vertex ($p=7$, `chain_starts.py`).
+For a set $P_0\subseteq Q$ replacing $\rho W$, chains as in 3 never exist when $P_0$ is new ($p=7,11$: 261 and 24476 cases), but they do exist in 244 of the 441 cases where $P_0$ contains an old vertex ($p=7$, `chain_starts.py`).
 So a proof must use that every vertex of $W$ was removed along the chain of $S''$.
 The squares $X\supset X\setminus\{u\},X\setminus\{v\}\supset X\setminus\{u,v\}$ do not allow to exchange two removals in general, so the induction of (d) does not close by itself.
 
