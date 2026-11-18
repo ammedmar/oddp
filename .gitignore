@@ -12,3 +12,5 @@
 *.xml
 .DS_Store
 _to_delete/
+
+notes/degeneracies/__pycache__/

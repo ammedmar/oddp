@@ -48,6 +48,7 @@ The condition $\rho^{-1} \notin F$ is used only in the support lemma (Lemma 9) a
 Pair subdivision, the cap map, Alexander duality and the old Proposition 7 are not used; they can be recovered from commit `1607164`.
 
 Computer checks (Python, over $\mathbb F_p$; the scripts are not in the repository): $\phi$ and its terminal coefficient for $p = 3, 5, 7$; $\xi_1$, (20), (21) and Lemma 9 for $p = 3, 5, 7$, with random admissible representatives; Lemma 6 for $p = 5$; the recursive $\xi_1$ agrees with the old pair-subdivision formula for $p = 3, 5, 7$.
+The scripts for the degeneracy checks are in `notes/degeneracies/` (below).
 
 ## Proofs that are complete but brief
 
@@ -66,4 +67,16 @@ The todo on the closed symmetric monoidal structure at the start of §2 remains.
 5. **fastop.** A section on the implementation and complexity, or a change of title. Data so far: $\xi_1$ has at most 1 term on basis elements for $p = 3, 5$ and 2 for $p = 7$; $\phi$ has at most 1, 2, 4 terms for $p = 3, 5, 7$.
 6. **Front matter.** Abstract, introduction (organized by the composite above), acknowledgment, MSC classes, keywords, title.
 7. **Reference.** Check that "Proposition 6.2" matches the arXiv version cited as `brumfiel2023explicit` (arXiv:2310.03729).
-8. **Material left out.** Whether any of the material listed under "Not migrated" should return.
+8. **Material left out.** Whether any of the material listed under "Not migrated" should return; see also question 6 of `notes/open_questions.md`.
+
+## Notes
+
+Developments after the migration are in `notes/` (not the earlier `notes/` of commit `ac9d67d`).
+Labels there refer to `main.tex` at commit `32c3964`.
+
+| File | Content |
+|---|---|
+| `notes/recursive_vs_old.md` | dictionary between the old and the recursive pipelines; where the simplifications happened; the new $\phi$ differs from the old $\Phi$ for $p \ge 5$; differences in scope |
+| `notes/open_questions.md` | six questions: augmented setting, degeneracies, coefficients, $p = 2$, suspension, material from old §8; the first two explored, with status |
+| `notes/aug_vs_non_aug.md` | question 1: ordinary operations are the restriction of augmented ones along $\iota$, which is $d$-periodicity in $D(G)$; signs and $[\iota]$ to check |
+| `notes/degeneracies.md`, `notes/degeneracies/` | question 2: descent to normalized cochains reduced to a local identity (L) for $\xi_1$; proved for $p = 3, 5$; for $p = 7$ it fails, with the descent, for 1024 of the 9216 choices of representatives; all terms vanish for the lexicographically minimal representatives for $p \le 13$ (computer, unproved); Python scripts |
