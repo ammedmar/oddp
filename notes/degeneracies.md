@@ -254,7 +254,7 @@ So the set $\overline G\setminus\rho^{-1}Q$ ending the chain of 3 is the set $X_
 
 - The proof uses only that $\ell(\sigma)$ starts a longest run and that it is a function of $\sigma$; equivariance and the oddness of $p$ are not used in (c).
 - That $\ell$ is a function is essential. If at every step any first vertex of a longest run is allowed, configurations 1 to 3 exist (4, 88 and 74154 for $p=5,7,11$), and in each of them the last set of the outer chain is $X_\Theta$ with a different lead (`longest_run.py`). For example, for $p=11$, $S''=\overline G\setminus\{10\}$ and $W=\{2,6\}$: the inner leads are $0,3,7$, the outer ones $7$ and then $3$, on the set $\{0,1,3,4,5,7,8,9\}$, which has the two longest runs $\{3,4,5\}$ and $\{7,8,9\}$.
-- Checks. The chain statement for a longest-run rule with random ties: `chains.py`, $p=7,11$. Every term of (L), computed with $\xi_1$ itself, vanishes on all pairs $(S,y)$ with $1\in S$ and $S\cup\rho^{-1}y=\overline G$: for the lexicographically minimal choice, $p=5,7,11,13$ (8, 194, 39136 and 454564 pairs), and for longest-run choices with random ties, $p=5,7,11$ (`rules.py`).
+- Checks. The chain statement for a longest-run rule with random ties: `chains.py`, $p=7,11$. Every term of (L), computed with $\xi_1$ itself, vanishes on all pairs $(S,y)$ with $1\in S$ and $S\cup\rho^{-1}y=\overline G$: for the lexicographically minimal choice, $p=5,7,11,13$ (8, 194, 39136 and 454564 pairs), and for longest-run choices with random ties, $p=5,7,11,13$ (`rules.py`).
 - Other rules. The condition is not necessary for (L), which holds for 8192 of the 9216 choices for $p=7$ (§5). The lexicographically largest choice fails: termwise for $p=5,7$, and (L) itself for $p=11$, on 611 pairs. Two random choices for $p=11$ fail on 3586 and 3119 pairs.
 - For the paper: `eq:representatives` would be strengthened to "$F\supseteq\{1,\rho,\dots,\rho^{L-1}\}$, $\rho^{-1}\notin F$, where $L$ is the length of the longest run of $F$".
 
@@ -272,7 +272,7 @@ The seeds are those of `Model` in `xi.py`.
 | chain formula of §6(a) | `chain_formula.py` | $p=5,7$; lexmin, lexmax, one random | holds |
 | chain statement of §6(b) | `chains.py` | lexmin: $p=5,7,11$; longest run, random ties: $p=7,11$; lexmax: $p=5,7$ | holds for lexmin and longest run; lexmax: fails |
 | proof of §6(c): all configurations when ties are free | `longest_run.py` | $p=5,7,11$ | the last outer set is always $X_\Theta$, with a different lead |
-| (L) and its terms for a rule | `rules.py` | lexmin: $p=5,7,11,13$; longest run, random ties: $p=5,7,11$; lexmax: $p=5,7,11$ | lexmin and longest run: all terms vanish; lexmax: (L) fails for $p=11$ |
+| (L) and its terms for a rule | `rules.py` | lexmin: $p=5,7,11,13$; longest run, random ties: $p=5,7,11,13$; lexmax: $p=5,7,11$ | lexmin and longest run: all terms vanish; lexmax: (L) fails for $p=11$ |
 | starting sets admitting a chain (an earlier attempt, lexmin only) | `chain_starts.py` | $p=7,11$ | none when all vertices are new |
 | full signed test: $\phi^{\circ r}c_r\kappa$ on the images of all $L^p(s^j)$ | `degen.py` | $p=3$, $n\le4$, two choices; $p=5$, $n\le3$, the choice failing termwise, two choices for $\phi$ | vanishes |
 | same at the level of $c_r$, and of the partial nest from column $j$ | `degen2.py` | $p=3$, $n\le3$; $p=5$, $n\le3$ | vanishes |
