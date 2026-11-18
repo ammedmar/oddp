@@ -1,0 +1,317 @@
+% !TEX root = ../main.tex
+
+\section{Degeneracies}\label{s:degeneracies}
+
+The operations of \cref{st:predual-complete-comparison} are natural with respect to injections only.
+In this appendix we show that, for a suitable choice of the representatives in \eqref{eq:representatives}, they are also natural with respect to degeneracies, so that they act on the normalized cochains of simplicial sets.
+We keep the notation of \cref{st:predual-complete-comparison}: \(\k = \mathbb F_p\) with \(p\) odd, \(G = \angles{\rho}\) and \(d = p - 1\).
+
+\subsection{Statement}
+
+A \defn{run} of a nonempty proper face \(\sigma\) of \(\overline G\) is a subset of \(\sigma\) of the form \(\set{v, \rho v, \dots, \rho^{l - 1}v}\) with \(\rho^{-1}v \notin \sigma\) and \(\rho^l v \notin \sigma\).
+Its \defn{first vertex} is \(v\) and its \defn{length} is \(l\).
+The runs of \(\sigma\) partition it.
+
+\begin{definition}\label{d:longest-run}
+	The representatives in \eqref{eq:representatives} are \defn{longest-run representatives} if, for each of them, \(1\) is the first vertex of a run of maximal length.
+\end{definition}
+
+Every orbit contains such a face, obtained by rotating the first vertex of a longest run to \(1\), and any such face satisfies \eqref{eq:representatives}.
+When an orbit contains several, any of them may be chosen.
+For example, identifying a face with the increasing sequence of the exponents of its vertices, the lexicographically smallest face of each orbit satisfying \eqref{eq:representatives} is a longest-run representative, since it maximizes the length of the run starting at \(1\).
+
+Recall from \eqref{eq:ordinary-grid-transposition} that \(L^p\) is a simplicial chain complex.
+For \(n \geq 1\) and \(0 \leq j < n\), let \(s^j \colon [n] \to [n - 1]\) be the surjection repeating the value \(j\).
+An element of the summand \(\susp^n L^p_{[n]}\) of \eqref{eq:transposed-predual-models} is \defn{degenerate} if it is in the image of \(\susp^n L^p(s^j)\) for some \(j\).
+
+\begin{theorem}\label{st:degeneracies}
+	For longest-run representatives, the map \eqref{eq:predual-complete-comparison} vanishes on degenerate elements.
+	Consequently, its linear dual takes values in the subcomplex
+	\[
+	\Hom_{\simplex^\op}\bigl((\N^\vee)^{\ot p}, \N^\vee\bigr) \subseteq \Nat(p)
+	\]
+	of operations natural with respect to all maps of \(\simplex\), which act on the normalized cochains of simplicial sets.
+	More precisely, in the coordinates of \eqref{eq:predual-frobenius-columns}, the map \(c_{n + 1}\kappa_n\) vanishes on every basis element \(a_0 \ot \dots \ot a_n\) with \(S_j \cup S_{j + 1} = \overline G\) for some \(0 \leq j < n\).
+\end{theorem}
+
+The second statement follows from the first.
+Indeed, let \(\theta\) be an element of
+\[
+\Nat(p) \cong \Hom_{\simplex_{\mathrm{inj}}}(\N, \N^{\ot p}).
+\]
+Every simplex of \([n]\) is the image of a top simplex under an injection, every map of \(\simplex\) is a surjection followed by an injection, and every surjection is a composition of maps \(s^j\).
+Since \(\N(s^j)\) kills the top simplex of \([n]\), the operation \(\theta\) is natural with respect to all maps of \(\simplex\) if and only if \(\N(s^j)^{\ot p}\,\theta[0, \dots, n] = 0\) for all \(n \geq 1\) and \(0 \leq j < n\).
+Under \eqref{eq:coend-hom-duality} this says that the functional \(\theta\) on \(\Nat^\co(p)\) vanishes on degenerate elements.
+
+The hypothesis cannot be dropped for \(p \geq 7\).
+For \(p = 7\), a computer calculation exhibits choices allowed by \eqref{eq:representatives} for which the map \eqref{eq:predual-complete-comparison} does not vanish on a degenerate element of \(\susp^3 L^7_{[3]}\).
+For \(p = 3\) and \(p = 5\) it vanishes on degenerate elements for every choice.
+
+The proof has three parts.
+We first show that a degenerate element is a combination of basis elements with two adjacent columns whose union is \(\overline G\) (\cref{st:degenerate-columns}).
+We then describe \(\xi_1\) above degree \(d\) in terms of the leading vertices of the faces obtained by removing vertices one at a time (\cref{st:xi-chains}), and reduce the vanishing to the nonexistence of a certain pair of such sequences (\cref{st:adjacent-columns}).
+Finally we prove this nonexistence (\cref{st:no-chains}), which is the only place where the hypothesis is used.
+
+\subsection{Degenerate elements}
+
+\begin{lemma}\label{st:degenerate-columns}
+	In the coordinates of \eqref{eq:predual-frobenius-columns}, the map \(L^p(s^j)\) sends a basis element \(a_0 \ot \dots \ot a_{n - 1}\), with \(a_i = S_i\), to a linear combination of the elements
+	\[
+	a_0 \ot \dots \ot a_{j - 1} \ot S' \ot S'' \ot a_{j + 1} \ot \dots \ot a_{n - 1}, \qquad
+	S' \cap S'' = S_j, \quad S' \cup S'' = \overline G.
+	\]
+\end{lemma}
+
+\begin{proof}
+	The complex \(L^p\) is a simplicial subobject of \(j^*L_a^p\), which is classified by the coalgebra \((A^\vee)^{\ot p}\), so \(L^p(s^j)\) is the comultiplication of \((A^\vee)^{\ot p}\) applied to column \(j\).
+	This comultiplication is dual to the product of \(A^{\ot p} = \Na^{\overline G}\), so it sends the dual of a monomial \(M\) to a signed sum of the elements \((M')^\vee \ot (M'')^\vee\) with \(M' \cap M'' = \varnothing\) and \(M' \cup M'' = M\).
+	The Frobenius isomorphism identifies the dual of a monomial with its complementary face, and the complements \(S'\) and \(S''\) of \(M'\) and \(M''\) satisfy \(S' \cap S'' = \overline G \setminus M\) and \(S' \cup S'' = \overline G\).
+\end{proof}
+
+\subsection{Leading vertices and chains}
+
+Every nonempty proper face is \(\sigma = \rho^j F\) for a unique representative \(F\) and a unique \(j\) modulo \(p\).
+We call \(\ell(\sigma) \defeq \rho^j\) the \defn{leading vertex} of \(\sigma\).
+By \eqref{eq:representatives},
+\begin{equation}\label{eq:leading-vertex}
+	\ell(\sigma) \in \sigma, \qquad \rho^{-1}\ell(\sigma) \notin \sigma, \qquad \ell(\rho\sigma) = \rho\,\ell(\sigma).
+\end{equation}
+The representatives are longest-run representatives precisely when \(\ell(\sigma)\) is the first vertex of a run of \(\sigma\) of maximal length, for every \(\sigma\).
+
+A \defn{chain} from \(\sigma\) to \(\tau\) is a sequence of nonempty proper faces
+\[
+\sigma = \sigma_0 \supset \sigma_1 \supset \dots \supset \sigma_k = \tau, \qquad \abs{\sigma_i} = \abs{\sigma} - i,
+\]
+with \(k \geq 0\).
+Its \defn{leads} are the vertices \(\ell(\sigma_0), \dots, \ell(\sigma_k)\).
+We say that it has \defn{distinct leads} if these are pairwise distinct, and then its \defn{lead set} is the face \(\set{\ell(\sigma_0), \dots, \ell(\sigma_k)}\), which has \(k + 1\) vertices.
+
+As in \cref{st:xi-support}, we identify the source and target of \(\xi_1\) with \((\Na\rS(G))^{\ot 2}\) and with the two blocks, and omit the suspensions.
+
+\begin{lemma}\label{st:xi-chains}
+	Let \(\sigma\) and \(\sigma'\) be proper faces with \(\abs{\sigma} + \abs{\sigma'} > d\).
+	Then \(\xi_1(\sigma \ot \sigma')\) is a linear combination of the elements \(\susp^d Q\) of the second block, where \(Q\) runs over the lead sets of the chains with distinct leads from \(\sigma\) to \(\overline G \setminus \sigma'\).
+	In particular, it vanishes if there is no such chain.
+\end{lemma}
+
+\begin{proof}
+	Chains and their leads are compatible with the action of \(\rho\), by \eqref{eq:leading-vertex}, so we may assume that \(\sigma = F\) is a representative.
+	We argue by induction on \(\abs{F} + \abs{\sigma'}\), following the proof of \cref{st:xi-support}.
+
+	If \(\abs{F} + \abs{\sigma'} = p\), that proof shows that \(\xi_1(F \ot \sigma')\) is a multiple of \(\susp^d\set{1}\), and that it vanishes unless \(F \cup \sigma' = \overline G\), that is, unless \(F = \overline G \setminus \sigma'\).
+	In that case the only chain from \(F\) to \(\overline G \setminus \sigma'\) has \(k = 0\) and lead set \(\set{1}\).
+
+	If \(\abs{F} + \abs{\sigma'} > p\), then \(\xi_1(F \ot \sigma') = \set{1}\,\xi_1\partial(F \ot \sigma')\).
+	By \cref{st:xi-support}, the terms \(F \ot (\sigma' \setminus \set{t})\) of the boundary have images which are combinations of elements \(\susp^d S\) with \(1 \in S\), and these are killed by \(\set{1}\).
+	By induction, the image of a term \((F \setminus \set{t}) \ot \sigma'\) is a combination of elements \(\susp^d Q'\), where \(Q'\) is the lead set of a chain with distinct leads from \(F \setminus \set{t}\) to \(\overline G \setminus \sigma'\).
+	The product \(\set{1}\susp^d Q'\) vanishes if \(1 \in Q'\).
+	Otherwise it is \(\pm\susp^d(Q' \cup \set{1})\), and \(Q' \cup \set{1}\) is the lead set of the chain obtained by placing \(F\) in front, which has distinct leads because \(\ell(F) = 1\).
+\end{proof}
+
+\begin{lemma}\label{st:xi-covering}
+	Let \(\sigma\) and \(\sigma'\) be proper faces with \(\sigma \cup \rho\sigma' = \overline G\).
+	Then \(\xi_1(\sigma \ot \sigma') = 0\).
+\end{lemma}
+
+\begin{proof}
+	We have \(\abs{\sigma} + \abs{\sigma'} \geq p > d\).
+	By \cref{st:xi-support}, \(\xi_1(\sigma \ot \sigma')\) is a combination of elements \(\susp^d S\) with \(S \subseteq \sigma \cap \rho\sigma'\), and \(\abs{S} = \abs{\sigma} + \abs{\sigma'} - d\) by degree.
+	But \(\sigma \cap \rho\sigma'\) has only \(\abs{\sigma} + \abs{\sigma'} - p\) vertices.
+\end{proof}
+
+\subsection{Adjacent columns}
+
+The following statement about chains is proved in \cref{ss:arcs}.
+
+\begin{proposition}\label{st:no-chains}
+	For longest-run representatives, there are no nonempty proper face \(\sigma\), chain with distinct leads from \(\sigma\) with lead set \(Q\), nonempty subset \(W \subseteq \sigma\) with \(\rho W \subseteq Q\), and chain with distinct leads from \(\overline G \setminus W\) to \(\overline G \setminus \rho^{-1}Q\).
+\end{proposition}
+
+\begin{proposition}\label{st:adjacent-columns}
+	Assume the conclusion of \cref{st:no-chains}.
+	Let \(S'\) and \(S''\) be proper faces with \(S' \cup S'' = \overline G\).
+	Then
+	\[
+	\xi_1(S' \ot \rho^{-1}S'') = 0
+	\]
+	and, for every \(r \geq 1\) and every \(u \in (A_{\angles p}^{\circ r})_\rL\),
+	\[
+	\xi_{r + 1}\bigl(S' \ot \rho^{-1}\xi_r(S'' \ot u)\bigr) = 0.
+	\]
+\end{proposition}
+
+\begin{proof}
+	The first identity is \cref{st:xi-covering} for \(\sigma = S'\) and \(\sigma' = \rho^{-1}S''\).
+
+	For the second, the complex \((A_{\angles p}^{\circ r})_\rL\) is spanned by the faces of its copies of \(\Na\rS(G)\), and the maps \(\xi_r\) and \(\xi_{r + 1}\) are defined on each copy by translating \(\xi_1\).
+	So it suffices to prove that
+	\begin{equation}\label{eq:two-step-vanishing}
+		\xi_2\bigl(S' \ot \rho^{-1}\xi_1(S'' \ot y)\bigr) = 0
+	\end{equation}
+	for every proper face \(y\).
+	Note that \(S'\) and \(S''\) are nonempty, and that \(W \defeq \overline G \setminus S'\) is a nonempty subset of \(S''\).
+
+	Suppose first that \(\abs{S''} + \abs{y} \leq d\).
+	By \cref{st:binary-join-cap}, \(\xi_1(S'' \ot y)\) is the product \(S''y\), which is zero or the proper face \(P = S'' \cup y\) of the first block.
+	Since \(S' \cup \rho\rho^{-1}P = \overline G\), \cref{st:xi-covering} gives \(\xi_1(S' \ot \rho^{-1}P) = 0\).
+
+	Suppose now that \(\abs{S''} + \abs{y} > d\).
+	By \cref{st:xi-chains}, \(\xi_1(S'' \ot y)\) is a combination of elements \(\susp^d Q\), where \(Q\) is the lead set of a chain with distinct leads from \(S''\).
+	On such an element, \(\xi_2(S' \ot \rho^{-1}\susp^d Q)\) is the translate of \(\xi_1(S' \ot \rho^{-1}Q)\), and there are two cases.
+	If \(\abs{S'} + \abs{Q} \leq d\), this is the product \(S'\rho^{-1}Q\).
+	If it were nonzero, then \(\rho^{-1}Q\) would be disjoint from \(S'\), hence contained in \(W \subseteq S''\); but \(\ell(S'') \in Q\) and \(\rho^{-1}\ell(S'') \notin S''\), by \eqref{eq:leading-vertex}.
+	If \(\abs{S'} + \abs{Q} > d\), then by \cref{st:xi-chains} a nonzero value requires a chain with distinct leads from \(S' = \overline G \setminus W\) to \(\overline G \setminus \rho^{-1}Q\).
+	In particular \(W \subseteq \rho^{-1}Q\), and we obtain the configuration excluded by \cref{st:no-chains}, with \(\sigma = S''\).
+\end{proof}
+
+\begin{proof}[Proof of \cref{st:degeneracies}]
+	By \cref{st:degenerate-columns}, a degenerate element of \(\susp^n L^p_{[n]}\) is a combination of basis elements \(a_0 \ot \dots \ot a_n\) with \(S_j \cup S_{j + 1} = \overline G\) for some \(j < n\).
+	By \eqref{eq:predual-finite-stage}, the map \eqref{eq:predual-complete-comparison} factors on this summand through \(c_{n + 1}\kappa_n\), so it suffices to prove the last statement of the theorem.
+	The map \(\kappa_n\) kills the basis elements having a column equal to \(\overline G\) and multiplies the others by a sign, so we may assume that all columns are proper faces.
+	By \eqref{eq:corrected-splice-recursion},
+	\[
+	c_{n + 1}(a_0 \ot \dots \ot a_n) = \xi_n\bigl(a_0 \ot \rho^{-1}\xi_{n - 1}(a_1 \ot \rho^{-1}\xi_{n - 2}(\cdots))\bigr),
+	\]
+	where the innermost term is \(\xi_1(a_{n - 1} \ot \rho^{-1}a_n)\).
+	If \(j = n - 1\), the innermost term vanishes by the first identity of \cref{st:adjacent-columns}.
+	If \(j < n - 1\), the columns \(j\) and \(j + 1\) enter through
+	\[
+	\xi_{r + 1}\bigl(S_j \ot \rho^{-1}\xi_r(S_{j + 1} \ot u)\bigr), \qquad r = n - j - 1,
+	\]
+	where \(u = \rho^{-1}c_r(a_{j + 2} \ot \dots \ot a_n)\), and this vanishes by the second identity.
+	The hypothesis of \cref{st:adjacent-columns} holds by \cref{st:no-chains}.
+\end{proof}
+
+\subsection{Arcs and marks}\label{ss:arcs}
+
+It remains to prove \cref{st:no-chains}.
+It is convenient to pass to complements.
+We use the cyclic order of \(\overline G\), in which \(\rho v\) follows \(v\).
+
+Let \(D\) be a nonempty proper subset of \(\overline G\).
+For \(c \in D\), let \(e\) be the next element of \(D\) after \(c\), with \(e = c\) if \(D = \set{c}\).
+The \defn{arc} of \(c\) in \(D\) is the set \(\alpha_D(c)\) of the elements of \(\overline G\) strictly between \(c\) and \(e\), and we say that it \defn{ends} at \(e\).
+The arcs of \(D\) partition \(\overline G \setminus D\), and the nonempty ones are the runs of the face \(\overline G \setminus D\).
+Let \(A(D)\) be the largest number of elements of an arc of \(D\), and define the \defn{mark} of \(D\) by
+\[
+\mu(D) \defeq \rho^{-1}\ell(\overline G \setminus D).
+\]
+For longest-run representatives, \(\mu(D)\) is an element of \(D\) whose arc has \(A(D)\) elements.
+This property, together with the fact that \(\mu\) is a function of \(D\), is all that will be used.
+
+If \(x \notin D\) lies in the arc of \(c\), then the arcs of \(D \cup \set{x}\) are those of \(D\), except that the arc of \(c\) is replaced by the arc of \(c\), which now ends at \(x\), and the arc of \(x\), which ends where the arc of \(c\) ended.
+Both have fewer elements than the arc they replace.
+In particular, \(A\) does not increase when elements are added.
+
+A chain with distinct leads from the face \(\overline G \setminus D_0\) is the same as a sequence
+\begin{equation}\label{eq:mark-chain}
+	D_0 \subset D_1 \subset \dots \subset D_k, \qquad D_i = D_{i - 1} \cup \set{x_i},
+\end{equation}
+of proper subsets whose marks \(n_t \defeq \mu(D_t)\) are pairwise distinct, and its lead set is \(\rho\set{n_0, \dots, n_k}\).
+We fix such a sequence for the next three lemmas.
+We say that step \(i\) is \defn{regular} if \(x_i\) lies in the arc of \(n_{i - 1}\) in \(D_{i - 1}\).
+Let \(\Theta\) be the first index \(t\) with \(A(D_t) = A(D_k)\), so that \(A(D_t) = A(D_k)\) exactly when \(t \geq \Theta\).
+
+\begin{lemma}\label{st:plateau}
+	If step \(i\) is not regular, then \(A(D_t) = A(D_{i - 1})\) for all \(t \geq i - 1\).
+	In particular, the steps \(1, \dots, \Theta\) are regular.
+\end{lemma}
+
+\begin{proof}
+	We show by induction that, for every \(t \geq i\), some \(n_u\) with \(u < t\) has in \(D_t\) an arc with \(A(D_{i - 1})\) elements.
+	This implies \(A(D_t) = A(D_{i - 1})\), since \(A\) does not increase.
+	For \(t = i\) we take \(u = i - 1\): the arc of \(n_{i - 1}\) is not affected by step \(i\).
+	Assume the claim for \(t\), with the arc of \(n_u\).
+	If \(x_{t + 1}\) is not in this arc, the arc is unchanged in \(D_{t + 1}\).
+	If it is, then step \(t + 1\) is not regular, because \(n_t \neq n_u\) and distinct elements have disjoint arcs; so the arc of \(n_t\) is unchanged in \(D_{t + 1}\), and it has \(A(D_t) = A(D_{i - 1})\) elements.
+
+	For the last assertion, if step \(i\) is not regular then \(A(D_{i - 1}) = A(D_k)\), so \(i - 1 \geq \Theta\).
+\end{proof}
+
+For \(t \leq \Theta\), we say that an element of \(D_t\) is \defn{terminal} if its arc in \(D_t\) ends at an element of \(D_0\).
+Between two consecutive elements \(c\) and \(e\) of \(D_0\), the set \(D_t\) has exactly one terminal element, namely its last element before \(e\).
+
+\begin{lemma}\label{st:regular-phase}
+	Let \(t \leq \Theta\).
+	Then \(n_t\) is terminal in \(D_t\), the elements of \(D_t\) that are not terminal are \(n_0, \dots, n_{t - 1}\), and for \(u < t\) the arc of \(n_u\) in \(D_t\) ends at \(x_{u + 1}\).
+\end{lemma}
+
+\begin{proof}
+	For \(t = 0\) every element of \(D_0\) is terminal.
+	Assume the statement for some \(t < \Theta\).
+	By \cref{st:plateau}, \(x_{t + 1}\) lies in the arc of \(n_t\), which ends at an element of \(D_0\).
+	Hence in \(D_{t + 1}\) the element \(x_{t + 1}\) is terminal, the arc of \(n_t\) ends at \(x_{t + 1}\), and all other arcs are unchanged.
+	So the elements that are not terminal are \(n_0, \dots, n_t\), and \(n_{t + 1}\), being different from them, is terminal.
+\end{proof}
+
+\begin{lemma}\label{st:plateau-marks}
+	Let \(t \geq \Theta\).
+	Then \(n_t\) is a terminal element of \(D_\Theta\), and its arc in \(D_t\) is its arc in \(D_\Theta\), which has \(A(D_k)\) elements.
+	In particular, \(\set{n_0, \dots, n_k} \subseteq D_\Theta\).
+\end{lemma}
+
+\begin{proof}
+	The arc of \(n_t\) in \(D_t\) has \(A(D_t) = A(D_k)\) elements.
+	If \(n_t\) were not in \(D_\Theta\), it would be \(x_i\) for some \(\Theta < i \leq t\), and its arc in \(D_i\), hence in \(D_t\), would have fewer than \(A(D_{i - 1}) = A(D_k)\) elements.
+	So \(n_t \in D_\Theta\).
+	Its arc in \(D_\Theta\) contains its arc in \(D_t\) and has at most \(A(D_\Theta) = A(D_k)\) elements, so the two arcs coincide.
+	Finally, \(n_t\) is terminal in \(D_\Theta\) by \cref{st:regular-phase}, since it is different from \(n_0, \dots, n_{\Theta - 1}\).
+\end{proof}
+
+In words: as long as the longest arc is longer than it will be at the end, each new element is placed in the arc of the current mark, which is thereby used up; once the longest arc has reached its final length, the remaining marks are elements already present, with arcs of exactly that length.
+
+\begin{proof}[Proof of \cref{st:no-chains}]
+	Suppose that such \(\sigma\), \(Q\), \(W\) and chains exist.
+	The first chain is a sequence \eqref{eq:mark-chain} with \(D_0 = \overline G \setminus \sigma\); we keep the notation \(x_i\), \(n_t\), \(\Theta\) for it and set \(\alpha = A(D_k)\).
+	Its set of marks is \(N \defeq \set{n_0, \dots, n_k} = \rho^{-1}Q\), and the hypotheses on \(W\) say that
+	\[
+	\varnothing \neq W \subseteq N \setminus D_0.
+	\]
+	The second chain is a sequence of the same kind
+	\[
+	W = C_0 \subset C_1 \subset \dots \subset C_m = N,
+	\]
+	with pairwise distinct marks.
+	Let \(z = \mu(N)\) be its last mark and \(a = A(N)\), the number of elements of the arc of \(z\) in \(N\).
+
+	\emph{Step 1: the arc of \(z\) in \(N\) ends at an element \(w\) of \(W\).}
+	Apply \cref{st:regular-phase,st:plateau-marks} to the second sequence, and let \(\vartheta\) play the role of \(\Theta\) for it.
+	Then \(z\) is terminal in \(C_\vartheta\), that is, its arc in \(C_\vartheta\) ends at an element of \(C_0 = W\), and this is also its arc in \(C_m = N\).
+
+	\emph{Step 2: \(z = n_u\) for some \(u < \Theta\), and \(a \leq \alpha\).}
+	By \cref{st:plateau-marks}, \(N \subseteq D_\Theta\).
+	Since \(w \in D_\Theta\) and \(w \notin D_0\), we have \(w = x_{u + 1}\) for some \(u < \Theta\).
+	By \cref{st:regular-phase}, the arc of \(n_u\) in \(D_\Theta\) ends at \(w\).
+	As \(n_u\) and \(w\) are in \(N \subseteq D_\Theta\), the arc of \(n_u\) in \(N\) is the same and ends at \(w\), so \(n_u = z\).
+	Hence \(a\) is the number of elements of an arc of \(D_\Theta\), and \(a \leq A(D_\Theta) = \alpha\).
+
+	\emph{Step 3: \(N = D_\Theta\).}
+	By \cref{st:regular-phase}, the elements of \(D_\Theta\) that are not terminal are in \(N\).
+	Let \(c\) and \(e\) be consecutive elements of \(D_0\), and let \(I\) be the set consisting of \(c\) and the elements strictly between \(c\) and \(e\).
+	Let \(\delta\) be the terminal element of \(D_\Theta\) in \(I\).
+	Suppose that \(N\) meets \(I\), and let \(n\) be the last element of \(N\) in \(I\).
+	Then the arc of \(n\) in \(N\) contains all the elements strictly between \(n\) and \(e\).
+	If \(n \neq \delta\), then \(n = n_u\) with \(u < \Theta\), and by \cref{st:regular-phase} these elements form the arc of \(n_u\) in \(D_u\), which has \(A(D_u) > \alpha\) elements; this contradicts \(a \leq \alpha\).
+	So \(n = \delta\).
+	By \cref{st:plateau-marks}, there are \(\alpha\) elements strictly between \(\delta\) and \(e\).
+	Since the arc of \(\delta\) in \(N\) contains them and has at most \(a \leq \alpha\) elements, it ends at \(e\), so \(e \in N\).
+	We have shown that if \(N\) meets \(I\), then it contains the terminal element of \(I\) and meets the next such set.
+	As \(N\) is nonempty, going around \(\overline G\) shows that \(N\) contains all terminal elements of \(D_\Theta\).
+	Hence \(N = D_\Theta\).
+
+	\emph{Step 4.}
+	We have \(\mu(D_\Theta) = n_\Theta\) and \(\mu(N) = z = n_u\) with \(u < \Theta\).
+	These are different, since the marks of the first sequence are pairwise distinct, which contradicts \(N = D_\Theta\).
+\end{proof}
+
+\begin{remark}\label{st:degeneracies-remarks}
+	The proof shows that, in a configuration as in \cref{st:no-chains}, the last face \(\overline G \setminus \rho^{-1}Q\) of the second chain would be the face of the first chain at which the longest run first attains its final length, and that the two chains would assign different leading vertices to it.
+	That \(\ell\) is a function of the face is therefore essential.
+	If one allows, at each step, any first vertex of a longest run as leading vertex, such configurations exist.
+	For example, for \(p = 11\), writing faces by exponents, take \(\sigma = \overline G \setminus \set{10}\) and \(W = \set{2, 6}\): removing \(2\) and then \(6\) from \(\sigma\) gives the leads \(0, 3, 7\), while removing \(10\) from \(\overline G \setminus W\) gives the leads \(7\) and \(3\), the last face \(\set{0, 1, 3, 4, 5, 7, 8, 9}\) having the two longest runs \(\set{3, 4, 5}\) and \(\set{7, 8, 9}\).
+\end{remark}
+
+\begin{remark}
+	By the last statement of \cref{st:degeneracies}, for longest-run representatives the operations have the following property, familiar from the surjection operad: every term \(\tau_1 \ot \dots \ot \tau_p\) of the value of an operation on the top simplex of \([n]\) has each edge \(\set{j, j + 1}\) contained in some \(\tau_k\).
+	Indeed, \(S_j\) is the set of inputs \(k\) with \(j \notin \tau_k\), so \(S_j \cup S_{j + 1} \neq \overline G\) means that some \(\tau_k\) contains both \(j\) and \(j + 1\).
+\end{remark}

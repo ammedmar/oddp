@@ -19,6 +19,7 @@ The layout is that of `template/`.
 | `sec/minimal-and-simplex.tex` | §4 Minimal and simplex extensions | $W_{\langle 2\rangle}$, $W_{\langle d\rangle}$, $W$; $A_{\langle p\rangle}$ and the notation $\overline G$; $\gamma$ and $[A_{\langle p\rangle}] = (m!)^{-1}y^m$; $\phi$; $\phi^{\circ r}$ and $\mathrm{St}^\circ_L(W_{\langle d\rangle}) \cong W^\vee$; $\widehat W$ |
 | `sec/tensor-and-splice.tex` | §5 Tensor and splice powers of $A_{\langle p\rangle}$ | $\xi_1$, support lemma, insertion identities (20) and (21); $\xi_r$; the stable comparison $c$ |
 | `sec/predual-to-resolution.tex` | §6 From the predual to the complete minimal resolution | Frobenius coordinates; projection defect and $\kappa$; assembly (Theorem 15) |
+| `sec/degeneracies.tex` | Appendix A Degeneracies | for longest-run representatives (each representative has $1$ at the start of one of its longest runs) the map of Theorem 15 vanishes on degenerate elements, so the operations act on normalized cochains of simplicial sets; added after the migration from `notes/degeneracies.md` |
 
 Infrastructure: `aux/style.tex`, `aux/packages.tex`, `aux/usualcmds.tex` and `aux/usualpapers.bib` are the template's; `aux/commands.tex` holds the commands specific to this manuscript; `aux/bibliography.bib` is the complete bibliography of the earlier layout.
 `latexdiff/` and `referee/` are the template's scaffolding.
