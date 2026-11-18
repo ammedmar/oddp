@@ -1,0 +1,104 @@
+% !TEX root = ../main.tex
+
+\section{From the predual to the complete minimal resolution}
+
+Work over \(\k = \mathbb F_p\), for \(p\) odd, with \(G = \angles{\rho}\) and \(d = p-1\) as above.
+All preduals in this section are formed over \(\k\).
+The action of \(G\) is the restriction of the signed permutation action on the \(p\) inputs.
+
+\subsection{Frobenius coordinates on the predual}
+
+The top trace \(\tr_a\overline p \colon \Na^{\overline p} \to \susp^p\k\) pairs complementary faces by multiplication.
+Its Frobenius isomorphism, \eqref{eq:augmented-cosimplicial-alexander-duality} for \(n = p\), identifies \(((A^\vee)^{\ot p})^{\ot(n+1)}\) with \((\susp^{-p}\Na^{\overline p})^{\ot(n+1)}\), carrying the counit in each factor to the top trace.
+Together with \eqref{eq:ordinary-grid-transposition}, this gives
+\begin{equation}\label{eq:predual-frobenius-columns}
+	\susp^n L^p_{[n]} \cong \susp^{-nd}\operatorname{span}\set{a_0\ot\dots\ot a_n \mid a_i = S_i \text{ a face of } \overline G,\ S_0\cap\dots\cap S_n = \varnothing}.
+\end{equation}
+Indeed, the image of \((q^\vee)^{\ot p}\) consists of dual monomials in which every input occurs at least once.
+Complementation in each column turns this condition into the empty-intersection condition.
+The identifications are \(G\)-equivariant, since \(\rho\) preserves the top orientation.
+
+We use the suspension isomorphism
+\[
+(\susp^{-p}a_0)\ot\dots\ot(\susp^{-p}a_n) \longmapsto (-1)^{\sum_{j=0}^n(n-j)|a_j|}\susp^{-(n+1)p}(a_0\ot\dots\ot a_n).
+\]
+In the coordinates of \eqref{eq:predual-frobenius-columns}, the vertical differential is the ordinary tensor differential, since \(nd\) is even.
+Write \(a=a_0\ot\dots\ot a_n\) and \(a_{\widehat i}=a_0\ot\dots\ot\widehat{a_i}\ot\dots\ot a_n\).
+The horizontal differential of \eqref{eq:semisimplicial-total-differential} becomes
+\begin{equation}\label{eq:predual-trace-faces}
+	h_n(\susp^{-nd}a) = \sum_{i=0}^n(-1)^{n+\sum_{j<i}|a_j|}\tr_a\overline p(a_i)\,\susp^{-(n-1)d}a_{\widehat i}.
+\end{equation}
+Here the trace denotes the top coefficient, and \(h_0 = 0\).
+To check the sign, a nonzero trace has \(|a_i| = p\); deleting this factor changes the suspension sign by \(\sum_{j<i}|a_j|+n-i\), to which the alternating face contributes \(i\).
+
+\subsection{The projection defect}
+
+Let
+\[
+\pi \colon \Na^{\overline p} \longrightarrow \Na\rS(G)
+\]
+be the graded projection which fixes proper faces and kills \(\overline G\).
+With \(z = \partial\overline G\), its defect is
+\begin{equation}\label{eq:pi-defect}
+	\pi\partial-\partial\pi = z\,\tr_a\overline p.
+\end{equation}
+Consider the cosemisimplicial diagram
+\begin{equation}\label{eq:J-inj}
+	\mathcal J^n \defeq \susp^{-nd}(\Na\rS(G))^{\ot(n+1)} = \susp^d(A_{\angles p})_\rL^{\ot(n+1)}.
+\end{equation}
+Its coface \(\mathcal J(\delta_i)\) inserts \(z\) in position \(i\).
+Since \(z\) is an invariant cycle of even degree, these are equivariant chain maps satisfying the coface identities.
+In the coordinates above, define the graded maps
+\begin{equation}\label{eq:kappa-components}
+	\kappa_n \colon \susp^n L^p_{[n]} \longrightarrow \mathcal J^n, \qquad \kappa_n = (-1)^{\binom n2}\susp^{-nd}\pi^{\ot(n+1)}.
+\end{equation}
+
+\begin{lemma}\label{st:predual-projection-cocone}
+	The maps \(\kappa_n\) assemble to a \(G\)-equivariant chain map
+	\[
+	\Nat^\co(p) \longrightarrow \operatorname*{colim}_{[n]\in\simplex_{\mathrm{inj}}}\mathcal J^n.
+	\]
+\end{lemma}
+
+\begin{proof}
+	Write \(\pi a_{\widehat i}\) for the tensor of the remaining projected factors.
+	For \(n\geq1\), expanding \eqref{eq:pi-defect} gives
+	\begin{equation}\label{eq:kappa-MC}
+		(\partial\kappa_n-\kappa_n\partial)(\susp^{-nd}a) = \sum_{i=0}^n(-1)^{\binom n2+1+\sum_{j<i}|a_j|}\tr_a\overline p(a_i)\,\mathcal J(\delta_i)\bigl(\susp^{-(n-1)d}\pi a_{\widehat i}\bigr).
+	\end{equation}
+	The identity \(\binom n2+1 \equiv \binom{n-1}2+n \pmod2\) identifies these terms with those of \(\kappa_{n-1}h_n\), followed by the corresponding cofaces.
+	The colimit identifies each coface with its source structure map.
+	Consequently the defect is exactly the image of the horizontal differential, proving the chain identity for the totalization.
+	For \(n=0\), the empty-intersection condition forces \(a_0=\varnothing\), and the defect vanishes.
+\end{proof}
+
+\subsection{Assembly}
+
+The nonempty part of \(\simplex_{a,\mathrm{inj}}\) is \(\simplex_{\mathrm{inj}}\), and its inclusion is final.
+Hence \eqref{eq:J-inj} and \eqref{eq:cosemisimplicial-factorization} give
+\[
+\operatorname*{colim}_{\simplex_{\mathrm{inj}}}\mathcal J^n \cong \susp^d\operatorname*{colim}_{\overline r\in\simplex_{a,\mathrm{inj}}}(A_{\angles p})_\rL^{\ot r} \xrightarrow{\ \susp^d\overline c\ } \susp^d\St_\rL^\circ(A_{\angles p}).
+\]
+
+\begin{theorem}\label{st:predual-complete-comparison}
+	The choices of representatives for \(\phi\) and in \eqref{eq:representatives} determine a \(G\)-equivariant chain map
+	\begin{equation}\label{eq:predual-complete-comparison}
+		\Nat^\co(p) \longrightarrow \susp^d\St_\rL^\circ(A_{\angles p}) \longrightarrow \susp^dW^\vee \longrightarrow \widehat W^\vee.
+	\end{equation}
+	Its linear dual is a \(G\)-equivariant chain map \(\widehat W \to \Nat(p)\) of natural operations on semisimplicial cochains.
+\end{theorem}
+
+\begin{proof}
+	Compose \cref{st:predual-projection-cocone} with the preceding cocone and \eqref{eq:splice-to-complete-dual}.
+	On the summand \(\susp^nL^p_{[n]}\), with \(r=n+1\), the construction is
+	\begin{equation}\label{eq:predual-finite-stage}
+		\begin{aligned}
+			\susp^nL^p_{[n]} &\xrightarrow{\ \kappa_n\ } \susp^d(A_{\angles p})_\rL^{\ot r} \xrightarrow{\ \susp^d c_r\ } \susp^d(A_{\angles p}^{\circ r})_\rL \\
+			\susp^d(A_{\angles p}^{\circ r})_\rL &\xrightarrow{\ \susp^d\phi^{\circ r}\ } \susp^d(W_{\angles d}^{\circ r})_\rL \longrightarrow \susp^d\St_\rL^\circ(W_{\angles d}) \cong \susp^dW^\vee \longrightarrow \widehat W^\vee
+		\end{aligned}.
+	\end{equation}
+	The first arrow is graded; its defect is canceled by the horizontal differential as proved above.
+	All subsequent arrows are chain maps, by \cref{st:weighted-splice-comparison,st:polygon-stabilization-dual}, and the last arrow is \eqref{eq:splice-to-complete-dual}.
+	Finally, \(\widehat W\) is degreewise finite dimensional, so \(\widehat W\cong(\widehat W^\vee)^\vee\), while \eqref{eq:coend-hom-duality} identifies \((\Nat^\co(p))^\vee\) with \(\Nat(p)\).
+	No finiteness of the whole predual is needed.
+\end{proof}

@@ -1,6 +1,4 @@
-% !TEX root = ../main.tex
-
-% Bibliography
+% bibliography
 \usepackage[
 	backend=biber,
 	style=alphabetic,
@@ -54,21 +52,19 @@
 
 \hypersetup{
 	colorlinks,
-	citecolor=blue,
-	filecolor=blue,
-	linkcolor=blue,
-	urlcolor=blue
+	citecolor=NavyBlue,
+	filecolor=NavyBlue,
+	linkcolor=NavyBlue,
+	urlcolor=NavyBlue
 }
 
-\usepackage[capitalize, noabbrev]{cleveref}
-\crefname{subsection}{\S\!}{subsections}
-\Crefname{subsection}{\S\!}{subsections}
-\crefname{equation}{}{}
-\Crefname{equation}{}{}
+\usepackage[capitalize,noabbrev]{cleveref}
+\crefname{subsection}{\S\kern-.3em}{subsections}
+\Crefname{subsection}{\S\kern-.3em}{Subsections}
 
 % layout
-\addtolength{\textwidth}{2in}
-\addtolength{\textheight}{2in}
+\addtolength{\textwidth}{0in}
+\addtolength{\textheight}{0in}
 \calclayout
 
 % update to MSC2020
@@ -78,4 +74,4 @@
 \makeatother
 
 % table of contents
-\setcounter{tocdepth}{3}
+\setcounter{tocdepth}{2}

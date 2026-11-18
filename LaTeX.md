@@ -17,7 +17,7 @@ This project uses the package biblatex to handle the bibliography, therefore it 
 	\end{equation}
 	```
 	
-4. No punctuation inside math mode. Use `$a+b$,` instead of `$a+b,$`.
+4. No punctuation inside inline math mode. Use `$a+b$,` instead of `$a+b,$`. Display math has punctuation inside the display environment.
 
 5. No line breaks in the middle of sentences.
 
@@ -67,7 +67,7 @@ which is not considered an environment, so it is not tabbed.
 
 15. Use `\set{...}` instead of `\{...\}`. Recall that parenthesis can be increased in size using `\set[\big]{...}` and similar variations.
 
-16. Use `\cref{...}` for all cross-references instead of `\ref{...}` or `\autoref{...}`.
+16. Use `\cref{...}` for all cross-references instead of `\ref{...}` or `\autoref{...}`, in some cases `\eqref{...}` is OK.
 
 17. Place `\label{...}` immediately following the environment declaration on the same line with no intervening space, e.g., `\begin{theorem}\label{st:main}`.
 

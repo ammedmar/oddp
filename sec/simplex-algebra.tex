@@ -1,0 +1,211 @@
+% !TEX root = ../main.tex
+
+\section{Universal simplex algebra}
+
+Throughout this section, \((\Ch, \ot, \Z)\) denotes the closed symmetric monoidal category of chain complexes of abelian groups, \(\Ch^\pf\) its full monoidal subcategory of bounded complexes of finitely generated projective abelian groups, and \((-)^\vee\) the linear duality functor \(\Hom_\Z(-, \Z) \colon \Ch^\op \to \Ch\).
+The internal hom has differential \(\partial\varphi = \partial\circ\varphi - (-1)^{\abs{\varphi}}\varphi\circ\partial\); in particular, on \(M^\vee\) it is \(\partial\varphi = -(-1)^{\abs{\varphi}}\varphi\circ\partial\).
+\anibal{Add more about the closed symmetric monoidal structure on Ch. Brief and concise.}
+
+\subsection{Simplices and chains}
+
+\subsubsection{The category \(\simplex_a\)}\label{ss:augmented simplex category}
+
+The \defn{augmented simplex category} \(\simplex_a\) has objects the ordered sets \(\overline n \defeq \set{1, \dots, n}\), for \(n \geq 0\), and order-preserving maps.
+It contains the initial object \(\overline 0 = \emptyset\) and receives a fully faithful functor from the \defn{simplex category}:
+\[
+j \colon \simplex \longrightarrow \simplex_a, \qquad j[n] = \overline{n + 1}.
+\]
+The wide subcategories of injections are denoted by \(\simplex_{a,\mathrm{inj}}\) and \(\simplex_{\mathrm{inj}}\), respectively.
+Ordinal sum, \(\overline n \ast \overline m = \overline{n + m}\), makes it into a strict monoidal category with unit \(\overline 0\).
+
+Given a monoidal category \((\cV, \ot, \bI)\), evaluation at \(\overline 1\) induces an equivalence between the category of monoidal functors \(\simplex_a \to \cV\) and monoidal natural transformations, and the category of monoids in~\(\cV\) ; see \cite[VII.5]{MacLane-CWM}.
+Furthermore, if the target is symmetric monoidal, this assignment induces an equivalence between the full subcategories of commutative monoids in \(\Fun(\simplex_a, \cV)\) and those in \(\cV\).
+Dually, cocommutative comonoids in \(\cV\) and in \(\Fun(\simplex_a^\op, \cV)\) correspond.
+
+\subsubsection{Augmented chains and cochains}
+
+Consider the exterior algebra
+\[
+A \defeq \bigl(\Lambda_\Z(x), \partial x = 1\bigr), \qquad \lvert x \rvert = 1.
+\]
+The augmented cosimplicial algebra
+\[
+\Na \colon \simplex_a \longrightarrow \Ch^\pf, \qquad
+\mu_a \colon \Na \ot \Na \longrightarrow \Na, \qquad
+\eta_a \colon \underline{\Z} \longrightarrow \Na
+\]
+is the monoidal functor classified by the monoid \(A\).
+
+Multiplication by \(x\) is a map \(h_A \colon A \to A\) of degree \(1\) with \(h_A^2 = 0\), since \(x^2 = 0\), and \(\partial h_A + h_A\partial = \id\), by the Leibniz rule and \(\partial x = 1\).
+For \(n \geq 1\), we also write \(h_A\) for the map
+\begin{equation}\label{eq:cone-contraction}
+	h_A \ot \id^{\ot(n-1)} \colon A^{\ot n} \longrightarrow A^{\ot n},
+\end{equation}
+which is multiplication by \(x \ot 1^{\ot(n-1)}\) in the algebra \(A^{\ot n} = \Na^{\overline n}\).
+It again satisfies \(h_A^2 = 0\) and \(\partial h_A + h_A\partial = \id\), since the Koszul signs in the differential of \(A^{\ot n}\) cancel.
+
+Consider the linear dual \(A^\vee\) with its induced cocommutative coalgebra structure.
+The augmented simplicial coalgebra
+\begin{equation}\label{eq:augmented-predual-coalgebra object}
+	\Na^\vee \colon \simplex_a^\op \longrightarrow \Ch^\pf, \qquad
+	\Delta_a \colon \Na^\vee \longrightarrow \Na^\vee \ot \Na^\vee, \qquad
+	\epsilon_a \colon \Na^\vee \longrightarrow \underline{\Z}
+\end{equation}
+is the monoidal functor classified by the comonoid \(A^\vee\).
+This functor is naturally equivalent to the composition of \(\Na \colon \simplex_a \to \Ch\) followed by linear duality \((-)^\vee \colon \Ch \to \Ch^\op\).
+
+\subsubsection{Frobenius duality}\label{ss:frobenius-duality}
+
+The algebra \(A\) has the \(1\)-shifted Frobenius trace
+\[
+\tr_A \colon A \longrightarrow \susp \Z, \qquad \tr_A(1) = 0, \qquad \tr_A(x) = 1,
+\]
+whose pairing induces the chain isomorphism
+\[
+\rD_A \colon A \xrightarrow{\ \cong\ } \susp A^\vee, \qquad b \longmapsto \tr_A(b \wedge -).
+\]
+For every \(n \geq 0\), tensoring this isomorphism gives
+\begin{equation}\label{eq:augmented-cosimplicial-alexander-duality}
+	\rD_A^{\ot n} \colon A^{\ot n} \xrightarrow{\ \cong\ } \susp^n(A^\vee)^{\ot n}.
+\end{equation}
+The associated perfect pairing identifies a basis monomial with the dual of its complementary monomial, with the signs supplied by the symmetry and suspension isomorphisms in \(\Ch\).
+
+\subsubsection{Ordinary chains and cochains}
+
+Recall the fully faithful functor \(j \colon \simplex \to \simplex_a\) from \cref{ss:augmented simplex category}.
+
+The usual cosimplicial chain complex \(\N \colon \simplex \to \Ch\) is obtained by quotienting \(j^*\Na\) by its unit.
+More precisely, \(\susp \N \cong \coker(\eta)\), where \(\eta \defeq j^*\eta_a\).
+Consequently, there is a short exact sequence
+\begin{equation}\label{eq:augmented-ordinary-chains}
+	0 \longrightarrow \underline{\Z} \xrightarrow{\ \eta\ } j^*\Na \xrightarrow{\ q\ } \susp \N \longrightarrow 0.
+\end{equation}
+
+The usual simplicial cochain complex \(\N^\vee \colon \simplex^\op \longrightarrow \Ch^\pf\) is the composition of \(\N \colon \simplex \to \Ch\) followed by linear duality \((-)^\vee \colon \Ch \to \Ch^\op\).
+Since the terms in \eqref{eq:augmented-ordinary-chains} are degreewise finite free, dualizing it gives the short exact sequence
+\begin{equation}\label{eq:augmented-ordinary-preduals}
+	0 \longrightarrow \susp^{-1} \N^\vee \xrightarrow{\ q^\vee\ } j^*\Na^\vee \xrightarrow{\ \eta^\vee\ } \underline{\Z} \longrightarrow 0.
+\end{equation}
+
+\subsection{Enriched functor categories}
+
+Let \(\cC\) be a small category, for us a simplex category, its subcategory of injections, or an opposite category.
+
+\subsubsection{Chain complexes of \(\cC\)-modules}\label{ss:monoidal_structure_on_functors}
+
+Following \cite{Mitchell-rings-several-objects}, the linearization \(\Z[\cC]\) is a preadditive category, or ring with several objects.
+Every functor \(\cC \to \Mod\) extends uniquely to an additive functor \(\Z[\cC] \to \Mod\), that is, to a left \(\Z[\cC]\)-module.
+Moreover, there is a natural identification
+\[
+\Ch\bigl(\Fun(\cC,\Mod)\bigr) \cong \Fun(\cC,\Ch).
+\]
+We therefore write
+\[
+\Ch(\cC) \defeq \Fun(\cC,\Ch)
+\]
+and regard its objects as chain complexes of left \(\cC\)-modules; right \(\cC\)-modules are objects of \(\Ch(\cC^\op)\).
+
+Objectwise tensor product
+with unit the constant functor \(\underline{\Z}\) makes \(\Ch(\cC)\) into a symmetric monoidal category and objectwise linear duality exchanges left and right \(\cC\)-modules.
+
+\subsubsection{Enrichment}
+
+Since \(\Ch\) is enriched over itself and \(\cC\) is enriched over \(\Ch\) via its linearization \(\Z[\cC]\), the functor category \(\Ch(\cC)\) inherits a canonical \(\Ch\)-enrichment.
+For \(L, M \in \Ch(\cC)\), use the end construction to define the chain complex
+\[
+\Hom_\cC(L,M) \defeq \int_{c\in\cC}\Hom(L^c,M^c).
+\]
+For \(R \in \Ch(\cC^\op)\) and \(L \in \Ch(\cC)\), define their balanced tensor product by the coend
+\[
+R \ot_\cC L \defeq \int^{c\in\cC} R_c \ot L^c.
+\]
+This is the categorical analogue of the tensor product of a right and a left module over a ring.
+
+For \(L \in \Ch(\cC)\) and \(R \in \Ch(\cC^\op)\), the Hom--tensor adjunction in \(\Ch\) induces natural isomorphisms
+\begin{equation}\label{eq:coend-hom-duality}
+	\Hom_\cC(L,R^\vee) \cong (R \ot_\cC L)^\vee \cong \Hom_{\cC^\op}(R,L^\vee).
+\end{equation}
+
+\subsubsection{Totalizations}\label{ss:totalizations}
+
+For a semisimplicial chain complex \(R \colon \simplex_{\mathrm{inj}}^\op \to \Ch\), evaluation on top simplices gives
+\begin{equation}\label{eq:coend-direct-sum-totalization}
+	R \ot_{\simplex_{\mathrm{inj}}} \N \cong \Tot^\oplus(R), \qquad \Tot^\oplus(R)_m = \bigoplus_{n \geq 0}(R_{[n]})_{m-n}.
+\end{equation}
+Our convention sends \(r \ot [0,\dots,n]\) to \((-1)^{n|r|}\susp^n r\); thus
+\begin{equation}\label{eq:semisimplicial-total-differential}
+	\partial(\susp^n r) = (-1)^n\susp^n\partial r + \sum_{i=0}^n(-1)^i\susp^{n-1}\face_i r.
+\end{equation}
+The second term is omitted for \(n = 0\).
+Indeed, every simplex is the image of a unique top simplex under an injection, and the coend relations identify its boundary with the alternating sum of these faces.
+
+Dually, for \(L \colon \simplex_{\mathrm{inj}} \to \Ch\),
+\begin{equation}\label{eq:end-product-totalization}
+	\Hom_{\simplex_{\mathrm{inj}}}(\N,L) \cong \Tot^\Pi(L), \qquad \Tot^\Pi(L)_m = \prod_{n \geq 0}(L^{[n]})_{m+n}.
+\end{equation}
+For an augmented semisimplicial \(R\), the analogous coend is \(R\ot_{\simplex_{a,\mathrm{inj}}}\Na \cong \bigoplus_{r\geq0}\susp^r R_{\overline r}\), with the same differential, including the face from \(\overline1\) to \(\overline0\).
+Over the full simplex category, the corresponding formulas use the Dold--Kan normalizations instead.
+
+\subsection{Universal cochain operations}
+
+For the construction below we restrict to \(\simplex_{\mathrm{inj}}\) and \(\simplex_{a,\mathrm{inj}}\).
+The full categories remain useful for the monoidal descriptions above.
+For a semisimplicial set \(X \colon \simplex_{\mathrm{inj}}^\op \to \Set\), let \(\Z[X]\) denote the degree-zero free abelian group functor on \(X\).
+Its chains and cochains are
+\[
+\N(X) \defeq \Z[X] \ot_{\simplex_{\mathrm{inj}}}\N, \qquad \N^\vee(X) \defeq \Hom_{\simplex_{\mathrm{inj}}^\op}(\Z[X],\N^\vee) \cong \N(X)^\vee.
+\]
+For \(r \geq 1\), the complex of arity-\(r\) \defn{natural cochain operations} is
+\[
+\Nat(r) \defeq \Hom_{\simplex_{\mathrm{inj}}^\op}\bigl((\N^\vee)^{\ot r},\N^\vee\bigr) \cong \Hom_{\simplex_{\mathrm{inj}}}(\N,\N^{\ot r}).
+\]
+An element \(\theta\) acts on cochains by evaluating all inputs on the same simplex and applying \(\theta\).
+The isomorphism is linear duality, since \(\N\) is objectwise finite free.
+
+\subsubsection{Preduals}
+
+Define the predual complex
+\[
+\Nat^\co(r) \defeq (\N^\vee)^{\ot r}\ot_{\simplex_{\mathrm{inj}}}\N
+\]
+with its canonical right \(\Sym_r\)-action on the first \(r\) tensor factors.
+By \eqref{eq:coend-hom-duality},
+\[
+\bigl(\Nat^\co(r)\bigr)^\vee \cong \Nat(r).
+\]
+
+\subsection{Transposed models}\label{ss:transposed-models}
+
+Fix \(r \geq 1\).
+
+\subsubsection{The functor \(L_a^r\)}
+
+Let \(L_a^r\) be the augmented simplicial coalgebra classified by \((A^\vee)^{\ot r}\), so
+\[
+(L_a^r)_{\overline n} = \bigl((A^\vee)^{\ot r}\bigr)^{\ot n}.
+\]
+Since \((\Na^\vee)^{\ot r}\) is classified by the same coalgebra, tensor transposition gives an isomorphism of augmented simplicial coalgebras
+\begin{equation}\label{eq:augmented-grid-transposition}
+	\tau_a^r \colon (\Na^\vee)^{\ot r} \xrightarrow{\ \cong\ } L_a^r,
+\end{equation}
+whose component at \(\overline n\) is the braiding \(\bigl((A^\vee)^{\ot n}\bigr)^{\ot r} \cong \bigl((A^\vee)^{\ot r}\bigr)^{\ot n}\).
+
+\subsubsection{The functor \(L^r\)}
+
+Tensoring the inclusion \(q^\vee \colon \susp^{-1}\N^\vee \to j^*\Na^\vee\) and applying \(j^*\tau_a^r\) gives the simplicial monomorphism
+\[
+\susp^{-r}(\N^\vee)^{\ot r} \xrightarrow{\ (q^\vee)^{\ot r}\ } (j^*\Na^\vee)^{\ot r} \xrightarrow{\ j^*\tau_a^r\ } j^*L_a^r.
+\]
+Define \(\susp^{-r}L^r\) to be its image.
+The induced grid transposition is an isomorphism of simplicial chain complexes
+\begin{equation}\label{eq:ordinary-grid-transposition}
+	\tau^r \colon (\N^\vee)^{\ot r} \xrightarrow{\ \cong\ } L^r.
+\end{equation}
+
+\subsubsection{Transposed preduals}
+
+Restricting \eqref{eq:ordinary-grid-transposition} to injections gives the \(\Sym_r\)-equivariant model
+\begin{equation}\label{eq:transposed-predual-models}
+	\Nat^\co(r) \cong L^r\ot_{\simplex_{\mathrm{inj}}}\N \cong \bigoplus_{n\geq0}\susp^n L^r_{[n]}.
+\end{equation}
+The differentials are those of \eqref{eq:semisimplicial-total-differential}.

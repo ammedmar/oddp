@@ -1,31 +1,44 @@
-% Current manuscript (MVP of the recursive route). See recursive_branch.md.
-\documentclass{amsart}
-\input{aux/packages}
-\input{aux/style}
-\input{aux/usualcmds}
-\input{aux/commands}
-\addbibresource{aux/usualpapers.bib}
-\addbibresource{aux/bibliography.bib}
 
-\title[]{New formulas for cup-\((p,i)\) products and fast computation of Steenrod operations with \texttt{fastop}}
-\author{Federico Cantero-Mor\'an}
-\author{Anibal M.~Medina-Mardones}
+%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{amsart}
+\input{aux/style}
+\input{aux/packages} % add packages here
+\input{aux/usualcmds}
+\input{aux/commands} % add commands here
+\addbibresource{aux/usualpapers.bib}
+\addbibresource{aux/bibliography.bib} % add references here
+
+%%%%%%%%%%%%%%%%%%%%%%
+\title[New formulas for cup-\((p,i)\) products]{New formulas for cup-\((p,i)\) products and fast computation of Steenrod operations with \texttt{fastop}}
+
+\author{Federico~Cantero-Mor\'an}
+\address{Departamento de Matem\'aticas, Universidad Aut\'onoma de Madrid \& ICMAT. Calle Francisco Tom\'as y Valiente, 7. 28049, Madrid, Spain.}
+\email{\href{mailto:federico.cantero@uam.es}{federico.cantero@uam.es}}
+
+\author{Anibal~M.~Medina-Mardones}
+\address{Western University, Canada}
+\email{\href{mailto:anibal.medina.mardones@uwo.ca}{anibal.medina.mardones@uwo.ca}}
+
 \date{\today}
-\hypersetup{
-	pdftitle={...},
-	pdfauthor={Federico Cantero-Morán and Anibal M. Medina-Mardones}
-}
+\subjclass[2020]{\TBW}
+
+\keywords{\TBW}
 
 \begin{document}
-%	\maketitle
-	\tableofcontents
-
-	\input{sec/mvp/1-simplex-algebra}
-	\input{sec/mvp/2-extensions}
-	\input{sec/mvp/3-minimal-and-simplex}
-	\input{sec/mvp/4-tensor-and-splice}
-	\input{sec/mvp/5-predual-to-resolution}
-
+	\begin{center}
+		||PREPRINT||
+		\vskip 20pt
+	\end{center}
+	\input{sec/abstract}
+	\maketitle
+	\input{sec/introduction}
+	\input{sec/simplex-algebra}
+	\input{sec/extensions}
+	\input{sec/minimal-and-simplex}
+	\input{sec/tensor-and-splice}
+	\input{sec/predual-to-resolution}
+	\input{sec/acknowledgment}
+	\sloppy
 	\printbibliography
 	\todos
 \end{document}
