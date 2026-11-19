@@ -46,46 +46,30 @@ By forgetting the grading we obtain a \(d\)-extension
 A_{\angles p} \defeq \bigl(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } (A^{\ot p})_1 \longleftarrow \dotsb \longleftarrow (A^{\ot p})_d \xleftarrow{\ z\ } \k \longleftarrow 0\bigr).
 \]
 For faces \(\sigma,\sigma'\), the product \(\sigma\sigma'\) is \(\sgn(\sigma,\sigma')\,(\sigma \cup \sigma')\) if they are disjoint, where \(\sgn(\sigma,\sigma')\) is the sign ordering their concatenated vertex lists, and \(0\) otherwise.
-Let \(z = \partial\overline G\).
+Let \(z \defeq \partial\overline G = ...\) \anibal{Add explicit sum here}.
 
 \subsection{The \((m!)\)-map}
 
-Recall from \eqref{eq:cone-contraction} the map
-\[
-h_A = h_A \ot \id^{\ot(p-1)} \colon A^{\ot p} \longrightarrow A^{\ot p}.
-\]
-In the notation above, it is multiplication by the vertex \(\set{1}\).
-
-Define the augmented comparison
+Let
 \[
 \gamma \colon (W_{\angles d})_\rR \longrightarrow (A_{\angles p})_\rR
 \]
-below degree \(d\) by \cref{st:recursion} with \(n = d - 1\) and the following data:
-\begin{itemize}
-	\item \(C\) and \(D\) are the parts of \((W_{\angles d})_\rR\) and \((A_{\angles p})_\rR\) in degrees at most \(d - 1\), and \(D\) has the contraction \(h_A\), set to zero in degree \(d - 1\);
-	\item the basis of \(C_{>0}\) is \(\set{e_1,\dots,e_{d-1}}\);
-	\item \(\theta_0 \colon C_0 = R\set{e_0} \to D_0\) is given by \(\theta_0(e_0) = \set{1}\).
-\end{itemize}
-The hypotheses of \cref{st:recursion} hold.
-Each \(C_q = R\set{e_q}\) is free.
-The truncated \(h_A\) is still a contraction, and its projection is \(c \mapsto \epsilon(c)\set{1}\) in degree \(0\) and vanishes in degrees \(1,\dots,d-2\).
-Finally, \(p_{h_A}\theta_0\partial(e_1) = p_{h_A}(\set{\rho} - \set{1}) = 0\).
-Thus
+be the augmented chain map defined recursively by
 \[
-\gamma(e_0) = \set{1}, \qquad \gamma(e_i) = h_A\gamma(\partial e_i) \quad (1 \leq i < d).
+\gamma(e_0) = \set{1}, \qquad \gamma(e_i) = h_A\gamma(\partial e_i) \quad (0 < i < d),
 \]
-Its terminal component is multiplication by \(a_\gamma\), determined by
+and in degree \(d\) by multiplication by the scalar \(a_\gamma \in \k\) satisfying
 \begin{equation}\label{eq:factorial-terminal-scalar}
 	N\gamma(e_{d - 1}) = a_\gamma z.
 \end{equation}
-The initial component is \(\id_\k\).
+In degrees less than \(d\), this is the chain map of \cref{st:recursion} for the truncations of both complexes to degrees at most \(d - 1\), the basis \(\set{e_1,\dots,e_{d-1}}\), and \(h_A\) set to zero in degree \(d - 1\); the hypotheses are readily verified.
+The scalar \(a_\gamma\) exists and is unique since \(N\gamma(e_{d-1})\) is a cycle, as \(NT = 0\), and \(A_{\angles p}\) is exact.
 
 \begin{lemma}\label{st:factorial-comparison}
-	The map \(\gamma\) is an augmented chain map with \(a_\gamma = m!\).
+	We have \(a_\gamma = m!\).
 \end{lemma}
 
 \begin{proof}
-	By \cref{st:recursion}, \(\gamma\) is a chain map below degree \(d\), and \eqref{eq:factorial-terminal-scalar} makes it a chain map in degree \(d\).
 	For \(t = (t_1,\dots,t_q)\), let \(B(t) = \set{\rho^{t_1},\rho^{t_1 + 1},\dots,\rho^{t_q},\rho^{t_q + 1}}\), a union of \(q\) pairs of consecutive vertices, with \(B(()) = \varnothing\).
 	Induction on \(q\) gives, for indices less than \(d\),
 	\[
