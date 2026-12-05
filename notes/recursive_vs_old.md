@@ -1,5 +1,7 @@
 # The recursive paper versus the old paper
 
+> **Frozen on 5 December 2026** (tag `notes-2026-12-05`, commit `a7c7688`). The live version, reviewed against the paper, is the Claude artifact https://claude.ai/artifact/WgopNbyeZfxX1PJeE2joa5; edit that, not this file.
+
 Comparison of `main.tex` on the `recursive` branch (commit `32c3964`) with `old/oddp.tex` (recoverable from commit `8bbd782`).
 Old section numbers refer to `old/sec/`; new statement and equation numbers to the PDF of `main.tex` on 17 November 2026.
 

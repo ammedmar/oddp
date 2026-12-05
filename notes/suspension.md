@@ -1,5 +1,7 @@
 # Suspension (question 5 of `open_questions.md`)
 
+> **Frozen on 5 December 2026** (tag `notes-2026-12-05`, commit `a7c7688`). The live version, reviewed against the paper, is the Claude artifact https://claude.ai/artifact/1UwQH32UrgN89UkVroA3cc; edit that, not this file.
+
 Scope: the construction of Theorem 15 (`st:predual-complete-comparison`), non-augmented, odd $p$, over $\mathbb F_p$, as in `main.tex` at commit `84026f0`, for any choice of representatives.
 Labels are cited instead of numbers.
 Write $\mu\colon\widehat W\to\Nat(p)$ for the linear dual of `eq:predual-complete-comparison` and $\Psi\colon\Nat^{\mathrm c}(p)\to\widehat W^\vee$ for that map itself.

@@ -1,5 +1,7 @@
 # Open questions
 
+> **Frozen on 5 December 2026** (tag `notes-2026-12-05`, commit `a7c7688`). The live version, reviewed against the paper, is the Claude artifact https://claude.ai/artifact/J5gZXeZ1u9MuTJEcGRdxxK; edit that, not this file.
+
 Each is meant to be explored separately.
 Questions 1 to 5 have been explored, in `aug_vs_non_aug.md`, `degeneracies.md`, `coefficients.md`, `even_prime.md` and `suspension.md`; the status is recorded under each.
 

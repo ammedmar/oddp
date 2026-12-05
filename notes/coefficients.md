@@ -1,5 +1,7 @@
 # Coefficients (question 3 of `open_questions.md`)
 
+> **Frozen on 5 December 2026** (tag `notes-2026-12-05`, commit `a7c7688`). The live version, reviewed against the paper, is the Claude artifact https://claude.ai/artifact/MDkjs1JLiVquhEWTwjjbM1; edit that, not this file.
+
 Scope: Theorem 15 (`st:predual-complete-comparison`), as in `main.tex` at commit `84026f0`, over $\Z$, $\Z[1/m!]$ and $\mathbb F_p$.
 Labels are cited instead of numbers.
 Scripts are in `coefficients/` (table at the end); they work over $\Z$ unless stated otherwise.

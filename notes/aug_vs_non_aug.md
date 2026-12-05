@@ -1,5 +1,7 @@
 # Augmented versus ordinary operations
 
+> **Frozen on 5 December 2026** (tag `notes-2026-12-05`, commit `a7c7688`). The live version, reviewed against the paper, is the Claude artifact https://claude.ai/artifact/3vRsPNC5v1HyrVyEwrizQz; edit that, not this file.
+
 Concerns question 1 of `open_questions.md`.
 Statement and equation labels refer to `main.tex` on the `recursive` branch (commit `32c3964`); the augmented construction is the one sketched at the end of `sec/second.tex` at `8bbd782`.
 

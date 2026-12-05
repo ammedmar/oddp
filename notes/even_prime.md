@@ -1,5 +1,7 @@
 # The even prime (question 4 of `open_questions.md`)
 
+> **Frozen on 5 December 2026** (tag `notes-2026-12-05`, commit `a7c7688`). The live version, reviewed against the paper, is the Claude artifact https://claude.ai/artifact/G7YKEjj21eE88MBWt1x5PR; edit that, not this file.
+
 Scope: the new construction (Theorem 15, `st:predual-complete-comparison`), non-augmented, for $p=2$, over $\mathbb F_2$, as in `main.tex` at commit `84026f0`.
 Labels are cited instead of numbers.
 

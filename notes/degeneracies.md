@@ -1,5 +1,7 @@
 # Degeneracies (question 2 of `open_questions.md`)
 
+> **Frozen on 5 December 2026** (tag `notes-2026-12-05`, commit `a7c7688`). The live version, reviewed against the paper, is the Claude artifact https://claude.ai/artifact/PjFF3h1wSQ2bqvScYm5uBA; edit that, not this file.
+
 Scope: the new construction (Theorem 15, `st:predual-complete-comparison`), non-augmented, odd $p$, over $\mathbb F_p$, as in `main.tex` at commit `32c3964`.
 The old construction is treated only in §8.
 Labels are cited instead of numbers.

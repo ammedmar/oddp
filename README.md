@@ -74,6 +74,7 @@ The todo on the closed symmetric monoidal structure at the start of §2 remains.
 
 Developments after the migration are in `notes/` (not the earlier `notes/` of commit `8bbd782`).
 Labels there refer to `main.tex` at commit `32c3964`.
+These files are frozen as of 5 December 2026 (tag `notes-2026-12-05`); the live, reviewed versions are Claude artifacts, linked from the header of each file.
 
 | File | Content |
 |---|---|
