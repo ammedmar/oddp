@@ -1,6 +1,6 @@
 # The recursive paper versus the old paper
 
-Comparison of `main.tex` on the `recursive` branch (commit `32c3964`) with `old/oddp.tex` (recoverable from commit `ac9d67d`).
+Comparison of `main.tex` on the `recursive` branch (commit `32c3964`) with `old/oddp.tex` (recoverable from commit `8bbd782`).
 Old section numbers refer to `old/sec/`; new statement and equation numbers to the PDF of `main.tex` on 17 November 2026.
 
 ## The two pipelines
@@ -59,8 +59,8 @@ The old dual formula (Remark 7.3), $\Phi^\vee(e_q^\vee)=\frac{\varphi(q)!}{\tild
 ## Scope
 
 1. **Inputs.** Old: augmented simplicial $\diag_p$-coalgebras (free modules on sets, pointed sets, signed sets), normalized chains via $X^{\mathrm{nd}}$. New: semisimplicial sets, through $\Z[X]$. The restriction to sets is intentional.
-2. **Augmentation.** Old: the point of the paper. New: $\Nat_a$ not migrated; at `ac9d67d` the augmented predual gave $W\to\Nat_a(p)$, without suspension (`sec/second.tex`). See question 1.
-3. **Degeneracies.** Old: passes to $X^{\mathrm{nd}}$ without proving compatibility. New: semisimplicial; descent explicitly not asserted at `ac9d67d`. It is not clear that either construction is compatible with degeneracies. See question 2.
+2. **Augmentation.** Old: the point of the paper. New: $\Nat_a$ not migrated; at `8bbd782` the augmented predual gave $W\to\Nat_a(p)$, without suspension (`sec/second.tex`). See question 1.
+3. **Degeneracies.** Old: passes to $X^{\mathrm{nd}}$ without proving compatibility. New: semisimplicial; descent explicitly not asserted at `8bbd782`. It is not clear that either construction is compatible with degeneracies. See question 2.
 4. **Coefficients.** Old: commutative ring $R$, $\bZ[1/\tilde r!]$ for $\Phi$, integral $\phi_n$. New: $\k=\mathbb F_p$ from §3 on, although $h_A$, $h_W$ are integral; over $\Z$ the recursive $\phi$ is integral, but its terminal scalar is an integer congruent to $(m!)^{-1}$ only mod $p$, so the weights $(m!)^j$ fail outside $\mathbb F_p$. See question 3 and `coefficients.md`, where the Frobenius transpose of $\gamma$ replaces $\phi$ over any ring and is shown to be the old $\Phi$ up to a reflection and units.
 5. **The prime 2.** Old: $p=2$ over $\bF_2$ (§8.3), recovering fast Sq. New: odd $p$ only; restricting to odd $p$ is a good simplification. See question 4.
 6. **Naturality and suspension.** Naturality is not a scope difference: a map $\widehat W\to\Nat(p)$ is, by the Yoneda lemma, the same as a natural family of operations on semisimplicial cochains, so the old naturality is absorbed in the definition of $\Nat(p)$. The substantive difference is suspension: the old Thm. 4.7 asserted (proof TBD) $\mu\circ\sus{}=c\cdot\sus{\ot r}\circ\mu$ and $\mu\circ\susp{}=c\cdot\rho(\susp{\ot r}\circ\mu)$; the new paper states nothing. See question 5.

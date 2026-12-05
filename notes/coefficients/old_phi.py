@@ -1,4 +1,4 @@
-"""Compare the old Phi (old/sec/7pertominimal.tex, Prop. 7.1, at commit ac9d67d) with psi.
+"""Compare the old Phi (old/sec/7pertominimal.tex, Prop. 7.1, at commit 8bbd782) with psi.
 
 Hypothesis: under the reflection k -> -k of vertices (which conjugates rho to rho^{-1}),
 Phi = (m!)^{-1} u_j psi in each degree j, for a unit u_j = +-rho^k of R.

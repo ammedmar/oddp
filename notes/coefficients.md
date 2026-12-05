@@ -145,7 +145,7 @@ It depends only on the representatives `eq:representatives` used for $\xi_1$.
 
 ## 5. The old $\Phi$ is the transpose of $\gamma$
 
-The old $\Phi$ (old Prop. 7.1, at commit `ac9d67d`), on cyclic representatives of $\chains(\partial\asimplex^r)$, satisfies, in degree $j$ and modulo $p$,
+The old $\Phi$ (old Prop. 7.1, at commit `8bbd782`), on cyclic representatives of $\chains(\partial\asimplex^r)$, satisfies, in degree $j$ and modulo $p$,
 $$
 \Phi(A)=(m!)^{-1}u_j\,\overline{\psi(-A)},\qquad u_j=(-1)^{\binom j2}\rho^{\varepsilon_{j+1}},
 $$

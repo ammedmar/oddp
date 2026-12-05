@@ -1,7 +1,7 @@
 # oddp
 
-Standalone manuscript in which every comparison map is produced by one recursion, following Federico's notes (`notes/fcm_after_conference.md` at commit `ac9d67d`) and the note on recursive uniqueness (Brumfiel–Morgan, Prop. 6.2).
-On 17 November 2026 it replaced, on the `recursive` branch, the earlier layout (`main.tex` with `sec/mvp/`, the previous paper in `old/`, the earlier developments in `sec/` and `notes/`); all of it is recoverable from commit `ac9d67d` and the other branches.
+Standalone manuscript in which every comparison map is produced by one recursion, following Federico's notes (`notes/fcm_after_conference.md` at commit `8bbd782`) and the note on recursive uniqueness (Brumfiel–Morgan, Prop. 6.2).
+On 17 November 2026 it replaced, on the `recursive` branch, the earlier layout (`main.tex` with `sec/mvp/`, the previous paper in `old/`, the earlier developments in `sec/` and `notes/`); all of it is recoverable from commit `8bbd782` and the other branches.
 
 Compile from the repository root with `latexmk -pdf main.tex` (biblatex with biber).
 Conventions are in [LaTeX.md](LaTeX.md).
@@ -24,7 +24,7 @@ The layout is that of `template/`.
 Infrastructure: `aux/style.tex`, `aux/packages.tex`, `aux/usualcmds.tex` and `aux/usualpapers.bib` are the template's; `aux/commands.tex` holds the commands specific to this manuscript; `aux/bibliography.bib` is the complete bibliography of the earlier layout.
 `latexdiff/` and `referee/` are the template's scaffolding.
 
-Not migrated: the supergeometric remark, the augmented operations $\mathrm{Nat}_a$, the Eilenberg–Zilber cooperad subsection, the isomorphism $D^{[n]}$, the remark on the augmented predual, and all earlier developments, which are in commit `ac9d67d`.
+Not migrated: the supergeometric remark, the augmented operations $\mathrm{Nat}_a$, the Eilenberg–Zilber cooperad subsection, the isomorphism $D^{[n]}$, the remark on the augmented predual, and all earlier developments, which are in commit `8bbd782`.
 
 ## The main theorem
 
@@ -72,7 +72,7 @@ The todo on the closed symmetric monoidal structure at the start of §2 remains.
 
 ## Notes
 
-Developments after the migration are in `notes/` (not the earlier `notes/` of commit `ac9d67d`).
+Developments after the migration are in `notes/` (not the earlier `notes/` of commit `8bbd782`).
 Labels there refer to `main.tex` at commit `32c3964`.
 
 | File | Content |

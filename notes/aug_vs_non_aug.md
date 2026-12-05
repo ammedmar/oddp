@@ -1,7 +1,7 @@
 # Augmented versus ordinary operations
 
 Concerns question 1 of `open_questions.md`.
-Statement and equation labels refer to `main.tex` on the `recursive` branch (commit `32c3964`); the augmented construction is the one sketched at the end of `sec/second.tex` at `ac9d67d`.
+Statement and equation labels refer to `main.tex` on the `recursive` branch (commit `32c3964`); the augmented construction is the one sketched at the end of `sec/second.tex` at `8bbd782`.
 
 ## Statement
 
