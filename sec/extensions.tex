@@ -2,9 +2,9 @@
 
 \section{Extensions}
 
-Let \(\k\) be a field, let \(G\) be a finite group, and put \(R = \k[G]\).
+Let \(\k\) be a commutative ring, let \(G\) be a finite group, and put \(R = \k[G]\).
 Regard \(\k\) as the trivial \(R\)-module.
-For \(n \geq 1\), let \(\mathcal{E}_R^n(\k)\) be the category whose objects are exact sequences of left \(R\)-modules of the form
+For \(n \geq 1\), let \(\mathcal{E}_R^n(\k)\) be the category whose objects are exact sequences of left \(R\)-modules which are finitely generated and projective as \(\k\)-modules, of the form
 \[
 E = \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta\ } \k \longleftarrow 0\big)
 \]
@@ -27,6 +27,7 @@ The set of connected components of \(\mathcal E_R^n(\k)\) is canonically identif
 \[
 \Ext_R^n(\k, \k) \cong \rH^n(G; \k).
 \]
+\claude{For \(\k\) not a field this uses that Yoneda classes may be represented by extensions with \(\k\)-projective terms (a \(\k\)-relative statement, compare with a resolution by free \(R\)-modules). Only \eqref{eq:extension-terminal-scalar} is used below, and only for interpretation.}
 
 \subsection{Realization functors}
 
@@ -104,7 +105,7 @@ We denote the coaugmented chain complex \(\operatorname*{colim}_r (E^{\circ r})_
 \subsection{Tensor product}
 
 The diagonal of \(G\) makes \(\Mod_R\) monoidal under \(\otimes_\k\), with unit \(\k\).
-Since \(\k\) is a field, tensoring is exact so we ontain a monoidal structure
+Since the modules involved are projective over \(\k\), tensoring over \(\k\) preserves exactness, so we obtain a monoidal structure
 \[
 \ot \colon \mathcal E_R^n(\k) \times \mathcal E_R^m(\k) \longrightarrow \mathcal E_R^{n+m}(\k)
 \]
@@ -135,7 +136,7 @@ We denote the coaugmented chain complex \(\operatorname*{colim}_r E_\rL^{\ot r}\
 
 \subsection{Linear duality}\label{ss:linear-duality}
 
-Assume here that all left \(R\)-modules are finite dimensional and give \(M^\vee\) the left \(R\)-action \((g\phi)(x) = \phi(g^{-1}x)\).
+The modules involved are finitely generated and projective over \(\k\); give \(M^\vee = \Hom_\k(M, \k)\) the left \(R\)-action \((g\phi)(x) = \phi(g^{-1}x)\).
 
 Identifying \(\k^\vee \cong \k\), linear duality defines a functor
 \[
@@ -166,7 +167,7 @@ In particular, there are natural isomorphisms in \(\Ch(R)\)
 
 \subsection{Recursive constructions}\label{ss:recursive-constructions}
 
-All comparison maps below are produced by one recursion, a variant of \cite[Proposition~6.2]{brumfiel2023explicit}.
+All comparison maps below are produced by one recursion, a variant of \cite[Proposition~6.2]{brumfiel2023explicit}, directly or followed by linear duality.
 
 Let \(C\) and \(D\) be chain complexes of left \(R\)-modules concentrated in degrees \(0, \dots, n\), with \(n \geq 1\).
 A \defn{contraction} of \(D\) is a \(\k\)-linear map \(h \colon D \to D\) of degree \(1\), not necessarily \(R\)-linear, such that

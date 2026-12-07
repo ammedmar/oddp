@@ -2,7 +2,7 @@
 
 \section{From the predual to the complete minimal resolution}
 
-Work over \(\k = \mathbb F_p\), for \(p\) odd, with \(G = \angles{\rho}\) and \(d = p-1\) as above.
+Work over a commutative ring \(\k\), for \(p\) odd, with \(G = \angles{\rho}\) and \(d = p-1\) as above.
 All preduals in this section are formed over \(\k\).
 The action of \(G\) is the restriction of the signed permutation action on the \(p\) inputs.
 
@@ -81,7 +81,7 @@ Hence \eqref{eq:J-inj} and \eqref{eq:cosemisimplicial-factorization} give
 \]
 
 \begin{theorem}\label{st:predual-complete-comparison}
-	The choices of representatives for \(\phi\) and in \eqref{eq:representatives} determine a \(G\)-equivariant chain map
+	The choice of representatives in \eqref{eq:representatives} determines a \(G\)-equivariant chain map
 	\begin{equation}\label{eq:predual-complete-comparison}
 		\Nat^\co(p) \longrightarrow \susp^d\St_\rL^\circ(A_{\angles p}) \longrightarrow \susp^dW^\vee \longrightarrow \widehat W^\vee.
 	\end{equation}
@@ -94,11 +94,20 @@ Hence \eqref{eq:J-inj} and \eqref{eq:cosemisimplicial-factorization} give
 	\begin{equation}\label{eq:predual-finite-stage}
 		\begin{aligned}
 			\susp^nL^p_{[n]} &\xrightarrow{\ \kappa_n\ } \susp^d(A_{\angles p})_\rL^{\ot r} \xrightarrow{\ \susp^d c_r\ } \susp^d(A_{\angles p}^{\circ r})_\rL \\
-			\susp^d(A_{\angles p}^{\circ r})_\rL &\xrightarrow{\ \susp^d\phi^{\circ r}\ } \susp^d(W_{\angles d}^{\circ r})_\rL \longrightarrow \susp^d\St_\rL^\circ(W_{\angles d}) \cong \susp^dW^\vee \longrightarrow \widehat W^\vee
+			\susp^d(A_{\angles p}^{\circ r})_\rL &\xrightarrow{\ \susp^d(\gamma^\top)^{\circ r}\ } \susp^d(W_{\angles d}^{\circ r})_\rL \longrightarrow \susp^d\St_\rL^\circ(W_{\angles d}) \cong \susp^dW^\vee \longrightarrow \widehat W^\vee
 		\end{aligned}.
 	\end{equation}
 	The first arrow is graded; its defect is canceled by the horizontal differential as proved above.
 	All subsequent arrows are chain maps, by \cref{st:weighted-splice-comparison,st:polygon-stabilization-dual}, and the last arrow is \eqref{eq:splice-to-complete-dual}.
-	Finally, \(\widehat W\) is degreewise finite dimensional, so \(\widehat W\cong(\widehat W^\vee)^\vee\), while \eqref{eq:coend-hom-duality} identifies \((\Nat^\co(p))^\vee\) with \(\Nat(p)\).
+	Finally, \(\widehat W\) is degreewise finitely generated free, so \(\widehat W\cong(\widehat W^\vee)^\vee\), while \eqref{eq:coend-hom-duality} identifies \((\Nat^\co(p))^\vee\) with \(\Nat(p)\).
 	No finiteness of the whole predual is needed.
 \end{proof}
+
+The construction is compatible with base change: all maps are defined over \(\Z\), and the map for \(\k\) is obtained from the integral one by tensoring with \(\k\).
+
+\begin{remark}\label{st:normalization}
+	On the generator of \(L^p_{[0]}\), whose Frobenius column is \(\varnothing\), the map \eqref{eq:predual-complete-comparison} takes the value \(m!\,Ne_0^\vee\), because \(\gamma^\top(\varnothing) = m!\).
+	Hence the operation of \(e_0\) evaluates to \(m!\) on the generator of \(\Delta^0\), and is homotopic to \(m!\) times the \(p\)-fold cup product, since \(\rH_\bullet(\Nat(p))\) is \(\k\) in degree \(0\), detected on \(\Delta^0\).
+	When \(m!\) is invertible in \(\k\), for instance for \(\k = \Fp\), replacing \(\gamma^\top\) by \((m!)^{-1}\gamma^\top\), with weights \((m!)^j\) on the blocks and \((m!)^{r-1}\) on the lowest copy of \(\k\), multiplies the operations by \((m!)^{-1}\); the operation of \(e_0\) is then homotopic to the \(p\)-fold cup product.
+	\claude{The value \(m!\) was computed for \(p = 3, 5, 7\) (\texttt{integral.py} of the decision brief). The statement on \(\rH_\bullet(\Nat(p))\) is standard but is not proved in the paper.}
+\end{remark}
