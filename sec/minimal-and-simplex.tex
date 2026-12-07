@@ -158,11 +158,32 @@ Under the identifications of \cref{st:frobenius-self-duality}, \(\gamma^\top\) i
 	The terminal component is dual to the initial component of \(\gamma\): for every \(g\), \(\angles{z, \gamma(\rho^ge_0)} = \tr_a\overline p(z\set{\rho^g}) = 1\), so \(\gamma^\top(z) = \sum_g\rho^{g-1}e_{d-1} = Ne_{d-1}\).
 \end{proof}
 
-\begin{remark}\label{st:transposed-explicit}
-	By the closed formulas in the proof of \cref{st:factorial-comparison}, for \(\abs\sigma = j\) and \(q = \lfloor(d - j)/2\rfloor\), the element \(\gamma^\top(\sigma)\) is \(q!\) times a signed sum of the \(\rho^{g-\varepsilon_j}e_{j-1}\) over the ways of writing \(\overline G \setminus \sigma\) as \(\set{\rho^g}\) together with \(q\) disjoint pairs of cyclically consecutive vertices in \(\set{\rho^{g+1},\dots,\rho^{g+d}}\) if \(j\) is even, and as \(q + 1\) disjoint such pairs, one of them marked as \(\set{\rho^g, \rho^{g+1}}\) and the others in \(\set{\rho^{g+2}, \dots, \rho^{g+d}}\), if \(j\) is odd.
-	In particular \(\gamma^\top(\sigma) = 0\) unless \(\overline G \setminus \sigma\) admits such a decomposition.
-	\claude{The signs, given by \eqref{eq:transposed-formula}, are not written out (open item 7.3 of the Coefficients note). Formula \eqref{eq:transposed-formula} with all signs \(+1\) and shifts \(\rho^{-\varepsilon_j}\) was checked by computer for \(p \leq 13\) (\texttt{notes/coefficients/psi.py}).}
-\end{remark}
+\begin{proposition}\label{st:transposed-explicit}
+	Identify the vertex \(\rho^k\) of \(\overline G\) with \(k \in \set{0, \dots, d}\), and let \(\sigma\) be a face with \(j \geq 1\) vertices and \(q = \lfloor(d - j)/2\rfloor\).
+	Call a set of vertices \defn{paired} if it is a disjoint union of pairs \(\set{\rho^k, \rho^{k+1}}\) of cyclically consecutive vertices.
+	If \(j\) is even, then
+	\[
+	\gamma^\top(\sigma) = q!\sum_g(-1)^{\#\set{k \in \sigma \,\mid\, k > g}}\,\rho^{g-1}e_{j-1},
+	\]
+	the sum over the \(g \notin \sigma\) such that \(\overline G \setminus (\sigma \cup \set{\rho^g})\) is paired.
+	If \(j\) is odd, then
+	\[
+	\gamma^\top(\sigma) = q!\sum_g\rho^ge_{j-1},
+	\]
+	the sum over the \(g\) with \(\rho^g, \rho^{g+1} \notin \sigma\) such that \(\overline G \setminus (\sigma \cup \set{\rho^g, \rho^{g+1}})\) is paired.
+\end{proposition}
+
+\begin{proof}
+	By \eqref{eq:transposed-formula}, the coefficient of \(\rho^{g-\varepsilon_j}e_{j-1}\) is \(\tr_a\overline p(\sigma\cdot\rho^g\gamma(e_{d-j}))\).
+	By the closed formulas in the proof of \cref{st:factorial-comparison}, \(\gamma(e_{d-j})\) is \(q!\) times the sum of the faces \(\set{1}B(t)\) if \(j\) is even, and \(\set{1,\rho}B(t)\) if \(j\) is odd, over the admissible \(t\).
+	A term contributes exactly when its translate by \(\rho^g\) is the complement of \(\sigma\); since \(\overline G \setminus \set{\rho^g}\), respectively \(\overline G \setminus \set{\rho^g, \rho^{g+1}}\), is a path in cyclic order, a decomposition into consecutive pairs is unique when it exists, and every such decomposition comes from an admissible \(t\).
+	The sign of the term is that of the permutation sorting the word formed by the vertices of \(\sigma\) in increasing order, followed by \(\rho^g\), respectively \(\rho^g, \rho^{g+1}\), and then the remaining pairs, each written as \(\rho^k, \rho^{k+1}\): the action of \(\rho^g\) sorts the translated face, and the product with \(\sigma\) sorts the concatenation.
+	A pair \(\rho^k, \rho^{k+1}\) with \(k < d\) has the same order relation with every other letter, so it contributes an even number of inversions.
+	The pair \(\rho^d, \rho^0\) has one inversion in itself and exactly one with each of the other \(p - 2\) letters, which is again an even number.
+	Hence the sign is that of sorting \(\sigma\) followed by \(\rho^g\), that is, \((-1)^{\#\set{k\in\sigma \mid k > g}}\), if \(j\) is even, and \(+1\) if \(j\) is odd.
+\end{proof}
+
+In particular \(\gamma^\top(\sigma) = 0\) unless the complement of \(\sigma\) is paired up to one vertex or one marked pair, and the nonzero coefficients of \(\gamma^\top\) are \(\pm q!\).
 
 \begin{remark}
 	The map \(\gamma^\top\) is not produced by \cref{st:recursion} with a basis of the source; this would require choosing orbit representatives of faces and a contraction of \((W_{\angles d})_\rL\), and the resulting terminal component would only be determined modulo \(p\), through \eqref{eq:extension-terminal-scalar}.
