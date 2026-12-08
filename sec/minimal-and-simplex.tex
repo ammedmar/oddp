@@ -7,7 +7,6 @@ Let \(G = \angles{\rho}\) be cyclic of order \(p\), let \(\k\) be a commutative 
 \[
 R = \k[G], \qquad T = \rho - 1, \qquad N = 1 + \rho + \dots + \rho^d.
 \]
-For \(\k = \Fp\), recall that \(\Ext_R(\k) \cong \rH^\bullet(G; \k)\) is isomorphic as a ring to \(\Lambda_\k(x) \otimes \k[y]\) with \(\bars{x} = 1\) and \(\bars{y} = 2\).
 All complexes in this section are bounded complexes of finitely generated free \(\k\)-modules, and all maps are defined over \(\Z\) and obtained from their integral versions by base change.
 
 \subsection{The basic extensions}
@@ -16,7 +15,7 @@ The extension
 \[
 W_{\angles{2}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R \xleftarrow{\ T\ } R \xleftarrow{\ N\ } \k \longleftarrow 0\big)
 \]
-represents the generator \(y\) when \(\k = \Fp\), whereas \(x\) is represented by
+represents a class \(y \in \Ext_R^2(\k,\k)\), and, for \(\k = \Fp\), a class \(x\) of degree \(1\) is represented by
 \[
 W_{\angles{1}} \defeq \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } R/(T^2) \xleftarrow{\ T\ } \k \longleftarrow 0\big).
 \]
@@ -36,6 +35,38 @@ with external augmentation \(\epsilon(e_0) = 1\) and differential
 \[
 \partial e_{2q+1}=Te_{2q}\quad (q \geq 0),\qquad \partial e_{2q} = Ne_{2q - 1} \quad (q \geq 1).
 \]
+It is the base change \(W = \k \ot W_\Z\) of the integral one, which is split exact over \(\Z\), so it is a free resolution of \(\k\) for every \(\k\).
+Since \(T\) acts by \(0\) and \(N\) by \(p\) on the trivial module, \(\Hom_R(W, \k)\) is \(\k \xrightarrow{0} \k \xrightarrow{p} \k \xrightarrow{0} \k \xrightarrow{p} \dotsb\), and
+\begin{equation}\label{eq:cyclic-cohomology}
+	\rH^0(G; \k) = \k, \qquad \rH^{2i+1}(G; \k) = \set{c \in \k \mid pc = 0}, \qquad \rH^{2i}(G; \k) = \k/p\k \quad (i \geq 1);
+\end{equation}
+see \cite[III.1]{Brown-cohomology-of-groups}.
+For \(\k = \Fp\) this is the ring \(\Lambda_\k(x) \otimes \k[y]\) with \(\bars{x} = 1\) and \(\bars{y} = 2\).
+
+The truncation of \(W\) below degree \(d\) is the extension \(W_{\angles d}\): the kernel of \(T \colon W_{d-1} \to W_{d-2}\) is \(\k\set{Ne_{d-1}}\), a trivial module.
+This makes the classes of \(d\)-extensions directly computable.
+
+\begin{lemma}\label{st:extension-scalar}
+	Let \(E \in \mathcal E_R^d(\k)\).
+	There is a chain map \((W_{\angles d})_\rL \to E_\rL\) with initial component \(\id_\k\), and its terminal component \(b_E \in \k\) is well defined modulo \(p\).
+	The assignment \(E \mapsto b_E\) is a bijection from the set of components of \(\mathcal E_R^d(\k)\) to \(\k/p\k = \Ext_R^d(\k,\k)\), sending \(W_{\angles d}\) to \(1\); thus \([W_{\angles d}] = y^m\) generates \(\Ext_R^d(\k,\k)\) as a \(\k\)-module.
+\end{lemma}
+
+\begin{proof}
+	The map exists by the comparison theorem, since the terms of \(W_{\angles d}\) in degrees \(0, \dots, d-1\) are free and \(E\) is exact.
+	Two such maps differ by a homotopy, which changes the terminal component by \(c\,\epsilon(N) = cp\) for some \(c \in \k\), and a morphism of extensions composed with such a map is such a map, so \(b_E\) depends only on the component of \(E\).
+	Conversely, the pushout \(b_*W_{\angles d}\) of \(W_{\angles d}\) along \(b \colon \k \to \k\) at the \(\eta\)-end lies in \(\mathcal E_R^d(\k)\) and has \(b_{b_*W_{\angles d}} = b\), and the map above factors through a morphism \((b_E)_*W_{\angles d} \to E\).
+	If \(b' = b + cp\), then \((x, t) \mapsto (x, t - c\,\epsilon(x))\) is an isomorphism \(b_*W_{\angles d} \cong b'_*W_{\angles d}\).
+	Hence the assignment is a bijection.
+\end{proof}
+
+Consequently, a chain map \(E_\rL \to F_\rL\) between realizations of \(d\)-extensions with initial component \(\alpha\) and terminal component \(\beta\) gives
+\begin{equation}\label{eq:endpoint-relation}
+	\beta\,b_E = \alpha\,b_F \in \k/p\k,
+\end{equation}
+since composing it with a map \((W_{\angles d})_\rL \to E_\rL\) as in \cref{st:extension-scalar} gives a map with initial component \(\alpha\) and terminal component \(\beta b_E\), while \(\alpha\) times a map \((W_{\angles d})_\rL \to F_\rL\) has terminal component \(\alpha b_F\); this is \(\beta[E] = \alpha[F]\), as in \eqref{eq:extension-terminal-scalar}.
+Conversely, if the terms of \(E\) are free, such a map exists for every pair \((\alpha, \beta)\) satisfying \eqref{eq:endpoint-relation}.
+In particular, \eqref{eq:endpoint-relation} determines \(\beta\) from \(\alpha\) exactly when \(p\k = 0\); otherwise it only determines \(\beta\) modulo \(p\), and if \(p\) is invertible in \(\k\) it imposes no condition.
 
 \subsection{The simplex \(p\)-extension}
 
@@ -89,14 +120,19 @@ The scalar \(a_\gamma\) exists and is unique since \(N\gamma(e_{d-1})\) is a cyc
 	Since \(h_A(z) = \set{1}\partial\overline G = \overline G\), this proves \(a_\gamma = m!\).
 \end{proof}
 
-By \eqref{eq:extension-terminal-scalar}, \(\gamma\) gives \([W_{\angles d}] = m!\,[A_{\angles p}]\).
-In particular, for \(\k = \Fp\) the simplex extension represents the class
+The components of \(\gamma\) form a chain map \((W_{\angles d})_\rL \to (A_{\angles p})_\rL\) with initial component \(1\) and terminal component \(m!\), as in \cref{st:extension-scalar} for \(E = A_{\angles p}\). Hence, for every \(\k\), the simplex extension represents the class
 \begin{equation}\label{eq:simplex-extension-class}
-	[A_{\angles p}] = m!\,y^m \in \Ext_R^d(\k,\k).
+	[A_{\angles p}] = m!\,y^m \in \k/p\k = \Ext_R^d(\k,\k).
 \end{equation}
-This identification is not used below.
+By Wilson's theorem \((m!)^2 \equiv (-1)^{m+1} \pmod p\), so \(m! \equiv (-1)^{m+1}(m!)^{-1}\).
 
 \subsection{Frobenius self-duality}
+
+The construction of \cref{st:predual-complete-comparison} needs a chain map \((A_{\angles p})_\rL \to (W_{\angles d})_\rL\) over \(\Z\) whose stabilization has integral weights.
+At the seams of the splice powers this forces the terminal component to be \(1\), and then \eqref{eq:endpoint-relation} and \eqref{eq:simplex-extension-class} force the initial component to be congruent to \(m!\) modulo \(p\).
+Thus we need an explicit integral realization of the identity \([A_{\angles p}] = m!\,[W_{\angles d}]\) by a map from \(A_{\angles p}\) to \(W_{\angles d}\).
+\Cref{st:extension-scalar} guarantees that such a map exists, but it does not produce one, and it determines an endpoint of a map with prescribed other endpoint only when \(p\k = 0\).
+The map \(\gamma\) realizes the same identity by a map in the opposite direction, with initial component \(1\) and terminal component \(m!\); we obtain the required map by transposing it, which exchanges the two endpoints.
 
 Both extensions are self-dual.
 Pair degree \(j\) of \(\susp^d(A_{\angles p})_\rL \cong \Na\rS(G)\), spanned by the faces with \(j\) vertices, with degree \(d - j\) of \((A_{\angles p})_\rR\), spanned by the faces with \(p - j\) vertices for \(j \geq 1\) and by the top copy of \(\k\) for \(j = 0\), by

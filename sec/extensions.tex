@@ -25,13 +25,10 @@ where \(\mathcal{E}_R^0(\k)\) is the discrete category whose objects are the ele
 
 The set of connected components of \(\mathcal E_R^n(\k)\) is canonically identified with the underlying set of
 \[
-\Ext_R^n(\k, \k) \cong \rH^n(G; \k).
+\Ext_R^n(\k, \k) \cong \rH^n(G; \k),
 \]
-Indeed, let \(P \to \k\) be the standard resolution, by finitely generated free \(R\)-modules, and let \(\iota \colon \Omega \to P_{n-1}\) be the inclusion of the kernel of \(P_{n-1} \to P_{n-2}\), where \(P_{-1} = \k\).
-For \(E \in \mathcal E_R^n(\k)\), a lift \(P \to E\) of \(\id_\k\) restricts to an \(R\)-linear map \(f \colon \Omega \to \k\), whose class in \(\Ext_R^n(\k,\k) = \coker(\iota^*)\) is independent of the lift, since lifts are unique up to homotopy, and depends only on the component of \(E\), since a morphism of extensions composed with a lift is a lift.
-Conversely, the pushout \(f_*P\) of the truncation \(0 \to \Omega \to P_{n-1} \to \dots \to P_0 \to \k \to 0\) along \(f\) is an object of \(\mathcal E_R^n(\k)\): the truncation is an exact sequence of finitely generated projective \(\k\)-modules, hence split over \(\k\), so \(\Omega\) and the pushout term \((P_{n-1} \oplus \k)/\Omega\) are finitely generated and projective over \(\k\).
-The lift induces a morphism \(f_*P \to E\), and if \(f' = f + g\iota\) for some \(g \colon P_{n-1} \to \k\), then \((x, c) \mapsto (x, c - g(x))\) is an isomorphism \(f_*P \cong f'_*P\) in \(\mathcal E_R^n(\k)\).
-Hence the assignment \(E \mapsto [f]\) is a bijection.
+by Yoneda's description of \(\Ext\) \cite[Chapter~III]{MacLane-homology}; restricting to extensions whose terms are projective over \(\k\) does not change the components, since \(R\) is \(\k\)-free \cite{hochschild1956relative}.
+For the case used in this paper, a cyclic group of prime order in degree \(d = p - 1\), a direct proof is given in \cref{st:extension-scalar}.
 
 \subsection{Realization functors}
 
