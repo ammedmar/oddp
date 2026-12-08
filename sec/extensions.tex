@@ -4,31 +4,35 @@
 
 Let \(\k\) be a commutative ring, let \(G\) be a finite group, and put \(R = \k[G]\).
 Regard \(\k\) as the trivial \(R\)-module.
-For \(n \geq 1\), let \(\mathcal{E}_R^n(\k)\) be the category whose objects are exact sequences of left \(R\)-modules which are finitely generated and projective as \(\k\)-modules, of the form
+We follow \cite[Chapter~III]{MacLane-homology}, specialized to extensions of \(\k\) by \(\k\).
+For \(n \geq 1\), an \defn{\(n\)-extension} is an exact sequence of left \(R\)-modules which are finitely generated and projective as \(\k\)-modules, of the form
 \[
-E = \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta\ } \k \longleftarrow 0\big)
+E = \big(0 \longleftarrow \k \xleftarrow{\ \epsilon\ } E_0 \longleftarrow \dots \longleftarrow E_{n-1} \xleftarrow{\ \eta\ } \k \longleftarrow 0\big).
 \]
-and whose morphisms \(\phi \colon E \to E'\) are commutative diagrams of \(R\)-module maps restricting to the identity at both endpoints
+A \defn{morphism} \(\phi \colon E \to F\) of \(n\)-extensions is a commutative diagram of \(R\)-module maps
 \[
 \begin{tikzcd}
-	0 & \k \arrow[l] \arrow[d, equal] & E_0 \arrow[l, "\epsilon"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta"'] \arrow[d, equal] & 0\phantom{.} \arrow[l] \\
-	0 & \k \arrow[l] & E'_0 \arrow[l, "\epsilon'"'] & \dotsb \arrow[l] & E'_{n-1} \arrow[l] & \k \arrow[l, "\eta'"'] & 0. \arrow[l]
+	0 & \k \arrow[l] \arrow[d, "\alpha"] & E_0 \arrow[l, "\epsilon"'] \arrow[d, "\phi_0"] & \dotsb \arrow[l] & E_{n-1} \arrow[l] \arrow[d, "\phi_{n-1}"] & \k \arrow[l, "\eta"'] \arrow[d, "\beta"] & 0\phantom{.} \arrow[l] \\
+	0 & \k \arrow[l] & F_0 \arrow[l, "\epsilon"'] & \dotsb \arrow[l] & F_{n-1} \arrow[l] & \k \arrow[l, "\eta"'] & 0. \arrow[l]
 \end{tikzcd}
 \]
-Define the category of extensions by
+The scalars \(\alpha\) and \(\beta\) are its \defn{\(\epsilon\)-end} and \defn{\(\eta\)-end components}; in the terminology of \cite[pp.~63--64 and~83]{MacLane-homology}, where sequences start at the \(\eta\)-end, \(\phi\) starts with \(\beta\) and ends with \(\alpha\).
+Two \(n\)-extensions are \defn{congruent} if they are connected by a zigzag of morphisms whose end components are both \(\id_\k\) \cite[Proposition~III.5.2]{MacLane-homology}.
+Let \(\mathcal{E}_R^n(\k)\) be the category of \(n\)-extensions and morphisms with both end components \(\id_\k\), so that congruence classes are its connected components, and define
 \[
 \mathcal{E}_R(\k) \defeq \coprod_{n \geq 0} \mathcal{E}_R^n(\k),
 \]
-where \(\mathcal{E}_R^0(\k)\) is the discrete category whose objects are the elements of \(\operatorname{End}_R(\k) \cong \k\) and whose only morphisms are identities, so that its set of connected components is \(\Ext_R^0(\k,\k)\).
+where \(\mathcal{E}_R^0(\k)\) is the discrete category whose objects are the elements of \(\operatorname{End}_R(\k) \cong \k\) and whose only morphisms are identities.
 
 \subsection{\(\Ext\) groups}
 
-The set of connected components of \(\mathcal E_R^n(\k)\) is canonically identified with the underlying set of
+The set of congruence classes of \(n\)-extensions is canonically identified with the underlying set of
 \[
 \Ext_R^n(\k, \k) \cong \rH^n(G; \k),
 \]
-by Yoneda's description of \(\Ext\) \cite[Chapter~III]{MacLane-homology}; restricting to extensions whose terms are projective over \(\k\) does not change the components, since \(R\) is \(\k\)-free \cite{hochschild1956relative}.
-For the case used in this paper, a cyclic group of prime order in degree \(d = p - 1\), a direct proof is given in \cref{st:extension-scalar}.
+by Yoneda's description of \(\Ext\) \cite[Proposition~III.5.2 and Theorem~III.6.4]{MacLane-homology}.
+Restricting to sequences whose terms are projective over \(\k\) does not change the classes: by \cite[Exercise~III.6.5]{MacLane-homology}, two congruent sequences receive morphisms with identity end components from a common sequence built from a projective resolution, and the resolution can be taken free of finite rank over \(R\), hence over \(\k\); see also \cite{hochschild1956relative}.
+For a cyclic group of prime order in degree \(d = p - 1\), the identification is made explicit in \cref{st:extension-scalar}.
 
 \subsection{Realization functors}
 
@@ -48,23 +52,27 @@ The resulting functors
 (-)_\rR \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{aug}}(R), \qquad (-)_\rL \colon \mathcal E_R(\k) \longrightarrow \Ch_{\mathrm{coaug}}(R)
 \]
 are faithful and injective on objects.
-Furthermore, an augmented chain map \(\phi \colon E_\rR \to F_\rR\) (respectively, a coaugmented chain map \(\phi \colon E_\rL \to F_\rL\)) is induced by a morphism of \(n\)-extensions \(E \to F\) if and only if \(\phi_n = \id_\k\) (respectively, \(\phi_{-n} = \id_\k\)).
+More precisely, augmented chain maps \(E_\rR \to F_\rR\) are the same as morphisms \(E \to F\) with \(\epsilon\)-end component \(\id_\k\), the \(\eta\)-end component being the component in degree \(n\); dually, coaugmented chain maps \(E_\rL \to F_\rL\) are the same as morphisms with \(\eta\)-end component \(\id_\k\), the \(\epsilon\)-end component being the component in degree \(-n\).
+Such a chain map lies in the image of the corresponding functor if and only if its free end component is \(\id_\k\) as well.
 Denote the forgetful functors from \(\Ch_{\mathrm{aug}}(R)\) and \(\Ch_{\mathrm{coaug}}(R)\) to \(\Ch(R)\) by \(\overline{(-)}\).
 
 \subsection{Bifunctoriality of \(\Ext\)}
 
-Morphisms of extensions are the identity at both endpoints; the realizations free one of them.
-An augmented chain map \(\phi \colon E_\rR \to F_\rR\) of realizations of \(n\)-extensions with terminal component \(\phi_n = \lambda\cdot-\) gives
+A morphism \(E \to F\) of \(n\)-extensions with \(\epsilon\)-end component \(\alpha\) and \(\eta\)-end component \(\beta\) gives
+\[
+\beta[E] = \alpha[F]
+\]
+\cite[Proposition~III.5.1]{MacLane-homology}: it factors through a morphism with identity end components from the pushout \(\beta_*E\) along \(\beta\) at the \(\eta\)-end to the pullback \(\alpha^*F\) along \(\alpha\) at the \(\epsilon\)-end, which represent \(\beta[E]\) and \(\alpha[F]\) (\cite[Lemmas~III.1.2, III.1.4 and Proposition~III.1.8]{MacLane-homology} for \(n = 1\)).
+The argument holds over any commutative ring \(\k\), and \(\beta_*E\) and \(\alpha^*F\) again have terms that are finitely generated and projective over \(\k\).
+We use it through the realizations.
+An augmented chain map \(E_\rR \to F_\rR\) with \(\eta\)-end component \(\lambda\) gives
 \begin{equation}\label{eq:extension-terminal-scalar}
-	[F] = \lambda[E].
+	[F] = \lambda[E],
 \end{equation}
-Indeed, pushing \(E\) out along \(\lambda \colon \k \to \k\) at the \(\eta\)-end gives an extension representing \(\lambda[E]\), and \(\phi\) factors through a morphism from this pushout to \(F\) which is the identity at both endpoints.
-Dually, a coaugmented chain map \(\phi \colon E_\rL \to F_\rL\) with initial component \(\phi_{-n} = \lambda\cdot-\) gives
+and a coaugmented chain map \(E_\rL \to F_\rL\) with \(\epsilon\)-end component \(\lambda\) gives
 \begin{equation}\label{eq:extension-initial-scalar}
-	[E] = \lambda[F],
+	[E] = \lambda[F].
 \end{equation}
-by pulling \(F\) back along \(\lambda\) at the \(\epsilon\)-end.
-Both hold over any commutative ring \(\k\), and the pushout and pullback have terms that are finitely generated and projective over \(\k\).
 
 \subsection{Splicing}
 

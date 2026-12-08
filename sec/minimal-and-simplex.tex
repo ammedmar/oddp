@@ -43,25 +43,25 @@ Since \(T\) acts by \(0\) and \(N\) by \(p\) on the trivial module, \(\Hom_R(W, 
 see \cite[III.1]{Brown-cohomology-of-groups}.
 For \(\k = \Fp\) this is the ring \(\Lambda_\k(x) \otimes \k[y]\) with \(\bars{x} = 1\) and \(\bars{y} = 2\).
 
-The extension \(W_{\angles d}\) is read off from \(W\): its terms are \(W_0,\dots,W_{d-1}\), and its copy of \(\k\) at the \(\eta\)-end is the kernel \(\k\set{Ne_{d-1}}\) of \(T \colon W_{d-1} \to W_{d-2}\), a trivial module.
+The extension \(W_{\angles d}\) is read off from \(W\): its terms are \(W_0,\dots,W_{d-1}\), and its copy of \(\k\) at the \(\eta\)-end is the image \(\partial W_d = \k\set{Ne_{d-1}}\), which is the kernel of \(T \colon W_{d-1} \to W_{d-2}\) and a trivial module.
+In the notation of the proof of \cite[Theorem~III.6.4]{MacLane-homology}, \(W_{\angles d} = S_d(\k, W)\).
 Equivalently, the structure map \(W = \St_\rR^\circ(W_{\angles d}) \to (W_{\angles d})_\rR\) of the limit, which is the identity below degree \(d\), \(\epsilon\) in degree \(d\) and zero above, identifies \((W_{\angles d})_\rR\) with a quotient of \(W\).
-Since the terms of \(W\) are free, this makes the classes of \(d\)-extensions directly computable.
 
 \begin{lemma}\label{st:extension-scalar}
-	Let \(E \in \mathcal E_R^d(\k)\).
-	There is an augmented chain map \((W_{\angles d})_\rR \to E_\rR\), and its terminal component, multiplication by \(b_E \in \k\), is well defined modulo \(p\).
-	The assignment \(E \mapsto b_E\) is a bijection from the set of components of \(\mathcal E_R^d(\k)\) to \(\k/p\k = \Ext_R^d(\k,\k)\), sending \(W_{\angles d}\) to \(1\); thus \([W_{\angles d}] = y^m\) generates \(\Ext_R^d(\k,\k)\) as a \(\k\)-module.
+	Let \(E\) be a \(d\)-extension.
+	There is an augmented chain map \((W_{\angles d})_\rR \to E_\rR\), and its \(\eta\)-end component, multiplication by \(b_E \in \k\), is well defined modulo \(p\).
+	The assignment \(E \mapsto b_E\) is a bijection from the set of congruence classes of \(d\)-extensions to \(\k/p\k = \Ext_R^d(\k,\k)\), sending \(W_{\angles d}\) to \(1\); thus \([W_{\angles d}] = y^m\) generates \(\Ext_R^d(\k,\k)\) as a \(\k\)-module.
 \end{lemma}
 
 \begin{proof}
-	By the comparison theorem, since \(W_0, \dots, W_{d-1}\) are free and \(E\) is exact, there are maps \(\phi_i \colon W_i \to E_i\) for \(i < d\) commuting with the augmentations and differentials; then \(\phi_{d-1}(Ne_{d-1})\) is a cycle, hence equals \(\eta(b)\) for a unique \(b \in \k\), and setting \(\phi_d = b\cdot-\) completes an augmented chain map.
-	Two such maps are related by an augmented homotopy \(h\), which changes the terminal component by \(h(Ne_{d-1}) = c\,\epsilon(N) = cp\), where \(h(e_{d-1}) = c \in \k\); composing with a morphism of extensions does not change the terminal component, so \(b_E\) depends only on the component of \(E\).
-	By \eqref{eq:extension-terminal-scalar}, \([E] = b_E\,[W_{\angles d}]\); concretely, the map factors through a morphism \((b_E)_*W_{\angles d} \to E\) from the pushout along \(b_E\) at the \(\eta\)-end, which has \(b_{(b_E)_*W_{\angles d}} = b_E\).
-	If \(b' = b + cp\), then \((x, t) \mapsto (x, t - c\,\epsilon(x))\) is an isomorphism \(b_*W_{\angles d} \cong b'_*W_{\angles d}\).
-	Hence the assignment is a bijection.
+	This is \cite[Theorem~III.6.4]{MacLane-homology} for the resolution \(W\).
+	Regard \(E_\rR\) as a resolution of \(\k\) vanishing above degree \(d\).
+	An augmented chain map \(g \colon W \to E_\rR\), that is, a lift of \(\id_\k\), which exists by the comparison theorem \cite[Theorem~III.6.1]{MacLane-homology}, vanishes above degree \(d\), and its component \(g_d \colon R\set{e_d} \to \k\) factors through \(\epsilon\) since \(\k\) is trivial; hence lifts of \(\id_\k\) are the same as augmented chain maps \((W_{\angles d})_\rR \to E_\rR\), with \(g_d = b\,\epsilon\).
+	The class of the cocycle \(g_d\) in \(\rH^d(W; \k) = \k/p\k\), see \eqref{eq:cyclic-cohomology}, is \(b\) modulo \(p\), and by \cite[Theorem~III.6.4]{MacLane-homology} it depends only on the congruence class of \(E\), and the resulting map from congruence classes to \(\rH^d(W;\k)\) is a bijection.
+	Its inverse sends \(b\) to the class of the pushout \(b_*W_{\angles d} = b\,S_d(\k, W)\), whose terms are free over \(\k\); for \(E = W_{\angles d}\) the quotient map gives \(b = 1\).
 \end{proof}
 
-By \eqref{eq:extension-terminal-scalar} and \eqref{eq:extension-initial-scalar}, an augmented chain map \(E_\rR \to F_\rR\) with terminal component \(\beta\) satisfies \(b_F = \beta\,b_E\), and a coaugmented chain map \(E_\rL \to F_\rL\) with initial component \(\alpha\) satisfies \(b_E = \alpha\,b_F\), in \(\k/p\k\).
+By \eqref{eq:extension-terminal-scalar} and \eqref{eq:extension-initial-scalar}, an augmented chain map \(E_\rR \to F_\rR\) with \(\eta\)-end component \(\beta\) satisfies \(b_F = \beta\,b_E\), and a coaugmented chain map \(E_\rL \to F_\rL\) with \(\epsilon\)-end component \(\alpha\) satisfies \(b_E = \alpha\,b_F\), in \(\k/p\k\).
 These determine the free component from the classes exactly when \(p\k = 0\); otherwise only modulo \(p\), and if \(p\) is invertible in \(\k\) they impose no condition.
 
 \subsection{The simplex \(p\)-extension}
@@ -116,7 +116,7 @@ The scalar \(a_\gamma\) exists and is unique since \(N\gamma(e_{d-1})\) is a cyc
 	Since \(h_A(z) = \set{1}\partial\overline G = \overline G\), this proves \(a_\gamma = m!\).
 \end{proof}
 
-Thus \(\gamma\) is an augmented chain map as in \cref{st:extension-scalar} for \(E = A_{\angles p}\), with terminal component \(m!\). Hence, for every \(\k\), the simplex extension represents the class
+Thus \(\gamma\) is an augmented chain map as in \cref{st:extension-scalar} for \(E = A_{\angles p}\), with \(\eta\)-end component \(m!\). Hence, for every \(\k\), the simplex extension represents the class
 \begin{equation}\label{eq:simplex-extension-class}
 	[A_{\angles p}] = m!\,y^m \in \k/p\k = \Ext_R^d(\k,\k).
 \end{equation}
@@ -124,10 +124,10 @@ By Wilson's theorem \((m!)^2 \equiv (-1)^{m+1} \pmod p\), so \(m! \equiv (-1)^{m
 
 \subsection{Frobenius self-duality}
 
-The construction of \cref{st:predual-complete-comparison} needs a coaugmented chain map \((A_{\angles p})_\rL \to (W_{\angles d})_\rL\) over \(\Z\) whose stabilization has integral weights; coaugmented means that the terminal component is \(\id_\k\), as required at the seams of the splice powers.
-By \eqref{eq:extension-initial-scalar} and \eqref{eq:simplex-extension-class}, its initial component is congruent to \(m!\) modulo \(p\).
-Thus we need an explicit integral realization of the identity \([A_{\angles p}] = m!\,[W_{\angles d}]\) by a coaugmented map from \(A_{\angles p}\) to \(W_{\angles d}\); this relation does not produce one, and over \(\Z\) it determines the initial component only modulo \(p\).
-The map \(\gamma\) realizes the same identity by an augmented map in the opposite direction, with terminal component \(m!\); we obtain the required map by transposing it, which exchanges augmented and coaugmented maps and the two endpoints.
+The construction of \cref{st:predual-complete-comparison} needs a coaugmented chain map \((A_{\angles p})_\rL \to (W_{\angles d})_\rL\) over \(\Z\) whose stabilization has integral weights; coaugmented means that the \(\eta\)-end component is \(\id_\k\), as required at the seams of the splice powers.
+By \eqref{eq:extension-initial-scalar} and \eqref{eq:simplex-extension-class}, its \(\epsilon\)-end component is congruent to \(m!\) modulo \(p\).
+Thus we need an explicit integral realization of the identity \([A_{\angles p}] = m!\,[W_{\angles d}]\) by a coaugmented map from \(A_{\angles p}\) to \(W_{\angles d}\); this relation does not produce one, and over \(\Z\) it determines the \(\epsilon\)-end component only modulo \(p\).
+The map \(\gamma\) realizes the same identity by an augmented map in the opposite direction, with \(\eta\)-end component \(m!\); we obtain the required map by transposing it, which exchanges augmented and coaugmented maps and the two ends.
 
 Both extensions are self-dual.
 Pair degree \(j\) of \(\susp^d(A_{\angles p})_\rL \cong \Na\rS(G)\), spanned by the faces with \(j\) vertices, with degree \(d - j\) of \((A_{\angles p})_\rR\), spanned by the faces with \(p - j\) vertices for \(j \geq 1\) and by the top copy of \(\k\) for \(j = 0\), by
@@ -176,7 +176,7 @@ Explicitly, for a face \(\sigma\) with \(j \geq 1\) vertices,
 Under the identifications of \cref{st:frobenius-self-duality}, \(\gamma^\top\) is the linear dual \(\gamma^\vee\), so no choices enter its definition.
 
 \begin{lemma}\label{st:transposed-comparison}
-	The map \(\gamma^\top\) is a \(G\)-equivariant coaugmented chain map with initial component multiplication by \(m!\) and terminal component \(\id_\k\), that is,
+	The map \(\gamma^\top\) is a \(G\)-equivariant coaugmented chain map with \(\epsilon\)-end component multiplication by \(m!\) and \(\eta\)-end component \(\id_\k\), that is,
 	\[
 	\gamma^\top(\varnothing) = m!, \qquad \gamma^\top(z) = Ne_{d-1}.
 	\]
@@ -185,8 +185,8 @@ Under the identifications of \cref{st:frobenius-self-duality}, \(\gamma^\top\) i
 \begin{proof}
 	The map \(\gamma^\vee\) is a chain map, and by \cref{st:frobenius-self-duality} so is \(\gamma^\top\).
 	Equivariance follows from that of \(\gamma\) and the invariance of the pairings.
-	The initial component is the terminal component \(a_\gamma\) of \(\gamma\), which is \(m!\) by \cref{st:factorial-comparison}.
-	The terminal component is dual to the initial component of \(\gamma\): for every \(g\), \(\angles{z, \gamma(\rho^ge_0)} = \tr_a\overline p(z\set{\rho^g}) = 1\), so \(\gamma^\top(z) = \sum_g\rho^{g-1}e_{d-1} = Ne_{d-1}\).
+	The \(\epsilon\)-end component is the \(\eta\)-end component \(a_\gamma\) of \(\gamma\), which is \(m!\) by \cref{st:factorial-comparison}.
+	The \(\eta\)-end component is dual to the \(\epsilon\)-end component of \(\gamma\): for every \(g\), \(\angles{z, \gamma(\rho^ge_0)} = \tr_a\overline p(z\set{\rho^g}) = 1\), so \(\gamma^\top(z) = \sum_g\rho^{g-1}e_{d-1} = Ne_{d-1}\).
 \end{proof}
 
 \begin{proposition}\label{st:transposed-explicit}
@@ -217,8 +217,8 @@ Under the identifications of \cref{st:frobenius-self-duality}, \(\gamma^\top\) i
 In particular \(\gamma^\top(\sigma) = 0\) unless the complement of \(\sigma\) is paired up to one vertex or one marked pair, and the nonzero coefficients of \(\gamma^\top\) are \(\pm q!\).
 
 \begin{remark}
-	The map \(\gamma^\top\) is not produced by \cref{st:recursion} with a basis of the source; this would require choosing orbit representatives of faces and a contraction of \((W_{\angles d})_\rL\), and nothing in that construction forces the terminal component to be \(\id_\k\).
-	When \(m!\) is invertible in \(\k\), the map \((m!)^{-1}\gamma^\top\) has initial component \(\id_\k\) and terminal component \((m!)^{-1}\).
+	The map \(\gamma^\top\) is not produced by \cref{st:recursion} with a basis of the source; this would require choosing orbit representatives of faces and a contraction of \((W_{\angles d})_\rL\), and nothing in that construction forces the \(\eta\)-end component to be \(\id_\k\).
+	When \(m!\) is invertible in \(\k\), the map \((m!)^{-1}\gamma^\top\) has \(\epsilon\)-end component \(\id_\k\) and \(\eta\)-end component \((m!)^{-1}\).
 \end{remark}
 
 \subsection{The stable transposed map}
