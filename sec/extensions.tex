@@ -53,10 +53,11 @@ Denote the forgetful functors from \(\Ch_{\mathrm{aug}}(R)\) and \(\Ch_{\mathrm{
 
 An augmented chain map \(\phi \colon E_\rR \to F_\rR\) with terminal component \(\lambda\cdot-\) gives
 \begin{equation}\label{eq:extension-terminal-scalar}
-	[E] = \lambda[F].
+	[F] = \lambda[E].
 \end{equation}
-Indeed, pulling back \(F\) along \(\lambda \colon \k \to \k\) gives an extension representing \(\lambda[F]\), and \(\phi\) induces a morphism from \(E\) to this pullback which is the identity at both endpoints.
-Dually, a map with initial component \(\lambda\cdot-\) and terminal component \(\id_\k\) gives \([F] = \lambda[E]\).
+Indeed, pushing \(E\) out along \(\lambda \colon \k \to \k\) at the \(\eta\)-end gives an extension representing \(\lambda[E]\), and \(\phi\) factors through a morphism from this pushout to \(F\) which is the identity at both endpoints.
+Dually, a map with initial component \(\lambda\cdot-\) and terminal component \(\id_\k\) gives \([E] = \lambda[F]\), by pulling \(F\) back along \(\lambda\) at the \(\epsilon\)-end.
+More generally, a map with initial component \(\alpha\) and terminal component \(\beta\) gives \(\beta[E] = \alpha[F]\).
 
 \subsection{Splicing}
 
