@@ -53,13 +53,18 @@ Denote the forgetful functors from \(\Ch_{\mathrm{aug}}(R)\) and \(\Ch_{\mathrm{
 
 \subsection{Bifunctoriality of \(\Ext\)}
 
-An augmented chain map \(\phi \colon E_\rR \to F_\rR\) with terminal component \(\lambda\cdot-\) gives
+Morphisms of extensions are the identity at both endpoints; the realizations free one of them.
+An augmented chain map \(\phi \colon E_\rR \to F_\rR\) of realizations of \(n\)-extensions with terminal component \(\phi_n = \lambda\cdot-\) gives
 \begin{equation}\label{eq:extension-terminal-scalar}
 	[F] = \lambda[E].
 \end{equation}
 Indeed, pushing \(E\) out along \(\lambda \colon \k \to \k\) at the \(\eta\)-end gives an extension representing \(\lambda[E]\), and \(\phi\) factors through a morphism from this pushout to \(F\) which is the identity at both endpoints.
-Dually, a map with initial component \(\lambda\cdot-\) and terminal component \(\id_\k\) gives \([E] = \lambda[F]\), by pulling \(F\) back along \(\lambda\) at the \(\epsilon\)-end.
-More generally, a map with initial component \(\alpha\) and terminal component \(\beta\) gives \(\beta[E] = \alpha[F]\).
+Dually, a coaugmented chain map \(\phi \colon E_\rL \to F_\rL\) with initial component \(\phi_{-n} = \lambda\cdot-\) gives
+\begin{equation}\label{eq:extension-initial-scalar}
+	[E] = \lambda[F],
+\end{equation}
+by pulling \(F\) back along \(\lambda\) at the \(\epsilon\)-end.
+Both hold over any commutative ring \(\k\), and the pushout and pullback have terms that are finitely generated and projective over \(\k\).
 
 \subsection{Splicing}
 
