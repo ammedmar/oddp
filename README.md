@@ -1,11 +1,11 @@
 # oddp
 
-> **Branch `psi`.** This branch is an alternative to `recursive` (branched at `106b364`, 7 December 2026).
+> **Decided 8 December 2026: $\gamma^\top$ replaces $\phi$.** The work was done on branch `psi` (from `0621afa`) and fast-forwarded into `recursive`.
 > The comparison map $\phi$ of §4, built by the recursion lemma from the contraction $h_W$ and a choice of orbit representatives, is replaced by $\gamma^\top$, the adjoint of $\gamma$ for the Frobenius pairings of $A_{\langle p\rangle}$ and $W_{\langle d\rangle}$.
-> It needs no choices, $h_W$ or $\Ext$ argument, it is coaugmented, and it has a closed formula; the construction of Theorem 15 then works over any commutative ring $\Bbbk$ and is compatible with base change.
-> The operation of $e_0$ is $m!$ times the $p$-fold cup product up to homotopy; over $\mathbb F_p$, $(m!)^{-1}\gamma^\top$ recovers the normalization of `recursive`.
-> The decision brief is the Claude artifact https://claude.ai/artifact/U789MSknbg4XC4AafpH2zf; the diff against `recursive` is produced with `latexdiff`, with the rewritten block of §4 shown whole.
-> The rest of this README describes the paper as it stands on this branch.
+> It needs no choices or $h_W$, it is coaugmented, and it has a closed formula; the construction of Theorem 15 then works over any commutative ring $\Bbbk$ and is compatible with base change.
+> The operation of $e_0$ is $m!$ times the $p$-fold cup product up to homotopy; over $\mathbb F_p$, $(m!)^{-1}\gamma^\top$ recovers the earlier normalization.
+> §3 follows Mac Lane, *Homology*, Ch. III (morphisms of extensions with arbitrary ends, congruence, Prop. III.5.1); Lemma 3 is Thm. III.6.4 for the resolution $W$.
+> The decision brief is the Claude artifact https://claude.ai/artifact/U789MSknbg4XC4AafpH2zf; the version with $\phi$ is `0621afa`.
 
 Standalone manuscript in which every comparison map is produced by one recursion, following Federico's notes (`notes/fcm_after_conference.md` at commit `8bbd782`) and the note on recursive uniqueness (Brumfiel–Morgan, Prop. 6.2).
 On 17 November 2026 it replaced, on the `recursive` branch, the earlier layout (`main.tex` with `sec/mvp/`, the previous paper in `old/`, the earlier developments in `sec/` and `notes/`); all of it is recoverable from commit `8bbd782` and the other branches.
@@ -23,7 +23,7 @@ The layout is that of `template/`.
 | `sec/abstract.tex`, `sec/introduction.tex`, `sec/acknowledgment.tex` | §1 | stubs |
 | `sec/simplex-algebra.tex` | §2 Universal simplex algebra | sign convention of the internal hom; $\triangle_a$; augmented chains $N_a$; Frobenius duality ($\mathrm{tr}_A$, $D_A^{\otimes n}$); ordinary chains; enriched functor categories and totalizations; $\mathrm{Nat}(r)$ and the predual $\mathrm{Nat}^{\mathrm{co}}(r)$; transposed models $L_a^r$, $L^r$ |
 | `sec/extensions.tex` | §3 Extensions | over a commutative ring $\Bbbk$, with $\Bbbk$-projective terms; Ext (cited; direct proof for $C_p$ in §4); endpoint relation (13), corrected; realizations $(-)_R$, $(-)_L$; terminal scalar; splicing and $\mathrm{St}^\circ$; tensor product and $\mathrm{St}^\otimes$; linear duality; §3.9 the recursion lemma |
-| `sec/minimal-and-simplex.tex` | §4 Minimal and simplex extensions | $W_{\langle 2\rangle}$, $W_{\langle d\rangle}$, $W$; $A_{\langle p\rangle}$ and the notation $\overline G$; $H^\bullet(G;\Bbbk)$ over any $\Bbbk$ by base change of $W$; classes of $d$-extensions as terminal scalars of lifts from $W_{\langle d\rangle}$, in $\Bbbk/p\Bbbk$; $\gamma$ and $[A_{\langle p\rangle}] = m!\,y^m$ (corrected sign; see below); Frobenius self-duality of $A_{\langle p\rangle}$ and $W_{\langle d\rangle}$; $\gamma^\top$, its endpoint data and closed formula; $(\gamma^\top)^{\circ r}$ and $\mathrm{St}^\circ_L(W_{\langle d\rangle}) \cong W^\vee$; $\widehat W$ |
+| `sec/minimal-and-simplex.tex` | §4 Minimal and simplex extensions | $W_{\langle 2\rangle}$, $W_{\langle d\rangle}$, $W$; $A_{\langle p\rangle}$ and the notation $\overline G$; $H^\bullet(G;\Bbbk)$ over any $\Bbbk$ by base change of $W$; classes of $d$-extensions as $\eta$-end scalars of augmented maps from $W_{\langle d\rangle}$, in $\Bbbk/p\Bbbk$ (Mac Lane, Thm. III.6.4); $\gamma$ and $[A_{\langle p\rangle}] = m!\,y^m$ (corrected sign; see below); Frobenius self-duality of $A_{\langle p\rangle}$ and $W_{\langle d\rangle}$; $\gamma^\top$, its endpoint data and closed formula; $(\gamma^\top)^{\circ r}$ and $\mathrm{St}^\circ_L(W_{\langle d\rangle}) \cong W^\vee$; $\widehat W$ |
 | `sec/tensor-and-splice.tex` | §5 Tensor and splice powers of $A_{\langle p\rangle}$ | $\xi_1$, support lemma, insertion identities (20) and (21); $\xi_r$; the stable comparison $c$ |
 | `sec/predual-to-resolution.tex` | §6 From the predual to the complete minimal resolution | Frobenius coordinates; projection defect and $\kappa$; assembly (Theorem 15) over any commutative ring; base change and normalization of $e_0$ |
 | `sec/degeneracies.tex` | Appendix A Degeneracies | for longest-run representatives (each representative has $1$ at the start of one of its longest runs) the map of Theorem 15 vanishes on degenerate elements, so the operations act on normalized cochains of simplicial sets; added after the migration from `notes/degeneracies.md` |
@@ -63,7 +63,7 @@ The scripts for the degeneracy checks are in `notes/degeneracies/` (below).
 ## Proofs that are complete but brief
 
 1. Proposition on the stable map ($(\gamma^\top)^{\circ r}$ commutes with the splice inclusions): short seam argument.
-2. Lemma 3 (closed formulas for $\gamma$): condensed old proof. On this branch the closed formulas are needed, for the closed formula of $\gamma^\top$.
+2. Lemma 4 (closed formulas for $\gamma$): condensed old proof. The closed formulas are needed, for the closed formula of $\gamma^\top$.
 3. The homology of $\mathrm{Nat}(p)$ ($\Bbbk$ in degree $0$, detected on $\Delta^0$), used in the normalization remark of §6, is quoted, not proved.
 
 The todo on the closed symmetric monoidal structure at the start of §2 remains.
@@ -71,15 +71,15 @@ The todo on the closed symmetric monoidal structure at the start of §2 remains.
 ## Decisions needed
 
 1. **Name clash $\pi$.** It denotes the projection $N_a^{\overline p} \to N_a S(G)$ in §6 and the map $\mathrm{St}^\otimes_L \to \operatorname{colim}$ in (27), §5. Which one is renamed, and to what?
-2. **Lemma 3.** Settled on this branch: the closed formulas are kept.
+2. **Lemma 4 (closed formulas).** Settled: the closed formulas are kept.
 3. **Identification with the Steenrod operations.** Compute the image of $e_0$ (presumably the $p$-fold product) and invoke uniqueness for maps out of $W$; say what the negative (Tate) part of $\widehat W$ gives.
 4. **Explicit formulas.** The title promises new formulas for cup-$(p,i)$ products: a statement unwinding the composite (faces, signs, factors $(m!)^j$), and possibly the case $p = 3$.
-5. **fastop.** A section on the implementation and complexity, or a change of title. Data so far: $\xi_1$ has at most 1 term on basis elements for $p = 3, 5$ and 2 for $p = 7$; $\gamma^\top$ has at most 1, 2, 3, 5, 6 terms for $p = 3, 5, 7, 11, 13$ (the recursive $\phi$ of `recursive` had 1, 2, 4, 9, 11). fastop's comparison map is the old $\Phi$, which is $(m!)^{-1}\gamma^\top$ up to a reflection, units and block signs.
+5. **fastop.** A section on the implementation and complexity, or a change of title. Data so far: $\xi_1$ has at most 1 term on basis elements for $p = 3, 5$ and 2 for $p = 7$; $\gamma^\top$ has at most 1, 2, 3, 5, 6 terms for $p = 3, 5, 7, 11, 13$ (the recursive $\phi$ of `0621afa` had 1, 2, 4, 9, 11). fastop's comparison map is the old $\Phi$, which is $(m!)^{-1}\gamma^\top$ up to a reflection, units and block signs.
 6. **Front matter.** Abstract, introduction (organized by the composite above), acknowledgment, MSC classes, keywords, title.
 7. **Reference.** Check that "Proposition 6.2" matches the arXiv version cited as `brumfiel2023explicit` (arXiv:2310.03729).
 8. **Material left out.** Whether any of the material listed under "Not migrated" should return; see also question 6 of `notes/open_questions.md`.
 
-9. **$\phi$ or $\gamma^\top$.** This branch implements $\gamma^\top$; `recursive` keeps $\phi$. Merge one into the other.
+9. **$\phi$ or $\gamma^\top$.** Decided 8 December 2026: $\gamma^\top$.
 
 ## Notes
 
